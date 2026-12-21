@@ -98,6 +98,16 @@ jobs:
       - name: Debug weekly checks (temporary)
         if: always()
         run: uv run python importers/debug_weekly.py
+      - name: Keep the new PDFs (temporary)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-revisions
+          path: |
+            /tmp/ES0596.pdf
+            /tmp/RP-008371-DS.pdf
+            /tmp/ES0596.txt
+            /tmp/RP-008371-DS.txt
       # A change to the Espressif records or their importer is compared with
       # Espressif's esp-chip-errata repository (the weekly check, run here only
       # when the change touches them, so a new upstream erratum does not block

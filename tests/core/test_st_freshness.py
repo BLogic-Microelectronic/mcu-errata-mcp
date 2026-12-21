@@ -138,3 +138,14 @@ def test_sheet_named_only_by_docid():
     assert st_freshness.compare(es0189, newer) == [
         f"data cites revision {rev}; the sheet is now Rev 99 (December 2016)"
     ]
+
+
+def test_a_limitation_cited_by_its_peripheral_heading():
+    es0261 = st_freshness.cited_documents(DATA)["ES0261"]
+    assert "2.3" in es0261.sections
+    rev = next(iter(es0261.revisions))
+    text = sheet("ES0261", rev, sorted(es0261.sections - {"2.3"}, key=st_freshness._section_key))
+    assert st_freshness.compare(es0261, text + "2.3   Comparator limitation\n") == []
+    assert st_freshness.compare(es0261, text) == [
+        "records whose section is not in the sheet: 2.3"
+    ]
