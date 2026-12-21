@@ -1,5 +1,5 @@
 # Silicon revisions of the RP2040, from the Raspberry Pi RP2040 Datasheet
-# (RP-008371-DS), Release 13, build date 2026-11-19.
+# (RP-008371-DS), Release 14, build date 2026-12-17.
 # - Section 2.8 (Bootrom): bootrom versions 1, 2 and 3 correspond to the B0, B1
 #   and B2 silicon revisions. Table 164 puts the bootrom version byte at
 #   address 0x00000013.
@@ -33,8 +33,8 @@ revisions:
     aliases: [RP2040B2, RP2-B2]
 source:
   document_id: RP-008371-DS
-  document_revision: Release 13
-  date: "2026-11-19"
+  document_revision: Release 14
+  date: "2026-12-17"
   title: RP2040 Datasheet
   url: https://pip.raspberrypi.com/documents/RP-008371-DS
   section: "2.8"

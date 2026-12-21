@@ -16,7 +16,7 @@ pytestmark = pytest.mark.skipif(
 
 ALL = ["B0", "B1", "B2"]
 # Erratum: (appendix section, affected revisions, fixed in), from Appendix B of
-# the RP2040 Datasheet, Release 13.
+# the RP2040 Datasheet, Release 14.
 EXPECTED = {
     1: ("B.6.1", ALL, None),
     2: ("B.5.1", ["B0", "B1"], "B2"),
@@ -64,8 +64,8 @@ def test_records_are_reference_only_and_cite_the_datasheet(dataset):
         assert r.reference_only
         assert list(r.part_numbers) == ["RP2040"]
         assert r.source.document_id == "RP-008371-DS"
-        assert r.source.document_revision == "Release 13"
-        assert str(r.source.date) == "2026-11-19"
+        assert r.source.document_revision == "Release 14"
+        assert str(r.source.date) == "2026-12-17"
         assert r.source.url == "https://pip.raspberrypi.com/documents/RP-008371-DS"
         assert not r.unverified_fields
 

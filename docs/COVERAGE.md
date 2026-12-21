@@ -20,9 +20,9 @@ and their order are in [ROADMAP.md](../ROADMAP.md).
 | Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 455 | 17,995 | 458 | Full | CC BY 4.0 |
 | NXP | LPC, MCX, Kinetis K, i.MX RT | 84 | 1,170 | 85 | Reference-only | CC BY 4.0 |
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | 16 | 564 | 23 | Full | CC BY 4.0 |
-| Espressif (ESP32) | ESP32 series | 11 | 112 | 11 | Full | CC BY-SA 4.0 |
+| Espressif (ESP32) | ESP32 series | 11 | 115 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
-| **Total** | | **700** | **26,716** | **701** | | |
+| **Total** | | **700** | **26,719** | **701** | | |
 
 ## Chip groups
 
@@ -120,7 +120,7 @@ Click a manufacturer's list to open its table.
 | STM32H745xI, STM32H745xG, STM32H755xI, STM32H747xI, STM32H747xG, STM32H757xI | ST ES0445 | Rev 7 (2026-10-30) | 116 |
 | STM32H723xx, STM32H733xx, STM32H725xx, STM32H735xx, STM32H730xx | ST ES0491 | Rev 9 (2024-06-17) | 98 |
 | STM32H7A3xI, STM32H7A3xG, STM32H7B0xB, STM32H7B3xI | ST ES0478 | Rev 12 (2025-07-03) | 63 |
-| STM32H7R3xx, STM32H7R7xx, STM32H7S3xx, STM32H7S7xx | ST ES0596 | Rev 10 (2026-05-21) | 98 |
+| STM32H7R3xx, STM32H7R7xx, STM32H7S3xx, STM32H7S7xx | ST ES0596 | Rev 11 (2026-12-12) | 98 |
 | STM32H7P4xx, STM32H7P5xx | ST ES0678 | Rev 1 (2026-10-23) | 35 |
 | STM32F101x8, STM32F101xB, STM32F103x8, STM32F103xB | ST ES096 | Rev 15 (2022-03-30) | 59 |
 | STM32F102x8, STM32F102xB | ST ES096 | Rev 15 (2022-03-30) | 59 |
@@ -1200,7 +1200,7 @@ Notes:
 | ESP32-P4 | Espressif esp-chip-errata | v1.6 (2026-12-11) | 16 |
 | ESP32-C5 | Espressif esp-chip-errata | v1.3 (2026-12-11) | 6 |
 | ESP32-C61 | Espressif esp-chip-errata | v1.0 (2025-11-20) | 1 |
-| ESP32-S31 | Espressif esp-chip-errata | v0.4 (2026-12-11) | 5 |
+| ESP32-S31 | Espressif esp-chip-errata | v0.5 (2026-12-18) | 8 |
 | ESP32-C2, ESP8684 | Espressif esp-chip-errata | v1.5 (2026-12-11) | 3 |
 
 </details>
@@ -1214,7 +1214,7 @@ Reference-only records (see [Licensing](../README.md#licensing)).
 
 | Chips | Source document | Revision (date) | Records |
 | --- | --- | --- | --- |
-| RP2040 | Raspberry Pi RP2040 Datasheet, Appendix B (reference only) | Release 13 (2026-11-19) | 16 |
+| RP2040 | Raspberry Pi RP2040 Datasheet, Appendix B (reference only) | Release 14 (2026-12-17) | 16 |
 | RP2350A, RP2350B, RP2354A, RP2354B | Raspberry Pi RP2350 Datasheet, Appendix D (reference only) | Release 9 (2026-11-19) | 31 |
 
 </details>

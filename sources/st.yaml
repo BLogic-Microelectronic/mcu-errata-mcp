@@ -399,12 +399,12 @@ documents:
   sha256: f9877aaf97505e1d6f4c0009e3e693813a52a0b1c41b689bb8129b1173159408
   sha256_checked: '2026-12-14'
 - document_id: ES0596
-  document_revision: '10'
-  date: '2026-05-21'
+  document_revision: '11'
+  date: '2026-12-12'
   url: https://www.st.com/resource/en/errata_sheet/es0596-stm32h7rxx7sxx-device-errata-stmicroelectronics.pdf
   kind: pdf
-  sha256: 7b31d0948214408f398222b9299abc710742256de08994d22b06eb2727e9a537
-  sha256_checked: '2026-12-13'
+  sha256: aa4757ba4e49c81949e2117fa263ec9cf0c0b6a6f8e49f957ff6bad2f934d591
+  sha256_checked: '2026-12-21'
 - document_id: ES0678
   document_revision: '1'
   date: '2026-10-23'

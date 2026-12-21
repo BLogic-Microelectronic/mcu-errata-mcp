@@ -1,5 +1,5 @@
 # Silicon revisions of STM32H7R3xx, STM32H7R7xx, STM32H7S3xx and STM32H7S7xx,
-# from ES0596 Rev 10, Table 2 ("Device variants"), which gives all four lines
+# from ES0596 Rev 11, Table 2 ("Device variants"), which gives all four lines
 # one set of revisions: marking Y with REV_ID 0x1003 and marking B with REV_ID
 # 0x2000. Some revision B limitations depend on the system flash security
 # package (SFSP) version rather than the marking (see errata-es0596.yaml).
@@ -21,8 +21,8 @@ revisions:
     id_value: "0x2000"
 source:
   document_id: ES0596
-  document_revision: "10"
-  date: 2026-05-21
+  document_revision: "11"
+  date: 2026-12-12
   title: STM32H7Rxx/7Sxx device errata
   url: https://www.st.com/resource/en/errata_sheet/es0596-stm32h7rxx7sxx-device-errata-stmicroelectronics.pdf
   section: Table 2
