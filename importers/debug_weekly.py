@@ -22,9 +22,9 @@ for doc, url in [
     lines = text.splitlines()
     if doc == "ES0596":
         for sec in ("2.2.5", "2.2.7", "2.2.8", "2.2.9", "2.4.9"):
-            starts = [n for n, l in enumerate(lines) if re.match(rf"^\s*{re.escape(sec)}\s+\S", l) and "...." not in l]
+            starts = [n for n, l in enumerate(lines) if re.match(rf"^\s*{re.escape(sec)}\s+\S", l) and ". ." not in l and "...." not in l]
             n = starts[-1]
-            end = next((k for k in range(n + 1, len(lines)) if re.match(r"^\s*2\.\d+(\.\d+)?\s+\S", lines[k]) and "...." not in lines[k]), n + 60)
+            end = next((k for k in range(n + 1, len(lines)) if re.match(r"^\s*2\.\d+(\.\d+)?\s+\S", lines[k]) and ". ." not in lines[k] and "...." not in lines[k]), n + 60)
             print(f"--- {sec}")
             print("\n".join(l for l in lines[n:end] if l.strip()))
         t = [n for n, l in enumerate(lines) if "Table 3" in l and "Summary" in l]
@@ -33,5 +33,5 @@ for doc, url in [
             if re.search(r"^\s*(System|XSPI)?\s*2\.(2\.[5-9]|4\.9)\b", l) or re.search(r"\b2\.(2\.[5-9]|4\.9)\s{2,}", l):
                 print(l)
     else:
-        i = max(n for n, l in enumerate(lines) if l.strip().startswith("D.1. 17 December 2026"))
+        continue
         print("\n".join(l for l in lines[i : i + 80] if l.strip()))
