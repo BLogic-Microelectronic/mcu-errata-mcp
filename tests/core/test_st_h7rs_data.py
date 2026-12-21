@@ -26,13 +26,13 @@ def real():
 
 def test_es0596_is_complete(real):
     recs = [r for r in real.records if r.source.document_id == "ES0596"]
-    # 97 rows of ES0596 Rev 10, Table 3, plus 2.21.2, whose row is printed as 2.20.3.
+    # 97 rows of ES0596 Rev 11, Table 3, plus 2.21.2, whose row is printed as 2.20.3.
     assert len(recs) == 98
     sections = [r.source.section for r in recs]
     assert len(set(sections)) == len(sections)
     assert all(re.fullmatch(r"2\.\d+\.\d+", s) for s in sections)
     assert {(r.source.document_revision, str(r.source.date)) for r in recs} == {
-        ("10", "2026-05-21")
+        ("11", "2026-12-12")
     }
     assert all(list(r.part_numbers) == PARTS for r in recs)
     by_section = {r.source.section: r for r in recs}

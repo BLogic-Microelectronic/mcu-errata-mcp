@@ -115,8 +115,8 @@ this table in step with `data/espressif/`):
 | esp32p4 | 16 | 0 | none | none |
 | esp32s2 | 9 | 0 | none | none |
 | esp32s3 | 9 | 1 | detectability (1) | none |
-| esp32s31 | 5 | 0 | none | none |
-| **all** | 112 | 8 | detectability (7), fixed_in_revision (1) | |
+| esp32s31 | 8 | 0 | none | none |
+| **all** | 115 | 8 | detectability (7), fixed_in_revision (1) | |
 <!-- unverified-table:end -->
 
 ## Tests

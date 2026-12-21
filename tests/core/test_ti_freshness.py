@@ -184,3 +184,17 @@ def test_c2000_titles_stand_in_for_advisory_ids():
     problems = ti_freshness.compare(cited, text)
     assert any("ADC: A New Advisory" in p for p in problems), problems
     assert any(dropped in p for p in problems)
+
+
+def test_msp430_ids_that_share_a_start_are_both_kept():
+    # TB2 and TB24, ADC1 and ADC10 are separate MSP430 advisories; only _ERR_
+    # ids are ever wrapped over two lines.
+    slaz134 = ti_freshness.cited_documents(DATA)["SLAZ134"]
+    assert {"TB2", "TB24", "ADC1", "ADC10"} <= slaz134.advisories
+    rev = next(iter(slaz134.revisions))
+    rows = [f"    {a:<22} \u2713" for a in sorted(slaz134.advisories)]
+    text = "\n".join(
+        [f"SLAZ134{rev} - REVISED MAY 2021", "1 Functional Advisories",
+         "                          Rev L", "     Errata Number", *rows, ""]
+    )
+    assert ti_freshness.compare(slaz134, text) == []

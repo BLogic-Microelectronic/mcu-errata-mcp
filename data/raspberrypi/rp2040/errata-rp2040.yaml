@@ -1,6 +1,7 @@
 # Raspberry Pi RP2040 errata, reference only (schema v0.3).
-# Source: Raspberry Pi RP2040 Datasheet (RP-008371-DS), Release 13, build date
-# 2026-11-19 (colophon; Appendix D.1 "19 November 2026"). All 16 errata of
+# Source: Raspberry Pi RP2040 Datasheet (RP-008371-DS), Release 14, build date
+# 2026-12-17 (colophon; Appendix D.1 "17 December 2026", which only updates an
+# I2C diagram; the errata are as in Release 13). All 16 errata of
 # Appendix B (RP2040-E1 to RP2040-E16) are covered.
 #
 # The datasheet is licensed CC BY-ND 4.0, so these records keep facts only: the
@@ -38,8 +39,8 @@ records:
   peripheral: rom
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.1.1
@@ -55,8 +56,8 @@ records:
   peripheral: rom
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.1.2
@@ -72,8 +73,8 @@ records:
   peripheral: clock
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.2.1
@@ -89,8 +90,8 @@ records:
   peripheral: clock
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.2.2
@@ -106,8 +107,8 @@ records:
   peripheral: dma
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.3.1
@@ -123,8 +124,8 @@ records:
   peripheral: dma
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.3.2
@@ -142,8 +143,8 @@ records:
   peripheral: gpio
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.4.1
@@ -159,8 +160,8 @@ records:
   peripheral: adc
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.4.2
@@ -178,8 +179,8 @@ records:
   peripheral: usb_otg
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.5.1
@@ -195,8 +196,8 @@ records:
   peripheral: usb_otg
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.5.2
@@ -212,8 +213,8 @@ records:
   peripheral: usb_otg
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.5.3
@@ -231,8 +232,8 @@ records:
   peripheral: usb_otg
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.5.4
@@ -248,8 +249,8 @@ records:
   peripheral: usb_otg
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.5.5
@@ -265,8 +266,8 @@ records:
   peripheral: usb_otg
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.5.6
@@ -282,8 +283,8 @@ records:
   peripheral: watchdog
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.6.1
@@ -299,8 +300,8 @@ records:
   peripheral: qspi
   source:
     document_id: RP-008371-DS
-    document_revision: Release 13
-    date: '2026-11-19'
+    document_revision: Release 14
+    date: '2026-12-17'
     title: RP2040 Datasheet
     url: https://pip.raspberrypi.com/documents/RP-008371-DS
     section: Appendix B.7.1

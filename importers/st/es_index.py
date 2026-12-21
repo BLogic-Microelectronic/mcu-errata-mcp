@@ -33,6 +33,12 @@ MONTHS = {
 
 # "ES0182 - Rev 19 - July 2026"
 _COVER_RE = re.compile(r"\b(ES\d{3,4})\s*-\s*Rev\s+(\d+)\s*-\s*([A-Z][a-z]+)\s+(\d{4})\b")
+# Older sheets print the cover line as a page footer: "July 2026   ES0005 Rev 12
+# 1/43", and the oldest name the document by its DocID ("December 2016
+# DocID022714 Rev 6   1/26"). The footer of page 1 is used.
+_FOOTER_RE = re.compile(
+    r"^\s*([A-Z][a-z]+)\s+(\d{4})\s+(ES\d{3,4}|DocID\d+)\s+Rev\s+(\d+)\s+1/\d+\s*$", re.M
+)
 # Revision history row: "17-Jul-2026   19   Added ..."
 _HISTORY_RE = re.compile(r"^\s*(\d{1,2})-([A-Z][a-z]{2})-(\d{4})\s+(\d+)\b", re.M)
 # Peripheral heading "2.13   bxCAN" and erratum heading "2.13.1   Title ..."
@@ -107,9 +113,13 @@ def pdf_to_text(path: Path) -> str:
 def index_text(text: str) -> EsIndex:
     idx = EsIndex()
     m = _COVER_RE.search(text)
+    footer = None if m else _FOOTER_RE.search(text)
     if m:
         idx.document_id, idx.document_revision = m.group(1), m.group(2)
         idx.cover_month = f"{m.group(3)} {m.group(4)}"
+    elif footer and footer.group(1)[:3] in MONTHS:
+        idx.document_id, idx.document_revision = footer.group(3), footer.group(4)
+        idx.cover_month = f"{footer.group(1)} {footer.group(2)}"
     else:
         idx.warnings.append("cover line 'ESxxxx - Rev N - Month YYYY' not found")
 

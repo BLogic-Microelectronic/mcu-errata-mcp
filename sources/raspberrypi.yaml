@@ -7,13 +7,13 @@
 # importers/sources.py --check keeps this list in step with data/.
 documents:
 - document_id: RP-008371-DS
-  document_revision: Release 13
-  date: '2026-11-19'
+  document_revision: Release 14
+  date: '2026-12-17'
   url: https://pip.raspberrypi.com/documents/RP-008371-DS
   kind: pdf
   printed_as: ['RP2040 Datasheet']
-  sha256: a4c31537d6052d2b83a12c0d550b1e0a172ca12a342d3dee40d8d03416028b4d
-  sha256_checked: '2026-12-15'
+  sha256: 32288d6569556cc8347a978b71af030f9e6d317f87f89f29b0c841cf016462c0
+  sha256_checked: '2026-12-21'
 - document_id: RP-008373-DS
   document_revision: Release 9
   date: '2026-11-19'

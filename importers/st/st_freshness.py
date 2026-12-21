@@ -110,7 +110,9 @@ def compare(cited: Cited, text: str) -> list[str]:
     if idx.document_id is None or idx.document_revision is None:
         raise ValueError("no cover line 'ESxxxx - Rev N - Month YYYY' in the sheet")
     problems: list[str] = []
-    if idx.document_id != cited.document_id:
+    # A sheet that names itself only by its DocID cannot be matched to the
+    # ES number here; sources/st.yaml pins its file by SHA-256 instead.
+    if idx.document_id != cited.document_id and not idx.document_id.startswith("DocID"):
         problems.append(
             f"the cited URL serves {idx.document_id}, not {cited.document_id}"
         )
@@ -120,13 +122,20 @@ def compare(cited: Cited, text: str) -> list[str]:
             f"the sheet is now Rev {idx.document_revision} ({idx.cover_month})"
         )
     in_sheet = {e.section for e in idx.errata}
+    # A peripheral with a single limitation can carry it in its own heading
+    # ("2.3   COMP" with no 2.3.1); records then cite the two-part number.
+    peripheral_headings = {
+        m.group(1)
+        for m in es_index._HEADING_RE.finditer(text)
+        if m.group(3) is None and not es_index._TOC_RE.search(m.group(0))
+    }
     # New limitations are read from Table 3, which lists each one once and
     # leaves out the documentation errata of Table 4; the section headings
     # repeat some numbers and include those documentation errata. A sheet
     # without a Table 3 falls back to the headings.
     in_table = set(st_table.limitations(text)) or in_sheet
     added = sorted(in_table - cited.sections, key=_section_key)
-    removed = sorted(cited.sections - in_sheet, key=_section_key)
+    removed = sorted(cited.sections - in_sheet - peripheral_headings, key=_section_key)
     if added:
         problems.append(f"sections in the sheet with no record: {', '.join(added)}")
     if removed:

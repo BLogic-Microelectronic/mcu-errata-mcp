@@ -108,3 +108,67 @@ shared/rmt-false-memory-empty-or-full-status:
       - "Option B (ESP32-S31): keep normal mode only for TX channel 3 with RMT_MEM_SIZE 1 (RAM words 0x90-0xBF), RX channel 6 with RMT_MEM_SIZE 2 (0x120-0x17F) or RX channel 7 with RMT_MEM_SIZE 1 (0x150-0x17F)."
   detectability: static
   tags: [clock-source, wrap-mode, tx, rx]
+
+esp32s31/lcd-multiple-vsync-when-vtotal-exceeds-1024:
+  reviewed_source: 7a0d81fccfff29942a73cbc1ec2fbb611e4faa89307517e1697c2e3dd25267ea
+  slug: lcd-multiple-vsync-over-1024-lines
+  peripheral: lcd
+  title: The LCD controller makes more than one VSYNC per frame when the vertical total is over 1024 lines
+  description_summary: >-
+    On revision v0.0 the VSYNC counter of the LCD controller is 10 bits wide. With a vertical total
+    above 1024 lines (LCD_CAM_LCD_VT_HEIGHT above 1023) it wraps to 0, so one frame gets several
+    VSYNC pulses and is not shown correctly. A fix is planned for the next revision.
+  trigger_conditions:
+    - The LCD controller drives an RGB panel
+    - The vertical total of a frame is more than 1024 lines (LCD_CAM_LCD_VT_HEIGHT above 1023)
+  workaround:
+    status: available
+    summary: >-
+      In continuous RGB refresh mode, generate VSYNC with Parallel IO (PARLIO) TX clocked by the LCD
+      HSYNC signal; Espressif's ESP-IoT-Solution has an example (ESP-IDF v6.1 or later).
+    steps:
+      - Wire the PARLIO TX output GPIO to the panel's VSYNC input.
+      - Use the LCD controller's active-low HSYNC as the PARLIO TX external clock, and keep HSYNC toggling during vertical blanking.
+      - Start the PARLIO TX DMA loop before the RGB scan starts.
+  detectability: static
+  impact: functional
+  tags: [lcd, rgb, vsync, parlio]
+
+shared/ecc-p384-point-multiplication-incorrect-result:
+  reviewed_source: 9853c8ea4ec8df7ea190fc82000b00ef4047d204490b7ec28ae207e03dfc990c
+  slug: ecc-p384-wrong-point-multiplication
+  peripheral: crypto
+  title: The ECC accelerator returns a wrong P-384 point multiplication result for some points
+  description_summary: >-
+    On revision v0.0, in P-384 mode the ECC accelerator can return a wrong result in some corner
+    cases while still reporting success. P-384 ECDH then derives the wrong shared secret and key
+    agreement fails, and P-384 ECDSA that uses this multiplication fails too. Espressif has found
+    no private-key leak. A fix is planned for the next revision.
+  trigger_conditions:
+    - The ECC accelerator runs a point multiplication in P-384 mode, for example for ECDH or ECDSA
+  workaround:
+    status: none
+    summary: Espressif gives no workaround.
+  detectability: static
+  impact: functional
+  tags: [ecc, p-384, ecdh, ecdsa]
+
+shared/ecdsa-verification-rejects-valid-signature-when-rx-ge-n:
+  reviewed_source: 741a1929e4f9225513bec4062b63689eaeee4f27e2e9c7c9b3df728e9dfd4a64
+  slug: ecdsa-rejects-valid-signature-rx-ge-n
+  peripheral: crypto
+  title: ECDSA verification rejects a valid signature when R.x is n or larger
+  description_summary: >-
+    On revision v0.0, ECDSA verification compares R.x with r without first reducing R.x modulo the
+    curve order n. When R.x is n or larger and r equals R.x modulo n, a valid signature is rejected.
+    Invalid signatures are not accepted and the private key is not leaked. A fix is planned for the
+    next revision.
+  trigger_conditions:
+    - The ECDSA peripheral verifies a signature
+    - The point R of that signature has an x coordinate of n or more
+  workaround:
+    status: none
+    summary: Espressif gives no workaround.
+  detectability: static
+  impact: functional
+  tags: [ecdsa, signature-verification]
