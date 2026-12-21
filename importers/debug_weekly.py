@@ -21,10 +21,12 @@ for doc, url in [
     print(f"===== {doc} {len(data)} bytes")
     lines = text.splitlines()
     if doc == "ES0596":
-        rows = [n for n, l in enumerate(lines) if re.match(r"^\s*\d{1,2}-[A-Z][a-z]{2}-\d{4}\s+\d+\b", l)]
-        print("\n".join(lines[rows[0] - 5 : rows[-1] + 40]) if rows else "no history rows")
+        i = next(n for n, l in enumerate(lines) if "30-Jan-2026" in l)
+        print("\n".join(l for l in lines[i : i + 120] if l.strip()))
     else:
-        print("\n".join(l for l in lines[:80] if l.strip()))
-        hits = [n for n, l in enumerate(lines) if "Documentation Release History" in l]
-        i = hits[-1]
-        print("\n".join(lines[i : i + 140]))
+        for n, l in enumerate(lines):
+            if re.search(r"\b(Dec(ember)? 2026|2026-12|17/12/2026|Release 1[34]\b)", l):
+                print(n, l)
+        tail = [n for n, l in enumerate(lines) if re.search(r"^\s*1[34]\s", l)]
+        for n in tail[-6:]:
+            print("\n".join(lines[n - 2 : n + 25]))
