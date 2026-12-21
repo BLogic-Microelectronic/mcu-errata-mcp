@@ -178,8 +178,13 @@ def compare(cited: Cited, text: str) -> list[str]:
     in_doc -= set(MENTIONED_ONLY.get((cited.document_id, rev), {})) - cited.advisories
     # A table cell can wrap an id over two lines ("MATHACL_ERR_0" / "1"); an id
     # that is the start of a longer one with the same name is such a fragment.
+    # Only _ERR_ ids wrap like this: MSP430 ids such as TB2 and TB24, or ADC1
+    # and ADC10, are whole ids that share a start.
     known = in_doc | cited.advisories
-    in_doc = {a for a in in_doc if not any(b != a and b.startswith(a) for b in known)}
+    in_doc = {
+        a for a in in_doc
+        if "_ERR_" not in a or not any(b != a and b.startswith(a) for b in known)
+    }
     added = sorted(in_doc - cited.advisories, key=_key)
     removed = sorted(cited.advisories - in_doc, key=_key)
     if added:

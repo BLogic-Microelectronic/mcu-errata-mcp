@@ -118,3 +118,23 @@ def test_new_limitations_are_read_from_table_3(es0182):
         "\n\n", "\n\n" + "\n".join(table) + "\n\n", 1
     )
     assert st_freshness.compare(es0182, text) == ["sections in the sheet with no record: 2.40.2"]
+
+
+def test_cover_line_printed_as_a_page_footer():
+    es0005 = st_freshness.cited_documents(DATA)["ES0005"]
+    rev = next(iter(es0005.revisions))
+    text = sheet("ES0005", rev, sorted(es0005.sections, key=st_freshness._section_key))
+    footer = f"July 2026            ES0005 Rev {rev}             1/43"
+    assert st_freshness.compare(es0005, text.replace(text.splitlines()[0], footer, 1)) == []
+
+
+def test_sheet_named_only_by_docid():
+    es0189 = st_freshness.cited_documents(DATA)["ES0189"]
+    rev = next(iter(es0189.revisions))
+    text = sheet("ES0189", rev, sorted(es0189.sections, key=st_freshness._section_key))
+    footer = f"December 2016        DocID022714 Rev {rev}           1/26"
+    assert st_freshness.compare(es0189, text.replace(text.splitlines()[0], footer, 1)) == []
+    newer = text.replace(text.splitlines()[0], footer.replace(f"Rev {rev}", "Rev 99"), 1)
+    assert st_freshness.compare(es0189, newer) == [
+        f"data cites revision {rev}; the sheet is now Rev 99 (December 2016)"
+    ]

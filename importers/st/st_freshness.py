@@ -110,7 +110,9 @@ def compare(cited: Cited, text: str) -> list[str]:
     if idx.document_id is None or idx.document_revision is None:
         raise ValueError("no cover line 'ESxxxx - Rev N - Month YYYY' in the sheet")
     problems: list[str] = []
-    if idx.document_id != cited.document_id:
+    # A sheet that names itself only by its DocID cannot be matched to the
+    # ES number here; sources/st.yaml pins its file by SHA-256 instead.
+    if idx.document_id != cited.document_id and not idx.document_id.startswith("DocID"):
         problems.append(
             f"the cited URL serves {idx.document_id}, not {cited.document_id}"
         )
