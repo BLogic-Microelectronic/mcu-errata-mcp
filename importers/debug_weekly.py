@@ -21,12 +21,17 @@ for doc, url in [
     print(f"===== {doc} {len(data)} bytes")
     lines = text.splitlines()
     if doc == "ES0596":
-        i = next(n for n, l in enumerate(lines) if "30-Jan-2026" in l)
-        print("\n".join(l for l in lines[i : i + 120] if l.strip()))
+        for sec in ("2.2.5", "2.2.7", "2.2.8", "2.2.9", "2.4.9"):
+            starts = [n for n, l in enumerate(lines) if re.match(rf"^\s*{re.escape(sec)}\s+\S", l) and "...." not in l]
+            n = starts[-1]
+            end = next((k for k in range(n + 1, len(lines)) if re.match(r"^\s*2\.\d+(\.\d+)?\s+\S", lines[k]) and "...." not in lines[k]), n + 60)
+            print(f"--- {sec}")
+            print("\n".join(l for l in lines[n:end] if l.strip()))
+        t = [n for n, l in enumerate(lines) if "Table 3" in l and "Summary" in l]
+        print("--- Table 3 rows 2.2.5-2.2.9, 2.4.9")
+        for l in lines:
+            if re.search(r"^\s*(System|XSPI)?\s*2\.(2\.[5-9]|4\.9)\b", l) or re.search(r"\b2\.(2\.[5-9]|4\.9)\s{2,}", l):
+                print(l)
     else:
-        for n, l in enumerate(lines):
-            if re.search(r"\b(Dec(ember)? 2026|2026-12|17/12/2026|Release 1[34]\b)", l):
-                print(n, l)
-        tail = [n for n, l in enumerate(lines) if re.search(r"^\s*1[34]\s", l)]
-        for n in tail[-6:]:
-            print("\n".join(lines[n - 2 : n + 25]))
+        i = max(n for n, l in enumerate(lines) if l.strip().startswith("D.1. 17 December 2026"))
+        print("\n".join(l for l in lines[i : i + 80] if l.strip()))
