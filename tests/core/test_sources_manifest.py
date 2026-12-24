@@ -113,7 +113,7 @@ def test_a_bad_sha256_and_a_lone_date_are_reported(copy):
 
 
 def test_a_wrong_commit_is_reported(copy):
-    _edit(copy / "espressif.yaml", "commit: 82a2655b", "commit: 00000000")
+    _edit(copy / "espressif.yaml", "commit: 3ccc6f18", "commit: 00000000")
     assert any("records link to commit" in p for p in sources.check(DATA, copy))
 
 
