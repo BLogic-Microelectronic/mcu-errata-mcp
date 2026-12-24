@@ -1,10 +1,11 @@
-# MSPM0H3215 and MSPM0H3216 errata from TI SLAZ763B (2026-02-28).
+# MSPM0H3215, MSPM0H3216 and their -Q1 parts: errata from TI SLAZ763C (2026-12-30).
 # Summaries are our own words; read the cited advisory before relying on them.
-# The document's text was read through a web text extractor, not the PDF itself.
-# The functional advisory table has one column, "Rev A", and marks all 41
-# advisories; there are no debug-only advisories. The sheet's device line
-# reads "MSPMH03216", a typo for MSPM0H3216. SLAZ763 does not name the -Q1
-# parts, so the revision map excludes them.
+# The document's text was read from the PDF (pdftotext -layout) in CI.
+# The functional advisory table has one column, "Rev A", and marks 57
+# advisories; there are no debug-only advisories. FLASH_ERR_04 is listed
+# without a mark and the errata notes say it does not affect this device, so it
+# has no record. The cover line of revision C reads "MSPMH03215/6-Q1", a typo
+# for MSPM0H3215/6-Q1; its revision history gives the corrected title.
 schema_version: '0.2'
 kind: errata
 records:
@@ -27,16 +28,17 @@ records:
   impact: functional
   workaround:
     status: available
-    summary: After disabling, perform a memory access to SHUTDNSTORE so the change completes.
+    summary: After disabling the cache and prefetcher, make one access to the SYSCTL shutdown memory (SHUTDNSTORE)
+      so the change takes effect.
     steps:
-    - Disable the prefetcher (CPUSS.CTL.PREFETCH = 0).
-    - Then do one access to the shutdown memory (SYSCTL.SOCLOCK.SHUTDNSTORE0); once it completes, the prefetcher is really off.
+    - Disable the cache and the prefetcher in CPUSS.CTL, in either order.
+    - Then make one memory access to the shutdown memory (SHUTDNSTORE) in SYSCTL; once it completes, the prefetcher and cache are off.
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: CPU_ERR_02
   tags:
@@ -67,14 +69,77 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: CPU_ERR_03
   tags:
   - prefetch
   - low-power
+- id: ti-mspm0h-cache-cpu-err-04
+  vendor_ref: CPU_ERR_04
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: cache
+  title: Cache returns zero for a flash address that caused a HardFault
+  description_summary: After a HardFault caused by a flash address, the cache returns zero for that address
+    and further accesses to it do not fault again.
+  trigger_conditions:
+  - HardFault on a flash access, followed by recovery and a new access
+  impact: data_corruption
+  workaround:
+    status: available
+    summary: Turn CPUSS.CTL.ICACHE off and on again after the fault.
+    steps:
+    - Disable the instruction cache by clearing CPUSS.CTL.ICACHE, then set the bit again to re-enable it.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: CPU_ERR_04
+  tags:
+  - hardfault
+- id: ti-mspm0h-clock-fcc-err-01
+  vendor_ref: FCC_ERR_01
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: clock
+  title: Frequency clock counter misbehaves when BUSCLK comes from LFCLK
+  description_summary: With BUSCLK sourced from LFCLK, the FCC done signal may not assert, or the count it
+    reports may be wrong.
+  trigger_conditions:
+  - FCC used
+  - BUSCLK sourced from LFCLK
+  impact: functional
+  workaround:
+    status: none
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: FCC_ERR_01
+  tags:
+  - fcc
+  - lfclk
 - id: ti-mspm0h-flash-flash-err-02
   vendor_ref: FLASH_ERR_02
   vendor: ti
@@ -99,47 +164,51 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: FLASH_ERR_02
   tags:
   - debug
   - nonmain
   - password
-- id: ti-mspm0h-flash-flash-err-04
-  vendor_ref: FLASH_ERR_04
+- id: ti-mspm0h-flash-flash-err-03
+  vendor_ref: FLASH_ERR_03
   vendor: ti
   family: mspm0h
-  part_numbers: *id001
-  affected_silicon_revisions: *id002
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
   fixed_in_revision: null
   peripheral: flash
-  title: DEDERRADDR reports an incomplete address outside main flash
-  description_summary: For double-bit errors outside main flash, SYSCTL_DEDERRADDR returns an incomplete
-    address that has to be corrected by software.
+  title: Bootcode access after a 2-wait-state flash access makes the next access fault too
+  description_summary: After a flash access with 2 wait states, an invalid access to the boot code region also
+    makes the next valid flash access report a violation.
   trigger_conditions:
-  - Flash DED error outside main flash
+  - Flash at 2 wait states
+  - Access to the boot code region after boot
   impact: functional
   workaround:
     status: available
-    summary: For values of the form 0x00Cxxxxx, OR the value with 0x41000000 to get the NONMAIN or factory
-      address.
+    summary: Do not access the boot code region after boot, or allow 4 clock cycles before the next valid flash
+      access.
     steps:
-    - If SYSCTL_DEDERRADDR reads 0x00Cxxxxx, OR it with 0x41000000 to get the real NONMAIN or factory region address (0x00C4013C becomes 0x41C4013C).
-    - For a 0x00Dxxxxx (data bank) value, the document's text says to OR with 0x41000000 but its example keeps the address unchanged; check before relying on either.
+    - Do not access the boot-code region after boot has finished.
+    - If such an access happens anyway, leave 4 clock cycles before the next valid flash access.
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
-    section: FLASH_ERR_04
+    section: FLASH_ERR_03
   tags:
-  - dederraddr
-  - ecc
+  - wait-states
+  - bootcode
 - id: ti-mspm0h-flash-flash-err-05
   vendor_ref: FLASH_ERR_05
   vendor: ti
@@ -162,9 +231,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: FLASH_ERR_05
   tags:
@@ -188,9 +257,9 @@ records:
   detectability: documentation_only
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: FLASH_ERR_08
   tags:
@@ -219,9 +288,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: GPIO_ERR_04
   tags:
@@ -253,9 +322,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: GPIO_ERR_08
   tags:
@@ -286,9 +355,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: I2C_ERR_04
   tags:
@@ -316,9 +385,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: I2C_ERR_05
 - id: ti-mspm0h-i2c-i2c-err-06
@@ -344,9 +413,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: I2C_ERR_06
   tags:
@@ -375,9 +444,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: I2C_ERR_07
   tags:
@@ -404,9 +473,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: I2C_ERR_08
   tags:
@@ -435,9 +504,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: I2C_ERR_09
   tags:
@@ -466,9 +535,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: I2C_ERR_10
   tags:
@@ -498,14 +567,125 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: I2C_ERR_13
   tags:
   - busy
   - polling
+- id: ti-mspm0h-i2c-i2c-err-14
+  vendor_ref: I2C_ERR_14
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: i2c
+  title: I2C target in 10-bit addressing enters TX mode too early after a repeated START
+  description_summary: In 10-bit target addressing, for a write, repeated START, read sequence, the target
+    switches to TX mode at the repeated START instead of at the read bit after the address. If the controller
+    changes the address at the repeated START, later transfers collide on the bus.
+  trigger_conditions:
+  - I2C target with 10-bit addressing
+  - Controller sends write, repeated START, read with a changed address
+  impact: functional
+  workaround:
+    status: available
+    summary: Do not change the address at a repeated START while using 10-bit target addressing.
+    steps:
+    - With the I2C target in 10-bit address mode, keep the same address across repeated STARTs.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: I2C_ERR_14
+  tags:
+  - 10-bit-address
+  - repeated-start
+  - target
+- id: ti-mspm0h-i2c-i2c-err-15
+  vendor_ref: I2C_ERR_15
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: i2c
+  title: SDA glitch wakes the I2C and keeps it active
+  description_summary: A glitch shorter than 4 us on SDA in STOP or STANDBY switches the I2C to active, and
+    it does not return to low power.
+  trigger_conditions:
+  - STOP or STANDBY
+  - Short glitch on SDA
+  impact: performance
+  workaround:
+    status: available
+    summary: Reduce noise on the lines (capacitance, voltage, routing), or wake periodically to check the I2C
+      state and reinitialize it if it is not idle.
+    steps:
+    - Raise the I2C bus capacitance, keeping the total within what the I2C standard allows.
+    - Raise the I2C bus voltage.
+    - Route the I2C lines away from the noise source.
+    - Wake the device periodically to check the I2C status; if it is not idle, reset and re-initialize the
+      I2C module.
+  detectability: documentation_only
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: I2C_ERR_15
+  tags:
+  - low-power
+  - glitch
+- id: ti-mspm0h-i2c-i2c-err-16
+  vendor_ref: I2C_ERR_16
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: i2c
+  title: Data NACK in a controller write always ends with a STOP
+  description_summary: When the target NACKs a data byte during a controller write, the I2C always sends a
+    STOP, so the transfer cannot go on with a repeated START.
+  trigger_conditions:
+  - Controller mode write
+  - Target NACKs a data byte
+  - Application wants to continue with a repeated START
+  impact: functional
+  workaround:
+    status: available
+    summary: Let the STOP finish, then start a new transfer by writing BURSTRUN with START = 1.
+    steps:
+    - After the NACK, wait for the STOP to complete.
+    - Start a new transfer by writing BURSTRUN with START set to 1.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: I2C_ERR_16
+  tags:
+  - nack
+  - repeated-start
 - id: ti-mspm0h-gpio-lfxt-err-03
   vendor_ref: LFXT_ERR_03
   vendor: ti
@@ -530,9 +710,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: LFXT_ERR_03
   tags:
@@ -562,9 +742,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: LFXT_ERR_04
   tags:
@@ -597,9 +777,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: PMCU_ERR_13
   tags:
@@ -630,14 +810,54 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: RST_ERR_01
   tags:
   - nrst
   - lfclk-in
+- id: ti-mspm0h-reset-rst-err-02
+  vendor_ref: RST_ERR_02
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: reset
+  title: Device can fail to boot when NRST deasserts with the first LFOSCGOOD
+  description_summary: At power-up, LFOSCGOOD first asserts 250 us to 1.5 ms after VCORE is stable. An NRST
+    release within 200 ns of that edge is missed and the device stays in reset. The NRST RC network and the
+    VDD ramp set the release time; 47 kOhm with 10 nF is known to be susceptible.
+  trigger_conditions:
+  - Power-up
+  - NRST released close to the first LFOSCGOOD edge (RC network on NRST)
+  impact: hang_or_reset
+  workaround:
+    status: available
+    summary: Let NRST rise fast enough (the sheet names 4.7 kOhm with 10 nF as compliant) to reach 90 % of
+      VDD at least 50 us before LFOSCGOOD can first assert, or hold NRST low for at least 2.0 ms from the start
+      of the VDD ramp with an external reset controller.
+    steps:
+    - Use a pull-up in the NRST RC filter small enough that NRST reaches 90% of VDD at least 50 us before the
+      earliest LFOSCGOOD assertion (250 us); 4.7 kOhm with 10 nF is known to comply.
+    - Or use an external reset controller that holds NRST low for at least 2.0 ms from the start of the VDD
+      ramp, past the latest LFOSCGOOD assertion (1.5 ms).
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: RST_ERR_02
+  tags:
+  - nrst
+  - power-up
 - id: ti-mspm0h-spi-spi-err-04
   vendor_ref: SPI_ERR_04
   vendor: ti
@@ -662,9 +882,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SPI_ERR_04
   tags:
@@ -693,9 +913,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SPI_ERR_05
   tags:
@@ -722,9 +942,9 @@ records:
   detectability: documentation_only
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SPI_ERR_06
   tags:
@@ -755,13 +975,49 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SPI_ERR_07
   tags:
   - underflow
+- id: ti-mspm0h-spi-spi-err-10
+  vendor_ref: SPI_ERR_10
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: spi
+  title: DMA on an RX timeout trigger misses bytes received before the acknowledge
+  description_summary: When the SPI triggers DMA on RTOUT and the DMA channel is busy, bytes received before
+    the DMA acknowledges are left unread in the RX FIFO.
+  trigger_conditions:
+  - DMA triggered by the SPI RX timeout
+  - DMA channel busy
+  impact: data_corruption
+  workaround:
+    status: available
+    summary: Use the RX threshold trigger together with RTOUT so the whole expected count is in the FIFO before
+      DMA starts.
+    steps:
+    - Set DMA_TRIG_RX to use the RX FIFO threshold trigger together with RTOUT, so DMA starts only when the
+      expected bytes are in the FIFO and the transfer count stays right even if the DMA answers late.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: SPI_ERR_10
+  tags:
+  - dma
+  - timeout
 - id: ti-mspm0h-debug-swd-err-01
   vendor_ref: SWD_ERR_01
   vendor: ti
@@ -787,9 +1043,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SWD_ERR_01
   tags:
@@ -815,9 +1071,9 @@ records:
   detectability: documentation_only
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SYSCTL_ERR_01
   tags:
@@ -841,9 +1097,9 @@ records:
   detectability: documentation_only
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SYSCTL_ERR_02
   tags:
@@ -868,13 +1124,157 @@ records:
   detectability: documentation_only
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SYSCTL_ERR_03
   tags:
   - dederraddr
+- id: ti-mspm0h-clock-sysctl-err-05
+  vendor_ref: SYSCTL_ERR_05
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: clock
+  title: LFCLK stuck on exit from Shutdown with LFCLK_IN as input
+  description_summary: If LFCLK_IN is configured as a general input, or as LFCLK_IN with a pull-up, LFCLK stops
+    working after the device leaves Shutdown.
+  trigger_conditions:
+  - Shutdown exit
+  - LFCLK_IN pin configured as input or with a pull-up
+  impact: functional
+  workaround:
+    status: available
+    summary: Use a pull-down on LFCLK_IN, or do not configure the pin as an input.
+    steps:
+    - Enable a pull-down rather than a pull-up on the LFCLK_IN pin.
+    - Or do not configure that pin as an input.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: SYSCTL_ERR_05
+  tags:
+  - lfclk
+  - shutdown
+- id: ti-mspm0h-clock-sysctl-err-06
+  vendor_ref: SYSCTL_ERR_06
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: clock
+  title: CLK_OUT glitches when disabled with an asynchronous source
+  description_summary: When the CLK_OUT source is asynchronous to the bus clock (for example LFCLK on CLK_OUT
+    with a SYSOSC bus clock), disabling CLK_OUT after it has run can glitch the pin.
+  trigger_conditions:
+  - CLK_OUT from a source asynchronous to the bus clock
+  - CLK_OUT disabled
+  impact: functional
+  workaround:
+    status: available
+    summary: Configure CLK_OUT before IOMUX when enabling, and change IOMUX before disabling CLK_OUT.
+    steps:
+    - When enabling CLK_OUT, configure CLK_OUT first and enable the IOMUX function afterwards.
+    - When disabling CLK_OUT, disable the IOMUX function first and CLK_OUT afterwards.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: SYSCTL_ERR_06
+  tags:
+  - clk-out
+  - glitch
+- id: ti-mspm0h-power-sysctl-err-11
+  vendor_ref: SYSCTL_ERR_11
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: power
+  title: Unexpected BOR and NMI with FCL on in RUN2 or SLEEP2
+  description_summary: With the frequency correction loop enabled and the device in RUN2 or SLEEP2, an unexpected
+    brown-out event is reported, followed by an NMI, when the BOR1, BOR2 or BOR3 monitor is used.
+  trigger_conditions:
+  - BOR1, BOR2 or BOR3 monitor in use
+  - FCL enabled
+  - RUN2 or SLEEP2
+  impact: hang_or_reset
+  workaround:
+    status: available
+    summary: When the BOR1/2/3 monitor is used, do not enable FCL together with RUN2 or SLEEP2.
+    steps:
+    - With BOR1, BOR2 or BOR3 monitoring in use, do not enable FCL and run the device in RUN2 or SLEEP2 mode.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: SYSCTL_ERR_11
+  tags:
+  - bor
+  - fcl
+  - nmi
+- id: ti-mspm0h-power-sysctl-err-12
+  vendor_ref: SYSCTL_ERR_12
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: power
+  title: BOR mask is not cleared with FCL on in RUN2 or SLEEP2
+  description_summary: With FCL enabled in RUN2 or SLEEP2, the BOR mask logic stays set after the first brown-out
+    event until software enables SYSOSC again, so later BOR events are not detected.
+  trigger_conditions:
+  - BOR1, BOR2 or BOR3 detection needed
+  - FCL enabled
+  - RUN2 or SLEEP2
+  impact: functional
+  workaround:
+    status: available
+    summary: Avoid FCL with RUN2 or SLEEP2 when BOR detection is needed, clear the BOR mask flag in the BOR
+      or NMI handler after the masking period, or toggle the SYSOSC enable periodically to clear the mask.
+    steps:
+    - When BOR1, BOR2 or BOR3 detection is needed, do not enable FCL and run the device in RUN2 or SLEEP2 mode.
+    - Or clear the BOR mask flag by hand in the BOR/NMI handler once the initial masking period has passed.
+    - Or refresh it in software by periodically disabling and re-enabling SYSOSC to clear the BOR mask flag.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: SYSCTL_ERR_12
+  tags:
+  - bor
+  - fcl
 - id: ti-mspm0h-clock-sysosc-err-02
   vendor_ref: SYSOSC_ERR_02
   vendor: ti
@@ -900,14 +1300,86 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: SYSOSC_ERR_02
   tags:
   - mfclk
   - fcl
+- id: ti-mspm0h-clock-sysosc-err-04
+  vendor_ref: SYSOSC_ERR_04
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: clock
+  title: SYSOSC accuracy degrades in FCL mode with peripherals at multiples of 4 MHz
+  description_summary: In FCL ON mode, SYSOSC accuracy can drop by up to +/-3 %, because the 4 MHz FCL sampling
+    clock locks onto noise from peripherals running at harmonics of 4 MHz.
+  trigger_conditions:
+  - SYSOSC FCL ON
+  - Peripherals clocked at multiples of 4 MHz
+  impact: functional
+  workaround:
+    status: available
+    summary: No full fix; running peripherals at frequencies that are not multiples of 4 MHz reduces the error.
+    steps:
+    - With FCL on, run peripherals at frequencies that are not multiples of 4 MHz to reduce the degradation;
+      the noise cannot be removed completely.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: SYSOSC_ERR_04
+  tags:
+  - fcl
+  - accuracy
+- id: ti-mspm0h-clock-sysosc-err-05
+  vendor_ref: SYSOSC_ERR_05
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: clock
+  title: SYSOSC can run up to 10 % slow during async fast wake-up with FCL on
+  description_summary: With FCL enabled, SYSOSC can run up to 10 % below its base frequency in low-power modes
+    while an async fast-clock request is active, because the FCL-disabled trim is applied; this shifts the
+    UART baud rate until the device is fully awake.
+  trigger_conditions:
+  - FCL enabled
+  - Async fast-clock request from a low-power mode
+  impact: functional
+  workaround:
+    status: available
+    summary: Keep FCL disabled, or disable async fast-clock requests when FCL is needed.
+    steps:
+    - Keep FCL disabled.
+    - If FCL must be enabled, disable asynchronous fast clock requests.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: SYSOSC_ERR_05
+  tags:
+  - fcl
+  - uart
+  - baud-rate
 - id: ti-mspm0h-timer-timer-err-04
   vendor_ref: TIMER_ERR_04
   vendor: ti
@@ -933,9 +1405,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: TIMER_ERR_04
   tags:
@@ -961,9 +1433,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: TIMER_ERR_06
 - id: ti-mspm0h-timer-timer-err-07
@@ -990,9 +1462,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: TIMER_ERR_07
   tags:
@@ -1020,9 +1492,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_01
   tags:
@@ -1050,9 +1522,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_02
   tags:
@@ -1082,9 +1554,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_04
   tags:
@@ -1112,9 +1584,9 @@ records:
   detectability: documentation_only
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_05
   tags:
@@ -1142,9 +1614,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_06
   tags:
@@ -1175,9 +1647,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_07
   tags:
@@ -1205,9 +1677,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_08
   tags:
@@ -1236,9 +1708,9 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_10
   tags:
@@ -1266,10 +1738,107 @@ records:
   detectability: static
   source:
     document_id: SLAZ763
-    document_revision: B
-    date: '2026-02-28'
-    title: MSPM0H3215, MSPM0H3216 Microcontrollers Errata
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
     url: https://www.ti.com/lit/pdf/SLAZ763
     section: UART_ERR_11
   tags:
   - timeout
+- id: ti-mspm0h-usart-uart-err-12
+  vendor_ref: UART_ERR_12
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: usart
+  title: Clearing TXE mid-frame holds TX low and BUSY set
+  description_summary: 'If CTL0.TXE is cleared in the middle of a frame, the frame is not finished: TX is held
+    low and BUSY stays 1 until TXE is set again.'
+  trigger_conditions:
+  - CTL0.TXE cleared while a frame is being sent
+  impact: functional
+  workaround:
+    status: available
+    summary: Wait until BUSY reads 0 before clearing CTL0.TXE.
+    steps:
+    - Poll BUSY until it is low before disabling the transmitter.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: UART_ERR_12
+  tags:
+  - tx-disable
+- id: ti-mspm0h-usart-uart-err-13
+  vendor_ref: UART_ERR_13
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: usart
+  title: RX timeout interrupt comes one functional clock early
+  description_summary: The RTOUT interrupt fires one functional clock cycle before the configured time.
+  trigger_conditions:
+  - RX timeout used
+  impact: functional
+  workaround:
+    status: available
+    summary: Allow for RTOUT arriving one functional clock early.
+    steps:
+    - Expect the RTOUT interrupt one functional clock cycle early.
+  detectability: documentation_only
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: UART_ERR_13
+  tags:
+  - timeout
+- id: ti-mspm0h-usart-uart-err-14
+  vendor_ref: UART_ERR_14
+  vendor: ti
+  family: mspm0h
+  part_numbers:
+  - MSPM0H3215
+  - MSPM0H3216
+  affected_silicon_revisions:
+  - A
+  fixed_in_revision: null
+  peripheral: usart
+  title: CTS interrupt fires on both edges of CTS
+  description_summary: The CTS interrupt is raised on the rising edge of the CTS line as well as on the falling
+    edge, where only the falling edge is intended.
+  trigger_conditions:
+  - CTS interrupt used for flow control
+  impact: functional
+  workaround:
+    status: available
+    summary: Watch STAT.CTS going to 1, which marks the falling edge, instead of the raw interrupt bit.
+    steps:
+    - Watch for STAT.CTS changing to 1 instead of the RIS bit; that change shows a falling edge on the CTS
+      line.
+  detectability: static
+  source:
+    document_id: SLAZ763
+    document_revision: C
+    date: '2026-12-30'
+    title: MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata
+    url: https://www.ti.com/lit/pdf/SLAZ763
+    section: UART_ERR_14
+  tags:
+  - cts
+  - flow-control

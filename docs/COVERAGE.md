@@ -17,12 +17,12 @@ and their order are in [ROADMAP.md](../ROADMAP.md).
 | Manufacturer | Product lines | Chip groups | Records | Source documents | Record type | Data licence |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | STMicroelectronics (STM32) | STM32 MCUs | 132 | 6,828 | 122 | Full | CC BY 4.0 |
-| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 455 | 17,995 | 458 | Full | CC BY 4.0 |
+| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 455 | 18,011 | 458 | Full | CC BY 4.0 |
 | NXP | LPC, MCX, Kinetis K, i.MX RT | 84 | 1,170 | 85 | Reference-only | CC BY 4.0 |
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | 16 | 564 | 23 | Full | CC BY 4.0 |
 | Espressif (ESP32) | ESP32 series | 11 | 117 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
-| **Total** | | **700** | **26,721** | **701** | | |
+| **Total** | | **700** | **26,737** | **701** | | |
 
 ## Chip groups
 
@@ -197,7 +197,7 @@ Notes:
 | MSPM0C110x, MSPS003Fx | TI SLAZ753 | Rev D (2026-07-30) | 55 |
 | MSPM0C1105, MSPM0C1106 | TI SLAZ761 | Rev D (2026-11) | 52 |
 | MSPM0G351x, MSPM0G151x, MSPM0G3529 | TI SLAZ758 | Rev E (2026-07-28) | 71 |
-| MSPM0H3215, MSPM0H3216 | TI SLAZ763 | Rev B (2026-02-28) | 41 |
+| MSPM0H3215, MSPM0H3216 | TI SLAZ763 | Rev C (2026-12-30) | 57 |
 | MSPM0L222x, MSPM0L122x | TI SLAZ755 | Rev D (2026-07-30) | 75 |
 | MSPM0L111x | TI SLAZ759 | Rev B (2026-07-31) | 59 |
 | MSPM0L112x, MSPM0L211x | TI SLAZ766 | Rev A (2026-08-18) | 43 |
@@ -665,8 +665,8 @@ Notes:
   only revision B. The SLAZ753 map excludes these two part numbers.
 - MSPM0G351x, MSPM0G151x and MSPM0G3529: revisions A (prototypes) and C both
   read 0 (SLAZ758E Table 5-1), so 0 alone is refused as ambiguous.
-- MSPM0H3215 and MSPM0H3216: SLAZ763 lists only revision A and does not cover
-  the -Q1 parts, so a lookup for MSPM0H3216-Q1 finds no chip.
+- MSPM0H3215 and MSPM0H3216: SLAZ763 lists only revision A. Since revision C
+  it also covers the -Q1 parts, which a lookup finds by prefix.
 - MSPM0L111x: revisions A and B both read 0x0 (SLAZ759B section 5), so that
   value alone is refused as ambiguous; every advisory affects both anyway.
 - MSPM0L112x and MSPM0L211x: SLAZ766 lists only revision A. Its literature

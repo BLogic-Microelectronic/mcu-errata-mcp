@@ -132,19 +132,28 @@ below), in our own words.
 
 | Document | Revision (date) | Records |
 | --- | --- | --- |
-| SLAZ763, MSPM0H3215, MSPM0H3216 Microcontrollers Errata | B (2026-02-28) | 41 |
+| SLAZ763, MSPM0H3215, MSPM0H3216, MSPM0H3215-Q1, MSPM0H3216-Q1 Microcontrollers Errata | C (2026-12-30) | 57 |
 
-- Part patterns `MSPM0H3215` and `MSPM0H3216`. The sheet does not name the
-  -Q1 parts and TI's MSPM0H3216-Q1 page lists no errata, so the revision map
-  excludes `MSPM0H3215-Q1` and `MSPM0H3216-Q1`.
-- The functional table has a single "Rev A" column that marks all 41
-  advisories; there are no debug-only advisories. Revision A reads 1
-  (section 5.1, Table 5-1); `id_source` is unverified as on MSPM0L.
-- Thirty-four summaries reuse SLAZ742H and two (GPIO_ERR_08, SYSCTL_ERR_01)
-  reuse SLAZ758E after both texts were read. RST_ERR_01 has the same number as
-  on MSPM0G but a different issue (NRST pulses under 608 us after LFCLK_IN is
-  disabled), so it has its own summary. LFXT_ERR_03, LFXT_ERR_04, PMCU_ERR_13
-  and SWD_ERR_01 are new; LFXT_ERR_03 (PA26/PA27 lost as I/O) uses `gpio`.
+- Part patterns `MSPM0H3215` and `MSPM0H3216`. Revision C covers the -Q1
+  parts too, so they now match by prefix; revision B did not name them and the
+  map excluded them.
+- The functional table has a single "Rev A" column that marks 57 advisories;
+  there are no debug-only advisories. FLASH_ERR_04 is listed without a mark
+  and the errata notes say it does not affect this device, so it has no record
+  (revision B marked it). Revision A reads 1 (section 6.1, Table 6-1);
+  `id_source` is unverified as on MSPM0L.
+- Revision B (41 advisories): thirty-four summaries reuse SLAZ742H and two
+  (GPIO_ERR_08, SYSCTL_ERR_01) reuse SLAZ758E after both texts were read.
+  RST_ERR_01 has the same number as on MSPM0G but a different issue (NRST
+  pulses under 608 us after LFCLK_IN is disabled), so it has its own summary.
+  LFXT_ERR_03, LFXT_ERR_04, PMCU_ERR_13 and SWD_ERR_01 are new; LFXT_ERR_03
+  (PA26/PA27 lost as I/O) uses `gpio`.
+- Revision C (read from the PDF in CI on 2026-12-24) adds 17 advisories and
+  rewrites the CPU_ERR_02 workaround (disable cache and prefetcher, then one
+  SHUTDNSTORE access). Fifteen reuse the SLAZ753D or SLAZ761D summaries after
+  both texts were read. RST_ERR_02 has the SLAZ761 summary with this sheet's
+  values (4.7 kOhm with 10 nF compliant, 47 kOhm with 10 nF susceptible).
+  I2C_ERR_14 (10-bit target enters TX mode at a repeated START) is new.
 
 ## MSPM0L222x, MSPM0L122x (SLAZ755)
 
