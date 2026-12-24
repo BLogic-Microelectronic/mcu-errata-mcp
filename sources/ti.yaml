@@ -3070,12 +3070,12 @@ documents:
   sha256: 1f71a12a776812d3568fa711be1d8530da1d844c3c3e1c495b5904c5f872dbeb
   sha256_checked: '2026-12-13'
 - document_id: SLAZ763
-  document_revision: 'B'
-  date: '2026-02-28'
+  document_revision: 'C'
+  date: '2026-12-30'
   url: https://www.ti.com/lit/pdf/SLAZ763
   kind: pdf
-  sha256: 7d0a8ae43e54be9b64bae345aca9864d5c478297ac42897787c0cd829b2b4713
-  sha256_checked: '2026-12-13'
+  sha256: 5c42a8368c8793076b8f984a2d1f6d7246bc15ef65941dff1cb704bdf34703fe
+  sha256_checked: '2026-12-24'
 - document_id: SLAZ766
   document_revision: 'A'
   date: '2026-08-18'
