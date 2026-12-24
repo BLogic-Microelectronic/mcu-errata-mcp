@@ -135,7 +135,7 @@ esp32s31/lcd-multiple-vsync-when-vtotal-exceeds-1024:
   tags: [lcd, rgb, vsync, parlio]
 
 shared/ecc-p384-point-multiplication-incorrect-result:
-  reviewed_source: 9853c8ea4ec8df7ea190fc82000b00ef4047d204490b7ec28ae207e03dfc990c
+  reviewed_source: e7cc5174a9bef1b4dad21f5fc2b041992003cf5bb79197f36cda7fcd9d9afc02
   slug: ecc-p384-wrong-point-multiplication
   peripheral: crypto
   title: The ECC accelerator returns a wrong P-384 point multiplication result for some points
@@ -154,7 +154,7 @@ shared/ecc-p384-point-multiplication-incorrect-result:
   tags: [ecc, p-384, ecdh, ecdsa]
 
 shared/ecdsa-verification-rejects-valid-signature-when-rx-ge-n:
-  reviewed_source: 741a1929e4f9225513bec4062b63689eaeee4f27e2e9c7c9b3df728e9dfd4a64
+  reviewed_source: 0d8291d41f57e5f1766a1c8c6cc20178bdc3ff46bb0149e47ff66d6c3a9ad6de
   slug: ecdsa-rejects-valid-signature-rx-ge-n
   peripheral: crypto
   title: ECDSA verification rejects a valid signature when R.x is n or larger

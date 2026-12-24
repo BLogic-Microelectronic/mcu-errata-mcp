@@ -20,9 +20,9 @@ and their order are in [ROADMAP.md](../ROADMAP.md).
 | Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 455 | 17,995 | 458 | Full | CC BY 4.0 |
 | NXP | LPC, MCX, Kinetis K, i.MX RT | 84 | 1,170 | 85 | Reference-only | CC BY 4.0 |
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | 16 | 564 | 23 | Full | CC BY 4.0 |
-| Espressif (ESP32) | ESP32 series | 11 | 115 | 11 | Full | CC BY-SA 4.0 |
+| Espressif (ESP32) | ESP32 series | 11 | 117 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
-| **Total** | | **700** | **26,719** | **701** | | |
+| **Total** | | **700** | **26,721** | **701** | | |
 
 ## Chip groups
 
@@ -1197,7 +1197,7 @@ Notes:
 | ESP32-S2 | Espressif esp-chip-errata | v1.2 (2024-08-19) | 9 |
 | ESP32-C6 | Espressif esp-chip-errata | v1.3 (2026-08-18) | 10 |
 | ESP32-H2 | Espressif esp-chip-errata | v1.4 (2026-10-09) | 16 |
-| ESP32-P4 | Espressif esp-chip-errata | v1.6 (2026-12-11) | 16 |
+| ESP32-P4 | Espressif esp-chip-errata | v1.7 (2026-12-22) | 18 |
 | ESP32-C5 | Espressif esp-chip-errata | v1.3 (2026-12-11) | 6 |
 | ESP32-C61 | Espressif esp-chip-errata | v1.0 (2025-11-20) | 1 |
 | ESP32-S31 | Espressif esp-chip-errata | v0.5 (2026-12-18) | 8 |

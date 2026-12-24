@@ -112,11 +112,11 @@ this table in step with `data/espressif/`):
 | esp32c6 | 10 | 1 | detectability (1) | none |
 | esp32c61 | 1 | 0 | none | none |
 | esp32h2 | 16 | 1 | detectability (1) | none |
-| esp32p4 | 16 | 0 | none | none |
+| esp32p4 | 18 | 0 | none | none |
 | esp32s2 | 9 | 0 | none | none |
 | esp32s3 | 9 | 1 | detectability (1) | none |
 | esp32s31 | 8 | 0 | none | none |
-| **all** | 115 | 8 | detectability (7), fixed_in_revision (1) | |
+| **all** | 117 | 8 | detectability (7), fixed_in_revision (1) | |
 <!-- unverified-table:end -->
 
 ## Tests

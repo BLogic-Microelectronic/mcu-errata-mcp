@@ -378,3 +378,41 @@ shared/rmt-idle-level-cannot-be-controlled:
   detectability: static
   impact: functional
   tags: [loop, idle-level, tx, end-marker]
+
+shared/ecc-p384-point-multiplication-incorrect-result:
+  reviewed_source: e7cc5174a9bef1b4dad21f5fc2b041992003cf5bb79197f36cda7fcd9d9afc02
+  slug: ecc-p384-wrong-point-multiplication
+  peripheral: crypto
+  title: The ECC accelerator returns a wrong P-384 point multiplication result for some points
+  description_summary: >-
+    In P-384 mode the ECC accelerator can return a wrong result in some corner cases while still
+    reporting success. P-384 ECDH then derives the wrong shared secret and key agreement fails, and
+    P-384 ECDSA that uses this multiplication fails too. Espressif has found no private-key leak. A
+    fix is planned for the next revision.
+  trigger_conditions:
+    - The ECC accelerator runs a point multiplication in P-384 mode, for example for ECDH or ECDSA
+  workaround:
+    status: none
+    summary: Espressif gives no workaround.
+  detectability: static
+  impact: functional
+  tags: [ecc, p-384, ecdh, ecdsa]
+
+shared/ecdsa-verification-rejects-valid-signature-when-rx-ge-n:
+  reviewed_source: 0d8291d41f57e5f1766a1c8c6cc20178bdc3ff46bb0149e47ff66d6c3a9ad6de
+  slug: ecdsa-rejects-valid-signature-rx-ge-n
+  peripheral: crypto
+  title: ECDSA verification rejects a valid signature when R.x is n or larger
+  description_summary: >-
+    ECDSA verification compares R.x with r without first reducing R.x modulo the curve order n. When
+    R.x is n or larger and r equals R.x modulo n, a valid signature is rejected. Invalid signatures
+    are not accepted and the private key is not leaked. A fix is planned for the next revision.
+  trigger_conditions:
+    - The ECDSA peripheral verifies a signature
+    - The point R of that signature has an x coordinate of n or more
+  workaround:
+    status: none
+    summary: Espressif gives no workaround.
+  detectability: static
+  impact: functional
+  tags: [ecdsa, signature-verification]
