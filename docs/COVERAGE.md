@@ -16,13 +16,13 @@ how to give the silicon revision and list the known gaps.
 | Manufacturer | Product lines | Chip groups | Records | Source documents | Record type | Data licence |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | STMicroelectronics (STM32) | STM32 MCUs | 132 | 6,828 | 122 | Full | CC BY 4.0 |
-| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 486 | 19,039 | 489 | Full | CC BY 4.0 |
+| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 492 | 19,395 | 495 | Full | CC BY 4.0 |
 | NXP | LPC, MCX, Kinetis K, i.MX RT | 84 | 1,170 | 85 | Reference-only | CC BY 4.0 |
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | 16 | 564 | 23 | Full | CC BY 4.0 |
 | Espressif (ESP32) | ESP32 series | 11 | 117 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
 | Arm | Cortex-M0+, M4, M7, M33 cores | 4 | 68 | 4 | Reference-only | CC BY 4.0 |
-| **Total** | | **735** | **27,833** | **736** | | |
+| **Total** | | **741** | **28,189** | **742** | | |
 
 ## Chip groups
 
@@ -187,7 +187,7 @@ Notes:
 ### Texas Instruments
 
 <details>
-<summary>All 486 Texas Instruments chip groups</summary>
+<summary>All 492 Texas Instruments chip groups</summary>
 
 | Chips | Source document | Revision (date) | Records |
 | --- | --- | --- | --- |
@@ -321,6 +321,8 @@ Notes:
 | MSP430FR2000 | TI SLAZ704 | Rev M (2021-08-27) | 13 |
 | MSP430FR4132 | TI SLAZ551 | Rev W (2021-05-11) | 24 |
 | MSP430FR4131 | TI SLAZ552 | Rev W (2021-05-11) | 24 |
+| MSP430FR2033 | TI SLAZ625 | Rev W (2021-05-11) | 24 |
+| MSP430FR2032 | TI SLAZ626 | Rev W (2021-05-11) | 24 |
 | MSP430FR5994 | TI SLAZ681 | Rev O (2021-08-25) | 20 |
 | MSP430FR5964 | TI SLAZ682 | Rev L (2021-08-25) | 20 |
 | MSP430FR5992 | TI SLAZ685 | Rev L (2021-08-25) | 20 |
@@ -377,6 +379,10 @@ Notes:
 | MSP430F5310 | TI SLAZ267 | Rev AC (2021-08-27) | 63 |
 | MSP430F5324 | TI SLAZ268 | Rev AB (2021-05-19) | 77 |
 | MSP430F5325 | TI SLAZ269 | Rev AB (2021-05-19) | 77 |
+| MSP430F5326 | TI SLAZ270 | Rev AB (2021-05-19) | 77 |
+| MSP430F5327 | TI SLAZ271 | Rev AB (2021-05-19) | 77 |
+| MSP430F5328 | TI SLAZ272 | Rev AB (2021-05-19) | 77 |
+| MSP430F5329 | TI SLAZ273 | Rev AB (2021-05-19) | 77 |
 | MSP430F5635 | TI SLAZ320 | Rev AC (2021-09-02) | 53 |
 | MSP430F6438 | TI SLAZ327 | Rev AC (2021-09-02) | 52 |
 | MSP430F6433 | TI SLAZ324 | Rev AC (2021-05-19) | 50 |
@@ -801,7 +807,8 @@ Notes:
   their revisions unverified, and the fixed revision of FLASH28 and SYS8 (N)
   is unverified.
 - MSP430F5324 and MSP430F5325 (SLAZ268, SLAZ269): revisions C to K (TLV
-  `0x12` to `0x19`), the same 77 advisories as each other. MSP430F5304 and
+  `0x12` to `0x19`), the same 77 advisories as each other and as
+  MSP430F5326 to MSP430F5329 (SLAZ270 to SLAZ273). MSP430F5304 and
   MSP430F5308 (SLAZ264, SLAZ265): revisions C to F, as SLAZ301 without its
   USB advisories. MSP430F5309 and MSP430F5310 (SLAZ266, SLAZ267) carry the
   SLAZ265 table.
@@ -835,7 +842,8 @@ Notes:
   MSP430FR2110, MSP430FR2100 and MSP430FR2000 (SLAZ688, SLAZ703, SLAZ704):
   revision B only (TLV `0x11`), the SLAZ687 advisories (without ADC50 and
   ADC63 on the MSP430FR2000). MSP430FR4132 and MSP430FR4131 (SLAZ551,
-  SLAZ552): revision B only (TLV `0x20`), the SLAZ550 advisories.
+  SLAZ552): revision B only (TLV `0x20`), the SLAZ550 advisories, as are
+  MSP430FR2033 and MSP430FR2032 (SLAZ625, SLAZ626).
 - MSP430FR2676, MSP430FR2675, MSP430FR2673, MSP430FR2672, MSP430FR2476 and
   MSP430FR2475 (SLAZ724 to SLAZ727, SLAZ735, SLAZ736): revision A only, read
   from the package marking; the devices have no memory-mapped hardware
