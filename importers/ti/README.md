@@ -1019,7 +1019,7 @@ both at the same literature number and revision.
   MPY2, FLL3, US15 and WDG2 from SLAZ354J; PORT3 from SLAZ125F; TA12,
   TA16, TA21, TAB22, CPU4 and XOSC5 from SLAZ440K).
 
-### MSP430F471xx (SLAZ225 to SLAZ234)
+### MSP430F471xx (SLAZ225 to SLAZ238)
 
 | Document | Revision (date) | Records |
 | --- | --- | --- |
@@ -1033,6 +1033,10 @@ both at the same literature number and revision.
 | SLAZ232, MSP430F47177 Microcontroller Errata | O (2021-05-11) | 37 |
 | SLAZ233, MSP430F47183 Microcontroller Errata | O (2021-05-11) | 37 |
 | SLAZ234, MSP430F47186 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ235, MSP430F47187 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ236, MSP430F47193 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ237, MSP430F47196 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ238, MSP430F47197 Microcontroller Errata | O (2021-05-11) | 37 |
 
 - Found through a web search for each sheet number (and the product pages
   of the MSP430F47193 and MSP430F47197).
@@ -1052,6 +1056,30 @@ both at the same literature number and revision.
   TA12, TA16, TA21, TAB22, USCI20, USCI22 to USCI26, USCI28, USCI30,
   USCI34, USCI35, USCI40, XOSC5, XOSC8, XOSC9, EEM20, CPU19), SLAZ206H
   (TB2, TB16, TB24) and SLAZ186T (DMA3, DMA4, DMA13, USCI21, JTAG23).
+
+### MSP430F477, F478, F479 (SLAZ239, SLAZ240, SLAZ243)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ239, MSP430F477 Microcontroller Errata | Q (2021-05-17) | 33 |
+| SLAZ240, MSP430F478 Microcontroller Errata | Q (2021-05-17) | 33 |
+| SLAZ243, MSP430F479 Microcontroller Errata | Q (2021-05-17) | 33 |
+
+- Found through web searches for each sheet number. The tables, section
+  5.3 and the revision histories were read from each PDF; every revision
+  history has the one entry "Changes from May 12, 2021 to May 17, 2021",
+  so 2021-05-17 is used. The advisory texts were read on SLAZ239Q and
+  SLAZ240Q.
+- Each sheet has one revision column, B, with all 33 advisories marked
+  (29 functional, EEM20 and JTAG23 debug only, CPU4 and CPU19 fixed by
+  compiler). Section 5.3 says the devices do not support reading the
+  hardware revision from memory, so the maps use the package-marking
+  letter.
+- FLL6 and SDA6 are new summaries. The other records reuse SLAZ192L (27
+  advisories), SLAZ206H (TB2, TB16, TB24) and SLAZ186T (JTAG23).
+- The MSP430F4783, F4784, F4793 and F4794 sheets (SLAZ241, SLAZ242,
+  SLAZ244, SLAZ245) list a different set with three revision columns and
+  are not part of this group.
 
 ### MSP430F11x1A, F112x, F113x, F12x, F12x2 (SLAZ125 to SLAZ133)
 
