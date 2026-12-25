@@ -69,6 +69,8 @@ records:
     handled_by:
     - component: nrf-mdk
       note: system_nrf52.c
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L185"
   detectability: static
   impact: functional
   source:
@@ -103,6 +105,8 @@ records:
     handled_by:
     - component: nrf-mdk
       note: system_nrf52.c
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L214"
   detectability: static
   impact: functional
   source:
@@ -169,6 +173,8 @@ records:
     handled_by:
     - component: nrf-mdk
       since: 8.13.0
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L278"
   detectability: static
   impact: functional
   source:
@@ -200,6 +206,11 @@ records:
       reads of LATCH.
     steps:
     - After writing LATCH, perform three dummy reads of LATCH before using its value.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrf_gpio_latches_read_and_clear(), nrf_gpio_pin_latch_clear() in hal/nrf_gpio.h"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/hal/nrf_gpio.h#L1654"
   detectability: static
   impact: functional
   source:
@@ -300,6 +311,10 @@ records:
     handled_by:
     - component: nrf5-sdk
       since: '15'
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "usbd_enable(), nrfx_usbd_enable() in drivers/src/nrfx_usbd.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_usbd.c#L1560"
   detectability: static
   impact: functional
   source:
@@ -361,6 +376,11 @@ records:
     summary: If such a device fails at 400 kHz, run TWIM at 390 kHz by writing 0x06200000 to FREQUENCY.
     steps:
     - Write 0x06200000 to TWIM FREQUENCY (390 kHz) instead of the 400 kHz value.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "twim_configure(), twim_xfer(), nrfx_twim_irq_handler() in drivers/src/nrfx_twim.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_twim.c#L165"
   detectability: static
   impact: functional
   source:
@@ -395,6 +415,11 @@ records:
     - After the first USBD enable after reset, write ENABLE = 0 then ENABLE = 1.
     - Wait until EVENTCAUSE shows READY.
     - Write ENABLE = 0 then ENABLE = 1 once more.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_usbd_enable() in drivers/src/nrfx_usbd.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_usbd.c#L1725"
   detectability: static
   impact: functional
   source:
@@ -490,6 +515,11 @@ records:
     summary: Wait for READY instead of READYNEXT; this costs nothing when running from flash.
     steps:
     - Poll NVMC READY, not READYNEXT, in code that runs from flash.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nvmc_word_write() in drivers/src/nrfx_nvmc.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_nvmc.c#L188"
   detectability: static
   impact: hang_or_reset
   source:

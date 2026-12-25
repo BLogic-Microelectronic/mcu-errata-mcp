@@ -544,3 +544,25 @@ that is not taken from a vendor document with its section.
   1425) and TMS320F28004x (REVID at 0x5D00C, SPRZ439I Table 2-1).
 - Tests: `tests/query/test_revision_check.py`, which also compiles every
   map's code with `gcc -std=c99 -ffreestanding -nostdlib -Wall -Wextra -Werror`.
+
+## P26. Where software applies a workaround (schema, core, query) — done
+
+Raised in the maintainer's plan of 2026-12-25: `handled_by` as a
+vendor-neutral entry (SDK, minimum version, symbol or file, source link) for
+the top errata in ESP-IDF, nrfx and the STM32Cube HAL, shown in
+`check_before_coding`.
+
+- Schema: two optional fields on a `handled_by` entry, `symbol_or_file` and
+  `source_url`, each needing the other. The existing `component` names the
+  SDK and `since` its first release, so the entry keeps those names.
+  `source_url` is a GitHub blob link; the loader rejects one that points at a
+  branch such as `main` or `master`.
+- Core and query: `HandledBy.symbol_or_file` and `HandledBy.source_url`;
+  every answer that shows `handled_by` gives them.
+- Data: 50 errata (127 records), each read in the SDK's code: 41 Nordic
+  anomalies in nrfx v4.7.1 (drivers and the MDK start-up code; the three
+  whose workaround nrfx leaves off by default say so), 7 ESP32 and ESP32-S2
+  errata in ESP-IDF v6.1.1, and two STM32 limitations in the STM32F4 and
+  STM32H7 HAL drivers (pinned to the commit read). `since` is left out where
+  no release note or document names the first release.
+- Tests: `tests/core/test_handled_by_sources.py`.

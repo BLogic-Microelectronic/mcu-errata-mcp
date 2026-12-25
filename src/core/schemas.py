@@ -105,6 +105,8 @@ class HandledBy(TypedDict):
     component: str
     since: NotRequired[str]
     note: NotRequired[str]
+    symbol_or_file: NotRequired[str]
+    source_url: NotRequired[str]
 
 
 class ErratumEntry(TypedDict):

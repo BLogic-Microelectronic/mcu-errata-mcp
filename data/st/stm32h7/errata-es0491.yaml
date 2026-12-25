@@ -489,6 +489,11 @@ records:
     summary: Set reserved bit 20 of DMA_SxCR on the streams that serve USARTs or UARTs only.
     steps:
     - Set reserved bit 20 of DMA_SxCR, only on the DMA streams that serve USART or UART transfers.
+    handled_by:
+    - component: stm32h7xx-hal-driver
+      note: "sets TRBUFF for USART and UART requests; on DEV_ID 0x450 parts only when REV_ID is 0x2000 or higher"
+      symbol_or_file: "HAL_DMA_Init() in Src/stm32h7xx_hal_dma.c"
+      source_url: "https://github.com/STMicroelectronics/stm32h7xx-hal-driver/blob/983e052cab4ff085978aaa7c598911b97561970c/Src/stm32h7xx_hal_dma.c#L299"
   detectability: static
   source:
     document_id: ES0491
@@ -2625,6 +2630,11 @@ records:
     summary: Set reserved bit 20 of DMA_SxCR on the streams that serve USARTs only.
     steps:
     - Set reserved bit 20 of DMA_SxCR, only on the DMA streams that serve USART transfers.
+    handled_by:
+    - component: stm32h7xx-hal-driver
+      note: "sets TRBUFF for USART and UART requests; on DEV_ID 0x450 parts only when REV_ID is 0x2000 or higher"
+      symbol_or_file: "HAL_DMA_Init() in Src/stm32h7xx_hal_dma.c"
+      source_url: "https://github.com/STMicroelectronics/stm32h7xx-hal-driver/blob/983e052cab4ff085978aaa7c598911b97561970c/Src/stm32h7xx_hal_dma.c#L299"
   detectability: static
   source:
     document_id: ES0491

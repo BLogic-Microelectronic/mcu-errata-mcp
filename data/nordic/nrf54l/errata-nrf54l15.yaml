@@ -158,6 +158,11 @@ records:
     - Before triggering TASKS_START, set IFTIMING.CSNDUR to PRESCALER / 2 + 1 or a larger value.
     - Before triggering TASKS_START, write 0x82 to address offset 0xc84 of the SPIM instance.
     - Once EVENTS_STARTED has been generated, write 0x00 to address offset 0xc84 of the same instance.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "spim_configure(), spim_xfer(), nrfx_spim_irq_handler() in drivers/src/nrfx_spim.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_spim.c#L455"
   detectability: static
   impact: data_corruption
   source:
@@ -785,6 +790,11 @@ records:
     steps:
     - Trigger TASKS_PLLSTART before triggering TASKS_XOSTART.
     - Trigger TASKS_PLLSTOP after triggering TASKS_XOSTOP.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "clock_stop(), nrfx_clock_xo_start() in drivers/src/nrfx_clock_xo.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_clock_xo.c#L92"
   detectability: static
   impact: hang_or_reset
   source:

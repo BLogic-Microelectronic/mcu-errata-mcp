@@ -286,6 +286,11 @@ records:
       data or CRC field.
     - If so, transmit a dummy frame with 0 data bytes, or hardware-reset the controller and restore its
       registers.
+    handled_by:
+    - component: esp-idf
+      note: "TWAI driver resets the controller, ESP-IDF v6.1.1 code (TWAI_LL_HAS_RX_FRAME_ISSUE)"
+      symbol_or_file: "twai_hal_get_events() in components/esp_hal_twai/twai_hal_v1.c"
+      source_url: "https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_hal_twai/twai_hal_v1.c#L292"
   detectability: static
   impact: data_corruption
   source:
@@ -325,6 +330,8 @@ records:
     handled_by:
     - component: esp-idf
       since: v4.3
+      symbol_or_file: "twai_hal_get_events() in components/esp_hal_twai/twai_hal_v1.c (TWAI_LL_HAS_RX_FIFO_ISSUE)"
+      source_url: "https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_hal_twai/twai_hal_v1.c#L306"
     status: available
     summary: Reset the TWAI controller in software to recover the FIFO. ESP-IDF v4.3 and newer do this
       automatically.
@@ -499,6 +506,11 @@ records:
       is read.
     - If STATUS_TRANSMIT_BUFFER is set while TWAI_TRANSMIT_INT_ST is not, treat it as a lost transmit
       interrupt.
+    handled_by:
+    - component: esp-idf
+      note: "TWAI driver, ESP-IDF v6.1.1 code (TWAI_LL_HAS_INTR_LOST_ISSUE)"
+      symbol_or_file: "twai_hal_decode_interrupt() in components/esp_hal_twai/twai_hal_v1.c"
+      source_url: "https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_hal_twai/twai_hal_v1.c#L236"
   detectability: static
   impact: functional
   source:
@@ -911,6 +923,8 @@ records:
     - component: esp-idf
       since: v3.0
       note: applied when external SRAM (PSRAM) support is enabled
+      symbol_or_file: "CONFIG_SPIRAM_CACHE_WORKAROUND in components/esp_psram/esp32/Kconfig.spiram"
+      source_url: "https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_psram/esp32/Kconfig.spiram#L64"
     status: available
     summary: ESP-IDF v3.0 and newer apply the workaround automatically when PSRAM support is enabled.
       Without ESP-IDF, separate the store and the load by four NOPs (store at least as wide as the load)
@@ -1046,6 +1060,8 @@ records:
     - component: esp-idf
       since: v2.1
       note: GPIO driver
+      symbol_or_file: "gpio_pullup_en() in components/esp_driver_gpio/src/gpio.c"
+      source_url: "https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_driver_gpio/src/gpio.c#L97"
     status: available
     summary: Configure pulls on these pads through the RTC_GPIO registers. The ESP-IDF GPIO driver does
       this automatically since v2.1.
@@ -1095,6 +1111,8 @@ records:
     - component: esp-idf
       since: v3.1
       note: LEDC driver (commit b2e264e)
+      symbol_or_file: "_ledc_set_fade_with_step() in components/esp_driver_ledc/src/ledc.c"
+      source_url: "https://github.com/espressif/esp-idf/blob/v6.1.1/components/esp_driver_ledc/src/ledc.c#L1393"
     status: available
     summary: Avoid that combination of fade direction, scale and duty. The ESP-IDF LEDC driver does this
       automatically since v3.1.

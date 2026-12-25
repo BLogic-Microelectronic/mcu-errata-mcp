@@ -88,6 +88,11 @@ uv run pytest
    `partially_affected_revisions` with `partially_affected_note` (only some
    batches affected), `workaround.handled_by` (software that already applies
    the workaround) and `source.archive_url`. See `schema/README.md`.
+   A `handled_by` entry may also come from the software's own code instead of
+   the errata document: then give `symbol_or_file` (the function, option or
+   file that applies it, as you read it) and `source_url` (that code at a
+   release tag or commit, never a branch), and set `since` only where the
+   software's release notes or the vendor document name the first release.
 5. Run `uv run mcu-errata-mcp-validate data` and `uv run mcu-errata-mcp-report data`,
    and fix every reported problem.
 6. In the pull request, list each record's id, title, detectability and source
