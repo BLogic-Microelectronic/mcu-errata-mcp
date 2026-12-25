@@ -1528,6 +1528,44 @@ both at the same literature number and revision.
   (Timer_D up/down mode fails in high-resolution mode, no workaround); the
   Timer_D advisories use peripheral `timer` and the tag `timer_d`.
 
+### MSP430F5435, F5438, F5418A, F5435A and F5501 (SLAZ280 to SLAZ292)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ283, MSP430F5435 Microcontroller Errata | AA (2021-05-11) | 118 |
+| SLAZ289, MSP430F5438 Microcontroller Errata | AA (2021-05-11) | 118 |
+| SLAZ280, MSP430F5418A Microcontroller Errata | AC (2021-05-11) | 74 |
+| SLAZ284, MSP430F5435A Microcontroller Errata | AC (2021-05-11) | 74 |
+| SLAZ292, MSP430F5501 Microcontroller Errata | AC (2021-08-27) | 62 |
+
+- Found through the errata links of the MSP430F543x/F541x and MSP430F550x
+  datasheets in TI's document viewer.
+- SLAZ283 and SLAZ289 list the 118 SLAZ279AA advisories for revisions N and
+  L (TLV 10h for both) and are handled as SLAZ279: the maps list L first and
+  mark `revisions` unverified, and FLASH28 and SYS8 (L only) have
+  `fixed_in_revision` N marked unverified. The SLAZ283AA tables were read in
+  TI's HTML viewer. TI's viewer has no HTML version of SLAZ289AA (it serves
+  the PDF), so its single marks for FLASH28 and SYS8 are taken as L, as in
+  SLAZ279AA, SLAZ281AA and SLAZ283AA.
+- SLAZ280 and SLAZ284 list the 74 SLAZ282AC advisories for revisions B to H
+  (no memory-mapped hardware revision); the section 1 and 3 tables (and for
+  SLAZ284 section 2 and the revision history) were read in the HTML viewer,
+  the rest in the PDF.
+- SLAZ292 lists the 62 SLAZ293AC advisories for revisions C to F (TLV 12h to
+  15h); the section 1 and 2 tables were read in the HTML viewer (single
+  marks in Rev C, BSL6 Rev D and E, BSL7 Rev C to E).
+- All five reuse the summaries of the sheet whose table they carry (SLAZ279,
+  SLAZ282, SLAZ293); no new summaries.
+- The texts that differ between MSP430 sheets were read in each PDF on
+  2026-12-25. SLAZ283 and SLAZ289 give the F54xx non-A RTC6 (+12/-4 ppm in
+  BCD, +6 ppm binary up, values scaled by 1/3, 1/2 and 1/1.5) and ADC27
+  (ADC12REFON and ADC12REFOUT only) wordings and join F54_NON_A in
+  tests/query/test_ti_msp430_shared_texts.py; SLAZ280 and SLAZ284 give the
+  SLAZ282 ones (half the value; REFMSTR/REFCTL0 branches); SLAZ292 gives the
+  short SYS14 (0x0900/0x0908 only) and joins SYS14_SHORT. All five give the
+  4, 7, 11 and 14 MHz PMM11 thresholds, 32 to 100 PMM12 cycles and only the
+  CPU22 compiler table; the records carry the wording fixed in #408/#409.
+
 ### MSP430F5326 to MSP430F5329 (SLAZ270 to SLAZ273)
 
 | Document | Revision (date) | Records |

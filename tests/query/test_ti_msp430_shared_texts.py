@@ -6,7 +6,7 @@ agree. Every sheet's section was read in CI with
 ``importers/ti/section_variants.py`` and the records were set to their own
 sheet; these tests keep them there.
 
-- CPU22: all 313 sheets give only a compiler table (TI compiler v4.0.x or
+- CPU22: all 318 sheets give only a compiler table (TI compiler v4.0.x or
   later with --silicon_errata=CPU22, MSP430-GCC 4.9 build 167 or later, IAR
   not affected); none tells the reader to avoid @PC in assembly.
 - PMM11: 32 sheets (the same 32 as for PMM12) give DCO thresholds of 5, 7.5, 10 and 12.5 MHz, the others
@@ -18,9 +18,9 @@ A second pass compared every erratum carried by 20 or more MSP430 sheets with
 each sheet (``importers/ti/shared_text_audit.py``) and found five more:
 
 - USB11: 20 sheets cite SLAU319 chapter 1.3.1.3, the other 13 chapter 1.3.3.
-- SYS14: 14 sheets (MSP430F5304 to F5510) give only the 0x0900/0x0908
+- SYS14: 15 sheets (MSP430F5304 to F5510) give only the 0x0900/0x0908
   sequence, with no revision E or F split and no writes to 0x0206 to 0x0266.
-- RTC6: the MSP430F5418, F5419, F5436 and F5437 sheets give BCD steps of
+- RTC6: the MSP430F5418, F5419, F5435, F5436, F5437 and F5438 sheets give BCD steps of
   +12/-4 ppm and binary up-calibration steps of +6 ppm, and scale the
   calibration value by 1/3, 1/2 and 1/1.5; the others give +8/-4 ppm in BCD
   mode only and half the value.
@@ -57,7 +57,7 @@ def _text(r) -> str:
 
 def test_cpu22_steps_follow_the_compiler_table():
     records = _records("CPU22")
-    assert len(records) == 313
+    assert len(records) == 318
     for r in records:
         steps = " ".join(r.workaround.steps)
         assert "@PC" not in steps, r.id
@@ -73,7 +73,7 @@ def test_cpu22_steps_follow_the_compiler_table():
 )
 def test_pmm_values_follow_each_sheet(ref, low, low_text, high_text):
     records = _records(ref)
-    assert len(records) == 186
+    assert len(records) == 191
     assert low <= {r.source.document_id for r in records}
     for r in records:
         text = _text(r)
@@ -82,8 +82,8 @@ def test_pmm_values_follow_each_sheet(ref, low, low_text, high_text):
 
 
 USB11_131 = set(['SLAZ317', 'SLAZ318', 'SLAZ319', 'SLAZ320', 'SLAZ321', 'SLAZ322', 'SLAZ323', 'SLAZ328', 'SLAZ329', 'SLAZ330', 'SLAZ331', 'SLAZ332', 'SLAZ333', 'SLAZ334', 'SLAZ335', 'SLAZ336', 'SLAZ337', 'SLAZ490', 'SLAZ493', 'SLAZ494'])
-SYS14_SHORT = set(['SLAZ264', 'SLAZ265', 'SLAZ266', 'SLAZ267', 'SLAZ291', 'SLAZ293', 'SLAZ294', 'SLAZ295', 'SLAZ296', 'SLAZ297', 'SLAZ298', 'SLAZ299', 'SLAZ300', 'SLAZ301'])
-F54_NON_A = {"SLAZ279", "SLAZ281", "SLAZ285", "SLAZ287"}
+SYS14_SHORT = set(['SLAZ264', 'SLAZ265', 'SLAZ266', 'SLAZ267', 'SLAZ291', 'SLAZ292', 'SLAZ293', 'SLAZ294', 'SLAZ295', 'SLAZ296', 'SLAZ297', 'SLAZ298', 'SLAZ299', 'SLAZ300', 'SLAZ301'])
+F54_NON_A = {"SLAZ279", "SLAZ281", "SLAZ283", "SLAZ285", "SLAZ287", "SLAZ289"}
 PMM31_ESI = set(['SLAZ517', 'SLAZ518', 'SLAZ519', 'SLAZ521', 'SLAZ522', 'SLAZ523', 'SLAZ524', 'SLAZ525', 'SLAZ527', 'SLAZ528', 'SLAZ529', 'SLAZ531', 'SLAZ611', 'SLAZ612', 'SLAZ613', 'SLAZ614', 'SLAZ615', 'SLAZ616', 'SLAZ617', 'SLAZ618', 'SLAZ619', 'SLAZ620', 'SLAZ621', 'SLAZ622', 'SLAZ623', 'SLAZ624'])
 
 
