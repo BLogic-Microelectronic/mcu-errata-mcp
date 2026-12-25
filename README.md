@@ -276,7 +276,7 @@ several SoCs (`nrf52dk`) needs its qualifier (`nrf52dk/nrf52832`).
 
 ### `check_before_coding`
 
-`check_before_coding(chip, peripheral, silicon_revision?)` returns the errata
+`check_before_coding(chip, peripheral, silicon_revision?, sdk?)` returns the errata
 that can affect one peripheral of one chip, most important first, with the
 description, trigger conditions, workaround steps and the source to cite.
 Peripheral synonyms (`twai` for `can`, `ledc` for `pwm`, ESP-IDF names such as
@@ -284,6 +284,13 @@ Peripheral synonyms (`twai` for `can`, `ledc` for `pwm`, ESP-IDF names such as
 `v0.2`), the value software reads from the chip (STM32 `REV_ID` `0x1007`,
 ESP-IDF's `301` for v3.1, a Nordic build code such as `QIAA-F00`) or a line of
 tool output such as esptool's `Chip is ESP32-D0WD-V3 (revision v3.1)`.
+
+With `sdk` (`"esp-idf 5.1.2"`, `"nrfx 3.4.0"`), each erratum whose workaround
+that SDK applies says so in `handled_by_your_sdk`: `yes` from the release
+that applies it (its `since`, or the release whose code was read), `no` before
+`since`, `unknown` when only a later release was read. A note lists the errata
+the SDK already handles, so the agent keeps the SDK's code and does not
+re-implement the workaround.
 
 Example: `check_before_coding(chip="ESP32-S3", peripheral="adc", silicon_revision="v0.2")`
 

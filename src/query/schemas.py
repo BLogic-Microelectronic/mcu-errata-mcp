@@ -95,6 +95,7 @@ class ErratumEntry(TypedDict):
     workaround: Workaround
     source: str
     source_url: str
+    handled_by_your_sdk: NotRequired[str]
     impact: NotRequired[Impact]
     date_code: NotRequired[DateCode]
     partially_affected_revisions: NotRequired[list[str]]
