@@ -1,0 +1,16 @@
+/* An invented overlay: two buses on, one UART off. */
+&i2c0 {
+	status = "okay";
+	sensor@48 {
+		compatible = "ti,tmp116";
+		reg = <0x48>;
+	};
+};
+
+&spi1 {
+	status = "okay";
+};
+
+&uart1 {
+	status = "disabled";
+};

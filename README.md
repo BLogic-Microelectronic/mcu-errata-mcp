@@ -387,8 +387,15 @@ for the peripherals it is about to change.
 | --- | --- | --- |
 | STM32CubeMX `*.ioc` | `Mcu.UserName` | the `Mcu.IPn` lines (`I2C1`, `FDCAN1`, ...) |
 | `platformio.ini` | `board_build.mcu` of each `[env:...]`, or the chip of its `board` from the board list | none |
-| ESP-IDF `sdkconfig`, `sdkconfig.defaults` | `CONFIG_IDF_TARGET` | a few options such as `CONFIG_BT_ENABLED`, `CONFIG_SPIRAM` |
-| Zephyr / nRF Connect SDK `prj.conf` | `CONFIG_SOC` in `build/zephyr/.config`, once built; before that the board that `CMakeLists.txt` sets, from the board list | driver options (`CONFIG_I2C`, `CONFIG_SPI`, `CONFIG_BT`, ...) |
+| ESP-IDF `sdkconfig`, `sdkconfig.defaults` | `CONFIG_IDF_TARGET`, and the lowest revision from `CONFIG_ESP_REV_MIN_FULL` | a few options such as `CONFIG_BT_ENABLED`, `CONFIG_SPIRAM` |
+| Zephyr / nRF Connect SDK `prj.conf` | `CONFIG_SOC` in `build/zephyr/.config`, once built; before that the board that `CMakeLists.txt` sets, from the board list | driver options (`CONFIG_I2C`, `CONFIG_SPI`, `CONFIG_BT`, ...) and devicetree nodes with `status = "okay"` in the overlays and `build/zephyr/zephyr.dts` |
+
+Each target also says where the chip was found (`found_at`, file and line),
+how sure that is (`confidence`: `exact` for a part number or target in the
+file, `inferred` for one taken from a board name), the revision where the file
+gives one, and `high_impact`: the errata of those peripherals whose impact is
+data corruption, a hang or reset, security or hardware damage. When no chip is
+found, the note says to ask the user for the part number.
 
 A folder with none of these gets `status: "unsupported"`. The tool only
 reads: it stays inside the folder, follows no symbolic links, and skips files

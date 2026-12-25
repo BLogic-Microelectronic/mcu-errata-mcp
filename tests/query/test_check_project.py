@@ -137,3 +137,40 @@ def test_a_board_alone_names_its_chip(dataset):
     (t,) = _one(dataset, "zephyr-board")
     assert t["board"] == "nrf52840dk/nrf52840" and t["chip"]["part_numbers"] == ["nRF52840"]
     assert t["errata"].get("i2c")
+
+
+def test_where_and_how_sure(dataset):
+    (t,) = _one(dataset, "cubemx-f407")
+    assert t["found_at"] == "f407-i2c.ioc:13" and t["confidence"] == "exact"
+    (t,) = _one(dataset, "pio-board-only")
+    assert t["found_at"] == "platformio.ini:4" and t["confidence"] == "inferred"
+    (t,) = _one(dataset, "zephyr-board")
+    assert t["found_at"] == "CMakeLists.txt:2"
+
+
+def test_esp_idf_minimum_revision_leaves_out_older_errata(dataset):
+    (t,) = _one(dataset, "idf-esp32-rev3")
+    assert t["silicon_revision"] == "v3.0"
+    assert any("CONFIG_ESP_REV_MIN_FULL=300" in n for n in t["notes"])
+    from mcu_errata_mcp.core.resolve import resolve_chip
+    from mcu_errata_mcp.query.project import _from
+
+    info = resolve_chip(dataset, "esp32")
+    core = dataset.records_for_chip(info, peripheral="core")
+    kept = [r for r in core if _from(r, info, 3)]  # v3.0 is the fourth revision
+    assert 0 < len(kept) < len(core)
+    assert all(set(r.affected_silicon_revisions) & {"v3.0", "v3.1"} for r in kept)
+
+
+def test_devicetree_nodes_that_are_okay(dataset):
+    (t,) = _one(dataset, "zephyr-overlay")
+    assert "i2c" in t["peripherals"] and "spi" in t["peripherals"]
+    assert "usart" not in t["peripherals"]
+
+
+def test_high_impact_errata_are_named(dataset):
+    (t,) = _one(dataset, "zephyr-nrf52840")
+    assert t["high_impact"]
+    for errata_id in t["high_impact"]:
+        r = dataset.get_record(errata_id)
+        assert r.impact.value in ("data_corruption", "hang_or_reset", "security", "hardware_damage")

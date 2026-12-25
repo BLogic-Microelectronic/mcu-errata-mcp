@@ -165,10 +165,14 @@ class ProjectTarget(TypedDict):
     file: str
     format: str
     chip_name: str | None
+    found_at: NotRequired[str]
     board: NotRequired[str]
     chip: ChipRef | None
+    confidence: NotRequired[str]
+    silicon_revision: NotRequired[str]
     peripherals: list[str]
     errata: dict[str, int]
+    high_impact: NotRequired[list[str]]
     not_mapped: NotRequired[list[str]]
     notes: NotRequired[list[str]]
 
