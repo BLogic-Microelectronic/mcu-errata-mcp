@@ -21,7 +21,8 @@ how to give the silicon revision and list the known gaps.
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | 16 | 564 | 23 | Full | CC BY 4.0 |
 | Espressif (ESP32) | ESP32 series | 11 | 117 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
-| **Total** | | **700** | **26,737** | **701** | | |
+| Arm | Cortex-M0+, M4, M7, M33 cores | 4 | 68 | 4 | Reference-only | CC BY 4.0 |
+| **Total** | | **704** | **26,805** | **705** | | |
 
 ## Chip groups
 
@@ -1228,3 +1229,37 @@ Notes:
   A3 and A4 share 0x3, so give the stepping name, which the package marking
   ends with (for example `RP2350A0A3`). RP2350-E3 affects the QFN-60 parts
   (RP2350A, RP2354A) only.
+
+### Arm
+
+Reference-only records (see [Licensing](../README.md#licensing)) of the
+processor cores themselves, from Arm's Software Developer Errata Notices.
+
+<details>
+<summary>All 4 Arm chip groups</summary>
+
+| Chips | Source document | Revision (date) | Records |
+| --- | --- | --- | --- |
+| CORTEX-M0PLUS | Arm ARM-EPM-018879, Cortex-M0+ errata notice (reference only) | 4.0 (2012-12-20) | 2 |
+| CORTEX-M4 | Arm ARM-ECM-0426805, Cortex-M4 errata notice (reference only) | 3 (2019-01-11) | 6 |
+| CORTEX-M7 | Arm SDEN-1068427, Cortex-M7 errata notice (reference only) | 11.0 (2024-05-28) | 26 |
+| CORTEX-M33 | Arm SDEN-756493, Cortex-M33 errata notice (reference only) | 14.0 (2022-03-08) | 34 |
+
+</details>
+
+Notes:
+
+- Arm's notices say that no part of them may be reproduced without Arm's
+  written permission, so the records keep the erratum number, the revisions
+  (rNpN) it is present and fixed in, Arm's category as a tag
+  (`category_b`, `category_c_rare`, ...), our own peripheral class and the page.
+- These groups describe the core, not a chip: ask for them by core name
+  (`Cortex-M4`, `Cortex-M0+`). Which core revision a chip carries is in the
+  chip's own documentation; the errata of a chip's own sheet are not repeated
+  here.
+- The revision is the product revision rNpN, which software reads from the
+  CPUID Base Register (VARIANT and REVISION fields). The notices do not say
+  which value each revision reads, so the revision maps list no values and
+  are marked unverified.
+- Cortex-M3 is not here: the notice that Arm's documentation links to
+  (EPM039114) cannot be downloaded at present. Cortex-M0 has no errata notice.

@@ -1,0 +1,156 @@
+# Arm Cortex-M4 core errata, reference only (schema v0.4).
+# Source: Arm ARM-ECM-0426805 version 3 (2019-01-11), "Cortex-M4 (AT520) and Cortex-M4 with FPU (AT521) Software Developers Errata Notice",
+# read on Arm's documentation service on 2026-12-25 (the service lists this
+# version as the latest). 6 errata: every entry of the notice.
+#
+# The notice's proprietary notice says that no part of it may be reproduced
+# without Arm's written permission, so these records keep facts only: the
+# erratum number, the revisions its status line names as present and the one
+# it is fixed in (null when it is open or none is named), Arm's category as a
+# tag, our own peripheral class, and the page the entry starts on. No title,
+# description or workaround is stored; read the entry.
+#
+# Written by importers/arm/sden.py from the notice's text; the peripheral
+# classes are ours (CLASSES in that script).
+# License: CC BY 4.0 (see data/LICENSE); no notice text is copied.
+schema_version: '0.4'
+kind: errata
+records:
+- id: arm-cortexm4-core-752770
+  vendor_ref: '752770'
+  reference_only: true
+  vendor: arm
+  family: cortexm4
+  part_numbers:
+  - CORTEX-M4
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "ARM-ECM-0426805"
+    document_aliases: ["ARM-EPM-039104"]
+    document_revision: "3"
+    date: "2019-01-11"
+    title: "Cortex-M4 (AT520) and Cortex-M4 with FPU (AT521) Software Developers Errata Notice"
+    url: "https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637"
+    section: "752770"
+    page: 8
+  tags:
+  - category_b
+- id: arm-cortexm4-core-776924
+  vendor_ref: '776924'
+  reference_only: true
+  vendor: arm
+  family: cortexm4
+  part_numbers:
+  - CORTEX-M4
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "ARM-ECM-0426805"
+    document_aliases: ["ARM-EPM-039104"]
+    document_revision: "3"
+    date: "2019-01-11"
+    title: "Cortex-M4 (AT520) and Cortex-M4 with FPU (AT521) Software Developers Errata Notice"
+    url: "https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637"
+    section: "776924"
+    page: 9
+  tags:
+  - category_b
+- id: arm-cortexm4-debug-806422
+  vendor_ref: '806422'
+  reference_only: true
+  vendor: arm
+  family: cortexm4
+  part_numbers:
+  - CORTEX-M4
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: null
+  peripheral: debug
+  source:
+    document_id: "ARM-ECM-0426805"
+    document_aliases: ["ARM-EPM-039104"]
+    document_revision: "3"
+    date: "2019-01-11"
+    title: "Cortex-M4 (AT520) and Cortex-M4 with FPU (AT521) Software Developers Errata Notice"
+    url: "https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637"
+    section: "806422"
+    page: 10
+  tags:
+  - category_b
+- id: arm-cortexm4-interrupt-838869
+  vendor_ref: '838869'
+  reference_only: true
+  vendor: arm
+  family: cortexm4
+  part_numbers:
+  - CORTEX-M4
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: null
+  peripheral: interrupt
+  source:
+    document_id: "ARM-ECM-0426805"
+    document_aliases: ["ARM-EPM-039104"]
+    document_revision: "3"
+    date: "2019-01-11"
+    title: "Cortex-M4 (AT520) and Cortex-M4 with FPU (AT521) Software Developers Errata Notice"
+    url: "https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637"
+    section: "838869"
+    page: 10
+  tags:
+  - category_b_rare
+- id: arm-cortexm4-core-839676
+  vendor_ref: '839676'
+  reference_only: true
+  vendor: arm
+  family: cortexm4
+  part_numbers:
+  - CORTEX-M4
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "ARM-ECM-0426805"
+    document_aliases: ["ARM-EPM-039104"]
+    document_revision: "3"
+    date: "2019-01-11"
+    title: "Cortex-M4 (AT520) and Cortex-M4 with FPU (AT521) Software Developers Errata Notice"
+    url: "https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637"
+    section: "839676"
+    page: 12
+  tags:
+  - category_b_rare
+- id: arm-cortexm4-debug-1299509
+  vendor_ref: '1299509'
+  reference_only: true
+  vendor: arm
+  family: cortexm4
+  part_numbers:
+  - CORTEX-M4
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: null
+  peripheral: debug
+  source:
+    document_id: "ARM-ECM-0426805"
+    document_aliases: ["ARM-EPM-039104"]
+    document_revision: "3"
+    date: "2019-01-11"
+    title: "Cortex-M4 (AT520) and Cortex-M4 with FPU (AT521) Software Developers Errata Notice"
+    url: "https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637"
+    section: "1299509"
+    page: 13
+  tags:
+  - category_c

@@ -1,0 +1,60 @@
+# Arm CORTEX-M0PLUS core errata, reference only (schema v0.4).
+# Source: Arm ARM-EPM-018879 version 4.0 (2012-12-20), "Cortex-M0+ Software Developers Errata Notice",
+# read on Arm's documentation service on 2026-12-25 (the service lists this
+# version as the latest). 2 errata: every entry of the notice.
+#
+# The notice's proprietary notice says that no part of it may be reproduced
+# without Arm's written permission, so these records keep facts only: the
+# erratum number, the revisions its status line names as present and the one
+# it is fixed in (null when it is open or none is named), Arm's category as a
+# tag, our own peripheral class, and the page the entry starts on. No title,
+# description or workaround is stored; read the entry.
+#
+# Written by importers/arm/sden.py from the notice's text; the peripheral
+# classes are ours (CLASSES in that script).
+# License: CC BY 4.0 (see data/LICENSE); no notice text is copied.
+schema_version: '0.4'
+kind: errata
+records:
+- id: arm-cortexm0plus-debug-777019
+  vendor_ref: '777019'
+  reference_only: true
+  vendor: arm
+  family: cortexm0plus
+  part_numbers:
+  - CORTEX-M0PLUS
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: null
+  peripheral: debug
+  source:
+    document_id: "ARM-EPM-018879"
+    document_revision: "4.0"
+    date: "2012-12-20"
+    title: "Cortex-M0+ Software Developers Errata Notice"
+    url: "https://documentation-service.arm.com/static/5fa29ee0b209f547eebd35c2"
+    section: "777019"
+    page: 8
+  tags:
+  - category_c
+- id: arm-cortexm0plus-debug-789069
+  vendor_ref: '789069'
+  reference_only: true
+  vendor: arm
+  family: cortexm0plus
+  part_numbers:
+  - CORTEX-M0PLUS
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: null
+  peripheral: debug
+  source:
+    document_id: "ARM-EPM-018879"
+    document_revision: "4.0"
+    date: "2012-12-20"
+    title: "Cortex-M0+ Software Developers Errata Notice"
+    url: "https://documentation-service.arm.com/static/5fa29ee0b209f547eebd35c2"
+    section: "789069"
+    page: 9
+  tags:
+  - category_c

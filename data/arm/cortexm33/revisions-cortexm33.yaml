@@ -1,0 +1,33 @@
+# Arm Cortex-M33 product revisions, from SDEN-756493 version 14.0.
+schema_version: "0.4"
+kind: revision_map
+vendor: arm
+family: cortexm33
+part_numbers: ["CORTEX-M33"]
+id_source:
+  location: CPUID Base Register (CPUID)
+  field: VARIANT bits [23:20] and REVISION bits [3:0]
+  notes: >-
+    Register and fields from Armv8-M Architecture Reference Manual (DDI 0553 B.z). The revision is the product revision rNpN. Which values VARIANT and REVISION read for each revision is not stated in the errata notice, so the values are left out and listed as unverified.
+revisions:
+  - name: "r0p0"
+    id_value: null
+  - name: "r0p1"
+    id_value: null
+  - name: "r0p2"
+    id_value: null
+  - name: "r0p3"
+    id_value: null
+  - name: "r0p4"
+    id_value: null
+  - name: "r1p0"
+    id_value: null
+source:
+  document_id: SDEN-756493
+  document_revision: "14.0"
+  date: "2022-03-08"
+  title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+  url: https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e
+  section: Product revisions covered
+  page: 1
+unverified_fields: [revisions]

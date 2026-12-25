@@ -1,0 +1,608 @@
+# Arm Cortex-M7 core errata, reference only (schema v0.4).
+# Source: Arm SDEN-1068427 version 11.0 (2024-05-28), "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice",
+# read on Arm's documentation service on 2026-12-25 (the service lists this
+# version as the latest). 26 errata: every entry of the notice.
+#
+# The notice's proprietary notice says that no part of it may be reproduced
+# without Arm's written permission, so these records keep facts only: the
+# erratum number, the revisions its status line names as present and the one
+# it is fixed in (null when it is open or none is named), Arm's category as a
+# tag, our own peripheral class, and the page the entry starts on. No title,
+# description or workaround is stored; read the entry.
+#
+# Written by importers/arm/sden.py from the notice's text; the peripheral
+# classes are ours (CLASSES in that script).
+# License: CC BY 4.0 (see data/LICENSE); no notice text is copied.
+schema_version: '0.4'
+kind: errata
+records:
+- id: arm-cortexm7-core-399743
+  vendor_ref: '399743'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: core
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "399743"
+    page: 27
+  tags:
+  - category_c
+- id: arm-cortexm7-debug-408519
+  vendor_ref: '408519'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "408519"
+    page: 29
+  tags:
+  - category_c
+- id: arm-cortexm7-debug-412512
+  vendor_ref: '412512'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "412512"
+    page: 13
+  tags:
+  - category_b
+- id: arm-cortexm7-interrupt-416915
+  vendor_ref: '416915'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "416915"
+    page: 31
+  tags:
+  - category_c
+- id: arm-cortexm7-core-421025
+  vendor_ref: '421025'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: core
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "421025"
+    page: 33
+  tags:
+  - category_c
+- id: arm-cortexm7-core-422825
+  vendor_ref: '422825'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: core
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "422825"
+    page: 35
+  tags:
+  - category_c
+- id: arm-cortexm7-interrupt-423541
+  vendor_ref: '423541'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "423541"
+    page: 37
+  tags:
+  - category_c
+- id: arm-cortexm7-interrupt-426115
+  vendor_ref: '426115'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "426115"
+    page: 15
+  tags:
+  - category_b
+- id: arm-cortexm7-interrupt-431216
+  vendor_ref: '431216'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "431216"
+    page: 39
+  tags:
+  - category_c
+- id: arm-cortexm7-interrupt-440977
+  vendor_ref: '440977'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "440977"
+    page: 17
+  tags:
+  - category_b
+- id: arm-cortexm7-cache-443753
+  vendor_ref: '443753'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: cache
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "443753"
+    page: 25
+  tags:
+  - category_b_rare
+- id: arm-cortexm7-core-449383
+  vendor_ref: '449383'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: core
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "449383"
+    page: 41
+  tags:
+  - category_c
+- id: arm-cortexm7-debug-486321
+  vendor_ref: '486321'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  fixed_in_revision: r1p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "486321"
+    page: 43
+  tags:
+  - category_c
+- id: arm-cortexm7-debug-505438
+  vendor_ref: '505438'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p2
+  - r1p0
+  fixed_in_revision: r1p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "505438"
+    page: 45
+  tags:
+  - category_c
+- id: arm-cortexm7-debug-513195
+  vendor_ref: '513195'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  fixed_in_revision: r1p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "513195"
+    page: 47
+  tags:
+  - category_c
+- id: arm-cortexm7-core-565285
+  vendor_ref: '565285'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "565285"
+    page: 19
+  tags:
+  - category_b
+- id: arm-cortexm7-core-636315
+  vendor_ref: '636315'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "636315"
+    page: 49
+  tags:
+  - category_c
+- id: arm-cortexm7-debug-702596
+  vendor_ref: '702596'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "702596"
+    page: 51
+  tags:
+  - category_c
+- id: arm-cortexm7-cache-1013783
+  vendor_ref: '1013783'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: cache
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "1013783"
+    page: 21
+  tags:
+  - category_b
+- id: arm-cortexm7-cache-1259864
+  vendor_ref: '1259864'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  fixed_in_revision: r1p2
+  peripheral: cache
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "1259864"
+    page: 11
+  tags:
+  - category_a
+- id: arm-cortexm7-cache-1267980
+  vendor_ref: '1267980'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: cache
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "1267980"
+    page: 53
+  tags:
+  - category_c
+- id: arm-cortexm7-cache-1313001
+  vendor_ref: '1313001'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: cache
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "1313001"
+    page: 54
+  tags:
+  - category_c
+- id: arm-cortexm7-core-1315869
+  vendor_ref: '1315869'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "1315869"
+    page: 56
+  tags:
+  - category_c
+- id: arm-cortexm7-debug-1518990
+  vendor_ref: '1518990'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: debug
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "1518990"
+    page: 58
+  tags:
+  - category_c
+- id: arm-cortexm7-core-2328489
+  vendor_ref: '2328489'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "2328489"
+    page: 23
+  tags:
+  - category_b
+- id: arm-cortexm7-debug-3092511
+  vendor_ref: '3092511'
+  reference_only: true
+  vendor: arm
+  family: cortexm7
+  part_numbers:
+  - CORTEX-M7
+  affected_silicon_revisions:
+  - r0p1
+  - r0p2
+  - r1p0
+  - r1p1
+  - r1p2
+  fixed_in_revision: null
+  peripheral: debug
+  source:
+    document_id: "SDEN-1068427"
+    document_revision: "11.0"
+    date: "2024-05-28"
+    title: "Cortex-M7 (AT610) and Cortex-M7 with FPU (AT611) Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a"
+    section: "3092511"
+    page: 59
+  tags:
+  - category_c

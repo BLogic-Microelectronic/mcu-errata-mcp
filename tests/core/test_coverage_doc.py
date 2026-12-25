@@ -28,6 +28,7 @@ MANUFACTURERS = {
     "Nordic Semiconductor": "nordic",
     "Espressif (ESP32)": "espressif",
     "Raspberry Pi": "raspberrypi",
+    "Arm": "arm",
 }
 
 pytestmark = pytest.mark.skipif(
