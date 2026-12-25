@@ -2125,6 +2125,46 @@ both at the same literature number and revision.
   ("Changes from May 29, 2018 to May 17, 2021" on SLAZ417, "Changes from
   May 12, 2021 to May 17, 2021" on the others).
 
+### MSP430G2210, G2230 and MSP430i20xx (SLAZ693, SLAZ694, SLAZ443, SLAZ673 to SLAZ677)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ694, MSP430G2210 Microcontroller Errata | B (2021-05-11) | 20 |
+| SLAZ693, MSP430G2230 Microcontroller Errata | B (2021-05-11) | 21 |
+| SLAZ676, MSP430I2020 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ674, MSP430I2021 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ675, MSP430I2030 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ673, MSP430I2031 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ443, MSP430I2040 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ677, MSP430I2041 Microcontroller Errata | H (2021-05-11) | 3 |
+
+- Found through web searches and the product pages. SLAZ694, SLAZ693,
+  SLAZ675 and SLAZ443 were read from TI's HTML version (tables, section
+  5.3, revision history), as no PDF link was found for them; SLAZ673,
+  SLAZ674, SLAZ676 and SLAZ677 from the PDFs.
+- SLAZ694B (MSP430G2210) has the same table as SLAZ151H (MSP430F2001) and
+  SLAZ693B (MSP430G2230) the same as SLAZ152I (MSP430F2002): revisions A to
+  G, with BCL9, BCL10, BCL11, BCL13, FLASH22 and PORT10 marked for A to C,
+  BCL14 for D to G, SBW1 (and TA17 on SLAZ694) for A only and XOSC8 for A to
+  E (SLAZ694) or A to D (SLAZ693). The records reuse the SLAZ151H and
+  SLAZ152I records. The BCL9, BCL10, BCL11, BCL13, FLASH22, SBW1, TA17 and
+  XOSC8 texts were read on SLAZ694B and the USI4 and USI5 texts on SLAZ693B;
+  they say the same. Both revision histories are "Changes from May 29, 2018
+  to May 11, 2021".
+- The six MSP430i20xx sheets list USCI41, USCI47 and USCI50 for the single
+  revision C and nothing in sections 2 to 4. USCI47 and USCI50 reuse the
+  SLAZ681O records and USCI41 the SLAZ338AF one, after the texts were read on
+  SLAZ677H and SLAZ673H (USCI47 also on SLAZ675H). Every revision history is
+  "Changes from March 9, 2021 to May 11, 2021".
+- TI's links for two of them cross over: the MSP430I2020 product page links
+  SLAZ673, whose PDF names the MSP430I2031 (its HTML version names the
+  MSP430I2020), and the MSP430I2031 product page links SLAZ676, whose PDF
+  names the MSP430I2020. The records follow the PDFs: SLAZ673 is the
+  MSP430I2031 and SLAZ676 the MSP430I2020. The content of all six is the
+  same.
+- Section 5.3 of each says the device does not support reading the hardware
+  revision from memory, so the maps use the package marking.
+
 ### MSP430G2x44 and MSP430G2x55 (SLAZ497 to SLAZ499, SLAZ441, SLAZ515, SLAZ516)
 
 | Document | Revision (date) | Records |
