@@ -1,0 +1,130 @@
+"""check_project reads the chip and peripherals from a project folder (fixtures in
+tests/fixtures/projects/, two or more per format) and stays read-only and inside it."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+from pathlib import Path
+
+import pytest
+from mcu_errata_mcp.core import build_server, load_dataset
+from mcu_errata_mcp.query.project import MAX_FILE_BYTES, ProjectPathError, check_project
+
+PROJECTS = Path(__file__).resolve().parents[1] / "fixtures" / "projects"
+
+
+@pytest.fixture(scope="module")
+def dataset():
+    return load_dataset()
+
+
+def _one(dataset, name):
+    out = check_project(dataset, str(PROJECTS / name))
+    assert out["status"] == "ok"
+    return out["targets"]
+
+
+def test_every_format_has_at_least_two_fixtures():
+    kinds = {"stm32cubemx": 0, "platformio": 0, "esp-idf": 0, "zephyr": 0}
+    ds = load_dataset()
+    for folder in PROJECTS.iterdir():
+        out = check_project(ds, str(folder))
+        for fmt in {t["format"] for t in out["targets"]}:
+            kinds[fmt] += 1
+    assert all(n >= 2 for n in kinds.values()), kinds
+
+
+def test_cubemx_ioc(dataset):
+    (t,) = _one(dataset, "cubemx-f407")
+    assert t["chip_name"] == "STM32F407VGTx"
+    assert t["chip"]["family"] == "stm32f4"
+    assert t["peripherals"] == ["adc", "clock", "i2c", "usart"]  # SYS and NVIC are not blocks
+    assert t["errata"]["i2c"] > 0
+    (t,) = _one(dataset, "cubemx-g474")
+    assert t["chip"]["family"] == "stm32g4"
+    assert {"can", "spi", "timer"} <= set(t["peripherals"])  # FDCAN1 -> can
+    assert t["not_mapped"] == ["FREERTOS"]
+
+
+def test_platformio(dataset):
+    (t,) = _one(dataset, "pio-nucleo")
+    assert t["chip_name"] == "stm32f401ret6" and t["chip"]["family"] == "stm32f4"
+    s3, uno = _one(dataset, "pio-multi")
+    assert s3["file"] == "platformio.ini [env:s3]" and s3["chip"]["family"] == "esp32s3"
+    assert uno["chip"] is None and "uno" in uno["notes"][0]
+
+
+def test_esp_idf(dataset):
+    (t,) = _one(dataset, "idf-s3")
+    assert t["chip"]["family"] == "esp32s3"
+    assert t["peripherals"] == ["bluetooth", "psram"]  # "is not set" lines are off
+    (t,) = _one(dataset, "idf-c3")
+    assert t["file"] == "sdkconfig.defaults" and t["chip"]["family"] == "esp32c3"
+
+
+def test_zephyr(dataset):
+    (t,) = _one(dataset, "zephyr-nrf52840")
+    assert t["chip_name"] == "nrf52840" and t["chip"]["family"] == "nrf52"
+    assert {"i2c", "spi", "radio"} <= set(t["peripherals"])
+    assert t["errata"]["radio"] > 0
+    (t,) = _one(dataset, "zephyr-nrf5340")
+    assert t["chip_name"] == "nrf5340_cpuapp" and t["chip"]["family"] == "nrf53"
+    (t,) = _one(dataset, "zephyr-unbuilt")
+    assert t["chip"] is None and "nrf5340dk/nrf5340/cpuapp" in t["notes"][0]
+    assert t["peripherals"] == ["adc", "pwm"]
+
+
+def test_unknown_format_is_unsupported(dataset):
+    out = check_project(dataset, str(PROJECTS / "plain-make"))
+    assert out == {
+        "path": str(PROJECTS / "plain-make"),
+        "status": "unsupported",
+        "targets": [],
+        "notes": [out["notes"][0]],
+    }
+
+
+def test_symlinks_are_not_followed(dataset, tmp_path):
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "x.ioc").write_text("Mcu.UserName=STM32F407VGTx\nMcu.IP0=I2C1\n")
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "linked.ioc").symlink_to(outside / "x.ioc")
+    (project / "linked_dir").symlink_to(outside, target_is_directory=True)
+    assert check_project(dataset, str(project))["status"] == "unsupported"
+    with pytest.raises(ProjectPathError):
+        check_project(dataset, str(tmp_path / "link"))  # missing
+    (tmp_path / "link").symlink_to(project, target_is_directory=True)
+    with pytest.raises(ProjectPathError):
+        check_project(dataset, str(tmp_path / "link"))
+
+
+def test_big_files_and_skipped_folders_are_not_read(dataset, tmp_path):
+    (tmp_path / "big.ioc").write_text("Mcu.UserName=STM32F407VGTx\n" + "#" * MAX_FILE_BYTES)
+    (tmp_path / ".pio").mkdir()
+    (tmp_path / ".pio" / "platformio.ini").write_text("[env:x]\nboard_build.mcu = esp32\n")
+    assert check_project(dataset, str(tmp_path))["status"] == "unsupported"
+
+
+def test_nothing_is_written(dataset, tmp_path):
+    import shutil
+
+    shutil.copytree(PROJECTS / "zephyr-nrf52840", tmp_path / "p")
+    before = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in (tmp_path / "p").rglob("*") if p.is_file()}
+    check_project(dataset, str(tmp_path / "p"))
+    after = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in (tmp_path / "p").rglob("*") if p.is_file()}
+    assert before == after
+
+
+def test_tool_over_mcp(dataset):
+    server, _ = build_server(dataset)
+    result = asyncio.run(server.call_tool("check_project", {"path": str(PROJECTS / "cubemx-f407")}))
+    assert not result.is_error
+    assert result.structured_content == json.loads(result.content[0].text)
+    from mcp.server.mcpserver.exceptions import ToolError
+
+    with pytest.raises(ToolError, match="not a folder"):
+        asyncio.run(server.call_tool("check_project", {"path": str(PROJECTS / "nope")}))

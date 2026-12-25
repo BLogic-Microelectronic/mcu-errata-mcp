@@ -155,3 +155,25 @@ class SearchErrataAnswer(TypedDict):
     count: int
     results: list[SearchResult]
     notes: NotRequired[list[str]]
+
+
+class ProjectTarget(TypedDict):
+    """One chip a project file names, with the peripherals the project turns on."""
+
+    file: str
+    format: str
+    chip_name: str | None
+    chip: ChipRef | None
+    peripherals: list[str]
+    errata: dict[str, int]
+    not_mapped: NotRequired[list[str]]
+    notes: NotRequired[list[str]]
+
+
+class CheckProjectAnswer(TypedDict):
+    """Answer of check_project."""
+
+    path: str
+    status: Literal["ok", "unsupported"]
+    targets: list[ProjectTarget]
+    notes: list[str]

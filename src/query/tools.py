@@ -32,7 +32,8 @@ from mcu_errata_mcp.core.resolve import (
 
 from .peripherals import expand_name, match_kind
 from .ranking import sort_key
-from .schemas import CheckBeforeCodingAnswer, SearchErrataAnswer
+from .project import check_project as _check_project
+from .schemas import CheckBeforeCodingAnswer, CheckProjectAnswer, SearchErrataAnswer
 from .search import peripheral_only_matches, search
 
 F = TypeVar("F", bound=Callable[..., Any])
@@ -269,7 +270,21 @@ def make_query_tools(
             out["notes"] = notes
         return out  # type: ignore[return-value]
 
-    return {"check_before_coding": check_before_coding, "search_errata": search_errata}
+    @_tool_errors
+    def check_project(path: str) -> CheckProjectAnswer:
+        """Find the chip and enabled peripherals in a firmware project folder, with errata counts.
+
+        Reads STM32CubeMX .ioc, platformio.ini, ESP-IDF sdkconfig and Zephyr prj.conf
+        (chip from build/zephyr/.config). Read-only: stays in the folder, follows no
+        links. status "unsupported" when none is found.
+        """
+        return _check_project(dataset, path)  # type: ignore[return-value]
+
+    return {
+        "check_before_coding": check_before_coding,
+        "search_errata": search_errata,
+        "check_project": check_project,
+    }
 
 
 CHIP_FROM_QUERY_NOTE = (
