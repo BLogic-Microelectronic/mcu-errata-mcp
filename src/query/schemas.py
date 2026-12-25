@@ -165,6 +165,7 @@ class ProjectTarget(TypedDict):
     file: str
     format: str
     chip_name: str | None
+    board: NotRequired[str]
     chip: ChipRef | None
     peripherals: list[str]
     errata: dict[str, int]

@@ -228,8 +228,22 @@ instead of writing the rule yourself.
 The core server has three tools; the query extension
 ([`src/query/`](src/query/README.md), loaded by default) adds four more and a
 prompt. Chip names are forgiving: full part numbers with package suffixes
-(`STM32F407VGT6`), series (`STM32F407`), modules (`ESP32-S3-WROOM-1`) and
-ESP-IDF target names (`esp32s3`) all resolve to the right chip group.
+(`STM32F407VGT6`), series (`STM32F407`), modules (`ESP32-S3-WROOM-1`),
+ESP-IDF target names (`esp32s3`) and development boards (`nucleo_f401re`,
+`nrf52840dk/nrf52840`) all resolve to the right chip group. The boards come
+from [`data/boards.yaml`](data/boards.yaml): 360 Zephyr and PlatformIO boards
+that carry one of the chips listed below, each with a link to the line of the
+board's own definition that names its chip.
+
+| Boards with | Chips |
+| --- | --- |
+| STMicroelectronics | STM32F1, F3, F4, F7, H7, L0, L4, WB55 |
+| Nordic | nRF52832, nRF52840 |
+| NXP | i.MX RT1061/1062, Kinetis K64F, LPC176x |
+| TI | MSP430G2553, MSP430FR2355, MSP430FR5994, MSP430F5529, TM4C123x, TM4C129x |
+
+A board name is used only when no chip name matches, and a Zephyr board with
+several SoCs (`nrf52dk`) needs its qualifier (`nrf52dk/nrf52832`).
 
 | Tool | Use it to |
 | --- | --- |
@@ -354,9 +368,9 @@ for the peripherals it is about to change.
 | Project file | Chip from | Peripherals from |
 | --- | --- | --- |
 | STM32CubeMX `*.ioc` | `Mcu.UserName` | the `Mcu.IPn` lines (`I2C1`, `FDCAN1`, ...) |
-| `platformio.ini` | `board_build.mcu` of each `[env:...]` | none (a board name alone gets a note) |
+| `platformio.ini` | `board_build.mcu` of each `[env:...]`, or the chip of its `board` from the board list | none |
 | ESP-IDF `sdkconfig`, `sdkconfig.defaults` | `CONFIG_IDF_TARGET` | a few options such as `CONFIG_BT_ENABLED`, `CONFIG_SPIRAM` |
-| Zephyr / nRF Connect SDK `prj.conf` | `CONFIG_SOC` in `build/zephyr/.config`, once built | driver options (`CONFIG_I2C`, `CONFIG_SPI`, `CONFIG_BT`, ...) |
+| Zephyr / nRF Connect SDK `prj.conf` | `CONFIG_SOC` in `build/zephyr/.config`, once built; before that the board that `CMakeLists.txt` sets, from the board list | driver options (`CONFIG_I2C`, `CONFIG_SPI`, `CONFIG_BT`, ...) |
 
 A folder with none of these gets `status: "unsupported"`. The tool only
 reads: it stays inside the folder, follows no symbolic links, and skips files
@@ -481,6 +495,10 @@ Two more kinds of evidence are kept in the repository:
 | Data under `data/` | [CC BY 4.0](data/LICENSE) |
 | Data under `data/espressif/` | [CC BY-SA 4.0](data/espressif/LICENSE), because it summarises Espressif's CC BY-SA 4.0 errata documents |
 
+`data/boards.yaml` lists which chip each board carries, as read from the board
+definitions of Zephyr and of PlatformIO's platforms (both Apache-2.0); each
+entry links to the line it was read from.
+
 Errata records are summaries in our own words with links to the vendor
 documents; they are not copies of vendor text. NXP's terms allow its documents
 to be reproduced only unmodified, and the Raspberry Pi datasheets are
@@ -502,6 +520,7 @@ data on every CI run.
 
 ```
 data/<vendor>/<family>/   errata records (errata-*.yaml) and revision maps (revisions-*.yaml)
+data/boards.yaml          development boards and the chip on each
 schema/                   JSON Schemas (v0.4) and the peripheral vocabulary
 sources/                  one manifest per vendor: every cited document, its link and SHA-256
 importers/                helpers that read vendor documents and cross-check the records

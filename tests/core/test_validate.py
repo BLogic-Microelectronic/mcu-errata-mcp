@@ -20,7 +20,7 @@ def test_repository_data_is_valid(capsys):
 
 def test_fixtures_are_valid(capsys):
     assert main([str(FIXTURE_DATA)]) == 0
-    assert "3 errata record(s), 1 revision map(s) OK" in capsys.readouterr().out
+    assert "3 errata record(s), 1 revision map(s), 0 board(s) OK" in capsys.readouterr().out
 
 
 def test_problem_exits_1_with_github_annotation(data_copy, capsys):

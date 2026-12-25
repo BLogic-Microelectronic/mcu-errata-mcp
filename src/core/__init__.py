@@ -13,6 +13,7 @@ from .errors import (
     UnknownRevisionError,
     ValidationProblem,
 )
+from .boards import Board
 from .extensions import EXTENSION_GROUP, ExtensionContext, ExtensionResult
 from .loader import (
     DATA_DIR_ENV,
@@ -60,6 +61,7 @@ from .server import CORE_TOOL_NAMES, build_server
 from .vocabulary import PeripheralVocabulary, canonical_peripheral, peripheral_vocabulary
 
 __all__ = [
+    "Board",
     "AmbiguousChipError",
     "AmbiguousRevisionError",
     "ChipNotCoveredError",

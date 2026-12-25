@@ -113,7 +113,7 @@ def make_query_tools(
         affect that peripheral on that chip, most important first, each with trigger
         conditions, workaround steps and the vendor source to cite.
 
-        chip: part number or series, e.g. "ESP32-S3", "esp32c3", "STM32F407VG".
+        chip: part number, series or dev board, e.g. "ESP32-S3", "STM32F407VG", "nucleo_f401re".
         peripheral: block you are coding for, e.g. "adc", "uart", "i2c", "can"/"twai",
           "pwm"/"ledc", "gpio". Synonyms are understood, and so are compound names such
           as ESP-IDF's "adc_continuous" or "esp_sleep" (the answer says how they were read).

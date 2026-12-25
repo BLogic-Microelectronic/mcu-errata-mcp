@@ -5,13 +5,14 @@ and the peripherals the project turns on:
 
 - STM32CubeMX ``*.ioc``: ``Mcu.UserName`` (or ``Mcu.Name``) and the ``Mcu.IPn``
   lines, one per enabled peripheral instance (``I2C1``, ``USART2``, ...).
-- PlatformIO ``platformio.ini``: ``board_build.mcu`` of each ``[env:...]``; a
-  ``board`` alone is named in a note, since a board name is not a part number.
+- PlatformIO ``platformio.ini``: ``board_build.mcu`` of each ``[env:...]``, or
+  the chip of its ``board`` from the board list (``data/boards.yaml``).
 - ESP-IDF ``sdkconfig`` (or ``sdkconfig.defaults``): ``CONFIG_IDF_TARGET`` and a
   few options that turn on a block (``CONFIG_BT_ENABLED``, ``CONFIG_SPIRAM``, ...).
 - Zephyr / nRF Connect SDK: ``prj.conf`` for the drivers (``CONFIG_I2C=y``, ...),
   and the chip from ``build/zephyr/.config`` (``CONFIG_SOC``) when the project
-  has been built, otherwise the board named in a note.
+  has been built, otherwise from the board that ``CMakeLists.txt`` sets, through
+  the board list.
 
 Reading is bounded and read-only: the given folder only, no symbolic links
 followed or read (a link given as the path is refused), files over
@@ -99,6 +100,7 @@ class Target:
     peripherals: list[str] = field(default_factory=list)
     not_mapped: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    board: tuple[str, str] | None = None  # (board name, build system) when only a board is named
 
 
 def check_project(dataset: ErrataDataset, path: str) -> dict[str, Any]:
@@ -126,6 +128,20 @@ def _answer(dataset: ErrataDataset, t: Target) -> dict[str, Any]:
     out: dict[str, Any] = {"file": t.file, "format": t.format, "chip_name": t.chip_name, "chip": None}
     notes = list(t.notes)
     info = None
+    if t.chip_name is None and t.board is not None:
+        name, ecosystem = t.board
+        found = dataset.boards_named(name, ecosystem)
+        label = "PlatformIO" if ecosystem == "platformio" else "Zephyr"
+        if found:
+            t.chip_name = found[0].chip
+            out["chip_name"] = t.chip_name
+            out["board"] = name
+            notes.append(f"Chip read from {label} board {name!r}: {found[0].source_url}")
+        else:
+            notes.append(
+                f"{label} board {name!r} is not in the board list (boards.yaml): pass the board's "
+                "part number to check_before_coding."
+            )
     if t.chip_name:
         # Zephyr names the core in CONFIG_SOC for multi-core parts ("nrf5340_cpuapp").
         for name in dict.fromkeys((t.chip_name, t.chip_name.split("_")[0])):
@@ -291,10 +307,10 @@ def _read_platformio(root: Path, rel: str) -> list[Target]:
         board = env.get("board") or common.get("board")
         t = Target(f"{rel} [{section}]", "platformio", mcu.strip() if mcu else None)
         if not mcu:
-            t.notes.append(
-                f"Board {board.strip()!r} without board_build.mcu: pass the board's part "
-                "number to check_before_coding." if board else "No board or board_build.mcu."
-            )
+            if board:
+                t.board = (board.strip(), "platformio")
+            else:
+                t.notes.append("No board or board_build.mcu.")
         out.append(t)
     return out
 
@@ -331,15 +347,12 @@ def _read_zephyr(root: Path, rel: str) -> list[Target]:
         built = _key_values(dot_config.read_text(encoding="utf-8", errors="replace"))
         chip = built.get("CONFIG_SOC") or None
         kv = {**built, **kv}
-    if chip is None:
-        board = _cmake_board(root, folder)
-        notes.append(
-            f"Board {board!r} named in CMakeLists.txt, but the chip is read from "
-            "build/zephyr/.config: build once or pass the part number."
-            if board
-            else "No build/zephyr/.config, so the chip is unknown: build once or pass the part number."
-        )
+    board = _cmake_board(root, folder) if chip is None else None
+    if chip is None and not board:
+        notes.append("No build/zephyr/.config, so the chip is unknown: build once or pass the part number.")
     t = Target(rel, "zephyr", chip, notes=notes)
+    if board:
+        t.board = (board, "zephyr")
     for option, names in ZEPHYR_PERIPHERALS.items():
         if kv.get(option) == "y":
             t.peripherals.extend(names)
