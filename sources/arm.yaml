@@ -1,0 +1,33 @@
+# Every Arm document that data/arm/ cites: Arm's core errata notices. The
+# records are reference-only (schema v0.3). Each URL serves one PDF; sha256 is
+# that file's SHA-256, taken on GitHub's runner on 2026-12-25.
+# importers/sources.py --check keeps this list in step with data/.
+documents:
+- document_id: ARM-EPM-018879
+  document_revision: '4.0'
+  date: '2012-12-20'
+  url: https://documentation-service.arm.com/static/5fa29ee0b209f547eebd35c2
+  kind: pdf
+  sha256: 2bdc36cd0e3f8b1d17d03cf03245e1c98224ef1ae138ef04dc9bb42a1fdf0daa
+  sha256_checked: '2026-12-25'
+- document_id: ARM-ECM-0426805
+  document_revision: '3'
+  date: '2019-01-11'
+  url: https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637
+  kind: pdf
+  sha256: 5d3cb554b4226d4a249ee9dea3dddf4f9e19a92e44d41a595a4e5e17b40350a2
+  sha256_checked: '2026-12-25'
+- document_id: SDEN-1068427
+  document_revision: '11.0'
+  date: '2024-05-28'
+  url: https://documentation-service.arm.com/static/6ae375480fefe512f5edb99a
+  kind: pdf
+  sha256: c4e31658732e82f79d47c42c008daf937e2aee96f04d378caa9942f0c3c35df5
+  sha256_checked: '2026-12-25'
+- document_id: SDEN-756493
+  document_revision: '14.0'
+  date: '2022-03-08'
+  url: https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e
+  kind: pdf
+  sha256: f222c1f927a6e2c053193419b0b5f65d9b894eefdb81f7104c31bbec02496dde
+  sha256_checked: '2026-12-25'

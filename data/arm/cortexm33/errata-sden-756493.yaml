@@ -1,0 +1,788 @@
+# Arm Cortex-M33 core errata, reference only (schema v0.4).
+# Source: Arm SDEN-756493 version 14.0 (2022-03-08), "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice",
+# read on Arm's documentation service on 2026-12-25 (the service lists this
+# version as the latest). 34 errata: every entry of the notice.
+#
+# The notice's proprietary notice says that no part of it may be reproduced
+# without Arm's written permission, so these records keep facts only: the
+# erratum number, the revisions its status line names as present and the one
+# it is fixed in (null when it is open or none is named), Arm's category as a
+# tag, our own peripheral class, and the page the entry starts on. No title,
+# description or workaround is stored; read the entry.
+#
+# Written by importers/arm/sden.py from the notice's text; the peripheral
+# classes are ours (CLASSES in that script).
+# License: CC BY 4.0 (see data/LICENSE); no notice text is copied.
+schema_version: '0.4'
+kind: errata
+records:
+- id: arm-cortexm33-interrupt-764623
+  vendor_ref: '764623'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "764623"
+    page: 13
+  tags:
+  - category_b
+- id: arm-cortexm33-interrupt-770545
+  vendor_ref: '770545'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "770545"
+    page: 22
+  tags:
+  - category_c
+- id: arm-cortexm33-interrupt-778249
+  vendor_ref: '778249'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "778249"
+    page: 24
+  tags:
+  - category_c
+- id: arm-cortexm33-core-784769
+  vendor_ref: '784769'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: core
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "784769"
+    page: 15
+  tags:
+  - category_b
+- id: arm-cortexm33-core-787405
+  vendor_ref: '787405'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: core
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "787405"
+    page: 26
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-788875
+  vendor_ref: '788875'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "788875"
+    page: 27
+  tags:
+  - category_c
+- id: arm-cortexm33-core-789130
+  vendor_ref: '789130'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: core
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "789130"
+    page: 16
+  tags:
+  - category_b
+- id: arm-cortexm33-debug-795154
+  vendor_ref: '795154'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "795154"
+    page: 28
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-796137
+  vendor_ref: '796137'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "796137"
+    page: 30
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-797273
+  vendor_ref: '797273'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "797273"
+    page: 31
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-801633
+  vendor_ref: '801633'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "801633"
+    page: 32
+  tags:
+  - category_c
+- id: arm-cortexm33-interrupt-803047
+  vendor_ref: '803047'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "803047"
+    page: 33
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-811381
+  vendor_ref: '811381'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "811381"
+    page: 34
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-812148
+  vendor_ref: '812148'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  fixed_in_revision: r0p1
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "812148"
+    page: 36
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-832634
+  vendor_ref: '832634'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "832634"
+    page: 37
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-836306
+  vendor_ref: '836306'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "836306"
+    page: 38
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-839443
+  vendor_ref: '839443'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "839443"
+    page: 18
+  tags:
+  - category_b
+- id: arm-cortexm33-debug-840453
+  vendor_ref: '840453'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "840453"
+    page: 40
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-849231
+  vendor_ref: '849231'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "849231"
+    page: 41
+  tags:
+  - category_c
+- id: arm-cortexm33-interrupt-851802
+  vendor_ref: '851802'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "851802"
+    page: 42
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-855792
+  vendor_ref: '855792'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "855792"
+    page: 43
+  tags:
+  - category_c
+- id: arm-cortexm33-interrupt-857433
+  vendor_ref: '857433'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "857433"
+    page: 44
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-861432
+  vendor_ref: '861432'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "861432"
+    page: 45
+  tags:
+  - category_c
+- id: arm-cortexm33-core-875823
+  vendor_ref: '875823'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  fixed_in_revision: r0p2
+  peripheral: core
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "875823"
+    page: 46
+  tags:
+  - category_c
+- id: arm-cortexm33-core-937163
+  vendor_ref: '937163'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  fixed_in_revision: r0p4
+  peripheral: core
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "937163"
+    page: 47
+  tags:
+  - category_c
+- id: arm-cortexm33-power-1015127
+  vendor_ref: '1015127'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  fixed_in_revision: r0p4
+  peripheral: power
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "1015127"
+    page: 49
+  tags:
+  - category_c
+- id: arm-cortexm33-core-1080541
+  vendor_ref: '1080541'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  - r0p4
+  - r1p0
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "1080541"
+    page: 50
+  tags:
+  - category_c
+- id: arm-cortexm33-interrupt-1113997
+  vendor_ref: '1113997'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  - r0p4
+  - r1p0
+  fixed_in_revision: null
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "1113997"
+    page: 51
+  tags:
+  - category_c
+- id: arm-cortexm33-debug-1367266
+  vendor_ref: '1367266'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  - r0p4
+  - r1p0
+  fixed_in_revision: null
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "1367266"
+    page: 53
+  tags:
+  - category_c
+- id: arm-cortexm33-interrupt-1435973
+  vendor_ref: '1435973'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  - r0p4
+  - r1p0
+  fixed_in_revision: null
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "1435973"
+    page: 54
+  tags:
+  - category_c
+- id: arm-cortexm33-interrupt-1453380
+  vendor_ref: '1453380'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  - r0p4
+  - r1p0
+  fixed_in_revision: null
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "1453380"
+    page: 56
+  tags:
+  - category_c
+- id: arm-cortexm33-interrupt-1540599
+  vendor_ref: '1540599'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  - r0p4
+  - r1p0
+  fixed_in_revision: null
+  peripheral: interrupt
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "1540599"
+    page: 57
+  tags:
+  - category_c
+- id: arm-cortexm33-core-2219175
+  vendor_ref: '2219175'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  - r0p4
+  - r1p0
+  fixed_in_revision: null
+  peripheral: core
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "2219175"
+    page: 20
+  tags:
+  - category_b
+- id: arm-cortexm33-debug-2435965
+  vendor_ref: '2435965'
+  reference_only: true
+  vendor: arm
+  family: cortexm33
+  part_numbers:
+  - CORTEX-M33
+  affected_silicon_revisions:
+  - r0p0
+  - r0p1
+  - r0p2
+  - r0p3
+  - r0p4
+  - r1p0
+  fixed_in_revision: null
+  peripheral: debug
+  source:
+    document_id: "SDEN-756493"
+    document_revision: "14.0"
+    date: "2022-03-08"
+    title: "Cortex-M33 AT623 and Cortex-M33 with FPU AT624 Software Developer Errata Notice"
+    url: "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e"
+    section: "2435965"
+    page: 59
+  tags:
+  - category_c

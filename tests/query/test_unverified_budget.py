@@ -56,6 +56,9 @@ RECORD_BUDGET = {
 
 # vendor: revision maps with any unverified field
 REVISION_MAP_BUDGET = {
+    # Cortex-M0+, M4, M7 and M33: the errata notices name the product
+    # revisions (rNpN) but not the CPUID values each one reads.
+    "arm": 4,
     "espressif": 0,
     "nordic": 16,
     # LPC55S6x, i.MX RT1170, LPC84x and LPC804: the sheets give revisions by

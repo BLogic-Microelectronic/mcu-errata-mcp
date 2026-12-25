@@ -1,0 +1,26 @@
+# Arm Cortex-M4 product revisions, from ARM-ECM-0426805 version 3.
+schema_version: "0.4"
+kind: revision_map
+vendor: arm
+family: cortexm4
+part_numbers: ["CORTEX-M4"]
+id_source:
+  location: CPUID Base Register, 0xE000ED00
+  field: VARIANT bits [23:20] and REVISION bits [3:0]
+  notes: >-
+    Register and fields from ARM DDI 0403E.e (Armv7-M Architecture Reference Manual), B3.2.3 and Table B4-1. The revision is the product revision rNpN. Which values VARIANT and REVISION read for each revision is not stated in the errata notice, so the values are left out and listed as unverified.
+revisions:
+  - name: "r0p0"
+    id_value: null
+  - name: "r0p1"
+    id_value: null
+source:
+  document_id: ARM-ECM-0426805
+  document_aliases: ["ARM-EPM-039104"]
+  document_revision: "3"
+  date: "2019-01-11"
+  title: "Cortex-M4 (AT520) and Cortex-M4 with FPU (AT521) Software Developers Errata Notice"
+  url: https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637
+  section: Product revisions covered
+  page: 1
+unverified_fields: [revisions]

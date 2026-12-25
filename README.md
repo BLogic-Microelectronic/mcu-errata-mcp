@@ -38,7 +38,8 @@ work around them?*
 
 The answers come from structured records written from the vendors' own errata
 sheets, for microcontrollers from STMicroelectronics, Texas Instruments, NXP,
-Nordic Semiconductor, Espressif and Raspberry Pi. Every record cites the
+Nordic Semiconductor, Espressif and Raspberry Pi, and for Arm's Cortex-M
+cores. Every record cites the
 document, its revision, date and section, with a link.
 
 The server is read-only: it ships the records as YAML files inside the
@@ -151,6 +152,7 @@ instead of guessing.
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | Full | CC BY 4.0 |
 | Espressif | ESP32 series | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | Reference-only | CC BY 4.0 |
+| Arm | Cortex-M0+, Cortex-M4, Cortex-M7 and Cortex-M33 cores | Reference-only | CC BY 4.0 |
 
 *Full* records carry the description, trigger conditions and workaround in
 our own words; *reference-only* records carry the erratum id, revisions,
@@ -517,8 +519,9 @@ entry links to the line it was read from.
 
 Errata records are summaries in our own words with links to the vendor
 documents; they are not copies of vendor text. NXP's terms allow its documents
-to be reproduced only unmodified, and the Raspberry Pi datasheets are
-CC BY-ND 4.0 (no derivatives), so their records are **reference-only**: they keep the erratum id,
+to be reproduced only unmodified, the Raspberry Pi datasheets are CC BY-ND 4.0
+(no derivatives), and Arm's errata notices may not be reproduced without Arm's
+written permission, so their records are **reference-only**: they keep the erratum id,
 revisions, our peripheral class and the section and page, and send the reader
 to the vendor's document for the text. Always check the cited vendor document
 for the final word.

@@ -39,6 +39,7 @@ VENDOR_NAMES = {
     "nordic": "Nordic Semiconductor",
     "nxp": "NXP",
     "raspberrypi": "Raspberry Pi",
+    "arm": "Arm",
     "st": "STMicroelectronics",
     "ti": "Texas Instruments",
 }

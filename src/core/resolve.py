@@ -51,7 +51,29 @@ ESPRESSIF_SERIES: tuple[str, ...] = (
     "ESP8684",
 )
 
-DEFAULT_KNOWN_SERIES: Mapping[str, tuple[str, ...]] = {"espressif": ESPRESSIF_SERIES}
+# Arm Cortex-M cores, in capitals: a lower-case "x" is a wildcard in part
+# numbers, and "Cortex" has one. "Cortex-M3" must not fall back to the
+# Cortex-M33 group, whose name starts with it. Source: Arm's Cortex-M
+# processor list (developer.arm.com, "Cortex-M resources").
+ARM_CORTEX_M_SERIES: tuple[str, ...] = (
+    "CORTEX-M0",
+    "CORTEX-M0PLUS",
+    "CORTEX-M1",
+    "CORTEX-M3",
+    "CORTEX-M4",
+    "CORTEX-M7",
+    "CORTEX-M23",
+    "CORTEX-M33",
+    "CORTEX-M35P",
+    "CORTEX-M52",
+    "CORTEX-M55",
+    "CORTEX-M85",
+)
+
+DEFAULT_KNOWN_SERIES: Mapping[str, tuple[str, ...]] = {
+    "espressif": ESPRESSIF_SERIES,
+    "arm": ARM_CORTEX_M_SERIES,
+}
 
 _VERSION_ID = re.compile(r"^v?[0-9]+\.[0-9]+$", re.IGNORECASE)
 _ECO_NUMBER = re.compile(r"\bECO\s*-?\s*V?\s*[0-9]+\b", re.IGNORECASE)
@@ -320,7 +342,9 @@ def resolve_chip(
     Raises UnknownChipError (or its subclass ChipNotCoveredError) when nothing
     matches, AmbiguousChipError when several groups match equally well.
     """
-    q = query.strip().upper()
+    # "+" never appears in a stored part number; Arm's "Cortex-M0+" is stored
+    # as CORTEX-M0PLUS.
+    q = query.strip().upper().replace("+", "PLUS")
     if not q:
         raise UnknownChipError(query, dataset.known_part_numbers())
     chips = dataset.chips()
