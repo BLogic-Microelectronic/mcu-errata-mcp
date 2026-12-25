@@ -1,0 +1,2 @@
+#include "nrf.h"
+int main(void) { NRF_SAADC->ENABLE = 1; NRF_SAADC->TASKS_START = 1; NRF_SAADC->TASKS_SAMPLE = 1; NRF_SAADC->TASKS_CALIBRATEOFFSET = 1; for (;;); }
