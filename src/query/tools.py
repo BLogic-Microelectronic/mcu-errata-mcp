@@ -117,14 +117,10 @@ def make_query_tools(
 
         chip: part number, series or dev board, e.g. "ESP32-S3", "STM32F407VG", "nucleo_f401re".
         peripheral: block you are coding for, e.g. "adc", "uart", "i2c", "can"/"twai",
-          "pwm"/"ledc", "gpio". Synonyms are understood, and so are compound names such
-          as ESP-IDF's "adc_continuous" or "esp_sleep" (the answer says how they were read).
-        silicon_revision: if known, e.g. "v3.1", ESP-IDF's 301, esptool's line "Chip is
-          ESP32-D0WD-V3 (revision v3.1)", STM32 REV_ID "0x1001" or revision letter "Z",
-          Nordic build code "QIAA-F00" or FICR INFO.VARIANT "AAF0".
-          Leave empty if unknown.
-        sdk: optional SDK and version, e.g. "esp-idf 5.1.2", "nrfx 3.4.0": says which
-          workarounds that release already applies.
+          "pwm"/"ledc". Synonyms and names such as "adc_continuous" are understood.
+        silicon_revision: if known, e.g. "v3.1", ESP-IDF's 301, esptool's "Chip is
+          ESP32-D0WD-V3 (revision v3.1)", STM32 REV_ID "0x1001" or "Z", Nordic "QIAA-F00".
+        sdk: e.g. "esp-idf 5.1.2", "nrfx 3.4.0": marks workarounds that release applies.
 
         Apply the workarounds in your code and add a comment citing the errata id.
         """
