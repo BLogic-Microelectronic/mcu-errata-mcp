@@ -38,7 +38,6 @@ jobs:
       - name: Score
         env:
           SCORER_DEBUG: "1"
-          SCORER_ONLY: nrf52840-i2s-tone-then-sleep,nrf52840-radio-ack-wait
           RUN: ${{ inputs.run }}
         run: |
           if [ -n "$RUN" ]; then

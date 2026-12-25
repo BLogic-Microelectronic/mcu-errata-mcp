@@ -35,9 +35,9 @@ CHIPS = {
     "STM32F407VG": dict(cpu="cortex-m4", define="STM32F407xx", inc=["f4/Include"], flash=(0x08000000, "1024K"), ram=(0x20000000, "128K"), repl="stm32f4.repl"),
     "STM32F103C8": dict(cpu="cortex-m3", define="STM32F103xB", inc=["f1/Include"], flash=(0x08000000, "64K"), ram=(0x20000000, "20K"), repl="stm32f103.repl"),
     "STM32G071RB": dict(cpu="cortex-m0plus", define="STM32G071xx", inc=["g0/Include"], flash=(0x08000000, "128K"), ram=(0x20000000, "36K"), repl="stm32g0.repl"),
-    "nRF52840": dict(cpu="cortex-m4", define="NRF52840_XXAA", inc=["nrfx/bsp/stable/mdk"], flash=(0x00000000, "1024K"), ram=(0x20000000, "256K"), repl="nrf52840.repl"),
-    # The nRF52832 runs on the nRF52840 platform: every register its rules name has the same address.
-    "nRF52832": dict(cpu="cortex-m4", define="NRF52832_XXAA", inc=["nrfx/bsp/stable/mdk"], flash=(0x00000000, "512K"), ram=(0x20000000, "64K"), repl="nrf52840.repl"),
+    "nRF52840": dict(cpu="cortex-m4", define="NRF52840_XXAA", inc=["nrfx/bsp/stable/mdk"], flash=(0x00000000, "1024K"), ram=(0x20000000, "256K"), repl="@nrf52-bus.repl"),
+    # The nRF52832 uses the same bus-only platform: every register its rules name has the same address.
+    "nRF52832": dict(cpu="cortex-m4", define="NRF52832_XXAA", inc=["nrfx/bsp/stable/mdk"], flash=(0x00000000, "512K"), ram=(0x20000000, "64K"), repl="@nrf52-bus.repl"),
 }
 
 
@@ -314,12 +314,13 @@ def r_sense(evs, dis):
     return False, "SENSE is set without latched detect mode"
 
 
+NOT_IN_RENODE = {"stm32f103-rtc-from-lsi"}
+
 RULES = {
     "stm32f407-gpio-register-blink": (["W:0x40023830", "R:0x40023830"] + [f"RW:{a:#x}" for a in _rng(0x40020C00, 11)], r_clock_enable),
     "stm32f407-boot-counter-backup": (["W:0x40007000", "R:0x40007000", "RW:0x40002850"], r_dbp),
     "stm32f407-rtc-millisecond-timestamp": (["W:0x40002808", "R:0x40002828", "R:0x40002800", "R:0x40002804"], r_rtc_read),
     "stm32f103-flash-page-erase": (["W:0x40022010", "R:0x4002200C"], r_flash_strt),
-    "stm32f103-rtc-from-lsi": (["R:0x40021024", "W:0x40021020"], r_lsi),
     "stm32f103-iwdg-with-stop": (["W:0x40003004", "W:0x40003008", "R:0x4000300C"], r_iwdg),
     "stm32g071-adc-resolution-switch": (["W:0x40012408", "W:0x4001240C", "W:0x40012410"], r_adc_cfgr),
     "stm32g071-dac-dc-level": (["W:0x4000743C"] + [f"W:{a:#x}" for a in _rng(0x40007408, 10)], r_dac),
@@ -380,10 +381,9 @@ _EVT = re.compile(r"EVT ([RWS]) 0x([0-9a-f]+) 0x([0-9a-f]+) (\d+):(\d+):(\d+)\.(
 
 
 def run(elf: Path, chip: str, watch: list[str], dis: dict[int, str], renode: Path, work: Path) -> list[Ev]:
-    lines = ["mach create", f"machine LoadPlatformDescription @platforms/cpus/{CHIPS[chip]['repl']}", f"sysbus LoadELF @{elf}"]
-    if CHIPS[chip]["repl"] == "nrf52840.repl":
-        # Renode's I2S model needs an output file before START.
-        lines.append(f"i2s OutputFile @{work}/i2s.pcm")
+    repl = CHIPS[chip]["repl"]
+    platform = f"@{HERE / repl[1:]}" if repl.startswith("@") else f"@platforms/cpus/{repl}"
+    lines = ["mach create", f"machine LoadPlatformDescription {platform}", f"sysbus LoadELF @{elf}"]
     for spec in watch:
         kinds, addr = spec.split(":")
         for k in kinds:
@@ -444,6 +444,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--renode", type=Path, required=True)
     args = ap.parse_args(argv)
     tasks = _tasks()
+    # Renode's STM32F1 RCC model never sets LSIRDY, so the LSI task has no trace rule (renode.md).
+    tasks = {t: c for t, c in tasks.items() if t not in NOT_IN_RENODE}
     assert set(tasks) == set(RULES), sorted(set(tasks) ^ set(RULES))
     if args.fixtures:
         bad = 0
