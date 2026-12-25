@@ -1,0 +1,31 @@
+name: Probe Arm SDEN (temporary, not to merge)
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      - name: Print the documents
+        run: |
+          python3 - <<'PY'
+          import hashlib, subprocess, urllib.request
+          docs = {
+            "M0P": "https://documentation-service.arm.com/static/5fa29ee0b209f547eebd35c2",
+            "M3": "https://documentation-service.arm.com/static/5fa2a0a2b1a7c5445f29069a",
+            "M4": "https://documentation-service.arm.com/static/5fa2a059b209f547eebd3637",
+            "M7": "https://documentation-service.arm.com/static/665dff778ad83c4754308908",
+            "M33": "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e",
+          }
+          for name, url in docs.items():
+              req = urllib.request.Request(url, headers={"User-Agent": "mcu-errata-mcp-probe"})
+              data = urllib.request.urlopen(req, timeout=90).read()
+              open(f"{name}.pdf", "wb").write(data)
+              print(f"##### {name} {url} sha256 {hashlib.sha256(data).hexdigest()} bytes {len(data)}")
+              text = subprocess.run(["pdftotext", "-layout", f"{name}.pdf", "-"], capture_output=True).stdout.decode("utf-8", "replace")
+              pages = text.split("\f")
+              for i, p in enumerate(pages, 1):
+                  print(f"===== {name} page {i}")
+                  print(p)
+          PY
