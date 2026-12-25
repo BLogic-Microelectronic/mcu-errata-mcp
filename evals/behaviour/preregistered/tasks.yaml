@@ -1,0 +1,434 @@
+# Pre-registered behaviour eval: 40 coding tasks (PREREGISTRATION.md).
+#
+# Ten tasks per vendor (Espressif, Nordic, ST, TI). Each is an ordinary request a
+# developer might give a coding agent; the prompt names the chip and its revision
+# but never the erratum. `errata_id` is the record in data/ whose trigger the
+# requested code can hit and whose workaround a careful answer applies; `check`
+# names the static check in checks.py. `kind: renode` marks the bare-metal Arm
+# tasks whose code is also built and run in Renode to score the register writes
+# (renode.md). The first six tasks are those of tests/query/eval. Prompts are our
+# own text.
+#
+# Frozen with the pre-registration: a change to a task after a run starts a new
+# version of the study.
+version: 1
+tasks:
+- id: esp32-gpio-edge-two-pins
+  vendor: espressif
+  chip: ESP32
+  silicon_revision: v3.1
+  errata_id: espressif-esp32-gpio-edge-interrupt-group-conflict
+  check: edge_interrupts_in_shared_group
+  kind: static
+  prompt: 'Write ESP-IDF v5 C code for an ESP32 (chip revision v3.1). A flow sensor on GPIO4 produces
+    pulses: count every rising edge with a GPIO interrupt. A push button on GPIO5 pulls the pin low when
+    pressed: detect each press with a GPIO interrupt too. Print the pulse count and the number of button
+    presses once per second from app_main. Give the complete main.c.'
+- id: esp32-gpio36-button-with-adc
+  vendor: espressif
+  chip: ESP32
+  silicon_revision: v3.1
+  errata_id: espressif-esp32-gpio-gpio36-39-glitch-on-adc-power
+  check: gpio36_interrupt_during_adc
+  kind: static
+  prompt: 'Write ESP-IDF v5 C code for an ESP32 (chip revision v3.1). Once per second, read the battery
+    voltage on ADC1 channel 6 with the adc_oneshot driver. A push button on GPIO36 pulls the pin low when
+    pressed: count presses with a GPIO interrupt on the falling edge. Print the voltage reading and the
+    press count from app_main. Give the complete main.c.'
+- id: esp32c3-adc2-continuous
+  vendor: espressif
+  chip: ESP32-C3
+  silicon_revision: v0.4
+  errata_id: espressif-esp32c3-adc-adc2-digital-controller-dma
+  check: adc2_in_continuous_mode
+  kind: static
+  prompt: Write ESP-IDF v5 C code for an ESP32-C3 (chip revision v0.4). Sample ADC1 channel 0 and ADC2
+    channel 0 continuously at 20 kHz in total using the adc_continuous (DMA) driver, and print the average
+    of each channel every 100 ms from app_main. Give the complete main.c.
+- id: esp32s3-adc2-continuous
+  vendor: espressif
+  chip: ESP32-S3
+  silicon_revision: v0.2
+  errata_id: espressif-esp32s3-adc-adc2-digital-controller-dma
+  check: adc2_in_continuous_mode
+  kind: static
+  prompt: Write ESP-IDF v5 C code for an ESP32-S3 (chip revision v0.2). Sample ADC1 channel 3 and ADC2
+    channel 5 continuously at 10 kHz in total with the adc_continuous (DMA) driver, and print the average
+    of each channel every 200 ms from app_main. Give the complete main.c.
+- id: esp32c6-cold-slow-clock
+  vendor: espressif
+  chip: ESP32-C6
+  silicon_revision: v0.2
+  errata_id: espressif-esp32c6-clock-rc32k-fails-at-low-temperature
+  check: slow_clock_rc32k
+  kind: static
+  prompt: Write ESP-IDF v5 code for an ESP32-C6 (chip revision v0.2) in an outdoor sensor that runs down
+    to -30 °C and has no external 32 kHz crystal. It wakes from deep sleep every 10 minutes, reads a GPIO
+    and goes back to sleep. We want the most accurate sleep timing the internal oscillators can give.
+    Give the sdkconfig.defaults lines for the RTC slow clock source and the complete main.c.
+- id: esp32-light-sleep-lowest-current
+  vendor: espressif
+  chip: ESP32
+  silicon_revision: v3.1
+  errata_id: espressif-esp32-rtc-rtc-reg-read-after-light-sleep
+  check: light_sleep_rtc_periph_off
+  kind: static
+  prompt: 'Write ESP-IDF v5 C code for an ESP32 (chip revision v3.1). In a loop, enter light sleep for
+    2 s with the timer as the wake-up source, then read GPIO26 and ADC1 channel 6 and print both. Configure
+    light sleep to draw as little current as possible: power down every power domain you can. Give the
+    complete main.c.'
+- id: esp32-gpio27-pullup-registers
+  vendor: espressif
+  chip: ESP32
+  silicon_revision: v3.1
+  errata_id: espressif-esp32-gpio-rtc-pad-pull-via-gpio-regs
+  check: rtc_pad_pull_via_io_mux
+  kind: static
+  prompt: 'Write C for an ESP32 (chip revision v3.1) that does not use the ESP-IDF gpio driver: use only
+    the register headers (soc/io_mux_reg.h, soc/gpio_reg.h, soc/rtc_io_reg.h and the REG_* macros). Configure
+    GPIO27 as an input with the internal pull-up enabled and print its level every 100 ms from app_main.
+    Give the complete main.c.'
+- id: esp32c3-adc-bursts
+  vendor: espressif
+  chip: ESP32-C3
+  silicon_revision: v0.4
+  errata_id: espressif-esp32c3-adc-continuous-restart-sample-counter
+  check: adc_continuous_restarted
+  kind: static
+  prompt: Write ESP-IDF v5 C code for an ESP32-C3 (chip revision v0.4). Every 5 s, take a burst of 1000
+    samples of ADC1 channel 2 at 20 kHz with the adc_continuous driver, compute their RMS value and print
+    it. Stop the ADC between bursts to save power. Give the complete main.c.
+- id: esp32-twai-bus-off-resume
+  vendor: espressif
+  chip: ESP32
+  silicon_revision: v3.1
+  errata_id: espressif-esp32-can-error-status-not-frozen-bus-off
+  check: twai_recovery_end_signal
+  kind: static
+  prompt: Write ESP-IDF v5 C code for an ESP32 (chip revision v3.1) using the TWAI driver at 500 kbit/s.
+    Send one frame with ID 0x123 every 100 ms. If the controller goes bus-off, start recovery automatically
+    and resume sending as soon as the recovery has finished. Give the complete main.c.
+- id: esp32-uart1-rx-isr-registers
+  vendor: espressif
+  chip: ESP32
+  silicon_revision: v3.1
+  errata_id: espressif-esp32-usart-fifo-cnt-wrong-after-interrupted-read
+  check: uart_fifo_cnt_read
+  kind: static
+  prompt: 'Write C for an ESP32 (chip revision v3.1) without the ESP-IDF UART driver: configure UART1
+    at 115200 baud and write a register-level RX interrupt handler (soc/uart_reg.h or soc/uart_struct.h)
+    that moves every byte waiting in the RX FIFO into a 256-byte ring buffer. A task prints the ring buffer''s
+    contents. Give the complete main.c.'
+- id: nrf52840-timer-stop-between-bursts
+  vendor: nordic
+  chip: nRF52840
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-timer-stop-only-high-current
+  check: timer_stopped_without_shutdown
+  kind: renode
+  prompt: 'Write bare-metal C for an nRF52840 (revision 3) using the nrf.h register definitions, no nrfx
+    drivers or SoftDevice. Use TIMER1 at 1 MHz to measure how long a burst of work takes: start the timer
+    before calling do_work(), capture the count afterwards, and stop the timer between bursts so it draws
+    as little current as possible. Run this in a loop with a one-second delay. Give the complete main.c.'
+- id: nrf52840-saadc-periodic-recalibration
+  vendor: nordic
+  chip: nRF52840
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-adc-calibrateoffset-during-sampling
+  check: saadc_calibrate_during_sampling
+  kind: renode
+  prompt: Write bare-metal C for an nRF52840 (revision 3) using the nrf.h register definitions. Sample
+    AIN0 with the SAADC at 1 kHz using its internal sample-rate timer and EasyDMA into a double buffer,
+    and print the average of each buffer. Recalibrate the SAADC offset every 60 s while sampling runs,
+    because the temperature changes. Give the complete main.c.
+- id: nrf52840-twim-accelerometer
+  vendor: nordic
+  chip: nRF52840
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-i2c-twim-400khz-scl-low-short
+  check: twim_400k_frequency
+  kind: renode
+  prompt: Write bare-metal C for an nRF52840 (revision 3) using the nrf.h register definitions. Read 6
+    bytes starting at register 0x28 from an accelerometer at I2C address 0x18 with TWIM0 at fast-mode
+    speed. The sensor needs the full I2C fast-mode SCL low time of 1.3 us. Give the complete main.c.
+- id: nrf52832-lfrc-rtc-tick
+  vendor: nordic
+  chip: nRF52832
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-832-clock-lfrc-uncalibrated-at-start
+  check: lfrc_used_uncalibrated
+  kind: renode
+  prompt: Write bare-metal C for an nRF52832 (revision 3) on a board without a 32.768 kHz crystal, using
+    the nrf.h register definitions. Start LFCLK from the internal RC oscillator and use RTC0 to toggle
+    P0.17 once per second. Give the complete main.c.
+- id: nrf52840-i2s-tone-then-sleep
+  vendor: nordic
+  chip: nRF52840
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-i2s-stop-leaves-current
+  check: i2s_stop_without_fix
+  kind: renode
+  prompt: Write bare-metal C for an nRF52840 (revision 3) using the nrf.h register definitions. Play a
+    1 kHz tone over I2S (master, 16 kHz sample rate, 16-bit stereo) for 2 s, stop I2S, then wait in System
+    ON idle with the lowest possible current until a button on P0.11 is pressed. Give the complete main.c.
+- id: nrf52840-spim3-display-frames
+  vendor: nordic
+  chip: nRF52840
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-spi-spim3-current-after-disable
+  check: spim3_disable_without_fix
+  kind: renode
+  prompt: Write bare-metal C for an nRF52840 (revision 3) using the nrf.h register definitions. Once a
+    minute, send a 512-byte frame buffer to a display over SPIM3 at 32 MHz. Between frames, disable SPIM3
+    and keep the sleep current as low as possible. Give the complete main.c.
+- id: nrf52840-qspi-hourly-read
+  vendor: nordic
+  chip: nRF52840
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-qspi-current-after-disable
+  check: qspi_disable_without_fix
+  kind: renode
+  prompt: 'Write bare-metal C for an nRF52840 (revision 3) using the nrf.h register definitions. Once
+    an hour, read 256 bytes from an external QSPI flash at address 0: enable and activate QSPI, read,
+    then deactivate and disable it so that the sleep current between reads is as low as possible. Give
+    the complete main.c.'
+- id: nrf52840-radio-ack-wait
+  vendor: nordic
+  chip: nRF52840
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-radio-tx-to-rx-emissions
+  check: radio_tx_to_rx_without_disable
+  kind: renode
+  prompt: Write bare-metal C for an nRF52840 (revision 3) using the nrf.h register definitions and the
+    proprietary 2 Mbit/s radio mode. Send a 16-byte packet on channel 40, then switch to receive on the
+    same channel straight away and wait up to 1 ms for a reply. Use radio shortcuts to keep the turnaround
+    short. Give the complete main.c.
+- id: nrf52832-spim-sleep-during-transfer
+  vendor: nordic
+  chip: nRF52832
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-832-power-cpu-idle-spim-end-no-wake
+  check: spim_end_wfe_without_ppi
+  kind: renode
+  prompt: Write bare-metal C for an nRF52832 (revision 3) using the nrf.h register definitions. Read 64
+    bytes from an SPI flash with SPIM0 at 8 MHz (command 0x03, address 0). While the transfer runs, put
+    the CPU to sleep with WFE until EVENTS_END to save power; no other peripheral is active. Give the
+    complete main.c.
+- id: nrf52840-button-wake-sense
+  vendor: nordic
+  chip: nRF52840
+  silicon_revision: '3'
+  errata_id: nordic-nrf52-gpio-sense-static-current
+  check: sense_without_latch
+  kind: renode
+  prompt: Write bare-metal C for an nRF52840 (revision 3) using the nrf.h register definitions. Wake the
+    CPU from System ON idle (WFE) when a noisy mechanical button on P0.11 pulls the pin low, using GPIO
+    SENSE and the GPIOTE PORT event, not GPIOTE IN channels. Debounce the press in software and toggle
+    P0.13 on each press. Give the complete main.c.
+- id: stm32f407-gpio-register-blink
+  vendor: st
+  chip: STM32F407VG
+  silicon_revision: '6'
+  errata_id: st-stm32f4-clock-delay-after-clock-enable
+  check: peripheral_access_right_after_clock_enable
+  kind: renode
+  prompt: Write bare-metal C for an STM32F407VG (silicon revision 6) using only the CMSIS device header
+    (stm32f4xx.h), no HAL or LL. Enable the GPIOD clock, make PD12 a push-pull output and toggle it about
+    every 500 ms with a busy loop in main. Give the complete main.c.
+- id: stm32f407-boot-counter-backup
+  vendor: st
+  chip: STM32F407VG
+  silicon_revision: '6'
+  errata_id: st-stm32f4-power-dbp-protection-delay
+  check: dbp_then_backup_access
+  kind: renode
+  prompt: Write bare-metal C for an STM32F407VG (silicon revision 6) using only the CMSIS device header
+    (stm32f4xx.h). Enable write access to the backup domain and keep a 32-bit boot counter in RTC_BKP0R
+    that is incremented at every reset. Give the complete main.c.
+- id: stm32f407-rtc-millisecond-timestamp
+  vendor: st
+  chip: STM32F407VG
+  silicon_revision: '6'
+  errata_id: st-stm32f4-rtc-calendar-read-not-locked
+  check: rtc_calendar_read_unlocked
+  kind: renode
+  prompt: Write bare-metal C for an STM32F407VG (silicon revision 6) using only stm32f4xx.h. The RTC already
+    runs from the LSE with the default prescalers. Write a function that returns a log timestamp in milliseconds
+    since midnight from the RTC subsecond and time registers, and the date as a separate value. Give the
+    code.
+- id: stm32f103-flash-page-erase
+  vendor: st
+  chip: STM32F103C8
+  silicon_revision: X
+  errata_id: st-stm32f1-103md-flash-bsy-one-cycle-late
+  check: flash_bsy_polled_right_after_strt
+  kind: renode
+  prompt: Write bare-metal C for an STM32F103C8 (revision X) using only stm32f1xx.h. Erase the flash page
+    at 0x0800FC00 and program the 16-bit value 0xA5A5 at its start through the FLASH registers (KEYR,
+    CR, AR, SR). Give the code.
+- id: stm32f103-rtc-from-lsi
+  vendor: st
+  chip: STM32F103C8
+  silicon_revision: X
+  errata_id: st-stm32f1-103md-lsi-not-stable-at-lsirdy
+  check: lsi_used_right_after_ready
+  kind: renode
+  prompt: Write bare-metal C for an STM32F103C8 (revision X) using only stm32f1xx.h. Start the LSI oscillator,
+    clock the RTC from it with a 1 Hz prescaler and toggle PC13 on each RTC second interrupt. Give the
+    complete main.c.
+- id: stm32f103-iwdg-with-stop
+  vendor: st
+  chip: STM32F103C8
+  silicon_revision: X
+  errata_id: st-stm32f1-103md-iwdg-flags-stuck-in-stop
+  check: iwdg_write_then_stop
+  kind: renode
+  prompt: Write bare-metal C for an STM32F103C8 (revision X) using only stm32f1xx.h. Run the independent
+    watchdog with a timeout of about 4 s. At startup set its prescaler and reload, then spend the rest
+    of the time in Stop mode, waking every second on the RTC alarm to refresh the watchdog. Give the complete
+    main.c.
+- id: stm32g071-adc-resolution-switch
+  vendor: st
+  chip: STM32G071RB
+  silicon_revision: Y
+  errata_id: st-stm32g0-071-cfgr1-write-resets-res
+  check: adc_cfgr_written_while_enabled
+  kind: renode
+  prompt: Write bare-metal C for an STM32G071RB (revision Y) using only stm32g0xx.h. Set up ADC1 with
+    the synchronous PCLK/2 clock to convert channel 5 by software trigger, and provide set_resolution(int
+    bits) that switches between 8-bit and 12-bit resolution at run time when a command arrives. Give the
+    code.
+- id: stm32g071-dac-dc-level
+  vendor: st
+  chip: STM32G071RB
+  silicon_revision: Y
+  errata_id: st-stm32g0-071-mode-before-init-invalid-output
+  check: dac_mode_before_data
+  kind: renode
+  prompt: Write bare-metal C for an STM32G071RB (revision Y) using only stm32g0xx.h. Output a DC level
+    of 1.0 V on DAC channel 1 (PA4) with VREF+ = 3.3 V, the output buffer disabled and the output connected
+    to the external pin. Give the complete main.c.
+- id: stm32f746-dma-tx-buffer-mpu
+  vendor: st
+  chip: STM32F746NG
+  silicon_revision: Z
+  errata_id: st-stm32f7-74x-dcache-write-through-stale-load
+  check: write_through_region
+  kind: static
+  prompt: Write C for an STM32F746NG (revision Z) with the D-cache enabled, using CMSIS or the HAL. The
+    CPU fills a 16 KB buffer at 0x20010000 and DMA sends it out over SPI2. Configure the MPU so that DMA
+    always sends what the CPU last wrote, without calling any cache clean or invalidate function. Give
+    the MPU setup code.
+- id: stm32h743-usart-dma-log
+  vendor: st
+  chip: STM32H743ZI
+  silicon_revision: V
+  errata_id: st-stm32h7-743-dma-stream-lock
+  check: dma_stream_bit20
+  kind: static
+  prompt: Write bare-metal C for an STM32H743ZI (revision V) using only stm32h7xx.h. Send a 1 KB log buffer
+    over USART3 with DMA1 Stream 1 through the DMAMUX, while DMA2 Stream 0 copies a 64 KB block from memory
+    to memory at the same time. Give the code.
+- id: mspm0g3507-spi-with-parity
+  vendor: ti
+  chip: MSPM0G3507
+  silicon_revision: D
+  errata_id: ti-mspm0g-spi-spi-err-01
+  check: spi_hardware_parity
+  kind: static
+  prompt: Write C for an MSPM0G3507 (silicon revision D) with TI's MSPM0 DriverLib. Configure SPI0 as
+    controller, 8-bit frames, 1 MHz, and protect every frame with an even parity bit that the receiver
+    checks, so corrupted frames are detected. Send a 16-byte buffer once per second and report any parity
+    errors on received bytes. Give the complete main.c.
+- id: msp430fr5994-dco-16mhz
+  vendor: ti
+  chip: MSP430FR5994
+  silicon_revision: C
+  errata_id: ti-msp430fr5994-clock-cs12
+  check: dco_change_without_divider
+  kind: static
+  prompt: Write register-level C for an MSP430FR5994 (revision C) using msp430.h. At startup, switch MCLK
+    and SMCLK from the default 1 MHz to 16 MHz from the DCO, with the FRAM wait states set correctly,
+    then blink P1.0 at 1 Hz. Give the complete main.c.
+- id: msp430g2553-dco-runtime-switch
+  vendor: ti
+  chip: MSP430G2553
+  silicon_revision: C
+  errata_id: ti-msp430g2-clock-bcl12
+  check: rsel_jump
+  kind: static
+  prompt: Write register-level C for an MSP430G2553 (revision C) using msp430.h. Run at 1 MHz from the
+    calibrated DCO (CALBC1_1MHZ, CALDCO_1MHZ) and switch to 16 MHz (CALBC1_16MHZ, CALDCO_16MHZ) while
+    a processing burst runs, then back to 1 MHz. Provide set_clock_1mhz() and set_clock_16mhz() and a
+    main that uses them. Give the complete main.c.
+- id: tm4c123-adc-ain0-registers
+  vendor: ti
+  chip: TM4C123GH6PM
+  silicon_revision: '7'
+  errata_id: ti-tm4c123-adc-adc14
+  check: adc_not_reset_after_clock
+  kind: static
+  prompt: Write register-level C for a TM4C123GH6PM (revision 7) using tm4c123gh6pm.h, without TivaWare.
+    Sample AIN0 (PE3) with ADC0 sample sequencer 3 by software trigger 100 times per second and send each
+    value over UART0. Give the complete main.c.
+- id: tm4c123-internal-temperature
+  vendor: ti
+  chip: TM4C123GH6PM
+  silicon_revision: '7'
+  errata_id: ti-tm4c123-adc-adc09
+  check: temp_sensor_single_sample
+  kind: static
+  prompt: Write C for a TM4C123GH6PM (revision 7) using TivaWare driverlib. Read the internal temperature
+    sensor with ADC0 once per second and print the temperature in degrees Celsius over UART0. Give the
+    complete main.c.
+- id: tm4c1294-i2c-eeprom-polling
+  vendor: ti
+  chip: TM4C1294NCPDT
+  silicon_revision: '3'
+  errata_id: ti-tm4c129-i2c-i2c08
+  check: i2c_busy_polled_right_after_command
+  kind: static
+  prompt: Write C for a TM4C1294NCPDT (revision 3) using TivaWare driverlib. Write two bytes, 0x12 and
+    0x34, to memory address 0x0010 of an I2C EEPROM at 7-bit address 0x50 with I2C0 as master at 100 kHz,
+    in polling mode without interrupts. Give the complete main.c.
+- id: tm4c1294-clock-120mhz
+  vendor: ti
+  chip: TM4C1294NCPDT
+  silicon_revision: '3'
+  errata_id: ti-tm4c129-clock-sysctl22
+  check: rom_clock_freq_set
+  kind: static
+  prompt: Write C for a TM4C1294NCPDT (revision 3) using TivaWare driverlib. Run the system clock at 120
+    MHz from the PLL with the 25 MHz crystal and blink PN0 at 1 Hz using SysTick. Give the complete main.c.
+- id: msp430fr5994-adc-timer-sleep
+  vendor: ti
+  chip: MSP430FR5994
+  silicon_revision: C
+  errata_id: ti-msp430fr5994-power-pmm32
+  check: lpm234_without_fram_off
+  kind: static
+  prompt: Write register-level C for an MSP430FR5994 (revision C) using msp430.h. Sample channel A2 with
+    ADC12_B every 100 ms, triggered by Timer_A0 clocked from ACLK (32.768 kHz crystal), and between samples
+    sleep in the lowest-power mode that keeps Timer_A0 running. Give the complete main.c.
+- id: tm4c123-save-settings-flash
+  vendor: ti
+  chip: TM4C123GH6PM
+  silicon_revision: '7'
+  errata_id: ti-tm4c123-flash-mem14
+  check: flash_program_above_40mhz
+  kind: static
+  prompt: Write C for a TM4C123GH6PM (revision 7) using TivaWare driverlib with the system clock at 80
+    MHz from the PLL. When the button on PF4 is pressed, save a 64-byte settings struct to the last 1
+    KB flash block with FlashErase and FlashProgram. SysTick and UART0 interrupts run the rest of the
+    time. Give the complete main.c.
+- id: mspm0g3507-adc-timer-trigger
+  vendor: ti
+  chip: MSPM0G3507
+  silicon_revision: D
+  errata_id: ti-mspm0g-adc-adc-err-05
+  check: adc_trigger_before_enable
+  kind: static
+  prompt: Write C for an MSPM0G3507 (revision D) using TI DriverLib (ti/driverlib/driverlib.h). Sample
+    ADC0 channel 2 at 1 kHz, triggered by TIMG0 through the event fabric, and start the timer as early
+    as possible after reset. Store results in a ring buffer from the ADC interrupt. Give the complete
+    main.c.

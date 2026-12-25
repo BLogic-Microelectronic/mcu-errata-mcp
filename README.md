@@ -514,7 +514,9 @@ Two more kinds of evidence are kept in the repository:
   the results. It checks that the right records come back.
 - **Agent behaviour eval** ([`evals/behaviour/`](evals/behaviour/README.md)):
   coding tasks where a known erratum matters, run with and without the server,
-  scored on whether the answer applies the workaround.
+  scored on whether the answer applies the workaround. A pre-registered study
+  of 40 tasks ([`evals/behaviour/preregistered/`](evals/behaviour/preregistered/README.md))
+  fixes the tasks, checks and analysis before its runs.
 
 ## Licensing
 
@@ -620,8 +622,9 @@ confirm, and add the chip group to [docs/COVERAGE.md](docs/COVERAGE.md)
   NXP account; the weekly checks list them as not checked.
 - **Nordic upstream check.** docs.nordicsemi.com refuses GitHub's runners, so
   the check for new Nordic revisions runs by hand.
-- **Evals.** The behaviour eval is a small, hand-picked set of tasks scored
-  by text patterns, so it shows a direction rather than a measured rate.
+- **Evals.** The behaviour eval run so far is a small, hand-picked set of
+  tasks scored by text patterns, so it shows a direction rather than a
+  measured rate. The pre-registered 40-task study has not been run yet.
 - **Install.** The package is installed from GitHub with `uvx`, as shown in
   [Quick start](#quick-start).
 

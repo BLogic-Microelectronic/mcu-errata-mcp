@@ -1,5 +1,10 @@
 # Agent behaviour eval
 
+The pre-registered follow-up study, 40 tasks across Espressif, Nordic, ST and
+TI with five trials and at least two model families, is in
+[`preregistered/`](preregistered/README.md). This page describes the first,
+fourteen-task run of 2026-12-16.
+
 `evals/mcp_eval.py` checks that the server returns the right records. This
 eval asks the question behind the project: does a coding agent write firmware
 that avoids a known erratum more often when it can query the server?
