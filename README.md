@@ -511,7 +511,10 @@ for the final word.
 
 The same data is also a static website, one page per chip group with every
 erratum and its source link, built by [`site/build_site.py`](site/README.md)
-and published to GitHub Pages from `main`.
+and published to GitHub Pages from `main`. Its release notes list what each
+merged change added, changed or removed, and Atom feeds carry the same for
+all data, one manufacturer or one family (`feeds/st.atom`,
+`feeds/nordic/nrf52.atom`), so a team can follow the chips it uses.
 
 [docs/COVERAGE.md](docs/COVERAGE.md) lists every chip group with data: the
 part numbers it covers, the document its records come from, the revision and

@@ -29,3 +29,5 @@ dl.facts dt { color: var(--muted); }
 dl.facts dd { margin: 0; }
 .src, .id, .unv { font-size: 14px; color: var(--muted); }
 .ref { font-style: italic; }
+section.change { border-bottom: 1px solid var(--line); padding: 4px 0 8px; }
+section.change ul { margin: 4px 0; }
