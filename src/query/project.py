@@ -7,12 +7,18 @@ and the peripherals the project turns on:
   lines, one per enabled peripheral instance (``I2C1``, ``USART2``, ...).
 - PlatformIO ``platformio.ini``: ``board_build.mcu`` of each ``[env:...]``, or
   the chip of its ``board`` from the board list (``data/boards.yaml``).
-- ESP-IDF ``sdkconfig`` (or ``sdkconfig.defaults``): ``CONFIG_IDF_TARGET`` and a
-  few options that turn on a block (``CONFIG_BT_ENABLED``, ``CONFIG_SPIRAM``, ...).
+- ESP-IDF ``sdkconfig`` (or ``sdkconfig.defaults``): ``CONFIG_IDF_TARGET``, the
+  lowest revision the build runs on (``CONFIG_ESP_REV_MIN_FULL``, which leaves
+  out errata fixed before it) and a few options that turn on a block
+  (``CONFIG_BT_ENABLED``, ``CONFIG_SPIRAM``, ...).
 - Zephyr / nRF Connect SDK: ``prj.conf`` for the drivers (``CONFIG_I2C=y``, ...),
   and the chip from ``build/zephyr/.config`` (``CONFIG_SOC``) when the project
   has been built, otherwise from the board that ``CMakeLists.txt`` sets, through
-  the board list.
+  the board list; devicetree nodes with ``status = "okay"`` in the overlays
+  and in ``build/zephyr/zephyr.dts`` add their peripherals.
+
+Each target says where the chip was found (``found_at``), how sure that is
+(``confidence``) and which errata of its peripherals have a high impact.
 
 Reading is bounded and read-only: the given folder only, no symbolic links
 followed or read (a link given as the path is refused), files over
@@ -32,7 +38,7 @@ from typing import Any
 
 from mcu_errata_mcp.core import ErrataDataset
 from mcu_errata_mcp.core.errors import McuErrataMcpError
-from mcu_errata_mcp.core.resolve import record_applies_to_part, resolve_chip
+from mcu_errata_mcp.core.resolve import record_applies_to_part, resolve_chip, resolve_revision
 from mcu_errata_mcp.core.vocabulary import canonical_peripheral
 
 MAX_FILE_BYTES = 1_000_000
@@ -76,10 +82,17 @@ ZEPHYR_PERIPHERALS = {
     "CONFIG_WATCHDOG": ("watchdog",),
 }
 
+ASK_NOTE = (
+    "Ask the user for the exact part number (as printed on the chip or the board's "
+    "documentation, e.g. STM32F407VGT6) and pass it to check_before_coding."
+)
 UNSUPPORTED_NOTE = (
     "No project file this tool reads was found: STM32CubeMX .ioc, platformio.ini, "
-    "ESP-IDF sdkconfig, or Zephyr prj.conf. Pass the part number to check_before_coding instead."
+    "ESP-IDF sdkconfig, or Zephyr prj.conf. " + ASK_NOTE
 )
+# Impact classes listed by name in each target's high_impact list.
+HIGH_IMPACT = ("data_corruption", "hang_or_reset", "security", "hardware_damage")
+MAX_HIGH_IMPACT = 10
 NEXT_STEP_NOTE = (
     "errata counts the errata per peripheral. Before changing code for a peripheral, "
     "call check_before_coding(chip, peripheral) for the workarounds."
@@ -101,6 +114,11 @@ class Target:
     not_mapped: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     board: tuple[str, str] | None = None  # (board name, build system) when only a board is named
+    line: int | None = None  # line of ``file`` that names the chip or board
+    found_in: tuple[str, int | None] | None = None  # another file that names it (Zephyr)
+    confidence: str = "exact"  # "inferred" when the chip comes from a board name or a fallback field
+    revision: str | None = None  # silicon revision the project file gives, as written
+    revision_note: str | None = None
 
 
 def check_project(dataset: ErrataDataset, path: str) -> dict[str, Any]:
@@ -128,6 +146,11 @@ def _answer(dataset: ErrataDataset, t: Target) -> dict[str, Any]:
     out: dict[str, Any] = {"file": t.file, "format": t.format, "chip_name": t.chip_name, "chip": None}
     notes = list(t.notes)
     info = None
+    confidence = t.confidence
+    if t.found_in is not None:
+        out["found_at"] = _place(*t.found_in)
+    elif t.line is not None:
+        out["found_at"] = _place(t.file.split(" [", 1)[0], t.line)
     if t.chip_name is None and t.board is not None:
         name, ecosystem = t.board
         found = dataset.boards_named(name, ecosystem)
@@ -136,12 +159,10 @@ def _answer(dataset: ErrataDataset, t: Target) -> dict[str, Any]:
             t.chip_name = found[0].chip
             out["chip_name"] = t.chip_name
             out["board"] = name
+            confidence = "inferred"
             notes.append(f"Chip read from {label} board {name!r}: {found[0].source_url}")
         else:
-            notes.append(
-                f"{label} board {name!r} is not in the board list (boards.yaml): pass the board's "
-                "part number to check_before_coding."
-            )
+            notes.append(f"{label} board {name!r} is not in the board list (boards.yaml). " + ASK_NOTE)
     if t.chip_name:
         # Zephyr names the core in CONFIG_SOC for multi-core parts ("nrf5340_cpuapp").
         for name in dict.fromkeys((t.chip_name, t.chip_name.split("_")[0])):
@@ -151,26 +172,61 @@ def _answer(dataset: ErrataDataset, t: Target) -> dict[str, Any]:
             except McuErrataMcpError as exc:
                 error = exc
         if info is None:
-            notes.append(f"{t.chip_name}: {error}")
+            notes.append(f"{t.chip_name}: {error} " + ASK_NOTE)
     if info is not None:
         out["chip"] = {"vendor": info.vendor, "family": info.family, "part_numbers": list(info.part_numbers)}
+        out["confidence"] = confidence
+    earliest = _earliest_revision(dataset, info, t, out, notes) if info is not None else None
     counts: dict[str, int] = {}
+    high: list[str] = []
     if info is not None:
         for p in sorted(set(t.peripherals)):
-            n = sum(
-                1
+            records = [
+                r
                 for r in dataset.records_for_chip(info, peripheral=p)
-                if record_applies_to_part(r, t.chip_name or "", info)
-            )
-            if n:
-                counts[p] = n
+                if record_applies_to_part(r, t.chip_name or "", info) and _from(r, info, earliest)
+            ]
+            if records:
+                counts[p] = len(records)
+            high += [r.id for r in records if r.impact is not None and r.impact.value in HIGH_IMPACT]
     out["peripherals"] = sorted(set(t.peripherals))
     out["errata"] = counts
+    if high:
+        out["high_impact"] = high[:MAX_HIGH_IMPACT]
+        if len(high) > MAX_HIGH_IMPACT:
+            notes.append(f"{len(high)} high-impact errata; the first {MAX_HIGH_IMPACT} are listed.")
     if t.not_mapped:
         out["not_mapped"] = sorted(set(t.not_mapped))
     if notes:
         out["notes"] = notes
     return out
+
+
+def _place(file: str, line: int | None) -> str:
+    return f"{file}:{line}" if line is not None else file
+
+
+def _earliest_revision(dataset: ErrataDataset, info, t: Target, out: dict[str, Any], notes: list[str]) -> int | None:
+    """Index in the revision map of the lowest revision the project file allows, if it gives one."""
+    if t.revision is None:
+        return None
+    try:
+        rev = resolve_revision(dataset, info, t.revision)
+    except McuErrataMcpError as exc:
+        notes.append(f"Revision {t.revision!r} not read: {exc}")
+        return None
+    out["silicon_revision"] = rev.name
+    if t.revision_note:
+        notes.append(t.revision_note)
+    return [r.name for r in info.revisions].index(rev.name)
+
+
+def _from(record, info, earliest: int | None) -> bool:
+    """False when ``earliest`` is set and every revision the record affects comes before it."""
+    if earliest is None or not record.affected_silicon_revisions:
+        return True
+    order = {r.name: i for i, r in enumerate(info.revisions)}
+    return any(order.get(name, earliest) >= earliest for name in record.affected_silicon_revisions)
 
 
 def _project_root(path: str) -> Path:
@@ -244,6 +300,15 @@ def _read(root: Path, rel: str) -> str:
     return (root / rel).read_text(encoding="utf-8", errors="replace")
 
 
+def _line_of(text: str, key: str) -> int | None:
+    """1-based number of the first line that sets ``key`` (``key=`` or ``key =``)."""
+    pattern = re.compile(rf"^\s*{re.escape(key)}\s*=")
+    for n, line in enumerate(text.splitlines(), 1):
+        if pattern.match(line):
+            return n
+    return None
+
+
 def _key_values(text: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for line in text.splitlines():
@@ -263,9 +328,13 @@ _IOC_NOT_BLOCKS = {"SYS", "NVIC", "CORTEX_M0", "CORTEX_M0+", "CORTEX_M3", "CORTE
 
 
 def _read_ioc(root: Path, rel: str) -> list[Target]:
-    kv = _key_values(_read(root, rel))
-    chip = kv.get("Mcu.UserName") or kv.get("Mcu.Name") or None
-    t = Target(rel, "stm32cubemx", chip)
+    text = _read(root, rel)
+    kv = _key_values(text)
+    key = "Mcu.UserName" if kv.get("Mcu.UserName") else "Mcu.Name"
+    chip = kv.get(key) or None
+    t = Target(rel, "stm32cubemx", chip, line=_line_of(text, key))
+    if key == "Mcu.Name":
+        t.confidence = "inferred"
     for key, value in kv.items():
         if _IOC_IP.match(key) and value not in _IOC_NOT_BLOCKS:
             name = _ioc_peripheral(value)
@@ -293,8 +362,9 @@ def _ioc_peripheral(ip: str) -> str | None:
 
 def _read_platformio(root: Path, rel: str) -> list[Target]:
     parser = configparser.ConfigParser(interpolation=None, strict=False)
+    text = _read(root, rel)
     try:
-        parser.read_string(_read(root, rel))
+        parser.read_string(text)
     except configparser.Error as exc:
         return [Target(rel, "platformio", None, notes=[f"platformio.ini could not be read: {exc}"])]
     common = parser["env"] if parser.has_section("env") else {}
@@ -306,24 +376,49 @@ def _read_platformio(root: Path, rel: str) -> list[Target]:
         mcu = env.get("board_build.mcu") or common.get("board_build.mcu")
         board = env.get("board") or common.get("board")
         t = Target(f"{rel} [{section}]", "platformio", mcu.strip() if mcu else None)
+        key = "board_build.mcu" if mcu else "board"
+        t.line = _ini_line(text, section if env.get(key) else "env", key)
         if not mcu:
             if board:
                 t.board = (board.strip(), "platformio")
             else:
-                t.notes.append("No board or board_build.mcu.")
+                t.notes.append("No board or board_build.mcu. " + ASK_NOTE)
         out.append(t)
     return out
+
+
+def _ini_line(text: str, section: str, key: str) -> int | None:
+    """1-based line of ``key`` inside ``[section]`` of an ini file."""
+    inside = False
+    pattern = re.compile(rf"^\s*{re.escape(key)}\s*=")
+    for n, line in enumerate(text.splitlines(), 1):
+        head = re.match(r"^\s*\[([^\]]+)\]", line)
+        if head:
+            inside = head.group(1).strip() == section
+        elif inside and pattern.match(line):
+            return n
+    return None
 
 
 # --- ESP-IDF -----------------------------------------------------------------
 
 
 def _read_sdkconfig(root: Path, rel: str) -> list[Target]:
-    kv = _key_values(_read(root, rel))
+    text = _read(root, rel)
+    kv = _key_values(text)
     target = kv.get("CONFIG_IDF_TARGET")
     if not target:
         return []  # an sdkconfig.defaults that sets no target says nothing about the chip
-    t = Target(rel, "esp-idf", target)
+    t = Target(rel, "esp-idf", target, line=_line_of(text, "CONFIG_IDF_TARGET"))
+    rev = kv.get("CONFIG_ESP_REV_MIN_FULL")
+    if rev and rev.isdigit():
+        # The lowest revision the build runs on (ESP-IDF's MXX form, 301 = v3.1),
+        # not the revision of a given chip.
+        t.revision = rev
+        t.revision_note = (
+            f"CONFIG_ESP_REV_MIN_FULL={rev}: the build runs on this revision or later, so errata "
+            "fixed before it are left out."
+        )
     for option, names in SDKCONFIG_PERIPHERALS.items():
         if kv.get(option) == "y":
             t.peripherals.extend(names)
@@ -342,29 +437,97 @@ def _read_zephyr(root: Path, rel: str) -> list[Target]:
     folder = (root / rel).parent
     chip = None
     notes = []
+    found_at = None
     dot_config = _safe_file(root, folder / "build" / "zephyr" / ".config")
     if dot_config is not None:
-        built = _key_values(dot_config.read_text(encoding="utf-8", errors="replace"))
+        built_text = dot_config.read_text(encoding="utf-8", errors="replace")
+        built = _key_values(built_text)
         chip = built.get("CONFIG_SOC") or None
+        if chip:
+            found_at = (dot_config.relative_to(root).as_posix(), _line_of(built_text, "CONFIG_SOC"))
         kv = {**built, **kv}
     board = _cmake_board(root, folder) if chip is None else None
     if chip is None and not board:
-        notes.append("No build/zephyr/.config, so the chip is unknown: build once or pass the part number.")
+        notes.append("No build/zephyr/.config, so the chip is unknown: build once or pass the part number. " + ASK_NOTE)
     t = Target(rel, "zephyr", chip, notes=notes)
     if board:
-        t.board = (board, "zephyr")
+        t.board = (board[0], "zephyr")
+        found_at = (board[1], board[2])
+    t.found_in = found_at
     for option, names in ZEPHYR_PERIPHERALS.items():
         if kv.get(option) == "y":
             t.peripherals.extend(names)
+    for name in _devicetree_okay(root, folder):
+        if name not in t.peripherals:
+            t.peripherals.append(name)
     return [t]
 
 
-def _cmake_board(root: Path, folder: Path) -> str | None:
+_DT_NODE = re.compile(r"(&?[A-Za-z_][\w,.-]*)(?:@[0-9a-fA-F]+)?\s*(?::\s*[\w,.-]+(?:@[0-9a-fA-F]+)?\s*)?\{")
+_DT_OKAY = re.compile(r'^\s*status\s*=\s*"okay"\s*;', re.M)
+
+
+def _devicetree_okay(root: Path, folder: Path) -> list[str]:
+    """Peripheral names of the devicetree nodes with status = "okay".
+
+    Read from the project's overlays (``*.overlay``, ``boards/*.overlay``) and,
+    once built, ``build/zephyr/zephyr.dts``. A node counts when its own name or
+    label, without its instance number, is a peripheral name of the vocabulary
+    (``i2c0``, ``&uart1``, ``spi@40003000`` with label ``spi1``).
+    """
+    files = sorted(folder.glob("*.overlay")) + sorted((folder / "boards").glob("*.overlay"))
+    files.append(folder / "build" / "zephyr" / "zephyr.dts")
+    names: list[str] = []
+    for f in files:
+        safe = _safe_file(root, f)
+        if safe is None:
+            continue
+        text = re.sub(r"/\*.*?\*/|//[^\n]*", "", safe.read_text(encoding="utf-8", errors="replace"), flags=re.S)
+        for node, body in _dt_nodes(text):
+            if not _DT_OKAY.search(body):
+                continue
+            base = re.sub(r"[0-9_]+$", "", node.lstrip("&").split("@")[0].split(":")[-1])
+            name = canonical_peripheral(base)
+            if name and name not in names:
+                names.append(name)
+    return names
+
+
+def _dt_nodes(text: str) -> list[tuple[str, str]]:
+    """(node name or label, its own body without child nodes) for each node."""
+    out: list[tuple[str, str]] = []
+    stack: list[tuple[str, list[str]]] = []
+    pos = 0
+    while pos < len(text):
+        m = _DT_NODE.search(text, pos)
+        close = text.find("}", pos)
+        if m and (close == -1 or m.start() < close):
+            if stack:
+                stack[-1][1].append(text[pos:m.start()])
+            label = re.search(r"([\w,.-]+)\s*:\s*[\w,.-]+(?:@[0-9a-fA-F]+)?\s*\{$", text[m.start():m.end()])
+            stack.append((label.group(1) if label else m.group(1), []))
+            pos = m.end()
+        elif close != -1:
+            if stack:
+                name, parts = stack.pop()
+                parts.append(text[pos:close])
+                out.append((name, "".join(parts)))
+            pos = close + 1
+        else:
+            break
+    return out
+
+
+def _cmake_board(root: Path, folder: Path) -> tuple[str, str, int | None] | None:
+    """(board, CMakeLists.txt path, line) of a ``set(BOARD ...)``."""
     cmake = _safe_file(root, folder / "CMakeLists.txt")
     if cmake is None:
         return None
-    m = re.search(r"set\s*\(\s*BOARD\s+\"?([\w/@.-]+)\"?", cmake.read_text(encoding="utf-8", errors="replace"))
-    return m.group(1) if m else None
+    text = cmake.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"set\s*\(\s*BOARD\s+\"?([\w/@.-]+)\"?", text)
+    if not m:
+        return None
+    return m.group(1), cmake.relative_to(root).as_posix(), text.count("\n", 0, m.start()) + 1
 
 
 _READERS = {
