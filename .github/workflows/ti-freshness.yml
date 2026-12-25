@@ -31,7 +31,7 @@ jobs:
       - name: Compare with the current documents
         run: |
           set +e
-          uv run python importers/ti/ti_freshness.py
+          uv run python importers/ti/ti_freshness.py --report "$RUNNER_TEMP/freshness-ti.json"
           code=$?
           set -e
           case "$code" in
@@ -39,3 +39,12 @@ jobs:
             1) echo "::warning::a TI errata document differs from data/ti; a person needs to read the new revision."; exit 1 ;;
             *) echo "::error::Could not fetch or read a TI errata document (exit $code)."; exit "$code" ;;
           esac
+      # The site's Atom feeds publish this report: document ids and statuses only.
+      - name: Keep the report for the site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: freshness-ti
+          path: ${{ runner.temp }}/freshness-ti.json
+          if-no-files-found: ignore
+          retention-days: 90

@@ -21,6 +21,8 @@ import re
 import shutil
 import sys
 from collections import defaultdict
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 
@@ -408,30 +410,129 @@ def _change_html(c, id_pages: dict[str, str], root: str, *, ids: bool = True) ->
     return "".join(parts)
 
 
-def notes_page(changes_: list, id_pages: dict[str, str]) -> str:
+@dataclass
+class DocCheck:
+    """One document that a weekly freshness check found changed or could not read."""
+
+    vendor: str
+    checked_at: str
+    document_id: str
+    status: str  # "differs" or "error"
+
+    @property
+    def anchor(self) -> str:
+        return f"check-{self.vendor}"
+
+    @property
+    def title(self) -> str:
+        vendor = VENDOR_NAMES.get(self.vendor, self.vendor)
+        if self.status == "differs":
+            return f"{self.document_id}: the {vendor} document no longer matches the data"
+        return f"{self.document_id}: the {vendor} document could not be read"
+
+
+def load_checks(folder: Path | None) -> tuple[list[dict], list[DocCheck]]:
+    """The freshness reports in ``folder`` (importers/freshness_report.py): reports, and the documents to flag."""
+    reports: list[dict] = []
+    flagged: list[DocCheck] = []
+    if folder is None or not folder.is_dir():
+        return reports, flagged
+    for path in sorted(folder.rglob("*.json")):
+        try:
+            report = json.loads(path.read_text(encoding="utf-8"))
+            vendor, checked_at, docs = str(report["vendor"]), str(report["checked_at"]), list(report["documents"])
+        except (ValueError, KeyError, TypeError):
+            print(f"skipping {path}: not a freshness report", file=sys.stderr)
+            continue
+        if not re.fullmatch(r"[a-z0-9]+", vendor) or not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", checked_at):
+            print(f"skipping {path}: bad vendor or date", file=sys.stderr)
+            continue
+        reports.append(report)
+        docs = [d for d in docs if re.fullmatch(r"[A-Za-z0-9._-]{1,40}", str(d.get("document_id", "")))]
+        report["documents"] = docs
+        for d in docs:
+            if d.get("status") in ("differs", "error"):
+                flagged.append(DocCheck(vendor, checked_at, str(d["document_id"]), d["status"]))
+    reports.sort(key=lambda r: r["vendor"])
+    return reports, flagged
+
+
+def _checks_html(reports: list[dict]) -> str:
+    if not reports:
+        return ""
+    items = []
+    for r in reports:
+        docs = r["documents"]
+        differ = [d["document_id"] for d in docs if d["status"] == "differs"]
+        unread = [d["document_id"] for d in docs if d["status"] == "error"]
+        text = f"{VENDOR_NAMES.get(r['vendor'], r['vendor'])}: {len(docs)} documents checked on {r['checked_at'][:10]}"
+        if differ:
+            verb = "no longer matches" if len(differ) == 1 else "no longer match"
+            text += f"; {len(differ)} {verb} the data ({', '.join(differ)})"
+        else:
+            text += "; all match the data"
+        if unread:
+            text += f"; {len(unread)} could not be read ({', '.join(unread)})"
+        items.append(f'<li id="check-{e(r["vendor"])}">{e(text)}.</li>')
+    return (
+        "<h2>Document checks</h2><p>Each week the vendors' current errata documents are compared with the "
+        "data: their revision and the errata they list. A document that no longer matches is read by a "
+        "person, who updates the records.</p><ul>" + "".join(items) + "</ul>"
+    )
+
+
+def notes_page(changes_: list, id_pages: dict[str, str], reports: list[dict] | None = None) -> str:
     body = [
         "<h1>Release notes</h1>",
         "<p>What changed in the errata data, newest first: each merged change, the errata added, changed and "
         f'removed in each family, and its pull request. Atom feeds: <a href="feeds/all.atom">all changes</a>, '
-        "and one per manufacturer and per family under <code>feeds/</code>.</p>",
+        "and one per manufacturer and per family under <code>feeds/</code>. The feeds also carry the vendor "
+        "documents that the weekly checks found changed.</p>",
+        _checks_html(reports or []),
     ]
     for c in changes_[:NOTES_LIMIT]:
         body.append(f'<section class="change" id="{e(c.commit[:12])}">{_change_html(c, id_pages, "")}</section>')
     return page("Release notes", "\n".join(body), depth=0)
 
 
-def atom(title: str, path: str, changes_: list, id_pages: dict[str, str], base: str) -> str:
-    entries = []
+def atom(
+    title: str, path: str, changes_: list, id_pages: dict[str, str], base: str, checks: list[DocCheck] | None = None
+) -> str:
+    dated = []
     for c in changes_[:FEED_LIMIT]:
         link = f"{base}changes.html#{c.commit[:12]}"
-        entries.append(
-            "<entry>"
-            f"<id>{e(link)}</id><title>{e(c.title)}</title><updated>{e(c.date)}</updated>"
-            f'<link href="{e(link)}"/>'
-            f'<content type="html">{e(_change_html(c, id_pages, base, ids=False))}</content>'
-            "</entry>"
+        dated.append(
+            (
+                c.date,
+                "<entry>"
+                f"<id>{e(link)}</id><title>{e(c.title)}</title><updated>{e(c.date)}</updated>"
+                f'<link href="{e(link)}"/>'
+                f'<content type="html">{e(_change_html(c, id_pages, base, ids=False))}</content>'
+                "</entry>",
+            )
         )
-    updated = changes_[0].date if changes_ else "1970-01-01T00:00:00Z"
+    for k in checks or []:
+        link = f"{base}changes.html#{k.anchor}"
+        note = (
+            "The weekly check found that the vendor's current document differs from the records that cite it "
+            "(a new revision, or errata added or removed). The records stay as they are until a person reads it."
+            if k.status == "differs"
+            else "The weekly check could not read the vendor's current document."
+        )
+        dated.append(
+            (
+                k.checked_at,
+                "<entry>"
+                f"<id>{e(f'{base}checks/{k.vendor}/{k.document_id}/{k.checked_at[:10]}')}</id>"
+                f"<title>{e(k.title)}</title><updated>{e(k.checked_at)}</updated>"
+                f'<link href="{e(link)}"/><content type="html">{e("<p>" + note + "</p>")}</content>'
+                "</entry>",
+            )
+        )
+    dated.sort(key=lambda d: _utc(d[0]), reverse=True)
+    dated = dated[:FEED_LIMIT]
+    entries = [x for _, x in dated]
+    updated = dated[0][0] if dated else "1970-01-01T00:00:00Z"
     return (
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<feed xmlns="http://www.w3.org/2005/Atom">'
@@ -441,6 +542,10 @@ def atom(title: str, path: str, changes_: list, id_pages: dict[str, str], base: 
         + "".join(entries)
         + "</feed>\n"
     )
+
+
+def _utc(stamp: str) -> datetime:
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
 def _only(changes_: list, vendor: str, family: str | None = None) -> list:
@@ -454,24 +559,36 @@ def _only(changes_: list, vendor: str, family: str | None = None) -> list:
     return out
 
 
-def write_history(ds: ErrataDataset, out: Path, pages: dict[str, str], changes_: list, base: str) -> int:
+def write_history(
+    ds: ErrataDataset,
+    out: Path,
+    pages: dict[str, str],
+    changes_: list,
+    base: str,
+    reports: list[dict] | None = None,
+    checks: list[DocCheck] | None = None,
+) -> int:
     """Write changes.html and the Atom feeds; returns the number of feeds."""
+    checks = checks or []
     id_pages = _id_pages(ds, pages)
-    (out / "changes.html").write_text(notes_page(changes_, id_pages), encoding="utf-8")
-    feeds = {"feeds/all.atom": ("mcu-errata-mcp: all data changes", changes_)}
-    for vendor in sorted({f.vendor for c in changes_ for f in c.families}):
+    (out / "changes.html").write_text(notes_page(changes_, id_pages, reports), encoding="utf-8")
+    feeds = {"feeds/all.atom": ("mcu-errata-mcp: all data changes", changes_, checks)}
+    for vendor in sorted({f.vendor for c in changes_ for f in c.families} | {k.vendor for k in checks}):
         feeds[f"feeds/{vendor}.atom"] = (
-            f"mcu-errata-mcp: {VENDOR_NAMES.get(vendor, vendor)} errata changes", _only(changes_, vendor)
+            f"mcu-errata-mcp: {VENDOR_NAMES.get(vendor, vendor)} errata changes",
+            _only(changes_, vendor),
+            [k for k in checks if k.vendor == vendor],
         )
     for vendor, family in sorted({(f.vendor, f.family) for c in changes_ for f in c.families}):
         feeds[f"feeds/{vendor}/{family}.atom"] = (
             f"mcu-errata-mcp: {VENDOR_NAMES.get(vendor, vendor)} {family} errata changes",
             _only(changes_, vendor, family),
+            [],
         )
-    for path, (title, items) in feeds.items():
+    for path, (title, items, flagged) in feeds.items():
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(atom(title, path, items, id_pages, base), encoding="utf-8")
+        target.write_text(atom(title, path, items, id_pages, base, flagged), encoding="utf-8")
     return len(feeds)
 
 
@@ -503,6 +620,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     ap.add_argument("--data", type=Path, default=None)
     ap.add_argument("--base-url", default=BASE_URL, help="absolute URL the site is served at (for the feeds)")
     ap.add_argument("--no-history", action="store_true", help="skip the release notes and feeds")
+    ap.add_argument("--freshness", type=Path, default=None, help="folder of freshness-check JSON reports for the feeds")
     args = ap.parse_args(list(argv) if argv is not None else None)
     ds = load_dataset(args.data)
     pages = build(ds, args.out)
@@ -512,7 +630,8 @@ def main(argv: Iterable[str] | None = None) -> int:
         from changes import changes as read_changes
 
         base = args.base_url if args.base_url.endswith("/") else args.base_url + "/"
-        feeds = write_history(ds, args.out, pages, read_changes(HERE.parent), base)
+        reports, checks = load_checks(args.freshness)
+        feeds = write_history(ds, args.out, pages, read_changes(HERE.parent), base, reports, checks)
     size = sum(p.stat().st_size for p in args.out.rglob("*") if p.is_file())
     print(f"{len(pages)} chip pages, {feeds} feeds, {size / 1e6:.1f} MB in {args.out}")
     return 0

@@ -54,3 +54,22 @@ gh variable set SITE_DEPLOY --body true --repo BLogic-Microelectronic/mcu-errata
 ```
 
 The site is then at `https://blogic-microelectronic.github.io/mcu-errata-mcp/`.
+
+## Document checks in the feeds
+
+The weekly ST, TI and Nordic document checks (`importers/*/…_freshness.py
+--report FILE`) write a JSON report: each cited document's id and whether it
+still matches the data. The site workflow runs again after each check,
+downloads the latest reports and builds with `--freshness DIR`: the release
+notes page lists the last check per manufacturer, and a document that no
+longer matches, or could not be read, becomes an entry in `feeds/all.atom`
+and that manufacturer's feed. Nothing read from the vendor's document goes
+into a report.
+
+## Release notes of a release
+
+`site/release_notes.py --since <previous tag> --until <tag>` prints an
+"Errata changed in this release" section: per family, the errata added,
+changed and removed, with their pull requests.
+`.github/workflows/release-notes.yml` appends it to the notes of each
+published release, replacing an earlier copy.
