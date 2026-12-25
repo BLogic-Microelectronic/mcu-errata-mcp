@@ -14,6 +14,7 @@ family: esp32s31
 part_numbers:
 - ESP32-S31
 device_id: null
+cores: null
 id_source:
   location: eFuse (chip revision vM.X)
   field: major and minor chip revision

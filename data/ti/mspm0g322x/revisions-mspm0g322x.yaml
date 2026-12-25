@@ -12,6 +12,7 @@ family: mspm0g322x
 part_numbers:
 - MSPM0G322x
 - MSPM0G122x
+cores: null
 id_source:
   location: DEVICEID
   field: VERSION

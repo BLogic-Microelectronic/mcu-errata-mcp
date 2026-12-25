@@ -9,6 +9,7 @@ vendor: ti
 family: msp430fr2476
 part_numbers:
 - MSP430FR2476
+cores: null
 id_source:
   location: Package marking
   field: Revision letter

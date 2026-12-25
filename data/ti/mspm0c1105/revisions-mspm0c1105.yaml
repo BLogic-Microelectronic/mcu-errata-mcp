@@ -13,6 +13,7 @@ family: mspm0c1105
 part_numbers:
 - MSPM0C1105
 - MSPM0C1106
+cores: null
 id_source:
   location: DEVICEID
   field: VERSION

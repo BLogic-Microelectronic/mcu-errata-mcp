@@ -10,6 +10,7 @@ kind: revision_map
 vendor: nxp
 family: lpc407x8x
 part_numbers: [LPC4088, LPC4078, LPC4076, LPC4074, LPC4072]
+cores: null
 id_source:
   location: Package marking, last line
   field: Revision letter (field R)

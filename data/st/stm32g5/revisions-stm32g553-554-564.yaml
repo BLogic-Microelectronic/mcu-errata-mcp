@@ -8,6 +8,7 @@ kind: revision_map
 vendor: st
 family: stm32g5
 part_numbers: [STM32G553xB, STM32G553xC, STM32G553xE, STM32G554xC, STM32G554xE, STM32G564xB, STM32G564xC, STM32G564xE]
+cores: [CORTEX-M33]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

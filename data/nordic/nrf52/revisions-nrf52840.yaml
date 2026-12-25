@@ -22,6 +22,7 @@ vendor: nordic
 family: nrf52
 part_numbers: [nRF52840]
 device_id: "0x52840"
+cores: null
 id_source:
   location: Package marking or FICR INFO.VARIANT
   field: Build code, first letter (hardware version)

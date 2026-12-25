@@ -20,6 +20,7 @@ kind: revision_map
 vendor: raspberrypi
 family: rp2350
 part_numbers: [RP2350A, RP2350B, RP2354A, RP2354B]
+cores: null
 id_source:
   location: SYSINFO CHIP_ID register
   field: REVISION

@@ -11,6 +11,7 @@ kind: revision_map
 vendor: st
 family: stm32h7
 part_numbers: [STM32H742xI, STM32H742xG, STM32H743xI, STM32H743xG, STM32H750xB, STM32H753xI]
+cores: [CORTEX-M7]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

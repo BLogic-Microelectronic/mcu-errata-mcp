@@ -13,6 +13,7 @@ family: lpc553x
 part_numbers:
 - LPC5536
 - LPC5534
+cores: null
 id_source:
   location: Package marking, last line
   field: Device revision (field xR)

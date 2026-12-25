@@ -10,6 +10,7 @@ kind: revision_map
 vendor: st
 family: stm32h7
 part_numbers: [STM32H7R3xx, STM32H7R7xx, STM32H7S3xx, STM32H7S7xx]
+cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

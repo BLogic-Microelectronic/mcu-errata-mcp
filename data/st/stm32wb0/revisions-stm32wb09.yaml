@@ -9,6 +9,7 @@ kind: revision_map
 vendor: st
 family: stm32wb0
 part_numbers: [STM32WB09KE, STM32WB09TE]
+cores: null
 id_source:
   location: DIE_ID
   field: REVISION

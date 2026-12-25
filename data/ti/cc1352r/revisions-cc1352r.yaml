@@ -7,6 +7,7 @@ vendor: ti
 family: cc1352r
 part_numbers:
 - CC1352R
+cores: null
 id_source:
   location: Package marking
   field: Device revision code

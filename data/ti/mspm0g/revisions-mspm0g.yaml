@@ -9,6 +9,7 @@ kind: revision_map
 vendor: ti
 family: mspm0g
 part_numbers: [MSPM0G3x0x, MSPM0G1x0x]
+cores: null
 id_source:
   location: DEVICEID
   field: VERSION

@@ -13,6 +13,7 @@ part_numbers:
 - LPC810
 - LPC811
 - LPC812
+cores: null
 id_source:
   location: Package marking, last line
   field: Boot code version and device revision (field xR)

@@ -9,6 +9,7 @@ vendor: ti
 family: msp430fe427a
 part_numbers:
 - MSP430FE427A
+cores: null
 id_source:
   location: Package marking
   field: Revision letter

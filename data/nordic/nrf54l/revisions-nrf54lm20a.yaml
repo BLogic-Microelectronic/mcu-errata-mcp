@@ -14,6 +14,7 @@ kind: revision_map
 vendor: nordic
 family: nrf54l
 part_numbers: [nRF54LM20A]
+cores: null
 id_source:
   location: Package marking
   field: Build code, first letter (hardware version)

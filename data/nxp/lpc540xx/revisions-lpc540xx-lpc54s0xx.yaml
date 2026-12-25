@@ -16,6 +16,7 @@ part_numbers:
 - LPC54S018
 - LPC54S016
 - LPC54S005
+cores: null
 id_source:
   location: Package marking, last line
   field: Boot code version and device revision (field xR)

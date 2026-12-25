@@ -16,6 +16,7 @@ part_numbers:
 - LPC5506
 - LPC5504
 - LPC5502
+cores: null
 id_source:
   location: Package marking, last line
   field: Device revision (field xR)

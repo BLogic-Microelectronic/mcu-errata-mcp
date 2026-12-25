@@ -8,6 +8,7 @@ kind: revision_map
 vendor: st
 family: stm32n6
 part_numbers: [STM32N645xx, STM32N647xx, STM32N655xx, STM32N657xx]
+cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

@@ -8,6 +8,7 @@ vendor: ti
 family: msp430fr5962
 part_numbers:
 - MSP430FR5962
+cores: null
 id_source:
   location: TLV structure
   field: Hardware revision (HW_ID)

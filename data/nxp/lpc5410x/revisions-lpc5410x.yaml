@@ -12,6 +12,7 @@ family: lpc5410x
 part_numbers:
 - LPC54102
 - LPC54101
+cores: null
 id_source:
   location: Package marking, last line
   field: Boot code version and device revision (field xR)

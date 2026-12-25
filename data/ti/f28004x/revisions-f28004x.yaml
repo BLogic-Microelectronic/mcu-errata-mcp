@@ -22,6 +22,7 @@ part_numbers:
 - TMS320F280041C-Q1
 - TMS320F280040-Q1
 - TMS320F280040C-Q1
+cores: null
 id_source:
   location: REVID (0x5D00C)
   field: REVID

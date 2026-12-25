@@ -6,6 +6,7 @@ kind: revision_map
 vendor: st
 family: stm32wba
 part_numbers: [STM32WBA50KG]
+cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

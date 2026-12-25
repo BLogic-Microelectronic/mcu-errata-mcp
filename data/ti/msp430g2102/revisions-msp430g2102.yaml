@@ -9,6 +9,7 @@ vendor: ti
 family: msp430g2102
 part_numbers:
 - MSP430G2102
+cores: null
 id_source:
   location: Package marking
   field: Revision letter

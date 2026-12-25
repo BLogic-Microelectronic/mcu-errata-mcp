@@ -9,6 +9,7 @@ vendor: ti
 family: msp430fr6977
 part_numbers:
 - MSP430FR6977
+cores: null
 id_source:
   location: TLV structure
   field: Hardware revision (HW_ID)

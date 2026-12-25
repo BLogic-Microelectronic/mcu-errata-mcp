@@ -16,6 +16,7 @@ family: mspm0g511x
 part_numbers:
 - MSPM0G511x
 - MSPM0G5187
+cores: null
 id_source:
   location: DEVICEID
   field: VERSION

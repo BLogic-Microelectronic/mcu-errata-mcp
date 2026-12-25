@@ -15,6 +15,7 @@ kind: revision_map
 vendor: raspberrypi
 family: rp2040
 part_numbers: [RP2040]
+cores: null
 id_source:
   location: Bootrom, address 0x00000013
   field: Bootrom version byte

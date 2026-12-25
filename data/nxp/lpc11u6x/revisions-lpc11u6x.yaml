@@ -9,6 +9,7 @@ kind: revision_map
 vendor: nxp
 family: lpc11u6x
 part_numbers: [LPC11U66, LPC11U67, LPC11U68]
+cores: null
 id_source:
   location: Package marking, date-code line
   field: Revision letter (field R)

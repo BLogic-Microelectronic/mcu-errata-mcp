@@ -11,6 +11,7 @@ kind: revision_map
 vendor: ti
 family: tm4c129
 part_numbers: [TM4C129x]
+cores: [CORTEX-M4]
 id_source:
   location: DID0
   field: MAJOR.MINOR

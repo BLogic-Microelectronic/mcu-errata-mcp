@@ -11,6 +11,7 @@ family: lpc5411x
 part_numbers:
 - LPC54114
 - LPC54113
+cores: null
 id_source:
   location: Package marking, last line
   field: Revision letter (field R)

@@ -8,6 +8,7 @@ vendor: ti
 family: msp430f67671
 part_numbers:
 - MSP430F67671
+cores: null
 id_source:
   location: TLV structure
   field: Hardware revision (HW_ID)

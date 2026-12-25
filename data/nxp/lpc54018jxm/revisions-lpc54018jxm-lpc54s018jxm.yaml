@@ -14,6 +14,7 @@ part_numbers:
 - LPC54018J4M
 - LPC54S018J2M
 - LPC54S018J4M
+cores: null
 id_source:
   location: Package marking, last line
   field: Boot code version and device revision (field xR)

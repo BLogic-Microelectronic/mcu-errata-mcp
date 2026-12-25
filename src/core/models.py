@@ -280,6 +280,8 @@ class SiliconRevision:
     # More values that also read as this revision (P15): nRF52810 revision 1
     # is build code A, B or C depending on the package.
     other_id_values: tuple[str, ...] = ()
+    # P28: core revision (rNpM) by core, where the cited document states it.
+    core_revisions: tuple[tuple[str, str], ...] = ()
 
     def names(self) -> tuple[str, ...]:
         return (self.name, *self.aliases)
@@ -297,6 +299,7 @@ class SiliconRevision:
                 "id_value": self.id_value,
                 "aliases": list(self.aliases),
                 "other_id_values": list(self.other_id_values),
+                "core_revisions": dict(self.core_revisions) or None,
                 "notes": self.notes,
             },
             keep=("id_value",),
@@ -359,6 +362,8 @@ class RevisionMap:
     id_encoding: IdEncoding = IdEncoding.RAW
     # v0.4: the document the id_values come from, when it is not ``source``.
     id_value_source: SourceRef | None = None
+    # P28: the cores the cited errata document names (data/arm part numbers).
+    cores: tuple[str, ...] = ()
 
     def excludes(self, part: str) -> bool:
         """True if ``part`` (a query or a stored pattern) starts with an excluded prefix."""
@@ -373,6 +378,7 @@ class RevisionMap:
                 "part_numbers": list(self.part_numbers),
                 "excluded_part_prefixes": list(self.excluded_part_prefixes),
                 "device_id": self.device_id,
+                "cores": list(self.cores) or None,
                 "id_source": self.id_source.to_dict(),
                 "id_encoding": self.id_encoding.value,
                 "revisions": [r.to_dict() for r in self.revisions],

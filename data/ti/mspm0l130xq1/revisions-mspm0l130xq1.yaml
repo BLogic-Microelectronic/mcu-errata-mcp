@@ -21,6 +21,7 @@ part_numbers:
 - MSPM0L1305-Q1
 - MSPM0L1306-Q1
 - MSPM0L130x-Q1
+cores: null
 id_source:
   location: DEVICEID
   field: VERSION

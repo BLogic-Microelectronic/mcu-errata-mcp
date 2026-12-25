@@ -16,6 +16,7 @@ part_numbers:
 excluded_part_prefixes:
 - ESP32-S31
 device_id: null
+cores: null
 id_source:
   location: eFuse (chip revision vM.X)
   field: major and minor chip revision

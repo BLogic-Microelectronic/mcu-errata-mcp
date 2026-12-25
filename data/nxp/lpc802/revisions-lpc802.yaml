@@ -11,6 +11,7 @@ vendor: nxp
 family: lpc802
 part_numbers:
 - LPC802
+cores: null
 id_source:
   location: Package marking, last line
   field: Boot code version and device revision (field xR)

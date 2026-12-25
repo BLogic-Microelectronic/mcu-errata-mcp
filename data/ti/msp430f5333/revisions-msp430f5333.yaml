@@ -8,6 +8,7 @@ vendor: ti
 family: msp430f5333
 part_numbers:
 - MSP430F5333
+cores: null
 id_source:
   location: TLV structure
   field: Hardware revision (HW_ID)

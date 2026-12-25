@@ -12,6 +12,7 @@ kind: revision_map
 vendor: nxp
 family: imxrt
 part_numbers: [MIMXRT1061, MIMXRT1062]
+cores: null
 id_source:
   location: Part number
   field: Silicon revision letter

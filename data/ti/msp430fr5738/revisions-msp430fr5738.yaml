@@ -8,6 +8,7 @@ vendor: ti
 family: msp430fr5738
 part_numbers:
 - MSP430FR5738
+cores: null
 id_source:
   location: TLV structure
   field: Hardware revision (HW_ID)

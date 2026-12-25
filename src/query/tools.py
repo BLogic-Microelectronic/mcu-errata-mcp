@@ -244,6 +244,7 @@ def make_query_tools(
                 )
             if not verdicts:
                 notes.append(f"No erratum here names {given} as applying its workaround.")
+        notes.extend(_core_notes(dataset, info, rev, words, known_series))
         out["notes"] = notes
         out["sources"] = _sources(dataset, info)
         return out  # type: ignore[return-value]
@@ -481,6 +482,35 @@ def _none_found_note(
         "This only means none are recorded there, not that the hardware is free of bugs. "
         f"Peripherals with errata: {', '.join(known) if known else 'none'}."
     )
+
+
+def _core_notes(dataset: ErrataDataset, info: ChipInfo, rev, words, known_series) -> list[str]:
+    """P28: point to Arm's own errata for the chip's core when they cover this peripheral."""
+    if info.vendor == "arm":
+        return []
+    out = []
+    for core in info.revision_map.cores:
+        try:
+            arm = resolve_chip(dataset, core, known_series=known_series)
+        except McuErrataMcpError:
+            continue
+        if arm.vendor != "arm":
+            continue
+        n = sum(1 for r in dataset.records_for_chip(arm) if match_kind(r, words) is not None)
+        if not n:
+            continue
+        revs = dict(rev.core_revisions) if rev is not None else {}
+        core_rev = f" {revs[core]}" if core in revs else ""
+        how = (
+            f"pass silicon_revision='{revs[core]}' to"
+            if core_rev
+            else "its revision (rNpM) is not recorded for this chip; read CPUID and pass it to"
+        )
+        out.append(
+            f"This chip's errata document names a {core}{core_rev} core. Arm lists {n} errata of that core "
+            f"for this peripheral: {how} check_before_coding('{core}', ...)."
+        )
+    return out
 
 
 def _revision_location(info: ChipInfo) -> str:

@@ -12,6 +12,7 @@ kind: revision_map
 vendor: ti
 family: tms570ls12
 part_numbers: [TMS570LS12x, TMS570LS11x]
+cores: null
 id_source:
   location: Package marking
   field: Letter after the device number

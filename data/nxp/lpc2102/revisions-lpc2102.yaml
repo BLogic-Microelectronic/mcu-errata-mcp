@@ -9,6 +9,7 @@ kind: revision_map
 vendor: nxp
 family: lpc2102
 part_numbers: [LPC2102]
+cores: null
 id_source:
   location: Package marking, last line
   field: Revision letter (field R)
