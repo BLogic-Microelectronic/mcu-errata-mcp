@@ -1019,6 +1019,40 @@ both at the same literature number and revision.
   MPY2, FLL3, US15 and WDG2 from SLAZ354J; PORT3 from SLAZ125F; TA12,
   TA16, TA21, TAB22, CPU4 and XOSC5 from SLAZ440K).
 
+### MSP430F471xx (SLAZ225 to SLAZ234)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ225, MSP430F47126 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ226, MSP430F47127 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ227, MSP430F47163 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ228, MSP430F47166 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ229, MSP430F47167 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ230, MSP430F47173 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ231, MSP430F47176 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ232, MSP430F47177 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ233, MSP430F47183 Microcontroller Errata | O (2021-05-11) | 37 |
+| SLAZ234, MSP430F47186 Microcontroller Errata | O (2021-05-11) | 37 |
+
+- Found through a web search for each sheet number (and the product pages
+  of the MSP430F47193 and MSP430F47197).
+  The tables, section 5.3 and the revision histories were read from each
+  PDF; every revision history ends "Changes from October 9, 2019 to May 11,
+  2021", so 2021-05-11 is used (the product pages show Jun 23, 2021 as the
+  posting date). The advisory texts were read on SLAZ238O (MSP430F47197),
+  which lists the same 37 advisories.
+- Every sheet has one revision column, A, with every advisory marked, so
+  the PDF table and TI's HTML table cannot disagree on a column; the HTML
+  tables of SLAZ230O and SLAZ238O were also read and match. Section 5.3
+  says the devices do not support reading the hardware revision from
+  memory, so the maps use the package-marking letter. The sheets list
+  no preprogrammed-software advisories.
+- CPU44, FLL8 and LCDA6 are new summaries written from SLAZ238O. The other
+  records reuse SLAZ192L (FLASH19, FLASH24, FLASH27, FLL3, LCDA5, LCDA7,
+  TA12, TA16, TA21, TAB22, USCI20, USCI22 to USCI26, USCI28, USCI30,
+  USCI34, USCI35, USCI40, XOSC5, XOSC8, XOSC9, EEM20, CPU19), SLAZ206H
+  (TB2, TB16, TB24) and SLAZ186T (DMA3, DMA4, DMA13, USCI21, JTAG23).
+
 ### MSP430F11x1A, F112x, F113x, F12x, F12x2 (SLAZ125 to SLAZ133)
 
 | Document | Revision (date) | Records |
