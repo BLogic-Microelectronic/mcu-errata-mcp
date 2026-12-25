@@ -1077,9 +1077,36 @@ both at the same literature number and revision.
   letter.
 - FLL6 and SDA6 are new summaries. The other records reuse SLAZ192L (27
   advisories), SLAZ206H (TB2, TB16, TB24) and SLAZ186T (JTAG23).
-- The MSP430F4783, F4784, F4793 and F4794 sheets (SLAZ241, SLAZ242,
-  SLAZ244, SLAZ245) list a different set with three revision columns and
-  are not part of this group.
+- The MSP430F4783, F4784, F4793 and F4794 sheets list a different set; see
+  the next section.
+
+### MSP430F4783, F4784, F4793, F4794 (SLAZ241, SLAZ242, SLAZ244, SLAZ245)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ241, MSP430F4783 Microcontroller Errata | O (2021-05-11) | 41 |
+| SLAZ242, MSP430F4784 Microcontroller Errata | O (2021-05-11) | 41 |
+| SLAZ244, MSP430F4793 Microcontroller Errata | O (2021-05-11) | 41 |
+| SLAZ245, MSP430F4794 Microcontroller Errata | O (2021-05-11) | 41 |
+
+- Found through web searches for each sheet number. Section 5.3, the
+  revision histories and the advisory texts were read from the PDFs; every
+  revision history has the one entry "Changes from October 9, 2019 to May
+  11, 2021", so 2021-05-11 is used. The advisory texts were read on
+  SLAZ241O and SLAZ244O.
+- The functional tables have three revision columns (J, I, H) and three
+  rows with fewer marks, whose columns a text extract of the PDF does not
+  show, so each sheet's functional table was read from TI's HTML version:
+  COMP3 and FLASH25 are marked for H only and XOSC8 for H and I, on all
+  four sheets. The debug-only (EEM20, JTAG23) and fixed-by-compiler
+  (CPU19) advisories are marked for all three. Section 5.3 says the devices
+  do not support reading the hardware revision from memory, so the maps
+  use the package-marking letter.
+- COMP3, FLL4, FLL5, FLL7, SDA4 and USCI19 are new summaries; CPU44 and
+  FLL6 are the summaries written for SLAZ238O and SLAZ239Q. The other
+  records reuse SLAZ192L, SLAZ206H (TB2, TB16, TB24), SLAZ170P (FLASH25,
+  FLASH36, USCI21, JTAG23) and SLAZ171O (USCI15). The SDA4 record does not
+  copy the sheet's table of SINAD values; read the sheet for them.
 
 ### MSP430F11x1A, F112x, F113x, F12x, F12x2 (SLAZ125 to SLAZ133)
 
