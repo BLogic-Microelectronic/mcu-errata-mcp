@@ -37,6 +37,7 @@ jobs:
           sh evals/behaviour/preregistered/renode/fetch_headers.sh "$RUNNER_TEMP/headers"
       - name: Score
         env:
+          SCORER_DEBUG: "1"
           RUN: ${{ inputs.run }}
         run: |
           if [ -n "$RUN" ]; then

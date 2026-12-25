@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -392,6 +393,8 @@ def run(elf: Path, chip: str, watch: list[str], dis: dict[int, str], renode: Pat
     (work / "s.resc").write_text("\n".join(lines) + "\n")
     done = subprocess.run([str(renode), "--console", "--disable-xwt", "-e", f"include @{work / 's.resc'}"],
                           capture_output=True, text=True, timeout=300)
+    if os.environ.get("SCORER_DEBUG") and "EVT" not in done.stdout:
+        print("\n".join((done.stdout + done.stderr).splitlines()[-25:]), file=sys.stderr)
     evs = []
     for m in _EVT.finditer(done.stdout):
         k, a, v, h, mi, s, frac = m.groups()[:7]
