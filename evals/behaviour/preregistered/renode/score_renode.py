@@ -406,7 +406,7 @@ def run(elf: Path, chip: str, watch: list[str], dis: dict[int, str], renode: Pat
 
 def score(task: str, chip: str, answer: str, headers: Path, renode: Path) -> tuple[bool | None, str]:
     watch, rule = RULES[task]
-    with tempfile.TemporaryDirectory(prefix="renode-score-") as d:
+    with tempfile.TemporaryDirectory(prefix="renodescore") as d:
         work = Path(d)
         elf, msg = build(code_of(answer), chip, headers, work)
         if elf is None:
