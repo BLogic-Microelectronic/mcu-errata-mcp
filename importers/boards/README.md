@@ -19,27 +19,28 @@ the entry links to that line:
 | [platform-nxpimxrt](https://github.com/platformio/platform-nxpimxrt) | v7.7.0 | `build.mcu` |
 | [platform-nxplpc](https://github.com/platformio/platform-nxplpc) | v11.1.0 | same |
 | [platform-freescalekinetis](https://github.com/platformio/platform-freescalekinetis) | v11.1.0 | same |
+| [platform-espressif32](https://github.com/platformio/platform-espressif32) | v9.0.0 | same |
+| [platform-raspberrypi](https://github.com/platformio/platform-raspberrypi) | v1.20.0 | same |
+| [platform-teensy](https://github.com/platformio/platform-teensy) | v6.1.0 | same |
 
-Zephyr boards are read from its `st`, `nordic`, `nxp` and `ti` folders. A
-Zephyr board with several SoCs is written once per SoC as `board/soc`, the
-qualifier Zephyr's `BOARD` takes, with the `select` line guarded by that SoC.
+Zephyr boards are read from its `st`, `nordic`, `nxp`, `ti`, `espressif` and
+`raspberrypi` folders. A Zephyr board with several SoCs is written once per
+SoC as `board/soc`, the qualifier Zephyr's `BOARD` takes, with the `select`
+line guarded by that SoC.
 
 ## Which boards are kept
 
-A board is written only when its chip name resolves to exactly one chip group
-in the data, after the spelling changes listed in the script's docstring
-(upper case, `nRF`, a `TI_` prefix or a Nordic core suffix dropped, an STM32
-`XX` wildcard dropped), and when that chip is one of the P1 chips:
+The P1 boards of the target list, by kind (`KINDS` in the script, matched on
+the board's id or full name): Nucleo, Discovery, Raspberry Pi Pico and Pico 2,
+ESP32 DevKit, nRF DK, TI LaunchPad, Teensy 4.x and FRDM. The DevKits must be
+Espressif's own and the Picos Raspberry Pi's (the definition's vendor). A
+board is written only when its chip name resolves to exactly one chip group
+in the data, after the spelling changes listed in the script's docstring.
 
-- STM32F1, F3, F4, F7, H7, L0, L4 and WB55;
-- nRF52832 and nRF52840;
-- i.MX RT1061/1062, Kinetis K64F, LPC176x and MCX N947;
-- MSP430G2553, MSP430FR2355, MSP430FR5994, MSP430F5529, TM4C123x and TM4C129x.
-
-No board is added by hand. Boards whose chip has no data here are left out,
-for example the Nucleo-F439ZI (no STM32F439 data), the MIMXRT1064-EVK (the
-RT1060 errata sheets name the 1061 and 1062 only) and the FRDM-MCXN947
-(Zephyr names `MCXN947VDF`, while the errata sheet lists `MCXN947VDFT`).
+No board is added by hand, and boards whose chip has no data here are left
+out (for example the Nucleo-F439ZI: there is no STM32F439 data). The plan
+asks for each board's official page too; the entries link to the definition
+line instead, the one source that names the chip.
 
 ## Running it
 
@@ -58,7 +59,10 @@ uv run python importers/boards/build_boards.py \
     --platformio /tmp/pio/platform-titiva v3.1.0 \
     --platformio /tmp/pio/platform-nxpimxrt v7.7.0 \
     --platformio /tmp/pio/platform-nxplpc v11.1.0 \
-    --platformio /tmp/pio/platform-freescalekinetis v11.1.0 > data/boards.yaml
+    --platformio /tmp/pio/platform-freescalekinetis v11.1.0 \
+    --platformio /tmp/pio/platform-espressif32 v9.0.0 \
+    --platformio /tmp/pio/platform-raspberrypi v1.20.0 \
+    --platformio /tmp/pio/platform-teensy v6.1.0 > data/boards.yaml
 uv run mcu-errata-mcp-validate data
 ```
 

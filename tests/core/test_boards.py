@@ -27,7 +27,7 @@ def dataset():
         ("lpmsp430g2553", "msp430g2", "MSP430G2553"),
         ("lptm4c1294ncpdt", "tm4c129", None),
         ("frdm_k64f", "kinetisk", None),
-        ("mimxrt1060_evk", "imxrt", "MIMXRT1062"),
+        ("teensy40", "imxrt", "MIMXRT1062"),
     ],
 )
 def test_board_names_resolve(dataset, board, family, part):
@@ -43,18 +43,34 @@ def test_a_chip_name_wins_over_a_board_name(dataset):
 
 
 def test_every_board_is_pinned_and_p1(dataset):
-    assert len(dataset.boards) >= 300
+    assert len(dataset.boards) >= 250
     ecosystems = {b.ecosystem for b in dataset.boards}
     assert ecosystems == {"zephyr", "platformio"}
-    families = {resolve_chip(dataset, b.chip).family for b in dataset.boards}
-    assert families <= {
-        "stm32f1", "stm32f3", "stm32f4", "stm32f7", "stm32h7", "stm32l0", "stm32l4", "stm32wb",
-        "nrf52", "imxrt", "kinetisk", "lpc176x", "mcxn",
-        "msp430g2", "tm4c123", "tm4c129", "msp430fr2355", "msp430fr5994", "msp430f5529",
-    }
+    kinds = _build().KINDS
+    for b in dataset.boards:
+        assert any(p.search(b.id) or (b.name and p.search(b.name)) for p in kinds.values()), b.id
     for b in dataset.boards:
         repo = "zephyrproject-rtos/zephyr" if b.ecosystem == "zephyr" else "platformio/platform-"
         assert b.source_url.startswith(f"https://github.com/{repo}"), b.id
+
+
+def _build():
+    import importlib.util
+
+    path = Path(__file__).resolve().parents[2] / "importers" / "boards" / "build_boards.py"
+    spec = importlib.util.spec_from_file_location("build_boards", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_plan_board_kinds_and_full_names(dataset):
+    for query, family in [
+        ("pico", "rp2040"), ("rpi_pico2", "rp2350"), ("Raspberry Pi Pico 2", "rp2350"),
+        ("esp32dev", "esp32"), ("esp32-s3-devkitc-1", "esp32s3"), ("ESP32-DevKitC", "esp32"),
+        ("teensy41", "imxrt"), ("lp_mspm0g3507", "mspm0g"), ("Nucleo F401RE", "stm32f4"),
+    ]:
+        assert resolve_chip(dataset, query).family == family, query
 
 
 def _copy(tmp_path: Path, boards: str) -> Path:
@@ -89,6 +105,5 @@ def test_a_board_with_several_socs_needs_its_qualifier(dataset):
     # Zephyr's nRF52 DK carries the nRF52805, nRF52810 or nRF52832: the name alone picks none.
     with pytest.raises(Exception):
         resolve_chip(dataset, "nrf52dk")
-    # nRF52840 DK in nRF52811 emulation is not the nRF52840.
-    with pytest.raises(Exception):
-        resolve_chip(dataset, "nrf52840dk/nrf52811")
+    # nRF52840 DK in nRF52811 emulation is the nRF52811, not the nRF52840.
+    assert resolve_chip(dataset, "nrf52840dk/nrf52811").part_numbers == ("nRF52811",)
