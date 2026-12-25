@@ -1,0 +1,47 @@
+name: Probe Renode
+on:
+  pull_request:
+    paths: [".github/workflows/probe-renode.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gcc-arm-none-eabi
+          pip install -q git+https://github.com/antmicro/renode-run
+          renode-run download 2>&1 | tail -3
+          R=$(dirname "$(find ~/.config ~/.local -name renode -type f -perm -u+x 2>/dev/null | head -1)")
+          echo "R=$R" >> "$GITHUB_ENV"
+          ls "$R" | head; ls "$R/platforms/cpus" | grep -iE "stm32|nrf" 
+      - name: Tiny programs
+        run: |
+          mkdir t && cd t
+          cat > m.c <<'C'
+          #include <stdint.h>
+          #define REG(a) (*(volatile uint32_t *)(a))
+          int main(void){ REG(0x40023830) |= 8; (void)REG(0x40023830); REG(0x40020C00) = 0x01000000; REG(0x40025038)=1; for(;;){ REG(0x40020C14) ^= 0x1000; } }
+          void Reset_Handler(void){ main(); }
+          __attribute__((section(".isr"))) const uint32_t vec[2] = { 0x20001000, (uint32_t)Reset_Handler + 0 };
+          C
+          cat > l.ld <<'L'
+          MEMORY { FLASH (rx): ORIGIN = 0x08000000, LENGTH = 64K  RAM (rwx): ORIGIN = 0x20000000, LENGTH = 16K }
+          SECTIONS { .isr : { KEEP(*(.isr)) } > FLASH  .text : { *(.text*) *(.rodata*) } > FLASH }
+          L
+          arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O1 -nostdlib -T l.ld m.c -o f4.elf
+          sed 's/0x08000000/0x00000000/' l.ld > n.ld
+          arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O1 -nostdlib -T n.ld m.c -o nrf.elf
+          for p in "stm32f4.repl f4.elf" "nrf52840.repl nrf.elf"; do set -- $p
+          cat > s.resc <<R
+          mach create
+          machine LoadPlatformDescription @platforms/cpus/$1
+          sysbus LogAllPeripheralsAccess true
+          sysbus LoadELF @$PWD/$2
+          emulation RunFor "0.001"
+          quit
+          R
+          timeout 120 "$R/renode" --console --disable-xwt -e "include @$PWD/s.resc" 2>&1 | grep -v "^$" | head -40
+          done
