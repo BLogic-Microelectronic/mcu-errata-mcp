@@ -1226,29 +1226,29 @@ documents:
   date: '2021-05-11'
   url: https://www.ti.com/lit/pdf/SLAZ241
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: d13beb3e506e96e089c12c7b73748a2c6543aef85286ceb61ea6f6d3004c828e
+  sha256_checked: '2026-12-25'
 - document_id: SLAZ242
   document_revision: 'O'
   date: '2021-05-11'
   url: https://www.ti.com/lit/pdf/SLAZ242
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: a932331c15a062cae5d1dea6db701d56296f948f47aa8bc9deded82976430f85
+  sha256_checked: '2026-12-25'
 - document_id: SLAZ244
   document_revision: 'O'
   date: '2021-05-11'
   url: https://www.ti.com/lit/pdf/SLAZ244
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 4d0be779f350ea0f4a091e40ad19e99702b70e40c4cb899b38004b51b6323bd6
+  sha256_checked: '2026-12-25'
 - document_id: SLAZ245
   document_revision: 'O'
   date: '2021-05-11'
   url: https://www.ti.com/lit/pdf/SLAZ245
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 560d8eee01a30ebf072944b09f2cdd4972a397d19e6d52e61743e95ca037e664
+  sha256_checked: '2026-12-25'
 - document_id: SLAZ243
   document_revision: 'Q'
   date: '2021-05-17'
