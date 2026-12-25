@@ -12,6 +12,7 @@ family: lpc82x
 part_numbers:
 - LPC824
 - LPC822
+cores: null
 id_source:
   location: Package marking, last line
   field: Boot code version and device revision (field xR)

@@ -1257,6 +1257,12 @@ Notes:
   (`Cortex-M4`, `Cortex-M0+`). Which core revision a chip carries is in the
   chip's own documentation; the errata of a chip's own sheet are not repeated
   here.
+- Each chip's revision map has `cores` and, per revision, `core_revisions`,
+  set only where the chip's own errata document states them: the core in 62
+  maps (ST and TI TM4C groups whose sheets list core limitations), the core
+  revision in 4 (STM32F72x/73x, F74x/75x, F2 and H7A3/B3). Elsewhere `cores`
+  is null and `core_revisions` is left out: not confirmed. With a core named, `check_before_coding` points to
+  Arm's errata of that core for the same peripheral.
 - The revision is the product revision rNpN, which software reads from the
   CPUID Base Register (VARIANT and REVISION fields). The notices do not say
   which value each revision reads, so the revision maps list no values and

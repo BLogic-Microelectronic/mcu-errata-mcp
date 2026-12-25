@@ -9,6 +9,7 @@ kind: revision_map
 vendor: nxp
 family: mcxa
 part_numbers: [MCXA174VLL, MCXA174VLH, MCXA174VLF, MCXA174VFM, MCXA173VLL, MCXA173VLH, MCXA173VLF, MCXA173VFM]
+cores: null
 id_source:
   location: Mask set
   field: Mask set name

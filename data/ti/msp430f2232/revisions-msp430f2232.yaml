@@ -9,6 +9,7 @@ vendor: ti
 family: msp430f2232
 part_numbers:
 - MSP430F2232
+cores: null
 id_source:
   location: Package marking
   field: Revision letter

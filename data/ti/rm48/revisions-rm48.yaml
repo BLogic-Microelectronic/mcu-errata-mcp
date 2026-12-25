@@ -14,6 +14,7 @@ kind: revision_map
 vendor: ti
 family: rm48
 part_numbers: [RM48x]
+cores: null
 id_source:
   location: Package marking
   field: Device revision code

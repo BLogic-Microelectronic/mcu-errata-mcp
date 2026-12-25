@@ -4,6 +4,7 @@ kind: revision_map
 vendor: arm
 family: cortexm0plus
 part_numbers: ["CORTEX-M0PLUS"]
+cores: [CORTEX-M0PLUS]
 id_source:
   location: CPUID Base Register (CPUID)
   field: VARIANT bits [23:20] and REVISION bits [3:0]

@@ -587,3 +587,29 @@ P1 boards, and `resolve_chip` taking board names.
 - Query: `check_project` takes the chip of a PlatformIO `board` or of the
   board a Zephyr `CMakeLists.txt` sets, and says which board it used.
 - Tests: `tests/core/test_boards.py`, `tests/query/test_check_project.py`.
+
+## P28. Core and core revision on revision maps (core, data, query) — done
+
+Raised in the maintainer's plan of 2026-12-25 (3.1): every chip group's
+revision map gets core and core-revision fields, unverified where unknown,
+so that Arm's shared core errata can be tied to a chip.
+
+- Schema: optional `cores` on a revision map (array of core names, or null)
+  and `core_revisions` on a revision (core name to `rNpM`). A null `cores`
+  or a missing `core_revisions` marks the value as not confirmed; they are
+  not added to `unverified_fields`, whose counts keep meaning the revision
+  table. Any schema version may use them.
+- Data: every one of the 704 maps has `cores`. It is set where the group's
+  own errata document names the core: in the text of its core-limitation
+  records (ST, TI TM4C) or, for STM32F2, in the section on Arm core
+  limitations. 642 maps have `cores: null`. `core_revisions` is set where the
+  document states the core revision of the device: STM32F74x/75x Cortex-M7
+  r0p1 (ES0290 Table 4), STM32F72x/73x r1p0 (ES0360 Table 4), STM32F2
+  Cortex-M3 r2p0 (ES0005 section 1), STM32H7A3/B3 Cortex-M7 r1p2 (ES0478).
+  Every other map has none. No core is filled in from outside the cited
+  documents.
+- Query: `check_before_coding` adds a note when the chip's map names a core
+  that has Arm data and Arm lists errata of that core for the peripheral,
+  with the core revision to pass when the map gives it.
+- Tests: `tests/core/test_core_fields.py`.
+

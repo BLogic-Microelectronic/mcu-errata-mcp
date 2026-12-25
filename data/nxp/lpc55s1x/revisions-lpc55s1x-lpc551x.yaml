@@ -16,6 +16,7 @@ part_numbers:
 - LPC5516
 - LPC5514
 - LPC5512
+cores: null
 id_source:
   location: Package marking, last line
   field: Device revision (field xR)

@@ -17,6 +17,7 @@ part_numbers:
 - TMS320F28376D
 - TMS320F28375D
 - TMS320F28374D
+cores: null
 id_source:
   location: REVID (0x5D00C)
   field: REVID

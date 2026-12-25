@@ -116,6 +116,17 @@ Added in v0.2 (all optional):
   revision, written like `id_value` (nRF52810 revision 1 is build code `A`, `B`
   or `C` depending on the package). Requires a non-null `id_value`; the same
   format and uniqueness rules apply to each value.
+- `cores` (P28): the processor cores of these parts that the cited errata
+  document names, written as the part numbers of `data/arm` (`[CORTEX-M4]`,
+  `[CORTEX-M7, CORTEX-M4]` for a dual-core group), or `null` when the
+  document names none (the core is then not confirmed). Every map has the
+  field. A document may name only one core of a dual-core part.
+- `core_revisions` on a revision (P28): the core revision by core
+  (`{CORTEX-M7: r0p1}`), where the cited document states it. Given for every
+  revision of a map or for none; when none, the core revision is not
+  confirmed. Arm's own maps need none: their revisions are the core's.
+  Neither field is listed in `unverified_fields`: a null `cores` or a missing
+  `core_revisions` is the mark.
 
 ## Peripheral vocabulary
 

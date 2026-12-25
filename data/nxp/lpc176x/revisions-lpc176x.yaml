@@ -10,6 +10,7 @@ kind: revision_map
 vendor: nxp
 family: lpc176x
 part_numbers: [LPC1769, LPC1768, LPC1767, LPC1766, LPC1765, LPC1764, LPC1763]
+cores: null
 id_source:
   location: Package marking, third line
   field: Revision letter (field R)

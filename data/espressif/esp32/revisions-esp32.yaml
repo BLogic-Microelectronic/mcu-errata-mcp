@@ -23,6 +23,7 @@ excluded_part_prefixes:
 - ESP32-S2
 - ESP32-S3
 device_id: null
+cores: null
 id_source:
   location: eFuse (chip revision vM.X)
   field: major and minor chip revision

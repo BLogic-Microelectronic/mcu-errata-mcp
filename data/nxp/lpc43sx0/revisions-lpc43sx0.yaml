@@ -14,6 +14,7 @@ part_numbers:
 - LPC43S50
 - LPC43S30
 - LPC43S20
+cores: null
 id_source:
   location: Package marking, last line
   field: Revision letter (field R)

@@ -17,6 +17,7 @@ part_numbers:
 - LPC54616
 - LPC54618
 - LPC54628
+cores: null
 id_source:
   location: Package marking, last line
   field: Boot code version and device revision (field xR)

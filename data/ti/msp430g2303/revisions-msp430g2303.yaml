@@ -9,6 +9,7 @@ vendor: ti
 family: msp430g2303
 part_numbers:
 - MSP430G2303
+cores: null
 id_source:
   location: Package marking
   field: Revision letter

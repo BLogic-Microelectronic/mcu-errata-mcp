@@ -11,6 +11,7 @@ vendor: nxp
 family: lpc51u68
 part_numbers:
 - LPC51U68
+cores: null
 id_source:
   location: Package marking, last line
   field: Boot code version and device revision (field xR)

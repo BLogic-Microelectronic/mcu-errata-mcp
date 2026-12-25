@@ -13,6 +13,7 @@ family: lpc55s3x
 part_numbers:
 - LPC55S36
 - LPC55S34
+cores: null
 id_source:
   location: Package marking, last line
   field: Device revision (field xR)

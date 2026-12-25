@@ -10,6 +10,7 @@ vendor: ti
 family: msp430fr2632
 part_numbers:
 - MSP430FR2632
+cores: null
 id_source:
   location: TLV structure
   field: Hardware revision (HW_ID)

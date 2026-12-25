@@ -6,6 +6,7 @@ kind: revision_map
 vendor: st
 family: stm32wb0
 part_numbers: [STM32WB05KZ, STM32WB05TZ]
+cores: null
 id_source:
   location: SYSCFG_DIE_ID
   field: DIE_ID

@@ -12,6 +12,7 @@ kind: revision_map
 vendor: st
 family: stm32l1a
 part_numbers: [STM32L151x6-A, STM32L151x8-A, STM32L151xB-A, STM32L152x6-A, STM32L152x8-A, STM32L152xB-A]
+cores: [CORTEX-M3]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

@@ -10,6 +10,7 @@ kind: revision_map
 vendor: st
 family: stm32f4
 part_numbers: [STM32F469xx, STM32F479xx]
+cores: [CORTEX-M4]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

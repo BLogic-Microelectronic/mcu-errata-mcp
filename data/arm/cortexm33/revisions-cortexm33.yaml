@@ -4,6 +4,7 @@ kind: revision_map
 vendor: arm
 family: cortexm33
 part_numbers: ["CORTEX-M33"]
+cores: [CORTEX-M33]
 id_source:
   location: CPUID Base Register (CPUID)
   field: VARIANT bits [23:20] and REVISION bits [3:0]

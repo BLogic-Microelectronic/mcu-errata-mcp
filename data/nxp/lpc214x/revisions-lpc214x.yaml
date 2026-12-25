@@ -10,6 +10,7 @@ kind: revision_map
 vendor: nxp
 family: lpc214x
 part_numbers: [LPC2141, LPC2142, LPC2144, LPC2146, LPC2148]
+cores: null
 id_source:
   location: Package marking, last line
   field: Revision letter (field R)

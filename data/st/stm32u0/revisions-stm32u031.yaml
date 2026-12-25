@@ -6,6 +6,7 @@ kind: revision_map
 vendor: st
 family: stm32u0
 part_numbers: [STM32U031x4, STM32U031x6, STM32U031x8]
+cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

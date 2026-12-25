@@ -116,6 +116,18 @@
       "description": "v0.4: the vendor document the id_value entries (and device_id, when set) were taken from, when it is not the document in source. ST errata sheets often name the revisions by package marking and point to the reference manual for the REV_ID; the map then keeps the errata sheet in source and the reference manual here. Copied from that document, like source.",
       "$ref": "common.schema.json#/$defs/source"
     },
+    "cores": {
+      "description": "P28: the processor cores of these parts that the cited errata document names, as the part numbers of data/arm (e.g. 'CORTEX-M4'). Null when the document names none: the core is then not confirmed.",
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$"}
+        },
+        {"type": "null"}
+      ]
+    },
     "unverified_fields": {
       "description": "Fields whose value could not be confirmed from the source document.",
       "type": "array",
@@ -168,6 +180,13 @@
             "type": "string",
             "pattern": "^(0x[0-9A-Fa-f]+|[0-9]+|v?[0-9]+\\.[0-9]+|[A-Z]{1,2}|-)$"
           }
+        },
+        "core_revisions": {
+          "description": "P28: the core revision (rNpM) of this silicon revision, by core, as the cited document states it. Left out when no document read states it: the core revision is then not confirmed.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"pattern": "^[A-Z][A-Z0-9]*(-[A-Z0-9]+)*$"},
+          "additionalProperties": {"type": "string", "pattern": "^r[0-9]+p[0-9]+$"}
         },
         "aliases": {
           "description": "Other names the vendor uses for the same revision (e.g. a package marking).",

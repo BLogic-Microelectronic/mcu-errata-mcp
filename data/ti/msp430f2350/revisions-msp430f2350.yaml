@@ -9,6 +9,7 @@ vendor: ti
 family: msp430f2350
 part_numbers:
 - MSP430F2350
+cores: null
 id_source:
   location: Package marking
   field: Revision letter

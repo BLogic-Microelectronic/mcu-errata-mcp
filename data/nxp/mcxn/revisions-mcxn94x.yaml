@@ -9,6 +9,7 @@ kind: revision_map
 vendor: nxp
 family: mcxn
 part_numbers: [MCXN547VPBT, MCXN947VDFT, MCXN546VPBT, MCXN946VDFT, MCXN546VDFT, MCXN547VDFT, MCXN947VKLT, MCXN946VKLT, MCXN547VKLT, MCXN546VKLT, MCXN947VPBT, MCXN946VPBT]
+cores: null
 id_source:
   location: Mask set
   field: Mask set name

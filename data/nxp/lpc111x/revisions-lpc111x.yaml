@@ -10,6 +10,7 @@ vendor: nxp
 family: lpc111x
 part_numbers: [LPC1111, LPC1112, LPC1113, LPC1114, LPC1115]
 excluded_part_prefixes: [LPC1111FDH20, LPC1112FD20, LPC1112FDH20, LPC1112FDH28, LPC1112LV, LPC1114FDH28, LPC1114FN28, LPC1114LV]
+cores: null
 id_source:
   location: Package marking, last line
   field: Revision letter (field R)

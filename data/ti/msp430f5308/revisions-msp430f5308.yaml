@@ -9,6 +9,7 @@ vendor: ti
 family: msp430f5308
 part_numbers:
 - MSP430F5308
+cores: null
 id_source:
   location: TLV structure
   field: Hardware revision (HW_ID)

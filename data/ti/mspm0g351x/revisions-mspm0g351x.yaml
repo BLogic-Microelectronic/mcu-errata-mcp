@@ -13,6 +13,7 @@ kind: revision_map
 vendor: ti
 family: mspm0g351x
 part_numbers: [MSPM0G351x, MSPM0G151x, MSPM0G3529]
+cores: null
 id_source:
   location: DEVICEID
   field: VERSION

@@ -9,6 +9,7 @@ kind: revision_map
 vendor: nxp
 family: lpc15xx
 part_numbers: [LPC1549, LPC1548, LPC1547, LPC1519, LPC1518, LPC1517]
+cores: null
 id_source:
   location: Package marking, last line
   field: Revision letter (field R)

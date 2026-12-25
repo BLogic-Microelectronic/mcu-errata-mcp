@@ -11,6 +11,7 @@ kind: revision_map
 vendor: ti
 family: mspm0l111x
 part_numbers: [MSPM0L111x]
+cores: null
 id_source:
   location: DEVICEID
   field: VERSION

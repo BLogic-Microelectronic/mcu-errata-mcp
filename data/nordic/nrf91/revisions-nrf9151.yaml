@@ -18,6 +18,7 @@ kind: revision_map
 vendor: nordic
 family: nrf91
 part_numbers: [nRF9151]
+cores: null
 id_source:
   location: Package marking (build code)
   field: Build code, first letter (hardware version)

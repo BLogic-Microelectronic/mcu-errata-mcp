@@ -10,6 +10,7 @@ kind: revision_map
 vendor: nxp
 family: lpc1311
 part_numbers: [LPC1311, LPC1313]
+cores: null
 id_source:
   location: Package marking, third line
   field: Revision letter (field R)

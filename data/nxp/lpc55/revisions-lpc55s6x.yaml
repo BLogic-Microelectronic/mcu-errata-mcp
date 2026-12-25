@@ -8,6 +8,7 @@ kind: revision_map
 vendor: nxp
 family: lpc55
 part_numbers: [LPC55S6x]
+cores: null
 id_source:
   location: Package marking
   field: Revision code at the end of the date-code line

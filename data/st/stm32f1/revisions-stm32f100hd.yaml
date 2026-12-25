@@ -7,6 +7,7 @@ kind: revision_map
 vendor: st
 family: stm32f1
 part_numbers: [STM32F100xC, STM32F100xD, STM32F100xE]
+cores: [CORTEX-M3]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

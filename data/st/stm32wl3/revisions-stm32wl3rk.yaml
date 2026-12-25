@@ -6,6 +6,7 @@ kind: revision_map
 vendor: st
 family: stm32wl3
 part_numbers: [STM32WL3RK8, STM32WL3RKB]
+cores: null
 id_source:
   location: SYSCFG_DIE_ID
   field: DIE_ID

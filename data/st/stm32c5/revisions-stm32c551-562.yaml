@@ -8,6 +8,7 @@ kind: revision_map
 vendor: st
 family: stm32c5
 part_numbers: [STM32C551xC, STM32C551xE, STM32C552xC, STM32C552xE, STM32C562xE]
+cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

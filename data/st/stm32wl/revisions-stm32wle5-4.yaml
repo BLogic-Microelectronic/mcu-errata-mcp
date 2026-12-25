@@ -7,6 +7,7 @@ kind: revision_map
 vendor: st
 family: stm32wl
 part_numbers: [STM32WLE5x8, STM32WLE5xB, STM32WLE5xC, STM32WLE4x8, STM32WLE4xB, STM32WLE4xC]
+cores: [CORTEX-M4]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID

@@ -10,6 +10,7 @@ family: msp430f5438a
 part_numbers:
 - MSP430F5438A
 - MSP430F5438A-EP
+cores: null
 id_source:
   location: Package marking
   field: Revision letter

@@ -12,6 +12,7 @@ kind: revision_map
 vendor: nxp
 family: lpc804
 part_numbers: [LPC804]
+cores: null
 id_source:
   location: Package marking, date-code line
   field: Boot code version and device revision (field xR)

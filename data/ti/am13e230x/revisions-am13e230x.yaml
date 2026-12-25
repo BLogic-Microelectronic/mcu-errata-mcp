@@ -11,6 +11,7 @@ part_numbers:
 - AM13E23019
 - AM13E23018
 - AM13E23017
+cores: null
 id_source:
   location: USERID (0x60111008)
   field: MAJORREV

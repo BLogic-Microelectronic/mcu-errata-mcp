@@ -10,6 +10,7 @@ kind: revision_map
 vendor: nxp
 family: lpc43x0
 part_numbers: [LPC4370, LPC4350, LPC4330, LPC4320, LPC4310]
+cores: null
 id_source:
   location: Package marking, last line
   field: Revision letter (field R)

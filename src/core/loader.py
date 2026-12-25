@@ -939,6 +939,7 @@ def _revision_map_from_doc(d: dict[str, Any]) -> RevisionMap:
                 aliases=tuple(r.get("aliases", ())),
                 notes=r.get("notes"),
                 other_id_values=tuple(r.get("other_id_values", ())),
+                core_revisions=tuple(sorted((r.get("core_revisions") or {}).items())),
             )
             for r in d["revisions"]
         ),
@@ -948,4 +949,5 @@ def _revision_map_from_doc(d: dict[str, Any]) -> RevisionMap:
         excluded_part_prefixes=tuple(d.get("excluded_part_prefixes", ())),
         id_encoding=IdEncoding(d.get("id_encoding", "raw")),
         id_value_source=_source_from_doc(d["id_value_source"]) if d.get("id_value_source") else None,
+        cores=tuple(d.get("cores") or ()),
     )

@@ -9,6 +9,7 @@ vendor: ti
 family: msp430f448
 part_numbers:
 - MSP430F448
+cores: null
 id_source:
   location: Package marking
   field: Revision letter

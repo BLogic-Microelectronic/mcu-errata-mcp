@@ -12,6 +12,7 @@ kind: revision_map
 vendor: ti
 family: mspm0h
 part_numbers: [MSPM0H3215, MSPM0H3216]
+cores: null
 id_source:
   location: DEVICEID
   field: VERSION
