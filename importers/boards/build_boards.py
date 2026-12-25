@@ -122,6 +122,7 @@ def zephyr_boards(root: Path, tag: str):
 
 def platformio_boards(root: Path, tag: str):
     base = f"https://github.com/platformio/{root.name}/blob/{tag}/"
+    MCU_KEY, SVD_KEY = r"\"mcu\"", r"\"svd_path\""  # no backslash inside an f-string before 3.12
     for bj in sorted((root / "boards").glob("*.json")):
         text = bj.read_text(encoding="utf-8")
         doc = json.loads(text)
@@ -130,10 +131,10 @@ def platformio_boards(root: Path, tag: str):
         names = []
         mcu = doc.get("build", {}).get("mcu")
         if mcu:
-            names.append((mcu, f"{base}{rel}#L{_line(lines, r'\"mcu\"')}"))
+            names.append((mcu, f"{base}{rel}#L{_line(lines, MCU_KEY)}"))
         svd = doc.get("debug", {}).get("svd_path")
         if svd:
-            names.append((Path(svd).stem, f"{base}{rel}#L{_line(lines, r'\"svd_path\"')}"))
+            names.append((Path(svd).stem, f"{base}{rel}#L{_line(lines, SVD_KEY)}"))
         yield "platformio", bj.stem, doc.get("name"), names, doc.get("vendor")
 
 
