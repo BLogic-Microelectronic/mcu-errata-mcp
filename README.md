@@ -13,7 +13,7 @@
   <a href="#data-coverage">Data</a> ·
   <a href="#how-the-data-is-made-and-checked">Checks</a> ·
   <a href="#licensing">Licence</a> ·
-  <a href="ROADMAP.md">Roadmap</a>
+  <a href="#known-limits">Limits</a>
 </p>
 
 <p align="center">
@@ -25,7 +25,6 @@
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11%2B-3776AB" alt="Python"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-Apache--2.0-green" alt="Code licence"></a>
   <a href="data/LICENSE"><img src="https://img.shields.io/badge/data-CC_BY_4.0-green" alt="Data licence"></a>
-  <a href="ROADMAP.md"><img src="https://img.shields.io/badge/status-pre--1.0-orange" alt="Status"></a>
 </p>
 
 ---
@@ -42,14 +41,16 @@ sheets, for microcontrollers from STMicroelectronics, Texas Instruments, NXP,
 Nordic Semiconductor, Espressif and Raspberry Pi. Every record cites the
 document, its revision, date and section, with a link.
 
-> **Status: pre-1.0.** The tools and the data format are stable enough to use,
-> but the package is not on PyPI yet and there is no tagged release. See the
-> [1.0 checklist](ROADMAP.md#10-checklist).
+The server is read-only: it ships the records as YAML files inside the
+package, loads them when it starts and never writes to your project or calls
+the network.
 
 ## Contents
 
 - [What it is](#what-it-is)
+- [Terms used here](#terms-used-here)
 - [Why it exists](#why-it-exists)
+- [How it works](#how-it-works)
 - [At a glance](#at-a-glance)
 - [Quick start](#quick-start)
 - [Tools](#tools)
@@ -60,7 +61,7 @@ document, its revision, date and section, with a link.
 - [Repository layout](#repository-layout)
 - [Development](#development)
 - [Contributing](#contributing)
-- [Roadmap and limits](#roadmap-and-limits)
+- [Known limits](#known-limits)
 - [Disclaimer](#disclaimer)
 
 ## What it is
@@ -88,6 +89,20 @@ client can look them up before writing driver code. Each record says:
 The scope is deliberately narrow: errata only. This is not a register checker,
 an SVD database or a datasheet search engine.
 
+## Terms used here
+
+| Term | Meaning |
+| --- | --- |
+| Erratum (plural *errata*) | A bug in the silicon that the vendor has confirmed and published, usually with a workaround. |
+| Errata sheet | The vendor's document that lists the errata of a chip or family, with a revision number and a date. |
+| Silicon revision | A version of the chip's die. Vendors fix errata in new revisions, so the same part number can be affected on one revision and fixed on the next. Software reads it from a register or eFuse (STM32 `DBGMCU_IDCODE` `REV_ID`, the ESP32 eFuse chip version, a Nordic build code). |
+| Chip group | The part numbers that one errata sheet covers, for example STM32F405/407/415/417 for ST ES0182. Tools accept any part number of the group. |
+| Peripheral | The hardware block an erratum concerns (`i2c`, `adc`, `usb_otg`, ...), from a fixed list so that tools can filter on it. |
+| Workaround | What the vendor says to do instead: a code change, a configuration, or "none". Each record gives a one-line summary and steps. |
+| Full record | A record with the description, trigger conditions and workaround written in our own words. |
+| Reference-only record | A record that keeps only the erratum id, revisions, peripheral and the section to read, because the vendor's terms do not allow summaries. |
+| MCP | The [Model Context Protocol](https://modelcontextprotocol.io), a standard way for AI coding tools to call external tools. This server speaks it over stdio (standard input and output). |
+
 ## Why it exists
 
 Errata sheets are long PDFs that few people read before writing a driver, and
@@ -102,6 +117,29 @@ agent asks first:
    the conditions under which each one bites and how to avoid it.
 4. The agent writes the driver with the workarounds applied and cites each
    erratum id in a code comment, so a reviewer can check it.
+
+## How it works
+
+```
+ coding agent (Claude Code, Cursor, ...)
+        |  MCP call over stdio, e.g. check_before_coding("STM32F407VG", "i2c")
+        v
+ mcu-errata-mcp server
+   1. resolve the chip:     STM32F407VGT6 -> ST ES0182 chip group
+   2. resolve the revision: REV_ID 0x1007 -> revision "2" (from the revision map)
+   3. filter the records:   peripheral i2c, revision 2, parts of the group
+   4. order them:           direct matches first, then by stated impact
+        |
+        v
+ JSON answer: errata, workarounds, source document, revision, section, link
+```
+
+Each record is a YAML file entry under `data/<vendor>/<family>/`, written from
+one vendor document and checked by the tests and CI described
+[below](#how-the-data-is-made-and-checked). A revision map next to the records
+says which values software reads for each silicon revision. When the chip or
+revision cannot be resolved, the answer says so and lists the names it knows,
+instead of guessing.
 
 ## At a glance
 
@@ -387,7 +425,10 @@ Two more kinds of evidence are kept in the repository:
   verdicts are kept; a test fails if a checked record changes afterwards.
 - **MCP client eval** ([`evals/`](evals/README.md)): a fixed set of questions
   run through a real MCP client over stdio, with the expected record ids and
-  the results.
+  the results. It checks that the right records come back.
+- **Agent behaviour eval** ([`evals/behaviour/`](evals/behaviour/README.md)):
+  coding tasks where a known erratum matters, run with and without the server,
+  scored on whether the answer applies the workaround.
 
 ## Licensing
 
@@ -412,8 +453,7 @@ part numbers it covers, the document its records come from, the revision and
 date they reflect and the number of records, with per-manufacturer totals.
 Under each manufacturer's table, notes say how to give the silicon revision
 for those chips and list the known gaps. A test compares the page with the
-data on every CI run. Planned families and their order are in
-[ROADMAP.md](ROADMAP.md).
+data on every CI run.
 
 ## Repository layout
 
@@ -468,20 +508,21 @@ exactly, list the document in `sources/<vendor>.yaml`, mark what you could not
 confirm, and add the chip group to [docs/COVERAGE.md](docs/COVERAGE.md)
 (a test checks it against the data). One pull request per document.
 
-## Roadmap and limits
+## Known limits
 
-The plan, the 1.0 checklist and the chip backlog are in
-[ROADMAP.md](ROADMAP.md). Known limits today:
-
-- Microcontrollers only: Cortex-A application processors (STM32MP1/MP2) are
-  kept out of 1.0.
-- NXP and Raspberry Pi records are reference-only, so the agent must read the
-  cited section itself.
-- Some NXP sheets now need an NXP account to download, and the weekly checks
-  cannot verify those files.
-- The 1.0 eval measures whether the right records come back, not whether an
-  agent writes better code with them; a behaviour eval is planned after 1.0.
-- Not on PyPI yet; no tagged release.
+- **Microcontrollers only.** Application processors such as STM32MP1 and
+  STM32MP2 (Cortex-A) are not in the data.
+- **Reference-only vendors.** NXP and Raspberry Pi records point to the
+  erratum and its section but do not summarise it, so the agent has to read
+  the cited section itself.
+- **Account-only documents.** Some NXP sheets can only be downloaded with an
+  NXP account; the weekly checks list them as not checked.
+- **Nordic upstream check.** docs.nordicsemi.com refuses GitHub's runners, so
+  the check for new Nordic revisions runs by hand.
+- **Evals.** The behaviour eval is a small, hand-picked set of tasks scored
+  by text patterns, so it shows a direction rather than a measured rate.
+- **Install.** The package is installed from GitHub with `uvx`, as shown in
+  [Quick start](#quick-start).
 
 ## Disclaimer
 

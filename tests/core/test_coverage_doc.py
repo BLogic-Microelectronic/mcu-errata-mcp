@@ -1,4 +1,4 @@
-"""docs/COVERAGE.md must match the shipped data (ROADMAP section 2).
+"""docs/COVERAGE.md must match the shipped data.
 
 The README describes the data without counts and links to that page, so the
 numbers live in one place that CI keeps current. One row per manufacturer:

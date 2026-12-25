@@ -9,8 +9,7 @@ updates this page.
 
 A *chip group* is the set of part numbers one errata sheet covers (for
 example STM32F405/407/415/417 for ST ES0182). The notes under each table say
-how to give the silicon revision and list the known gaps. Planned families
-and their order are in [ROADMAP.md](../ROADMAP.md).
+how to give the silicon revision and list the known gaps.
 
 ## By manufacturer
 

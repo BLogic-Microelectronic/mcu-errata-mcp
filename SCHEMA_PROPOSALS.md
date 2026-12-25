@@ -279,7 +279,7 @@ Done 2026-12-13 by agent B while agent A was inactive, for A to review
 
 ## P16. Families split by device id (core) — done
 
-Raised 2026-12-13 for the ROADMAP section 2 architecture pass. STM32F401xB/C
+Raised 2026-12-13 for the architecture pass for many families. STM32F401xB/C
 and STM32F401xD/E share a part-number prefix but have different DEV_IDs and
 errata sheets (ES0222 and ES0299, both still to be read), and STM32 has more
 such pairs.
@@ -304,10 +304,9 @@ Done 2026-12-13 by agent B while agent A was inactive, for A to review
 
 ## P17. Other ids for the same document (schema, core, query) — done
 
-Raised 2026-12-13 for the ROADMAP section 2 architecture pass. Older ST errata
+Raised 2026-12-13 for the architecture pass for many families. Older ST errata
 sheets print a `DocIDxxxxxx` number as well as the `ESxxxx` one, and people
-cite either. ES0182 Rev 19 prints only `ES0182`, so no data needs this yet;
-the STM32 backlog may.
+cite either. ES0182 Rev 19 prints only `ES0182`; other ST sheets print both.
 
 Proposal (additive, every existing file stays valid):
 1. An optional `source.document_aliases` list in `common.schema.json`: other
@@ -495,7 +494,7 @@ limitation affects only parts with certain package date codes (the
 manufacturing year and week printed on the chip), but the limit was only in
 the record's prose, so an agent could miss that a newer part is fine (for
 example STM32L476 parts with date codes above 609 have a fixed HSI trim).
-Decided by the maintainer the same day: add a structured field for 1.0.
+Decided by the maintainer the same day: add a structured field.
 
 - Schema: optional `date_code` on an errata record: `format` (`YWW`),
   exactly one of `before` and `through`, optional `from` (needs `through`),

@@ -146,8 +146,7 @@ uv run pytest
 
 ## Families with several revision maps and documents
 
-These rules keep a new chip in a known family a data change, not a core change
-(ROADMAP section 2).
+These rules keep a new chip in a known family a data change, not a core change.
 
 - **One revision map per device id or errata sheet.** When parts share a
   part-number prefix but not a device id or an errata sheet (STM32F401xB/C at

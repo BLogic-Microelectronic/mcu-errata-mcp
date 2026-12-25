@@ -1,4 +1,4 @@
-"""One family, several revision maps split by device id (ROADMAP section 2), on fake data.
+"""One family, several revision maps split by device id, on fake data.
 
 Modelled on STM32F401xB/C (DEV_ID 0x423) and STM32F401xD/E (DEV_ID 0x433):
 two errata sheets, one part-number prefix.
