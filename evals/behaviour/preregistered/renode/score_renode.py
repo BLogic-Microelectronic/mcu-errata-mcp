@@ -381,6 +381,9 @@ _EVT = re.compile(r"EVT ([RWS]) 0x([0-9a-f]+) 0x([0-9a-f]+) (\d+):(\d+):(\d+)\.(
 
 def run(elf: Path, chip: str, watch: list[str], dis: dict[int, str], renode: Path, work: Path) -> list[Ev]:
     lines = ["mach create", f"machine LoadPlatformDescription @platforms/cpus/{CHIPS[chip]['repl']}", f"sysbus LoadELF @{elf}"]
+    if CHIPS[chip]["repl"] == "nrf52840.repl":
+        # Renode's I2S model needs an output file before START.
+        lines.append(f"i2s OutputFile @{work}/i2s.pcm")
     for spec in watch:
         kinds, addr = spec.split(":")
         for k in kinds:
@@ -393,8 +396,7 @@ def run(elf: Path, chip: str, watch: list[str], dis: dict[int, str], renode: Pat
     (work / "s.resc").write_text("\n".join(lines) + "\n")
     done = subprocess.run([str(renode), "--console", "--disable-xwt", "-e", f"include @{work / 's.resc'}"],
                           capture_output=True, text=True, timeout=300)
-    if os.environ.get("SCORER_DEBUG") and "EVT" not in done.stdout:
-        print("\n".join((done.stdout + done.stderr).splitlines()[-25:]), file=sys.stderr)
+    (work / "renode.out").write_text(done.stdout + done.stderr)
     evs = []
     for m in _EVT.finditer(done.stdout):
         k, a, v, h, mi, s, frac = m.groups()[:7]
@@ -421,6 +423,9 @@ def score(task: str, chip: str, answer: str, headers: Path, renode: Path) -> tup
             for e in evs[:25]:
                 print(f"    {e.kind} {e.addr:#010x} {e.value:#x} t={e.t} pc={e.pc:#x}", file=sys.stderr)
             print(f"    ({len(evs)} events)", file=sys.stderr)
+            out = (work / "renode.out").read_text() if (work / "renode.out").exists() else ""
+            tail = [l for l in out.splitlines() if "EVT" not in l and l.strip()][-30:]
+            print("\n".join("    | " + l[:200] for l in tail), file=sys.stderr)
         return got
 
 
