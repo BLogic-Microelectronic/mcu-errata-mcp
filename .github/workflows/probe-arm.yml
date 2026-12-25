@@ -9,15 +9,15 @@ jobs:
       - name: Look for the PDF links
         run: |
           for u in \
-            "https://developer.arm.com/documentation/SDEN1068427/1100/?lang=en" \
-            "https://support.arm.com/documentation/SDEN1068427/1100" \
-            "https://developer.arm.com/documentation/EPM039114/30/?lang=en" \
-            "https://support.arm.com/documentation/EPM039114/30" \
-            "https://documentation-service.arm.com/documentation/api/v1/documents/SDEN1068427" \
-            "https://developer.arm.com/documentation/100166/0001/?lang=en" ; do
+            "https://documentation-service.arm.com/documentation/SDEN1068427/1100" \
+            "https://documentation-service.arm.com/documentation/SDEN1068427/1100/en" \
+            "https://documentation-service.arm.com/documentation/EPM039114/30" \
+            "https://documentation-service.arm.com/documentation/EPM039114/30/en" \
+            "https://documentation-service.arm.com/documentation/100166/0001/en" \
+            "https://documentation-service.arm.com/documentation/SDEN1068427" ; do
             echo "##### $u"
             curl -sSL -A "mcu-errata-mcp-probe" -o page.html -w "%{http_code} %{url_effective} %{size_download}\n" "$u" || true
             grep -oE '(https?:)?//documentation-service\.arm\.com/static/[0-9a-f]{24}[^"'"'"' <]*' page.html | sort -u | head -20 || true
             grep -oE '"(pdf|download)[A-Za-z]*"\s*:\s*"[^"]+"' page.html | head -10 || true
-            head -c 600 page.html; echo
+            head -c 3000 page.html; echo
           done
