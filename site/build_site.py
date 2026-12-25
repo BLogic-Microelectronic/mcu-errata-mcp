@@ -1,0 +1,295 @@
+"""Build the static errata website from the data, for GitHub Pages.
+
+    uv run python site/build_site.py --out _site [--data DIR] [--base-url URL]
+
+Writes one page per chip group (``<vendor>/<family>/<group>.html``) with
+every erratum of that group, an index page that lists the groups, and
+``chips.json`` with the page of each group. Every value is HTML-escaped;
+the pages load no script or style from another site. Reference-only records
+show their facts and a link to the vendor document, as in the server.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import shutil
+from collections import defaultdict
+from pathlib import Path
+from typing import Iterable
+
+from mcu_errata_mcp.core import ChipInfo, ErrataDataset, ErrataRecord, load_dataset
+
+HERE = Path(__file__).resolve().parent
+REPO_URL = "https://github.com/BLogic-Microelectronic/mcu-errata-mcp"
+
+VENDOR_NAMES = {
+    "espressif": "Espressif",
+    "nordic": "Nordic Semiconductor",
+    "nxp": "NXP",
+    "raspberrypi": "Raspberry Pi",
+    "st": "STMicroelectronics",
+    "ti": "Texas Instruments",
+}
+
+DETECTABILITY = {
+    "static": "static: visible in the code",
+    "revision_check": "revision check: depends on the silicon revision",
+    "runtime_only": "runtime only: shows only while running",
+    "documentation_only": "documentation only",
+}
+
+
+def e(value: object) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60] or "group"
+
+
+def group_pages(ds: ErrataDataset) -> dict[str, str]:
+    """Chip key -> page path, stable for a given data set."""
+    out: dict[str, str] = {}
+    used: set[str] = set()
+    for chip in sorted(ds.chips(), key=lambda c: c.key):
+        base = f"{chip.vendor}/{chip.family}/{_slug(chip.part_numbers[0])}"
+        path, n = f"{base}.html", 2
+        while path in used:
+            path, n = f"{base}-{n}.html", n + 1
+        used.add(path)
+        out[chip.key] = path
+    return out
+
+
+def _licence(vendor: str) -> str:
+    if vendor == "espressif":
+        return (
+            'Espressif records: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, '
+            "summarised from Espressif's CC BY-SA 4.0 errata documents."
+        )
+    return 'Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
+
+
+def page(title: str, body: str, *, depth: int, vendor: str | None = None) -> str:
+    root = "../" * depth
+    licence = _licence(vendor) if vendor else _licence("")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)} · mcu-errata-mcp</title>
+<link rel="stylesheet" href="{root}style.css">
+</head>
+<body>
+<header><a href="{root}index.html">mcu-errata-mcp</a> · silicon errata for microcontrollers</header>
+<main>
+{body}
+</main>
+<footer>
+<p>Summaries in our own words, with the vendor document cited on every erratum. Always check the
+cited document for the final word. {licence} Code and site:
+<a href="{REPO_URL}">{REPO_URL.removeprefix("https://")}</a> (Apache-2.0).</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def _revisions(chip: ChipInfo) -> str:
+    m = chip.revision_map
+    rows = []
+    for r in m.revisions:
+        values = ", ".join(r.id_values()) or "not stated"
+        aliases = f" ({', '.join(r.aliases)})" if r.aliases else ""
+        rows.append(f"<tr><td>{e(r.name)}{e(aliases)}</td><td><code>{e(values)}</code></td></tr>")
+    where = f"{m.id_source.location}, {m.id_source.field}"
+    return (
+        f"<p>Silicon revision: read <strong>{e(where)}</strong>.</p>"
+        f"<table class=\"revs\"><thead><tr><th>Revision</th><th>Value read</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table>"
+    )
+
+
+def _source(r: ErrataRecord) -> str:
+    s = r.source
+    cite = s.citation()
+    return f'<a href="{e(s.url)}">{e(cite)}</a>'
+
+
+def _record(r: ErrataRecord) -> str:
+    facts = [
+        ("Peripheral", r.peripheral),
+        ("Affected revisions", ", ".join(r.affected_silicon_revisions) or "none listed"),
+        ("Fixed in", r.fixed_in_revision or "not fixed"),
+        ("Detectability", DETECTABILITY.get(r.detectability.value, r.detectability.value)),
+    ]
+    if r.impact is not None:
+        facts.append(("Impact", r.impact.value.replace("_", " ")))
+    if r.vendor_ref:
+        facts.append(("Vendor number", r.vendor_ref))
+    if r.partially_affected_revisions:
+        facts.append(("Only some batches of", ", ".join(r.partially_affected_revisions)))
+    dl = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in facts)
+    parts = [f'<dl class="facts">{dl}</dl>']
+    if r.reference_only:
+        parts.append(
+            "<p class=\"ref\">Reference-only record: the vendor's terms do not allow a summary here. "
+            f"Read the erratum in {_source(r)}.</p>"
+        )
+    else:
+        parts.append(f"<p>{e(r.description_summary)}</p>")
+        if r.trigger_conditions:
+            items = "".join(f"<li>{e(t)}</li>" for t in r.trigger_conditions)
+            parts.append(f"<h4>When it happens</h4><ul>{items}</ul>")
+        w = r.workaround
+        parts.append(f"<h4>Workaround ({e(w.status.value)})</h4>")
+        if w.summary:
+            parts.append(f"<p>{e(w.summary)}</p>")
+        if w.steps:
+            parts.append("<ol>" + "".join(f"<li>{e(s)}</li>" for s in w.steps) + "</ol>")
+        if w.handled_by:
+            items = []
+            for h in w.handled_by:
+                text = h.component + (f" {h.since} and later" if h.since else "")
+                if h.symbol_or_file and h.source_url:
+                    text_html = f'{e(text)}: <a href="{e(h.source_url)}">{e(h.symbol_or_file)}</a>'
+                else:
+                    text_html = e(text)
+                if h.note:
+                    text_html += f" ({e(h.note)})"
+                items.append(f"<li>{text_html}</li>")
+            parts.append(f"<p>Already applied by:</p><ul>{''.join(items)}</ul>")
+        parts.append(f"<p class=\"src\">Source: {_source(r)}</p>")
+    if r.unverified_fields:
+        parts.append(f"<p class=\"unv\">Not yet confirmed from the document: {e(', '.join(r.unverified_fields))}.</p>")
+    search = " ".join([r.id, r.title, r.peripheral, r.vendor_ref or ""]).lower()
+    return (
+        f'<details class="erratum" id="{e(r.id)}" data-search="{e(search)}" data-peripheral="{e(r.peripheral)}">'
+        f"<summary><span class=\"per\">{e(r.peripheral)}</span> {e(r.title)}</summary>"
+        f"{''.join(parts)}<p class=\"id\"><a href=\"#{e(r.id)}\">#</a> <code>{e(r.id)}</code></p></details>"
+    )
+
+
+FILTER_JS = """<script>
+(function () {
+  var box = document.getElementById("filter"), sel = document.getElementById("peripheral");
+  var items = document.querySelectorAll("details.erratum"), count = document.getElementById("count");
+  function run() {
+    var words = box.value.toLowerCase().split(/\\s+/).filter(Boolean), p = sel.value, shown = 0;
+    items.forEach(function (d) {
+      var ok = (!p || d.dataset.peripheral === p) &&
+        words.every(function (w) { return d.dataset.search.indexOf(w) >= 0; });
+      d.hidden = !ok; if (ok) shown++;
+    });
+    count.textContent = shown + " of " + items.length;
+  }
+  box.addEventListener("input", run); sel.addEventListener("change", run);
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.open = true; }
+  run();
+})();
+</script>"""
+
+
+def chip_page(ds: ErrataDataset, chip: ChipInfo) -> str:
+    records = ds.records_for_chip(chip)
+    peripherals = sorted({r.peripheral for r in records})
+    options = "".join(f'<option value="{e(p)}">{e(p)}</option>' for p in peripherals)
+    vendor = VENDOR_NAMES.get(chip.vendor, chip.vendor)
+    parts = ", ".join(chip.part_numbers)
+    body = [
+        f"<h1>{e(parts)}</h1>",
+        f"<p>{e(vendor)} · family <code>{e(chip.family)}</code> · {len(records)} errata · "
+        f"revision data from {_map_source(chip)}</p>",
+        _revisions(chip),
+        "<h2>Errata</h2>",
+        '<p class="tools"><input id="filter" type="search" placeholder="Filter by words or id" aria-label="Filter">'
+        f' <select id="peripheral" aria-label="Peripheral"><option value="">all peripherals</option>{options}</select>'
+        ' <span id="count"></span></p>',
+        "".join(_record(r) for r in records),
+        FILTER_JS,
+    ]
+    return page(parts, "\n".join(body), depth=2, vendor=chip.vendor)
+
+
+def _map_source(chip: ChipInfo) -> str:
+    s = chip.revision_map.source
+    return f'<a href="{e(s.url)}">{e(s.citation())}</a>'
+
+
+def index_page(ds: ErrataDataset, pages: dict[str, str]) -> str:
+    by_vendor: dict[str, list[ChipInfo]] = defaultdict(list)
+    for chip in ds.chips():
+        by_vendor[chip.vendor].append(chip)
+    total = len(ds.records)
+    body = [
+        "<h1>Silicon errata for microcontrollers</h1>",
+        f"<p>{total:,} errata for {len(ds.chips())} chip groups from {len(by_vendor)} manufacturers, "
+        "each summarised from the vendor's errata document and linked to it. The same data is served to "
+        f'coding agents by the <a href="{REPO_URL}">mcu-errata-mcp</a> MCP server.</p>',
+        '<p class="tools"><input id="chipfilter" type="search" placeholder="Find a chip, e.g. STM32F407 or nRF52840"'
+        ' aria-label="Find a chip"></p>',
+    ]
+    for vendor in sorted(by_vendor, key=lambda v: VENDOR_NAMES.get(v, v)):
+        rows = []
+        for chip in sorted(by_vendor[vendor], key=lambda c: (c.family, c.key)):
+            parts = ", ".join(chip.part_numbers)
+            shown = parts if len(parts) <= 90 else parts[:87] + "..."
+            rows.append(
+                f'<tr data-search="{e(parts.lower())}"><td><a href="{e(pages[chip.key])}">{e(shown)}</a></td>'
+                f"<td>{e(chip.family)}</td><td class=\"n\">{chip.errata_count}</td></tr>"
+            )
+        body.append(
+            f"<h2>{e(VENDOR_NAMES.get(vendor, vendor))}</h2>"
+            "<table class=\"chips\"><thead><tr><th>Parts</th><th>Family</th><th>Errata</th></tr></thead>"
+            f"<tbody>{''.join(rows)}</tbody></table>"
+        )
+    body.append(
+        """<script>
+(function () {
+  var box = document.getElementById("chipfilter"), rows = document.querySelectorAll("table.chips tr[data-search]");
+  box.addEventListener("input", function () {
+    var q = box.value.toLowerCase().replace(/\\s+/g, "");
+    rows.forEach(function (r) { r.hidden = q && r.dataset.search.replace(/\\s+/g, "").indexOf(q) < 0; });
+  });
+})();
+</script>"""
+    )
+    return page("Silicon errata for microcontrollers", "\n".join(body), depth=0)
+
+
+def build(ds: ErrataDataset, out: Path) -> dict[str, str]:
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    shutil.copy(HERE / "style.css", out / "style.css")
+    (out / ".nojekyll").write_text("")
+    pages = group_pages(ds)
+    for chip in ds.chips():
+        target = out / pages[chip.key]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(chip_page(ds, chip), encoding="utf-8")
+    (out / "index.html").write_text(index_page(ds, pages), encoding="utf-8")
+    (out / "chips.json").write_text(
+        json.dumps({k: pages[k] for k in sorted(pages)}, indent=0), encoding="utf-8"
+    )
+    return pages
+
+
+def main(argv: Iterable[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
+    ap.add_argument("--out", type=Path, default=Path("_site"))
+    ap.add_argument("--data", type=Path, default=None)
+    args = ap.parse_args(list(argv) if argv is not None else None)
+    ds = load_dataset(args.data)
+    pages = build(ds, args.out)
+    size = sum(p.stat().st_size for p in args.out.rglob("*") if p.is_file())
+    print(f"{len(pages)} chip pages, {size / 1e6:.1f} MB in {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

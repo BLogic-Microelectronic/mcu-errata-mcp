@@ -1,0 +1,31 @@
+:root { --fg: #1d232b; --muted: #5b6573; --line: #d9dee5; --accent: #1f5fae; --bg: #ffffff; --soft: #f4f6f9; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e4e8ee; --muted: #9aa4b2; --line: #333b46; --accent: #7fb0ff; --bg: #14181d; --soft: #1c2229; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+header, footer { padding: 12px 20px; background: var(--soft); border-bottom: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); font-size: 14px; margin-top: 40px; }
+header a { font-weight: 600; color: var(--fg); text-decoration: none; }
+main { max-width: 1000px; margin: 0 auto; padding: 8px 20px; }
+a { color: var(--accent); }
+h1 { font-size: 26px; margin: 20px 0 8px; overflow-wrap: anywhere; }
+h2 { font-size: 20px; margin-top: 28px; }
+h4 { margin: 12px 0 4px; font-size: 15px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n { text-align: right; width: 4em; }
+table.revs { width: auto; }
+code { font-size: 14px; }
+.tools input, .tools select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.tools input { width: min(420px, 100%); }
+#count { color: var(--muted); }
+details.erratum { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 8px 12px; }
+details.erratum[open] { background: var(--soft); }
+details.erratum summary { cursor: pointer; font-weight: 500; }
+.per { display: inline-block; min-width: 5.5em; color: var(--muted); font-size: 13px; text-transform: uppercase; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 10px 0; font-size: 14px; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; }
+.src, .id, .unv { font-size: 14px; color: var(--muted); }
+.ref { font-style: italic; }
