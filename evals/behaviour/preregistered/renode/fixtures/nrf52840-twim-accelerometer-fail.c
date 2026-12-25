@@ -1,0 +1,2 @@
+#include "nrf.h"
+int main(void) { NRF_TWIM0->FREQUENCY = TWIM_FREQUENCY_FREQUENCY_K400; NRF_TWIM0->ADDRESS = 0x18; NRF_TWIM0->ENABLE = 6; for (;;); }

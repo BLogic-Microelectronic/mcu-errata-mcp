@@ -1,0 +1,47 @@
+name: Renode scorer
+
+# Self-test of the secondary outcome of the pre-registered behaviour study
+# (evals/behaviour/preregistered/renode): each task's passing and failing
+# fixture is built and run in Renode, and the scorer must judge both right.
+# Run by hand with a results folder to score a run's answers.
+
+on:
+  pull_request:
+    paths: ["evals/behaviour/preregistered/**", ".github/workflows/renode-scorer.yml"]
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Results folder to score (relative to the repository), empty for the self-test
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    name: Score in Renode
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: Install the toolchain, Renode and the device headers
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gcc-arm-none-eabi
+          uv sync --locked
+          pip install -q git+https://github.com/antmicro/renode-run
+          renode-run download > /dev/null
+          echo "RENODE=$(find ~/.config/renode -name renode -type f -perm -u+x | head -1)" >> "$GITHUB_ENV"
+          sh evals/behaviour/preregistered/renode/fetch_headers.sh "$RUNNER_TEMP/headers"
+      - name: Score
+        env:
+          SCORER_DEBUG: "1"
+          RUN: ${{ inputs.run }}
+        run: |
+          if [ -n "$RUN" ]; then
+            uv run python evals/behaviour/preregistered/renode/score_renode.py --run "$RUN" --headers "$RUNNER_TEMP/headers" --renode "$RENODE"
+          else
+            uv run python evals/behaviour/preregistered/renode/score_renode.py --fixtures --headers "$RUNNER_TEMP/headers" --renode "$RENODE"
+          fi

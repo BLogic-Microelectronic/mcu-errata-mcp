@@ -12,7 +12,7 @@ tasks, the conditions, the outcome and the analysis before any run.
 | --- | --- |
 | [`tasks.yaml`](tasks.yaml) | 40 tasks, ten each for Espressif, Nordic, ST and TI, each tied to an erratum record in `data/` |
 | [`checks.py`](checks.py) | the static check of each task (primary outcome) |
-| [`renode.md`](renode.md) | the trace rules for the 18 bare-metal Arm tasks (secondary outcome) |
+| [`renode.md`](renode.md), [`renode/`](renode/) | the trace rules for the bare-metal Arm tasks (secondary outcome) and their scorer |
 | [`run.py`](run.py) | runs one model: 40 tasks × 2 conditions × 5 trials |
 | [`analyze.py`](analyze.py) | the analysis of PREREGISTRATION.md, per model |
 

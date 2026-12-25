@@ -60,8 +60,9 @@ holds no code the check can judge; left out of the rates and counted
 separately). The checks read the code text; each is tested on a passing and a
 failing snippet.
 
-**Secondary:** for the 18 tasks marked `kind: renode` (bare-metal Arm code for
-ST and Nordic chips), the code is also built and run in Renode, and the order
+**Secondary:** for the tasks marked `kind: renode` (bare-metal Arm code for
+ST and Nordic chips; 17 of the 18 have a trace rule, amendment 3), the code is
+also built and run in Renode, and the order
 and values of the register accesses in the trace are scored by the rules in
 [`renode.md`](renode.md). An answer that does not build, or whose trace never
 reaches the registers the rule names, is "not scored" for this outcome.
@@ -100,6 +101,24 @@ Any change to a task, a check, the runner or the analysis after the first run
 of this version starts version 2, with its own pre-registration; results of
 different versions are not combined. Problems found during a run are written
 in the write-up under "Deviations".
+
+## Amendments before the first run
+
+Made while writing the Renode scorer, before any agent was run:
+
+1. **Barriers in two rules.** A DSB or NOP is not a bus access, so the two
+   rules that ask for a gap after a register write (STM32F407 clock enable,
+   STM32F103 STRT) also pass when a DSB, ISB or NOP lies between the two
+   accesses in the program. The IWDG rule asks for a read of IWDG_SR, not a
+   read of 0, because a watchpoint does not see the value a read returns.
+2. **Run length and platform.** Each answer runs for 0.2 s of emulated time,
+   not 2 s: every logged access calls a hook, and 0.2 s holds the start-up
+   path of every task. The nRF52 tasks run on a bus-only platform, because
+   Renode's nRF52840 I2S and RADIO models stop the emulation on writes from
+   code that has not configured them fully.
+3. **One task without a trace rule.** Renode's STM32F1 RCC never sets
+   LSIRDY, so `stm32f103-rtc-from-lsi` is scored by its static check only;
+   17 tasks have a trace rule.
 
 ## Write-up
 
