@@ -509,6 +509,10 @@ for the final word.
 
 ## Data coverage
 
+The same data is also a static website, one page per chip group with every
+erratum and its source link, built by [`site/build_site.py`](site/README.md)
+and published to GitHub Pages from `main`.
+
 [docs/COVERAGE.md](docs/COVERAGE.md) lists every chip group with data: the
 part numbers it covers, the document its records come from, the revision and
 date they reflect and the number of records, with per-manufacturer totals.
@@ -526,6 +530,7 @@ sources/                  one manifest per vendor: every cited document, its lin
 importers/                helpers that read vendor documents and cross-check the records
 src/core/                 data loader, validator, MCP server and the core tools
 src/query/                check_before_coding, search_errata and the prompt (an extension)
+site/                     the static errata website (GitHub Pages)
 reports/sample-checks/    hand-checked samples of records against their documents
 evals/                    MCP client eval: questions, expected records and results
 tests/                    tests; tests/fixtures holds fake data only
