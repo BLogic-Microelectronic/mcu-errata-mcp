@@ -9,6 +9,7 @@ importers/boards/build_boards.py writes from the boards' own definitions, so
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -43,6 +44,11 @@ def _validator() -> Draft202012Validator:
     schema = json.loads((schema_dir() / "boards.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema)
+
+
+def board_title_key(name: str) -> str:
+    """A board's full name for lookup: lower case, letters and digits only."""
+    return re.sub(r"[^a-z0-9]+", "", name.lower())
 
 
 def board_names(query: str) -> list[str]:

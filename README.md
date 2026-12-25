@@ -248,20 +248,17 @@ The core server has three tools; the query extension
 prompt. Chip names are forgiving: full part numbers with package suffixes
 (`STM32F407VGT6`), series (`STM32F407`), modules (`ESP32-S3-WROOM-1`),
 ESP-IDF target names (`esp32s3`) and development boards (`nucleo_f401re`,
-`nrf52840dk/nrf52840`) all resolve to the right chip group. The boards come
-from [`data/boards.yaml`](data/boards.yaml): 360 Zephyr and PlatformIO boards
-that carry one of the chips listed below, each with a link to the line of the
-board's own definition that names its chip.
-
-| Boards with | Chips |
-| --- | --- |
-| STMicroelectronics | STM32F1, F3, F4, F7, H7, L0, L4, WB55 |
-| Nordic | nRF52832, nRF52840 |
-| NXP | i.MX RT1061/1062, Kinetis K64F, LPC176x |
-| TI | MSP430G2553, MSP430FR2355, MSP430FR5994, MSP430F5529, TM4C123x, TM4C129x |
+`nrf52840dk/nrf52840`, `Raspberry Pi Pico 2`) all resolve to the right chip
+group. The boards come from [`data/boards.yaml`](data/boards.yaml): the
+Zephyr and PlatformIO definitions of ST Nucleo and Discovery boards, Raspberry
+Pi Pico and Pico 2, Espressif's ESP32 DevKits, Nordic DKs, TI LaunchPads,
+Teensy 4.0 and 4.1 and NXP FRDM boards whose chip has data here, each with a
+link to the line of the definition that names its chip. A board is found by
+its id or its full name.
 
 A board name is used only when no chip name matches, and a Zephyr board with
-several SoCs (`nrf52dk`) needs its qualifier (`nrf52dk/nrf52832`).
+several SoCs (`nrf52dk`) needs its qualifier (`nrf52dk/nrf52832`). A board
+does not fix the silicon revision, so the answer still asks for it.
 
 | Tool | Use it to |
 | --- | --- |

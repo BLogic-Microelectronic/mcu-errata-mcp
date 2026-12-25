@@ -160,7 +160,10 @@ def _answer(dataset: ErrataDataset, t: Target) -> dict[str, Any]:
             out["chip_name"] = t.chip_name
             out["board"] = name
             confidence = "inferred"
-            notes.append(f"Chip read from {label} board {name!r}: {found[0].source_url}")
+            notes.append(
+                f"Chip read from {label} board {name!r}: {found[0].source_url}. A board does not fix "
+                "the silicon revision; read it on the chip (get_revision_check) or ask the user."
+            )
         else:
             notes.append(f"{label} board {name!r} is not in the board list (boards.yaml). " + ASK_NOTE)
     if t.chip_name:

@@ -71,8 +71,8 @@ def test_zephyr(dataset):
     assert t["errata"]["radio"] > 0
     (t,) = _one(dataset, "zephyr-nrf5340")
     assert t["chip_name"] == "nrf5340_cpuapp" and t["chip"]["family"] == "nrf53"
-    (t,) = _one(dataset, "zephyr-unbuilt")
-    assert t["chip"] is None and "nrf5340dk/nrf5340/cpuapp" in t["notes"][0]
+    (t,) = _one(dataset, "zephyr-unbuilt")  # chip from the CMakeLists board, through the board list
+    assert t["chip"]["family"] == "nrf53" and t["confidence"] == "inferred"
     assert t["peripherals"] == ["adc", "pwm"]
 
 

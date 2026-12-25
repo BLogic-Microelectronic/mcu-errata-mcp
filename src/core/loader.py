@@ -28,7 +28,7 @@ from typing import Any
 import yaml
 
 from . import index as _index
-from .boards import BOARDS_FILE, Board, board_names, load_boards
+from .boards import BOARDS_FILE, Board, board_names, board_title_key, load_boards
 from .errors import (
     AmbiguousChipError,
     DataValidationError,
@@ -236,8 +236,11 @@ class ErrataDataset:
     ):
         self.boards: tuple[Board, ...] = tuple(boards)
         self._boards_by_name: dict[str, list[Board]] = {}
+        self._boards_by_title: dict[str, list[Board]] = {}
         for b in self.boards:
             self._boards_by_name.setdefault(b.id.lower(), []).append(b)
+            if b.name:
+                self._boards_by_title.setdefault(board_title_key(b.name), []).append(b)
         self.records: tuple[ErrataRecord, ...] = tuple(sorted(records, key=lambda r: r.id))
         self.revision_maps: tuple[RevisionMap, ...] = tuple(revision_maps)
         self._by_id = {r.id: r for r in self.records}
@@ -274,7 +277,11 @@ class ErrataDataset:
             ]
             if found:
                 return found
-        return []
+        # The full name as the definition gives it ("Nucleo F401RE", "Raspberry Pi Pico 2").
+        found = [
+            b for b in self._boards_by_title.get(board_title_key(name), []) if ecosystem is None or b.ecosystem == ecosystem
+        ]
+        return found
 
     # -- chips -------------------------------------------------------------- #
 

@@ -574,8 +574,10 @@ P1 boards, and `resolve_chip` taking board names.
 
 - Data: `data/boards.yaml`, its own schema (`schema/boards.schema.json`,
   version `"1"`), written by `importers/boards/build_boards.py` from Zephyr
-  v4.5.1 and seven PlatformIO platforms at their release tags. 360 boards,
-  only those whose chip is a P1 chip with data here. Each entry links to the
+  v4.5.1 and ten PlatformIO platforms at their release tags: the P1 board
+  kinds of the target list (Nucleo, Discovery, Pico and Pico 2, ESP32 DevKit,
+  nRF DK, TI LaunchPad, Teensy 4.x, FRDM) whose chip has data here. A board
+  is also found by its full name. Each entry links to the
   line of the board definition that names the chip.
 - Core: `Board`, `ErrataDataset.boards` and `boards_named()`; the loader
   checks the file and that each chip resolves to one chip group. A board

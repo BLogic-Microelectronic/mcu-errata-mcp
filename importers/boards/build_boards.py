@@ -13,8 +13,9 @@ A name is kept only when ``resolve_chip`` maps it to exactly one chip group
 in the data, after these spelling changes and nothing else: upper case;
 ``nRF`` for ``NRF``; a ``TI_`` prefix dropped (Zephyr's Kconfig symbols);
 the ``_CPUAPP``-style core suffix of a Nordic SoC dropped; for STM32 a
-trailing ``XX``-style wildcard (``STM32F401XE``) dropped. Only boards whose
-chip is in the boards list below (the P1 chips) are written.
+trailing ``XX``-style wildcard (``STM32F401XE``) dropped; NXP's ``M`` put in
+front of ``IMXRT`` (``imxrt1062`` is the MIMXRT1062). Only boards of the
+kinds in ``KINDS`` (the P1 boards of the target list) are written.
 
 Usage (each checkout at the tag given with it)::
 
@@ -38,32 +39,20 @@ from mcu_errata_mcp.core import load_dataset
 from mcu_errata_mcp.core.errors import McuErrataMcpError
 from mcu_errata_mcp.core.resolve import resolve_chip
 
-ZEPHYR_VENDORS = ("st", "nordic", "nxp", "ti")
+ZEPHYR_VENDORS = ("st", "nordic", "nxp", "ti", "espressif", "raspberrypi")
 
-# The P1 chips of the target list: (vendor, family, part-number prefixes or
-# None for the whole family).
-P1 = {
-    ("st", "stm32f1"): None,
-    ("st", "stm32f3"): None,
-    ("st", "stm32f4"): None,
-    ("st", "stm32f7"): None,
-    ("st", "stm32h7"): None,
-    ("st", "stm32l0"): None,
-    ("st", "stm32l4"): None,
-    ("st", "stm32wb"): None,
-    ("nordic", "nrf52"): ("NRF52832", "NRF52840"),
-    ("nxp", "imxrt"): ("MIMXRT1061", "MIMXRT1062", "IMXRT1061", "IMXRT1062"),
-    ("nxp", "kinetisk"): ("MK64F",),
-    ("nxp", "lpc176x"): None,
-    ("nxp", "mcxn"): ("MCXN947",),
-    ("ti", "msp430g2"): ("MSP430G2553",),
-    ("ti", "tm4c123"): None,
-    ("ti", "tm4c129"): None,
-    ("ti", "msp430fr2355"): None,
-    ("ti", "msp430fr5994"): None,
-    ("ti", "msp430f5529"): None,
+# The P1 boards of the target list, by kind: a board is written when its id
+# or its full name matches one of these.
+KINDS = {
+    "Nucleo": re.compile(r"^nucleo", re.I),
+    "Discovery": re.compile(r"disco", re.I),
+    "Raspberry Pi Pico and Pico 2": re.compile(r"^(rpi_)?pico2?$", re.I),
+    "ESP32 DevKit": re.compile(r"devkit|^esp32dev$", re.I),
+    "nRF DK": re.compile(r"^nrf[0-9a-z]*_?dk(/|$)", re.I),
+    "TI LaunchPad": re.compile(r"launch|^lp_|^lpmsp430|^lptm4c|^lplm4f", re.I),
+    "Teensy 4.x": re.compile(r"^teensy4", re.I),
+    "FRDM": re.compile(r"^frdm", re.I),
 }
-
 
 def _spellings(name: str) -> list[str]:
     u = name.upper()
@@ -76,6 +65,8 @@ def _spellings(name: str) -> list[str]:
     m = re.match(r"^(STM32[A-Z0-9]+?)X[A-Z0-9]*$", u)
     if m:
         out.append(m.group(1))
+    if u.startswith("IMXRT"):
+        out.append("M" + u)
     return ["nRF" + s[3:] if s.startswith("NRF") else s for s in out]
 
 
@@ -126,11 +117,12 @@ def zephyr_boards(root: Path, tag: str):
                     if i:
                         names.append((soc, f"{base}{by.relative_to(root).as_posix()}#L{i}"))
                     board_id = b["name"] if len(socs) == 1 else f"{b['name']}/{soc}"
-                    yield "zephyr", board_id, b.get("full_name"), names
+                    yield "zephyr", board_id, b.get("full_name"), names, vendor
 
 
 def platformio_boards(root: Path, tag: str):
     base = f"https://github.com/platformio/{root.name}/blob/{tag}/"
+    MCU_KEY, SVD_KEY = r"\"mcu\"", r"\"svd_path\""  # no backslash inside an f-string before 3.12
     for bj in sorted((root / "boards").glob("*.json")):
         text = bj.read_text(encoding="utf-8")
         doc = json.loads(text)
@@ -139,18 +131,26 @@ def platformio_boards(root: Path, tag: str):
         names = []
         mcu = doc.get("build", {}).get("mcu")
         if mcu:
-            names.append((mcu, f"{base}{rel}#L{_line(lines, r'\"mcu\"')}"))
+            names.append((mcu, f"{base}{rel}#L{_line(lines, MCU_KEY)}"))
         svd = doc.get("debug", {}).get("svd_path")
         if svd:
-            names.append((Path(svd).stem, f"{base}{rel}#L{_line(lines, r'\"svd_path\"')}"))
-        yield "platformio", bj.stem, doc.get("name"), names
+            names.append((Path(svd).stem, f"{base}{rel}#L{_line(lines, SVD_KEY)}"))
+        yield "platformio", bj.stem, doc.get("name"), names, doc.get("vendor")
 
 
-def _p1(info, chip: str) -> bool:
-    if (info.vendor, info.family) not in P1:
-        return False
-    prefixes = P1[(info.vendor, info.family)]
-    return prefixes is None or chip.upper().startswith(prefixes)
+# Kinds that are one maker's own boards: the definition must name that maker
+# (Zephyr's vendor folder, PlatformIO's "vendor").
+MAKERS = {"ESP32 DevKit": ("espressif",), "Raspberry Pi Pico and Pico 2": ("raspberrypi", "raspberry pi")}
+
+
+def _kind(board: str, full_name: str | None, maker: str | None) -> str | None:
+    for kind, pattern in KINDS.items():
+        if not (pattern.search(board) or (full_name and pattern.search(full_name))):
+            continue
+        if kind in MAKERS and (maker or "").lower() not in MAKERS[kind]:
+            continue
+        return kind
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -163,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     sources += [platformio_boards(Path(d), t) for d, t in args.platformio]
     entries = []
     for source in sources:
-        for ecosystem, board, full_name, names in source:
+        for ecosystem, board, full_name, names, maker in source:
             for name, url in names:
                 found = None
                 for spelling in _spellings(name):
@@ -174,14 +174,15 @@ def main(argv: list[str] | None = None) -> int:
                         continue
                 if found:
                     break
-            if found and _p1(found[0], found[1]):
+            if found and _kind(board, full_name, maker):
                 entries.append((ecosystem, board, full_name, found[1], url))
     entries.sort(key=lambda e: (e[0], e[1].lower()))
     out = [
         "# Development boards and the chip on each, as their Zephyr and PlatformIO",
-        "# board definitions name it at the release in each source_url. Boards with",
-        "# a P1 chip only. Written by importers/boards/build_boards.py: do not edit",
-        "# by hand, run the script again.",
+        "# board definitions name it at the release in each source_url. The P1",
+        "# boards of the target list (Nucleo, Discovery, Pico, ESP32 DevKit, nRF DK,",
+        "# TI LaunchPad, Teensy 4.x, FRDM) whose chip has data here. Written by",
+        "# importers/boards/build_boards.py: do not edit by hand, run it again.",
         "kind: boards",
         'schema_version: "1"',
         "boards:",
