@@ -23,7 +23,7 @@ jobs:
           cat > m.c <<'C'
           #include <stdint.h>
           #define REG(a) (*(volatile uint32_t *)(a))
-          int main(void){ REG(0x40023830) |= 8; (void)REG(0x40023830); REG(0x40020C00) = 0x01000000; REG(0x40025038)=1; for(;;){ REG(0x40020C14) ^= 0x1000; } }
+          int main(void){ REG(0x40023830) |= 8; (void)REG(0x40023830); REG(0x40020C00) = 0x01000000; REG(0x40025038)=1; __asm volatile("wfi"); for(;;){ REG(0x40020C14) ^= 0x1000; } }
           void Reset_Handler(void){ main(); }
           __attribute__((section(".isr"))) const uint32_t vec[2] = { 0x20001000, (uint32_t)Reset_Handler + 0 };
           C
@@ -32,16 +32,26 @@ jobs:
           SECTIONS { .isr : { KEEP(*(.isr)) } > FLASH  .text : { *(.text*) *(.rodata*) } > FLASH }
           L
           arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O1 -nostdlib -T l.ld m.c -o f4.elf
-          sed 's/0x08000000/0x00000000/' l.ld > n.ld
-          arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -O1 -nostdlib -T n.ld m.c -o nrf.elf
-          for p in "stm32f4.repl f4.elf" "nrf52840.repl nrf.elf"; do set -- $p
+          W=$(arm-none-eabi-objdump -d f4.elf | grep -E "\swfi" | awk '{print $1}' | tr -d ':')
+          echo "wfi at $W"
+          cat > hook.py <<'P'
+          P
+          for p in stm32f4.repl stm32f103.repl stm32g0.repl nrf52840.repl; do
           cat > s.resc <<R
           mach create
-          machine LoadPlatformDescription @platforms/cpus/$1
-          sysbus LogAllPeripheralsAccess true
-          sysbus LoadELF @$PWD/$2
-          emulation RunFor "0.001"
-          quit
+          machine LoadPlatformDescription @platforms/cpus/$p
+          peripherals
           R
-          timeout 120 "$R/renode" --console --disable-xwt -e "include @$PWD/s.resc" 2>&1 | grep -v "^$" | head -40
+          timeout 120 "$R/renode" --console --disable-xwt -e "include @$PWD/s.resc; quit" 2>&1 | grep -E "0x[0-9A-F]{8}" | head -8
           done
+          cat > s.resc <<R
+          mach create
+          machine LoadPlatformDescription @platforms/cpus/stm32f4.repl
+          sysbus LoadELF @$PWD/f4.elf
+          sysbus AddWatchpointHook 0x40023830 DoubleWord Write "self.InfoLog('WP W 0x%x 0x%x t=%s' % (address, value, str(self.Machine.ElapsedVirtualTime.TimeElapsed)))"
+          sysbus AddWatchpointHook 0x40023830 DoubleWord Read "self.InfoLog('WP R 0x%x 0x%x' % (address, value))"
+          sysbus AddWatchpointHook 0x40025038 DoubleWord Write "self.InfoLog('WP W 0x%x 0x%x' % (address, value))"
+          cpu AddHook 0x$W "self.InfoLog('SLEEP at 0x%x t=%s' % (pc, str(self.Machine.ElapsedVirtualTime.TimeElapsed)))"
+          emulation RunFor "0.001"
+          R
+          timeout 120 "$R/renode" --console --disable-xwt -e "include @$PWD/s.resc; quit" 2>&1 | grep -vE "^\s*$" | grep -iE "WP|SLEEP|error|exception|hook" | head -30
