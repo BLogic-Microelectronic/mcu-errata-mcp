@@ -138,9 +138,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # comment: false, since this workflow's token cannot write to pull requests.
       - uses: ./check
         with:
           path: tests/fixtures/projects/cubemx-f407
+          comment: false
       - name: The action fails on errata when asked to
         id: failing
         continue-on-error: true
@@ -148,8 +150,24 @@ jobs:
         with:
           path: tests/fixtures/projects/cubemx-f407
           fail-on: errata
-      - name: Check that it did
+          comment: false
+      - name: The action fails at an impact level when such an erratum is listed
+        id: impact
+        continue-on-error: true
+        uses: ./check
+        with:
+          path: tests/fixtures/projects/zephyr-nrf52840
+          fail-on: data_corruption
+          comment: false
+      - name: The same level passes a project without such errata
+        uses: ./check
+        with:
+          path: tests/fixtures/projects/cubemx-f407
+          fail-on: data_corruption
+          comment: false
+      - name: Check that the failing steps failed
         shell: bash
         env:
           OUTCOME: ${{ steps.failing.outcome }}
-        run: test "$OUTCOME" = failure
+          IMPACT: ${{ steps.impact.outcome }}
+        run: test "$OUTCOME" = failure && test "$IMPACT" = failure
