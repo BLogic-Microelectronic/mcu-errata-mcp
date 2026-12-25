@@ -416,7 +416,12 @@ def score(task: str, chip: str, answer: str, headers: Path, renode: Path) -> tup
             evs = run(elf, chip, watch, dis, renode, work)
         except subprocess.TimeoutExpired:
             return None, "Renode timed out"
-        return rule(evs, dis)
+        got = rule(evs, dis)
+        if os.environ.get("SCORER_DEBUG") and got[0] is None:
+            for e in evs[:25]:
+                print(f"    {e.kind} {e.addr:#010x} {e.value:#x} t={e.t} pc={e.pc:#x}", file=sys.stderr)
+            print(f"    ({len(evs)} events)", file=sys.stderr)
+        return got
 
 
 def _tasks() -> dict[str, str]:
@@ -437,7 +442,10 @@ def main(argv: list[str] | None = None) -> int:
     assert set(tasks) == set(RULES), sorted(set(tasks) ^ set(RULES))
     if args.fixtures:
         bad = 0
+        only = os.environ.get("SCORER_ONLY", "")
         for task, chip in sorted(tasks.items()):
+            if only and task not in only.split(","):
+                continue
             for want, name in ((True, "pass"), (False, "fail")):
                 got, why = score(task, chip, (HERE / "fixtures" / f"{task}-{name}.c").read_text(), args.headers, args.renode)
                 mark = "ok " if got is want else "BAD"
