@@ -157,7 +157,7 @@ errata sheet, read through a text copy of the vendor's PDF.
   text still gives advice, such as "avoid toggling PC13", the ST records keep
   the status `none` and leave the advice out of the steps, while the TI records
   for "Workaround: None" followed by advice keep the advice as a step (status
-  `partial` or `available`). Both follow their document; the two styles could
-  be brought together later.
+  `partial` or `available`). Both follow their document; the two vendors'
+  records differ in this style.
   The MSP430 US15 records ("None (Configure USART for a single stop bit,
   SPB = 0)") keep status `none` with no step, the ST style.

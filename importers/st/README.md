@@ -1708,8 +1708,8 @@ needs its columns added to `COLUMNS`.
 
 ## Status for STM32MP151x/153x/157x (ES0438) and STM32MP131x/133x/135x (ES0539)
 
-> Parked: the STM32MP1 and STM32MP2 records left `main` on 2026-12-15 (out of the
-> 1.0 scope) and are kept on branch `parked/stm32mp`. The notes below describe that branch.
+> Parked: the STM32MP1 and STM32MP2 records left `main` on 2026-12-15 (the data
+> covers microcontrollers only) and are kept on branch `parked/stm32mp`. The notes below describe that branch.
 
 - New family `stm32mp1` (Cortex-A7 microprocessors with a Cortex-M4 on
   STM32MP15), added on the maintainer's request. Both sheets were read from
