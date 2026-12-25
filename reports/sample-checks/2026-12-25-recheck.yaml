@@ -22,8 +22,9 @@ entries:
     title: MCLK can run too fast for a few microseconds after LPM3 or LPM4
     workaround_status: available
     steps: 3
-  verdict: null
-  note: null
+  verdict: match
+  note: 'SLAZ446 Rev AB gives 5, 7.5, 10 and 12.5 MHz and waits of 32, 48, 80 or 100 cycles; the record now says
+    so (fixed in #408).'
 - record: ti-msp430f6730a-core-cpu22
   file: data/ti/msp430f6730a/errata-slaz651.yaml
   document_id: SLAZ651
@@ -39,8 +40,8 @@ entries:
     title: Indirect addressing with PC as source skips the next instruction
     workaround_status: available
     steps: 2
-  verdict: null
-  note: null
+  verdict: match
+  note: 'The record now gives only the sheet''s compiler table, with the MSP430-GCC row (fixed in #408).'
 - record: ti-msp430f67771a-core-cpu22
   file: data/ti/msp430f67771a/errata-slaz594.yaml
   document_id: SLAZ594
@@ -57,8 +58,8 @@ entries:
     title: Indirect addressing with PC as source skips the next instruction
     workaround_status: available
     steps: 2
-  verdict: null
-  note: null
+  verdict: match
+  note: 'Same as ti-msp430f6730a-core-cpu22: only the compiler table, with the MSP430-GCC row (fixed in #408).'
 - record: nordic-nrf52-811-debug-ctrl-ap-erase-wdt-timeout
   file: data/nordic/nrf52/errata-nrf52811.yaml
   document_id: nRF52811-Rev2-Errata
@@ -75,8 +76,8 @@ entries:
     title: Full flash erase through CTRL-AP can fail when the WDT is running
     workaround_status: partial
     steps: 1
-  verdict: null
-  note: null
+  verdict: match
+  note: 'The page''s whole workaround is "Try again."; the record now has that one step (fixed in #406).'
 - record: nordic-nrf91-161-usart-tasks-resume-starts-uarte
   file: data/nordic/nrf91/errata-nrf9161.yaml
   document_id: nRF9161-Rev1-Errata
@@ -92,5 +93,5 @@ entries:
     title: UARTE transmits as soon as it is enabled after TASKS_RESUME or STARTRX/STARTTX
     workaround_status: available
     steps: 2
-  verdict: null
-  note: null
+  verdict: match
+  note: 'ERRORSRC is now cleared only in the RXENABLE step, as on the page (fixed in #406).'
