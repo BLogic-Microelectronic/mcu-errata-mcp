@@ -6,7 +6,7 @@ agree. Every sheet's section was read in CI with
 ``importers/ti/section_variants.py`` and the records were set to their own
 sheet; these tests keep them there.
 
-- CPU22: all 307 sheets give only a compiler table (TI compiler v4.0.x or
+- CPU22: all 313 sheets give only a compiler table (TI compiler v4.0.x or
   later with --silicon_errata=CPU22, MSP430-GCC 4.9 build 167 or later, IAR
   not affected); none tells the reader to avoid @PC in assembly.
 - PMM11: 32 sheets (the same 32 as for PMM12) give DCO thresholds of 5, 7.5, 10 and 12.5 MHz, the others
@@ -57,7 +57,7 @@ def _text(r) -> str:
 
 def test_cpu22_steps_follow_the_compiler_table():
     records = _records("CPU22")
-    assert len(records) == 307
+    assert len(records) == 313
     for r in records:
         steps = " ".join(r.workaround.steps)
         assert "@PC" not in steps, r.id
@@ -73,7 +73,7 @@ def test_cpu22_steps_follow_the_compiler_table():
 )
 def test_pmm_values_follow_each_sheet(ref, low, low_text, high_text):
     records = _records(ref)
-    assert len(records) == 182
+    assert len(records) == 186
     assert low <= {r.source.document_id for r in records}
     for r in records:
         text = _text(r)
