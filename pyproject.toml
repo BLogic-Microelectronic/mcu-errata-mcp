@@ -28,6 +28,7 @@ dependencies = [
 mcu-errata-mcp = "mcu_errata_mcp.core.server:main"
 mcu-errata-mcp-validate = "mcu_errata_mcp.core.validate:main"
 mcu-errata-mcp-report = "mcu_errata_mcp.core.report:main"
+mcu-errata-mcp-check = "mcu_errata_mcp.query.check_cli:main"
 # The command before the rename, kept so MCP client configs that start
 # "errata-guard" keep working.
 errata-guard = "mcu_errata_mcp.core.server:main"
