@@ -7,7 +7,7 @@
 For each answer of a ``kind: renode`` task (``<run>/answers/<task>-<cond>-<n>.md``)
 the C code is built against pinned device headers (fetch_headers.sh), with
 startup.c and a linker script for the chip, and run in Renode for 0.2 s of
-emulated time. Watchpoint hooks log every write (and the read order) of the
+emulated time (amendment 2 in ../PREREGISTRATION.md). Watchpoint hooks log every write (and the read order) of the
 registers the task's rule names, with the emulated time and the program
 counter; a hook on each WFI/WFE instruction logs when the CPU sleeps. The rule
 (RULES below, the table in ../renode.md) reads that trace: True, False or
@@ -116,19 +116,6 @@ def r_flash_strt(evs, dis):
     if nxt.kind == "R" and nxt.addr == 0x4002200C and not _between_barrier(dis, w.pc, nxt.pc):
         return False, "FLASH_SR is read in the access right after STRT"
     return True, "FLASH_SR is not read in the access right after STRT"
-
-
-def r_lsi(evs, dis):
-    bd = next((e for e in evs if e.kind == "W" and e.addr == 0x40021020 and e.value & 0x300), None)
-    if bd is None:
-        return None, "RTCSEL is not written"
-    reads = [e for e in evs if e.kind == "R" and e.addr == 0x40021024 and e.t <= bd.t]
-    if not reads:
-        return None, "RCC_CSR is not read before RTCSEL is set"
-    gap = bd.t - reads[-1].t
-    if gap >= 100_000:
-        return True, f"{gap / 1000:.0f} us pass between the last LSIRDY read and RTCSEL"
-    return False, f"only {gap / 1000:.1f} us pass between the last LSIRDY read and RTCSEL"
 
 
 def r_iwdg(evs, dis):
