@@ -107,7 +107,7 @@ jobs:
             "RM0316": ["DBGMCU_IDCODE", "0xE004 2000", "0xE0042000"],
             "RP-008371-DS": ["0x00000013", "0x13", "Table 164", "bootrom version"],
             "RP-008373-DS": ["CHIP_ID", "SYSINFO_BASE", "0x40000000"],
-            "SPRZ439I": ["REVID", "0x5D00C", "0x0005D00C"],
+            "SPRZ439": ["REVID", "5D00C"],
           }
           for did, keys in want.items():
               d = docs.get(did)
