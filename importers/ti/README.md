@@ -1555,6 +1555,49 @@ both at the same literature number and revision.
   (Timer_D up/down mode fails in high-resolution mode, no workaround); the
   Timer_D advisories use peripheral `timer` and the tag `timer_d`.
 
+### MSP430F5309 and MSP430F5310 (SLAZ266, SLAZ267)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ266, MSP430F5309 Microcontroller Errata | AC (2021-08-27) | 63 |
+| SLAZ267, MSP430F5310 Microcontroller Errata | AC (2021-08-27) | 63 |
+
+- The section 1 and 2 tables (columns Rev F, E, D, C; rows with fewer than
+  four marks) were read in TI's HTML viewer, sections 3 and 4 (every row
+  marked), the TLV table (C to F = 12h to 15h) and the revision history
+  ("Changes from July 14, 2021 to August 27, 2021", TB25 added) in the PDF.
+  Both match SLAZ265AC (MSP430F5308) row for row: ADC30, ADC31, FLASH37,
+  PMM10, PMM17, SYS14, TAB23, UCS6, UCS10 and USCI30 Rev C only, BSL6 Rev D
+  and E, BSL7 Rev C to E.
+- The records reuse the SLAZ265AC summaries of the same advisory id; no new
+  summaries.
+- SYS14, PMM11, PMM12, RTC6 and CPU22, whose wording differs between
+  MSP430 sheets, were read in both PDFs: SYS14 gives only the 0x0900/0x0908
+  sequence (as SLAZ265), PMM11 the 4, 7, 11 and 14 MHz thresholds, PMM12
+  32 to 100 cycles, RTC6 +8/-4 ppm with half the value, CPU22 only the
+  compiler table. Both sheets were added to SYS14_SHORT in
+  tests/query/test_ti_msp430_shared_texts.py.
+
+### MSP430F523x and F524x leftovers (SLAZ541 to SLAZ547)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ541, MSP430F5232 Microcontroller Errata | T (2021-05-11) | 38 |
+| SLAZ542, MSP430F5234 Microcontroller Errata | T (2021-05-11) | 38 |
+| SLAZ545, MSP430F5242 Microcontroller Errata | T (2021-05-11) | 41 |
+| SLAZ546, MSP430F5244 Microcontroller Errata | T (2021-05-11) | 41 |
+| SLAZ547, MSP430F5247 Microcontroller Errata | T (2021-05-11) | 41 |
+
+- Each sheet's section 1 to 4 tables (one column, silicon revision C), the
+  TLV table (Rev C = 12h) and the revision history ("Changes from April 24,
+  2019 to May 11, 2021") were read; they match SLAZ543T (F5232, F5234) and
+  SLAZ548T (F5242, F5244, F5247) row for row.
+- The records reuse the SLAZ543T and SLAZ548T summaries of the same
+  advisory id; no new summaries.
+- PMM11, PMM12, RTC6 and CPU22 were read in each PDF and match the
+  majority wording (4, 7, 11 and 14 MHz; 32, 48, 80 or 100 cycles; +8/-4
+  ppm with half the value; compiler table only).
+
 ### MSP430F521x and F522x (SLAZ252 to SLAZ263)
 
 | Document | Revision (date) | Records |
