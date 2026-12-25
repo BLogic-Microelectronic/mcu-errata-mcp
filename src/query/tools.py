@@ -33,7 +33,13 @@ from mcu_errata_mcp.core.resolve import (
 from .peripherals import expand_name, match_kind
 from .ranking import sort_key
 from .project import check_project as _check_project
-from .schemas import CheckBeforeCodingAnswer, CheckProjectAnswer, SearchErrataAnswer
+from .revision_check import revision_check as _revision_check
+from .schemas import (
+    CheckBeforeCodingAnswer,
+    CheckProjectAnswer,
+    RevisionCheckAnswer,
+    SearchErrataAnswer,
+)
 from .search import peripheral_only_matches, search
 
 F = TypeVar("F", bound=Callable[..., Any])
@@ -280,10 +286,20 @@ def make_query_tools(
         """
         return _check_project(dataset, path)  # type: ignore[return-value]
 
+    @_tool_errors
+    def get_revision_check(chip: str) -> RevisionCheckAnswer:
+        """C code (function and macros) that reads the chip's silicon revision at run time.
+
+        Code only where a vendor document gives the register; otherwise status
+        "no_verified_register" and where to read it.
+        """
+        return _revision_check(dataset, chip)  # type: ignore[return-value]
+
     return {
         "check_before_coding": check_before_coding,
         "search_errata": search_errata,
         "check_project": check_project,
+        "get_revision_check": get_revision_check,
     }
 
 

@@ -177,3 +177,27 @@ class CheckProjectAnswer(TypedDict):
     status: Literal["ok", "unsupported"]
     targets: list[ProjectTarget]
     notes: list[str]
+
+
+class RevisionValue(TypedDict):
+    name: str
+    value: str
+
+
+class RevisionSource(TypedDict):
+    document_id: str
+    document_revision: str
+    section: str
+    url: str
+
+
+class RevisionCheckAnswer(TypedDict):
+    """Answer of get_revision_check."""
+
+    chip: ChipRef
+    read_from: str
+    revisions: list[RevisionValue]
+    status: Literal["code", "no_verified_register"]
+    code: str | None
+    source: NotRequired[RevisionSource]
+    notes: list[str]

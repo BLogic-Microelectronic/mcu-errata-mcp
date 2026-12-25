@@ -1,0 +1,112 @@
+"""get_revision_check writes C only for maps whose id_source.read (P25) a vendor
+document confirms, and that C compiles freestanding."""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+from mcu_errata_mcp.core import DataValidationError, load_dataset
+from mcu_errata_mcp.query.revision_check import c_code, revision_check
+
+FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "data"
+
+
+@pytest.fixture(scope="module")
+def dataset():
+    return load_dataset()
+
+
+def _chips_with_read(ds):
+    return [c for c in ds.chips() if c.revision_map.id_source.read is not None]
+
+
+def test_maps_with_a_read_give_code(dataset):
+    chips = _chips_with_read(dataset)
+    assert len(chips) >= 10
+    for chip in chips:
+        out = revision_check(dataset, chip.part_numbers[0])
+        assert out["status"] == "code" and out["code"], chip.key
+        read = chip.revision_map.id_source.read
+        assert f"0x{read.address:08X}UL" in out["code"]
+        assert out["source"]["document_id"] == read.document_id
+        assert out["source"]["section"] == read.section
+
+
+def test_maps_without_a_read_give_no_code(dataset):
+    out = revision_check(dataset, "STM32F407VG")
+    assert out["status"] == "no_verified_register" and out["code"] is None
+    assert out["read_from"] == "DBGMCU_IDCODE, REV_ID"
+    assert "source" not in out
+
+
+def test_stm32_field_and_shared_values(dataset):
+    code = revision_check(dataset, "STM32F373CC")["code"]
+    assert "0xE0042000UL" in code and ">> 16) & 0xFFFFUL" in code and "RM0313 rev 7, section 31.6.1" in code
+    out = revision_check(dataset, "STM32F205RG")
+    assert any("2 and 3" in n for n in out["notes"])
+    assert "2 and 3 both read 0x201F" in out["code"]
+
+
+def test_rp2040_byte_read(dataset):
+    code = revision_check(dataset, "RP2040")["code"]
+    assert "*(volatile const uint8_t *)MCU_ERRATA_RP2040_REV_ADDR" in code
+    assert "#define MCU_ERRATA_RP2040_REV_B2 0x3UL" in code
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="needs gcc")
+def test_code_compiles_freestanding(dataset, tmp_path):
+    for chip in _chips_with_read(dataset):
+        src = tmp_path / "rev.c"
+        name = c_code(chip).split("static inline uint32_t ")[1].split("(")[0]
+        src.write_text(c_code(chip) + f"\nuint32_t use_it(void) {{ return {name}(); }}\n")
+        result = subprocess.run(
+            ["gcc", "-std=c99", "-ffreestanding", "-nostdlib", "-Wall", "-Wextra", "-Werror",
+             "-pedantic", "-c", str(src), "-o", str(tmp_path / "rev.o")],
+            capture_output=True, text=True,
+        )
+        assert result.returncode == 0, (chip.key, result.stderr)
+
+
+def _with_read(tmp_path, read_lines, version='"0.4"'):
+    data = tmp_path / "data"
+    shutil.copytree(FIXTURES, data)
+    path = next(data.glob("*/*/revisions-*.yaml"))
+    text = path.read_text().replace('schema_version: "0.1"', f"schema_version: {version}")
+    text = text.replace("  notes: Fake register used only by tests.\n",
+                        "  notes: Fake register used only by tests.\n" + read_lines)
+    path.write_text(text)
+    return data
+
+
+READ = """  read:
+    address: "0x10000000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: FAKE-ES0001
+    section: "1.1"
+"""
+
+
+def test_a_read_loads_from_a_v04_file(tmp_path):
+    ds = load_dataset(_with_read(tmp_path, READ))
+    read = ds.revision_maps[0].id_source.read
+    assert (read.address, read.width, read.lsb, read.bits) == (0x10000000, 32, 16, 16)
+
+
+@pytest.mark.parametrize(
+    "lines, version, message",
+    [
+        (READ, '"0.2"', "needs schema_version '0.4'"),
+        (READ.replace("FAKE-ES0001", "OTHER-DOC"), '"0.4"', "neither source nor id_value_source"),
+        (READ.replace("lsb: 16", "lsb: 20"), '"0.4"', "do not fit"),
+        (READ.replace('"0x10000000"', '"0x10000002"'), '"0.4"', "not aligned"),
+    ],
+)
+def test_a_bad_read_is_rejected(tmp_path, lines, version, message):
+    with pytest.raises(DataValidationError) as err:
+        load_dataset(_with_read(tmp_path, lines, version))
+    assert message in str(err.value)

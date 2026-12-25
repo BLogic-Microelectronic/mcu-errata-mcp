@@ -17,7 +17,9 @@ JSON Schema (draft 2020-12) for the YAML files under `data/`. Version history:
   by the maintainer on 2026-12-14): a revision map may carry
   `id_value_source`, the document its `id_value` entries (and `device_id`)
   come from when that is not the document in `source`; a map with it must say
-  `"0.4"`.
+  `"0.4"`. Also in v0.4 (P25, from the maintainer's plan of 2026-12-25):
+  `id_source.read`, how code reads the revision value (address, access width,
+  field bits, and the document and section that give them).
 
 The schema changes only through a reviewed change with explicit approval from
 the maintainers.
@@ -80,7 +82,9 @@ query layer ranks them with the errata that have no workaround.
 
 One file per part group that shares a revision scheme (e.g. one STM32 DEV_ID).
 Fields: `vendor`, `family`, `part_numbers`, optional `device_id`, `id_source`
-(`location` + `field`, e.g. `DBGMCU_IDCODE` / `REV_ID`), `revisions` (each with
+(`location` + `field`, e.g. `DBGMCU_IDCODE` / `REV_ID`, and, v0.4, an optional
+`read` with `address`, `width`, `lsb`, `bits`, `document_id` and `section`,
+copied from that document), `revisions` (each with
 `name`, `id_value` — hex, decimal or `vX.Y` — optional `aliases` and `notes`),
 `source`, optional `unverified_fields`. An `id_value` of `null` means the document
 names the revision but gives no value; then `revisions` must be listed as unverified.

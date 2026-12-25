@@ -15,7 +15,7 @@
 # RP2354, so none is listed for it. The datasheet covers RP2350A, RP2350B,
 # RP2354A and RP2354B.
 # License of this map: CC BY 4.0 (see data/LICENSE); no datasheet text is copied.
-schema_version: "0.2"
+schema_version: "0.4"
 kind: revision_map
 vendor: raspberrypi
 family: rp2350
@@ -27,6 +27,13 @@ id_source:
     Appendix C gives 0x2 for A2 and 0x3 for both A3 and A4; the bootrom version
     byte at 0x00000013 is 0x3 on A3 and 0x4 on A4. The SDK function
     rp2350_chip_version() also reports the stepping.
+  read:
+    address: "0x40000000"
+    width: 32
+    lsb: 28
+    bits: 4
+    document_id: RP-008373-DS
+    section: "12.15.1.2, Tables 1424 and 1425"
 revisions:
   - name: A2
     id_value: "0x2"

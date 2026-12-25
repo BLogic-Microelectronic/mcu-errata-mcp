@@ -70,18 +70,12 @@ def make_core_tools(dataset: ErrataDataset) -> dict[str, Callable[..., Any]]:
         offset: int = 0,
         limit: int | None = None,
     ) -> ListChipsAnswer:
-        """List the chips mcu-errata-mcp has errata for.
+        """List the chips mcu-errata-mcp has errata for (part numbers to pass as `chip`).
 
-        Use the part numbers shown here as the `chip` argument of get_errata.
-        vendor: e.g. "st", "espressif", "nordic", "ti", "nxp".
-        family: e.g. "stm32h7", "esp32s3", "nrf52".
-        With no filter, each chip gets a short entry (part numbers and errata
-        count). With a vendor or family, entries also give the silicon
-        revisions, where software reads the revision value (`revision_id`;
-        each revision's `id_value` is the value read there) and the source.
-        Answers come in pages (100 short or 25 full entries by default, at
-        most 200, fewer when the entries are long): `count` is the total, and
-        `next_offset`, when present, is the `offset` to ask for next.
+        vendor: e.g. "st", "espressif", "nordic", "ti", "nxp". family: e.g. "stm32h7".
+        With a vendor or family, entries also give the silicon revisions, where software
+        reads the revision value (`revision_id`, each revision's `id_value`) and the source.
+        Paged: `count` is the total; ask again with `next_offset` as `offset` when present.
         """
         chips = dataset.chips(vendor)
         if family is not None and family.strip():
@@ -113,20 +107,14 @@ def make_core_tools(dataset: ErrataDataset) -> dict[str, Callable[..., Any]]:
     ) -> GetErrataAnswer:
         """Known silicon errata for a chip, before you write code for it.
 
-        chip: part number or series, e.g. "STM32F407VGT6", "STM32F407",
-          "ESP32-S3" or the ESP-IDF target name "esp32s3".
-        silicon_revision: revision name (e.g. "A", "v3.1") or the value read
-          from the chip's revision register (e.g. "0x1000"; ESP-IDF's 301 for
-          v3.1; a Nordic build code from the marking, "QIAA-F00", or FICR
-          INFO.VARIANT, "AAF0"). Leave empty if unknown: errata for every revision are returned
-          and each entry lists the revisions it affects.
-        peripheral: e.g. "adc", "i2c", "can". Vendor names such as "twai" or
-          "uart" are accepted. Leave empty for all.
+        chip: part number or series, e.g. "STM32F407VGT6", "ESP32-S3", "esp32s3".
+        silicon_revision: name ("A", "v3.1") or the value read from the chip ("0x1000";
+          ESP-IDF's 301; Nordic build code "QIAA-F00" or FICR INFO.VARIANT "AAF0").
+          Leave empty if unknown: every revision is included.
+        peripheral: e.g. "adc", "i2c", "can"; "twai", "uart" are accepted. Empty for all.
 
-        Each entry has a one-line workaround; call get_workaround(id) for the
-        steps and trigger conditions. Without a peripheral, a chip with many
-        errata gets short entries (no workaround text or source link) and a
-        count per peripheral; ask again with a peripheral for full entries.
+        Entries carry a one-line workaround; get_workaround(id) has the steps. A chip with
+        many errata and no peripheral gets short entries and a count per peripheral.
         """
         info = resolve_chip(dataset, chip)
         given = silicon_revision is not None and str(silicon_revision).strip() != ""

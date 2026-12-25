@@ -144,6 +144,16 @@ uv run pytest
    counts out of README.md and other prose; they belong on that page.
 6. Run the validator and the tests.
 
+## Register reads for revision checks
+
+`id_source.read` in a revision map tells `get_revision_check` how code reads
+the revision value. Add it only from a vendor document you have open (the
+map's `source` or `id_value_source`): copy the register address, the access
+width and the field's bits from it, and give the section or table that prints
+them. Do not take an address from memory, from another family's manual or
+from vendor header files, and do not mark a read unverified: leave it out
+instead, and the tool says where to read the revision without giving code.
+
 ## Families with several revision maps and documents
 
 These rules keep a new chip in a known family a data change, not a core change.
