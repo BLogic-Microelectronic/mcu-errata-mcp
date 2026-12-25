@@ -15,6 +15,24 @@ The pages need no server-side code and load nothing from other sites. Each
 erratum has an anchor (`<group page>#<errata id>`), and `chips.json` maps each
 chip group key to its page.
 
+## Release notes and feeds
+
+`changes.py` reads the repository's own git history: for each merged change
+on `main` that touches `data/`, it compares every changed errata file with
+the version before and lists the errata ids added, changed and removed in
+each family. From that the build writes:
+
+| File | Holds |
+| --- | --- |
+| `changes.html` | the release notes: the last 100 changes, each with its pull request and, per family, the ids (linked to their pages) |
+| `feeds/all.atom` | an Atom feed of the last 50 changes |
+| `feeds/<vendor>.atom` | the same for one manufacturer, e.g. `feeds/st.atom` |
+| `feeds/<vendor>/<family>.atom` | the same for one family, e.g. `feeds/nordic/nrf52.atom` |
+
+A feed entry gives the counts per family and links to its release-notes
+entry. `--no-history` skips this part (for a checkout without history);
+`--base-url` sets the absolute address the feeds link to.
+
 ## Publishing
 
 `.github/workflows/site.yml` builds the site on every pull request and push.

@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the release notes and feeds are read from the history
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.13"

@@ -1,10 +1,13 @@
 """Build the static errata website from the data, for GitHub Pages.
 
-    uv run python site/build_site.py --out _site [--data DIR] [--base-url URL]
+    uv run python site/build_site.py --out _site [--data DIR] [--base-url URL] [--no-history]
 
 Writes one page per chip group (``<vendor>/<family>/<group>.html``) with
 every erratum of that group, an index page that lists the groups, and
-``chips.json`` with the page of each group. Every value is HTML-escaped;
+``chips.json`` with the page of each group. From the git history
+(``changes.py``) it also writes the release notes (``changes.html``) and
+Atom feeds of the data changes: ``feeds/all.atom``, one per vendor
+(``feeds/<vendor>.atom``) and one per family (``feeds/<vendor>/<family>.atom``). Every value is HTML-escaped;
 the pages load no script or style from another site. Reference-only records
 show their facts and a link to the vendor document, as in the server.
 """
@@ -16,6 +19,7 @@ import html
 import json
 import re
 import shutil
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Iterable
@@ -24,6 +28,11 @@ from mcu_errata_mcp.core import ChipInfo, ErrataDataset, ErrataRecord, load_data
 
 HERE = Path(__file__).resolve().parent
 REPO_URL = "https://github.com/BLogic-Microelectronic/mcu-errata-mcp"
+BASE_URL = "https://blogic-microelectronic.github.io/mcu-errata-mcp/"
+NOTES_LIMIT = 100  # changes on the release-notes page
+FEED_LIMIT = 50  # entries per feed
+IDS_LIMIT = 40  # errata ids listed per family and kind of change
+FAMILIES_LIMIT = 30  # families listed per change
 
 VENDOR_NAMES = {
     "espressif": "Espressif",
@@ -85,7 +94,8 @@ def page(title: str, body: str, *, depth: int, vendor: str | None = None) -> str
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
-<header><a href="{root}index.html">mcu-errata-mcp</a> · silicon errata for microcontrollers</header>
+<header><a href="{root}index.html">mcu-errata-mcp</a> · silicon errata for microcontrollers ·
+<a href="{root}changes.html">release notes</a></header>
 <main>
 {body}
 </main>
@@ -261,6 +271,113 @@ def index_page(ds: ErrataDataset, pages: dict[str, str]) -> str:
     return page("Silicon errata for microcontrollers", "\n".join(body), depth=0)
 
 
+def _id_pages(ds: ErrataDataset, pages: dict[str, str]) -> dict[str, str]:
+    """Errata id -> the first group page that lists it."""
+    out: dict[str, str] = {}
+    for chip in sorted(ds.chips(), key=lambda c: c.key):
+        for r in ds.records_for_chip(chip):
+            out.setdefault(r.id, pages[chip.key])
+    return out
+
+
+def _change_html(c, id_pages: dict[str, str], root: str, *, ids: bool = True) -> str:
+    """One change as HTML: title, date, PR, and per family the counts (and, with ``ids``, the errata ids)."""
+    pr = f' · <a href="{REPO_URL}/pull/{c.pr}">#{c.pr}</a>' if c.pr else ""
+    parts = [f"<p><strong>{e(c.title)}</strong><br>{e(c.date[:10])}{pr}</p><ul>"]
+    for f in c.families[:FAMILIES_LIMIT]:
+        counts = ", ".join(
+            f"{len(ids)} {word}" for word, ids in (("added", f.added), ("changed", f.changed), ("removed", f.removed)) if ids
+        )
+        name = f"{VENDOR_NAMES.get(f.vendor, f.vendor)} {f.family}"
+        if not ids:
+            parts.append(f"<li>{e(name)}: {e(counts)}</li>")
+            continue
+        lists = []
+        for word, found in (("Added", f.added), ("Changed", f.changed), ("Removed", f.removed)):
+            if not found:
+                continue
+            links = ", ".join(
+                f'<a href="{e(root + id_pages[i])}#{e(i)}">{e(i)}</a>' if i in id_pages else f"<code>{e(i)}</code>"
+                for i in found[:IDS_LIMIT]
+            )
+            more = f" and {len(found) - IDS_LIMIT} more" if len(found) > IDS_LIMIT else ""
+            lists.append(f"<p>{word}: {links}{more}</p>")
+        parts.append(f"<li><details><summary>{e(name)}: {e(counts)}</summary>{''.join(lists)}</details></li>")
+    if len(c.families) > FAMILIES_LIMIT:
+        rest = c.families[FAMILIES_LIMIT:]
+        n = sum(f.total for f in rest)
+        parts.append(f"<li>{len(rest)} more families, {n} errata in all</li>")
+    parts.append("</ul>")
+    return "".join(parts)
+
+
+def notes_page(changes_: list, id_pages: dict[str, str]) -> str:
+    body = [
+        "<h1>Release notes</h1>",
+        "<p>What changed in the errata data, newest first: each merged change, the errata added, changed and "
+        f'removed in each family, and its pull request. Atom feeds: <a href="feeds/all.atom">all changes</a>, '
+        "and one per manufacturer and per family under <code>feeds/</code>.</p>",
+    ]
+    for c in changes_[:NOTES_LIMIT]:
+        body.append(f'<section class="change" id="{e(c.commit[:12])}">{_change_html(c, id_pages, "")}</section>')
+    return page("Release notes", "\n".join(body), depth=0)
+
+
+def atom(title: str, path: str, changes_: list, id_pages: dict[str, str], base: str) -> str:
+    entries = []
+    for c in changes_[:FEED_LIMIT]:
+        link = f"{base}changes.html#{c.commit[:12]}"
+        entries.append(
+            "<entry>"
+            f"<id>{e(link)}</id><title>{e(c.title)}</title><updated>{e(c.date)}</updated>"
+            f'<link href="{e(link)}"/>'
+            f'<content type="html">{e(_change_html(c, id_pages, base, ids=False))}</content>'
+            "</entry>"
+        )
+    updated = changes_[0].date if changes_ else "1970-01-01T00:00:00Z"
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">'
+        f"<title>{e(title)}</title><id>{e(base + path)}</id>"
+        f'<link rel="self" href="{e(base + path)}"/><link href="{e(base)}changes.html"/>'
+        f"<updated>{e(updated)}</updated><author><name>mcu-errata-mcp</name></author>"
+        + "".join(entries)
+        + "</feed>\n"
+    )
+
+
+def _only(changes_: list, vendor: str, family: str | None = None) -> list:
+    from dataclasses import replace
+
+    out = []
+    for c in changes_:
+        fams = [f for f in c.families if f.vendor == vendor and (family is None or f.family == family)]
+        if fams:
+            out.append(replace(c, families=fams))
+    return out
+
+
+def write_history(ds: ErrataDataset, out: Path, pages: dict[str, str], changes_: list, base: str) -> int:
+    """Write changes.html and the Atom feeds; returns the number of feeds."""
+    id_pages = _id_pages(ds, pages)
+    (out / "changes.html").write_text(notes_page(changes_, id_pages), encoding="utf-8")
+    feeds = {"feeds/all.atom": ("mcu-errata-mcp: all data changes", changes_)}
+    for vendor in sorted({f.vendor for c in changes_ for f in c.families}):
+        feeds[f"feeds/{vendor}.atom"] = (
+            f"mcu-errata-mcp: {VENDOR_NAMES.get(vendor, vendor)} errata changes", _only(changes_, vendor)
+        )
+    for vendor, family in sorted({(f.vendor, f.family) for c in changes_ for f in c.families}):
+        feeds[f"feeds/{vendor}/{family}.atom"] = (
+            f"mcu-errata-mcp: {VENDOR_NAMES.get(vendor, vendor)} {family} errata changes",
+            _only(changes_, vendor, family),
+        )
+    for path, (title, items) in feeds.items():
+        target = out / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(atom(title, path, items, id_pages, base), encoding="utf-8")
+    return len(feeds)
+
+
 def build(ds: ErrataDataset, out: Path) -> dict[str, str]:
     if out.exists():
         shutil.rmtree(out)
@@ -283,11 +400,20 @@ def main(argv: Iterable[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     ap.add_argument("--out", type=Path, default=Path("_site"))
     ap.add_argument("--data", type=Path, default=None)
+    ap.add_argument("--base-url", default=BASE_URL, help="absolute URL the site is served at (for the feeds)")
+    ap.add_argument("--no-history", action="store_true", help="skip the release notes and feeds")
     args = ap.parse_args(list(argv) if argv is not None else None)
     ds = load_dataset(args.data)
     pages = build(ds, args.out)
+    feeds = 0
+    if not args.no_history:
+        sys.path.insert(0, str(HERE))
+        from changes import changes as read_changes
+
+        base = args.base_url if args.base_url.endswith("/") else args.base_url + "/"
+        feeds = write_history(ds, args.out, pages, read_changes(HERE.parent), base)
     size = sum(p.stat().st_size for p in args.out.rglob("*") if p.is_file())
-    print(f"{len(pages)} chip pages, {size / 1e6:.1f} MB in {args.out}")
+    print(f"{len(pages)} chip pages, {feeds} feeds, {size / 1e6:.1f} MB in {args.out}")
     return 0
 
 
