@@ -223,6 +223,22 @@ Add a line like this to your project instructions (`CLAUDE.md`, Cursor rules,
 Clients that support MCP prompts can use the `errata_aware_coding` prompt
 instead of writing the rule yourself.
 
+### In CI
+
+The GitHub Action in [`check/`](check/README.md) reads your project files the
+way `check_project` does and writes the errata of every peripheral the project
+turns on to the job summary:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: BLogic-Microelectronic/mcu-errata-mcp/check@v1
+  with:
+    path: firmware      # default: the repository root
+    fail-on: never      # or "errata": fail when any erratum is listed
+```
+
+The same report runs locally with `mcu-errata-mcp-check path/to/project`.
+
 ## Tools
 
 The core server has three tools; the query extension
@@ -534,6 +550,7 @@ importers/                helpers that read vendor documents and cross-check the
 src/core/                 data loader, validator, MCP server and the core tools
 src/query/                check_before_coding, search_errata and the prompt (an extension)
 site/                     the static errata website (GitHub Pages)
+check/                    the GitHub Action that lists a project's errata
 reports/sample-checks/    hand-checked samples of records against their documents
 evals/                    MCP client eval: questions, expected records and results
 tests/                    tests; tests/fixtures holds fake data only

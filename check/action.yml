@@ -1,0 +1,32 @@
+name: mcu-errata-mcp check
+description: >-
+  List the silicon errata a firmware project should check, from the chip and
+  peripherals its project files name (STM32CubeMX, PlatformIO, ESP-IDF, Zephyr).
+author: mcu-errata-mcp
+branding:
+  icon: cpu
+  color: blue
+
+inputs:
+  path:
+    description: Project folder to read, relative to the workspace.
+    default: "."
+  fail-on:
+    description: "never (default) or errata: fail the step when any erratum is listed."
+    default: never
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v6
+      with:
+        python-version: "3.12"
+    - name: List errata
+      shell: bash
+      env:
+        # Inputs reach the command as environment variables, never as script text.
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+      run: >-
+        uvx --from "$GITHUB_ACTION_PATH/.." mcu-errata-mcp-check "$INPUT_PATH"
+        --format github --fail-on "$INPUT_FAIL_ON"
