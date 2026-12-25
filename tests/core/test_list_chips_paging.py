@@ -8,6 +8,7 @@ import pytest
 from mcu_errata_mcp.core import load_dataset
 from mcu_errata_mcp.core.tools import (
     LIST_CHIPS_FULL_PAGE,
+    LIST_CHIPS_MAX_CHARS,
     LIST_CHIPS_MAX_PAGE,
     LIST_CHIPS_SHORT_PAGE,
     make_core_tools,
@@ -58,12 +59,16 @@ def test_pages_cover_every_chip_once_in_order(dataset, list_chips):
 def test_full_entries_use_the_smaller_page(dataset, list_chips):
     vendor = max({c.vendor for c in dataset.chips()}, key=lambda v: len(dataset.chips(v)))
     out = list_chips(vendor=vendor)
-    assert len(out["chips"]) == min(LIST_CHIPS_FULL_PAGE, out["count"])
+    assert 0 < len(out["chips"]) <= min(LIST_CHIPS_FULL_PAGE, out["count"])
+    if len(out["chips"]) < out["count"]:
+        assert out["next_offset"] == len(out["chips"])
     assert "revisions" in out["chips"][0]
 
 
 def test_limit_is_capped_and_a_past_the_end_offset_is_empty(dataset, list_chips):
-    assert len(list_chips(limit=10_000)["chips"]) == min(LIST_CHIPS_MAX_PAGE, len(dataset.chips()))
+    out = list_chips(limit=10_000)
+    assert 0 < len(out["chips"]) <= min(LIST_CHIPS_MAX_PAGE, len(dataset.chips()))
+    assert out["next_offset"] == len(out["chips"])
     out = list_chips(offset=10_000)
     assert out["chips"] == [] and "next_offset" not in out
     assert out["count"] == len(dataset.chips())
@@ -74,3 +79,26 @@ def test_a_family_that_fits_in_one_page_has_no_next_offset(dataset, list_chips):
     out = list_chips(family=family)
     assert "next_offset" not in out
     assert out["count"] == len(out["chips"])
+
+
+def _size(answer):
+    return len(json.dumps(answer, ensure_ascii=False, separators=(",", ":")))
+
+
+@pytest.mark.parametrize("limit", [None, LIST_CHIPS_MAX_PAGE])
+def test_every_page_stays_within_the_token_budget(dataset, list_chips, limit):
+    """No list_chips page passes about 3,000 tokens, whatever the filter and limit,
+    and paging through a vendor still reaches every chip group."""
+    filters = [{}] + [{"vendor": v} for v in sorted({c.vendor for c in dataset.chips()})]
+    filters += [{"family": f} for f in sorted({c.family for c in dataset.chips()})]
+    for f in filters:
+        seen, offset = 0, 0
+        while True:
+            out = list_chips(offset=offset, limit=limit, **f)
+            assert _size(out) <= LIST_CHIPS_MAX_CHARS, (f, offset)
+            seen += len(out["chips"])
+            if "next_offset" not in out:
+                break
+            assert out["next_offset"] > offset
+            offset = out["next_offset"]
+        assert seen == out["count"], f

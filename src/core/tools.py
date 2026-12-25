@@ -7,6 +7,7 @@ errors whose message lists the valid choices, so the agent can retry.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from functools import wraps
 from typing import Any, TypeVar, cast
@@ -79,8 +80,8 @@ def make_core_tools(dataset: ErrataDataset) -> dict[str, Callable[..., Any]]:
         revisions, where software reads the revision value (`revision_id`;
         each revision's `id_value` is the value read there) and the source.
         Answers come in pages (100 short or 25 full entries by default, at
-        most 200): `count` is the total, and `next_offset`, when present, is
-        the `offset` to ask for next.
+        most 200, fewer when the entries are long): `count` is the total, and
+        `next_offset`, when present, is the `offset` to ask for next.
         """
         chips = dataset.chips(vendor)
         if family is not None and family.strip():
@@ -91,25 +92,17 @@ def make_core_tools(dataset: ErrataDataset) -> dict[str, Callable[..., Any]]:
             limit = LIST_CHIPS_SHORT_PAGE if short else LIST_CHIPS_FULL_PAGE
         limit = min(limit, LIST_CHIPS_MAX_PAGE)
         offset = max(offset, 0)
-        page = chips[offset : offset + limit]
-        out: dict[str, Any] = {
-            "chips": [_chip_short_view(c) if short else _chip_view(c) for c in page],
-            "count": len(chips),
-            "offset": offset,
-        }
-        notes: list[str] = []
-        if short:
-            vendors = sorted({c.vendor for c in chips})
-            notes.append(f"{LIST_CHIPS_SHORT_NOTE} Vendors: {', '.join(vendors)}.")
-        if offset + limit < len(chips):
-            out["next_offset"] = offset + limit
-            notes.append(
-                f"Entries {offset + 1} to {offset + len(page)} of {len(chips)}; "
-                f"ask again with offset {offset + limit} for more, or narrow with a "
-                "vendor or family."
-            )
-        if notes:
-            out["notes"] = notes
+        views = [
+            _chip_short_view(c) if short else _chip_view(c)
+            for c in chips[offset : offset + limit]
+        ]
+        vendors = sorted({c.vendor for c in chips}) if short else []
+        out = _chips_page(views, len(chips), offset, vendors)
+        # A page stays within the token budget whatever the limit: entries
+        # are dropped from its end, and next_offset points at the first one.
+        while len(out["chips"]) > 1 and _size(out) > LIST_CHIPS_MAX_CHARS:
+            views = views[: len(views) - max(1, len(views) // 10)]
+            out = _chips_page(views, len(chips), offset, vendors)
         return cast(ListChipsAnswer, out)
 
     @_tool_errors
@@ -285,6 +278,33 @@ def _revision_location(chip: ChipInfo) -> str:
 LIST_CHIPS_SHORT_PAGE = 100
 LIST_CHIPS_FULL_PAGE = 25
 LIST_CHIPS_MAX_PAGE = 200
+# The most a list_chips page may take as compact JSON text: about 3,000 tokens
+# at 4 characters per token, the estimate the tools/list test also uses.
+LIST_CHIPS_MAX_CHARS = 12_000
+
+
+def _size(answer: dict[str, Any]) -> int:
+    """Length of an answer as the server sends it (compact JSON text)."""
+    return len(json.dumps(answer, ensure_ascii=False, separators=(",", ":"), default=str))
+
+
+def _chips_page(
+    views: list[dict[str, Any]], total: int, offset: int, vendors: list[str]
+) -> dict[str, Any]:
+    out: dict[str, Any] = {"chips": views, "count": total, "offset": offset}
+    notes: list[str] = []
+    if vendors:
+        notes.append(f"{LIST_CHIPS_SHORT_NOTE} Vendors: {', '.join(vendors)}.")
+    end = offset + len(views)
+    if end < total:
+        out["next_offset"] = end
+        notes.append(
+            f"Entries {offset + 1} to {end} of {total}; ask again with offset "
+            f"{end} for more, or narrow with a vendor or family."
+        )
+    if notes:
+        out["notes"] = notes
+    return out
 
 LIST_CHIPS_SHORT_NOTE = (
     "Short entries. Ask list_chips with a vendor or family for silicon "

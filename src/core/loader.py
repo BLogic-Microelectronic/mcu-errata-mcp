@@ -511,18 +511,36 @@ def _load(data_dir: str | Path | None, *, check_schema: bool) -> ErrataDataset:
                 problems.extend(_check_date_version(file, f"/records/{i}/source/date", r.source, doc))
                 located.append(_Located(r, file, f"/records/{i}"))
 
-    for path in sorted(root.rglob("*.yml")):
-        problems.append(ValidationProblem(path, "", "use the .yaml extension"))
-    for path in sorted(root.rglob("*.yaml")):
-        if len(path.relative_to(root).parts) != 3:
-            problems.append(
-                ValidationProblem(path, "", "data files must sit at <vendor>/<family>/<file>.yaml")
-            )
+    problems.extend(_stray_files(root))
 
     problems.extend(_check_cross_file(located, maps))
     if problems:
         raise DataValidationError(problems)
     return ErrataDataset((x.record for x in located), maps)
+
+
+def _stray_files(root: Path) -> list[ValidationProblem]:
+    """.yml files anywhere, and .yaml files not at <vendor>/<family>/<file>.yaml.
+
+    One walk over the tree with os.walk: building a Path for every file, as
+    two rglob calls did, took a noticeable share of the start-up time.
+    """
+    yml: list[Path] = []
+    misplaced: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames.sort()
+        depth = len(Path(dirpath).relative_to(root).parts)
+        for name in filenames:
+            if name.endswith(".yml"):
+                yml.append(Path(dirpath, name))
+            elif name.endswith(".yaml") and depth != 2:
+                misplaced.append(Path(dirpath, name))
+    out = [ValidationProblem(p, "", "use the .yaml extension") for p in sorted(yml)]
+    out += [
+        ValidationProblem(p, "", "data files must sit at <vendor>/<family>/<file>.yaml")
+        for p in sorted(misplaced)
+    ]
+    return out
 
 
 # The YAML loader lives in index.py, which the package build also runs.
