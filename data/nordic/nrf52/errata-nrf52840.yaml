@@ -76,6 +76,8 @@ records:
     - component: nrf-mdk
       since: 8.11.0
       note: system_nrf52.c and system_nrf52840.c
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L185"
   detectability: static
   impact: functional
   source:
@@ -111,6 +113,11 @@ records:
     steps:
     - After TASKS_STOP, ignore EVENTS_RXPTRUPD and EVENTS_TXPTRUPD.
     - Clear both events before starting the next transfer.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_i2s_start(), nrfx_i2s_stop() in drivers/src/nrfx_i2s.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_i2s.c#L349"
   detectability: static
   impact: functional
   source:
@@ -147,6 +154,8 @@ records:
     - component: nrf-mdk
       since: 8.12.0
       note: system_nrf52840.c
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L214"
   detectability: static
   impact: functional
   source:
@@ -313,6 +322,8 @@ records:
     handled_by:
     - component: nrf-mdk
       since: 8.13.0
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L278"
   detectability: static
   impact: functional
   source:
@@ -416,6 +427,11 @@ records:
     steps:
     - After each USBD enable, write 0x7E3 to NRF_USBD_BASE + 0x800.
     - Write 0x40 to NRF_USBD_BASE + 0x804.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_usbd_enable() in drivers/src/nrfx_usbd.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_usbd.c#L1741"
   detectability: static
   impact: data_corruption
   source:
@@ -483,6 +499,11 @@ records:
       write 0x9375 to 0x4006EC00; then set ENABLE = 1 or LOWPOWER = 0.'
     - 'After EVENTS_USBEVENT with EVENTCAUSE READY (enable) or USBWUALLOWED (wake): if 0x4006EC00 reads
       0, write 0x9375 to it; write 0 to 0x4006EC14; write 0x9375 to 0x4006EC00.'
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "usbd_enable(), nrfx_usbd_wakeup_req() in drivers/src/nrfx_usbd.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_usbd.c#L1565"
   detectability: static
   impact: functional
   source:
@@ -555,6 +576,11 @@ records:
       reads of LATCH.
     steps:
     - After writing LATCH, perform three dummy reads of LATCH before using its value.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrf_gpio_latches_read_and_clear(), nrf_gpio_pin_latch_clear() in hal/nrf_gpio.h"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/hal/nrf_gpio.h#L1654"
   detectability: static
   impact: functional
   source:
@@ -588,6 +614,11 @@ records:
     steps:
     - To trigger on SPIM3 ENDRX, put the address of EVENTS_ENDTX in PPI CH[n].EEP.
     - To trigger on SPIM3 ENDTX, put the address of EVENTS_ENDRX in PPI CH[n].EEP.
+    handled_by:
+    - component: nrfx
+      note: "off by default: define NRF52_ERRATA_174_ENABLE_WORKAROUND as 1 (nrfx v4.7.1)"
+      symbol_or_file: "nrf_ppi_channel_endpoint_setup() in hal/nrf_ppi.h"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/hal/nrf_ppi.h#L502"
   detectability: static
   impact: functional
   source:
@@ -760,6 +791,10 @@ records:
     handled_by:
     - component: nrf5-sdk
       since: '15'
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "usbd_enable(), nrfx_usbd_enable() in drivers/src/nrfx_usbd.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_usbd.c#L1560"
   detectability: static
   impact: functional
   source:
@@ -795,6 +830,10 @@ records:
     handled_by:
     - component: nrf5-sdk
       since: v15.0.0
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nfct_field_event_handler(), nfct_field_timer_handler(), nrfx_nfct_init() in drivers/src/nrfx_nfct.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_nfct.c#L211"
   detectability: static
   impact: functional
   source:
@@ -867,6 +906,10 @@ records:
     - component: s140
       since: v6.0.0
       note: also S132 and S112 v6.0.0
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_clock_lfclk_calibration_start(), nrfx_clock_lfclk_irq_handler() in drivers/src/nrfx_clock_lfclk.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_clock_lfclk.c#L328"
   detectability: static
   impact: functional
   source:
@@ -997,6 +1040,11 @@ records:
     steps:
     - Set I2S PSEL CONNECT = Connected right before ENABLE = Enabled.
     - Set PSEL CONNECT = Disconnected when disabling I2S.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_i2s_uninit() in drivers/src/nrfx_i2s.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_i2s.c#L269"
   detectability: static
   impact: functional
   source:
@@ -1030,6 +1078,11 @@ records:
     steps:
     - Keep POWER DCDCEN0 disabled.
     - Or, at startup and after every reset, write 0x00000001 to 0x40000638.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrf_power_dcdcen_vddh_set() in hal/nrf_power.h"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/hal/nrf_power.h#L1576"
   detectability: static
   impact: hang_or_reset
   source:
@@ -1065,6 +1118,11 @@ records:
     steps:
     - Place the SPIM3 TX buffer in a dedicated RAM AHB slave (linker section).
     - Do not write to the TX buffer while a transfer is running.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "spim_xfer(), nrfx_spim_irq_handler() in drivers/src/nrfx_spim.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_spim.c#L793"
   detectability: static
   impact: data_corruption
   source:
@@ -1136,6 +1194,10 @@ records:
     - component: s140
       since: v6.0.0
       note: also S132 and S112 v6.0.0
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "clock_stop(), nrfx_clock_hfclk_init(), nrfx_clock_hfclk_irq_handler() in drivers/src/nrfx_clock_hfclk.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_clock_hfclk.c#L69"
   detectability: static
   impact: functional
   source:
@@ -1328,6 +1390,11 @@ records:
     - Save the values at 0x40007640, 0x40007644 and 0x40007648.
     - Write 0 to 0x40007FFC, read it once, then write 1 to it.
     - Restore the saved values, then reconfigure all SAADC registers.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "saadc_generic_mode_set() in drivers/src/nrfx_saadc.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_saadc.c#L300"
   detectability: static
   impact: hang_or_reset
   source:
@@ -1391,6 +1458,11 @@ records:
       registers).
     steps:
     - After SPISn ENABLE = Disable, write 1 to NRF_SPISn_BASE + 0xA4 and to NRF_SPISn_BASE + 0xAC.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_spis_uninit() in drivers/src/nrfx_spis.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_spis.c#L346"
   detectability: static
   impact: data_corruption
   source:
@@ -1426,6 +1498,11 @@ records:
     steps:
     - After XIP access, trigger TASKS_ACTIVATE and wait for EVENTS_READY.
     - Only then access QSPI registers with offset above 0x600.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "qspi_configure(), nrfx_qspi_cinstr_xfer(), nrfx_qspi_lfm_start() in drivers/src/nrfx_qspi.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_qspi.c#L302"
   detectability: static
   impact: hang_or_reset
   source:
@@ -1496,6 +1573,10 @@ records:
     handled_by:
     - component: nrf5-sdk
       since: v16.0
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nfct_field_event_handler() in drivers/src/nrfx_nfct.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_nfct.c#L272"
   detectability: static
   impact: functional
   source:
@@ -1528,6 +1609,11 @@ records:
     summary: If such a device fails at 400 kHz, run TWIM at 390 kHz by writing 0x06200000 to FREQUENCY.
     steps:
     - Write 0x06200000 to TWIM FREQUENCY (390 kHz) instead of the 400 kHz value.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "twim_configure(), twim_xfer(), nrfx_twim_irq_handler() in drivers/src/nrfx_twim.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_twim.c#L165"
   detectability: static
   impact: functional
   source:
@@ -1591,6 +1677,11 @@ records:
     summary: Wait for READY instead of READYNEXT; this costs nothing when running from flash.
     steps:
     - Poll NVMC READY, not READYNEXT, in code that runs from flash.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nvmc_word_write() in drivers/src/nrfx_nvmc.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_nvmc.c#L188"
   detectability: static
   impact: hang_or_reset
   source:

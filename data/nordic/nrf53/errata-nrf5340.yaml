@@ -78,6 +78,11 @@ records:
       above.
     steps:
     - After using XIP, trigger QSPI TASKS_ACTIVATE before accessing any QSPI register at offset 0x600 or higher.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "qspi_configure(), nrfx_qspi_cinstr_xfer(), nrfx_qspi_lfm_start() in drivers/src/nrfx_qspi.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_qspi.c#L302"
   detectability: static
   impact: hang_or_reset
   source:
@@ -1056,6 +1061,11 @@ records:
     steps:
     - During QSPI transfers, set CLOCK HFCLK192MCTRL.HCLK192M to 0 and HFCLKCTRL.HCLK to 1.
     - To save power while the QSPI is disabled, set HFCLK192MCTRL.HCLK192M to 2.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "qspi_errata_159_conditions_check() in drivers/src/nrfx_qspi.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_qspi.c#L377"
   detectability: static
   impact: data_corruption
   source:
@@ -1096,6 +1106,8 @@ records:
     - component: nrf-mdk
       since: 8.53.0
       note: register writes only, not the sleep limit
+      symbol_or_file: "SystemInit() in mdk/nrf53/nrf5340/system_nrf5340_application.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf53/nrf5340/system_nrf5340_application.c#L192"
     - component: nrf-connect-sdk
       since: 2.3.0
       note: register writes and the sleep limit, through k_cpu_idle() and k_cpu_atomic_idle() with CONFIG_SYS_CLOCK_EXISTS=y

@@ -436,6 +436,11 @@ records:
     steps:
     - Read PWR_CR once right after setting DBP.
     - Or poll the target backup-domain registers until the reset or write has taken effect.
+    handled_by:
+    - component: stm32f4xx-hal-driver
+      note: "also HAL_PWR_DisableBkUpAccess(); STM32CubeF4 HAL driver"
+      symbol_or_file: "HAL_PWR_EnableBkUpAccess() in Src/stm32f4xx_hal_pwr.c"
+      source_url: "https://github.com/STMicroelectronics/stm32f4xx-hal-driver/blob/fc6e7d820491b7bd42758024cdf07902caf4a9f8/Src/stm32f4xx_hal_pwr.c#L108"
   detectability: static
   source:
     document_id: ES0325

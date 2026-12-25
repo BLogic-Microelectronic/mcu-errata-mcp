@@ -160,6 +160,11 @@ records:
     - Read the UICR register.
     - Execute __DSB().
     - Then read from the main flash area.
+    handled_by:
+    - component: nrf-mdk
+      note: "nrfx v4.7.1, MDK start-up code"
+      symbol_or_file: "SystemInit() in mdk/nrf91/system_nrf91.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf91/system_nrf91.c#L158"
   detectability: static
   impact: data_corruption
   source:
@@ -421,6 +426,11 @@ records:
     steps:
     - Write 1 to NRF_SAADC_S->TASKS_STOP (NRF_SAADC_NS in non-secure code).
     - Then change the channel configuration.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "saadc_generic_mode_set() in drivers/src/nrfx_saadc.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_saadc.c#L305"
   detectability: static
   impact: hang_or_reset
   source:

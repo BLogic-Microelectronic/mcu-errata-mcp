@@ -99,6 +99,10 @@ class HandledBy:
     component: str
     since: str | None = None
     note: str | None = None
+    # P26: the code in that software that applies the workaround, with a link
+    # to it at a fixed release or commit.
+    symbol_or_file: str | None = None
+    source_url: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return _drop_none(asdict(self))

@@ -407,8 +407,12 @@ each applied workaround in a code comment.
   for the date code on the package and to treat the part as affected when it
   is unknown.
 - **Already handled by software.** `handled_by` names software that already
-  applies the workaround where the document says so (ESP-IDF versions, for
-  example); `check_before_coding` mentions it.
+  applies the workaround: the SDK or driver (`component`), the first release
+  that does it where known (`since`), and, where the code itself was read, the
+  function, option or file (`symbol_or_file`) with a link to it at a fixed
+  release (`source_url`). Fifty errata are linked this way to nrfx, ESP-IDF
+  and the STM32Cube HAL drivers. `check_before_coding` shows the entries, so
+  an agent that uses that SDK can skip a workaround it already gets.
 - **Impact.** `impact` (`data_corruption`, `hang_or_reset`, `functional`,
   `performance`, `security`, `cosmetic`, `hardware_damage`) is set only when
   the document states the effect.

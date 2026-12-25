@@ -42,6 +42,8 @@ records:
     handled_by:
     - component: nrf-mdk
       since: 8.12.0
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L153"
   detectability: static
   impact: functional
   source:
@@ -141,6 +143,8 @@ records:
     handled_by:
     - component: nrf-mdk
       note: system_nrf52.c
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L169"
   detectability: static
   impact: functional
   source:
@@ -177,6 +181,8 @@ records:
     handled_by:
     - component: nrf-mdk
       note: system_nrf52.c
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L185"
   detectability: static
   impact: functional
   source:
@@ -274,6 +280,11 @@ records:
     steps:
     - After TASKS_STOP, ignore EVENTS_RXPTRUPD and EVENTS_TXPTRUPD.
     - Clear both events before starting the next transfer.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_i2s_start(), nrfx_i2s_stop() in drivers/src/nrfx_i2s.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_i2s.c#L349"
   detectability: static
   impact: functional
   source:
@@ -310,6 +321,11 @@ records:
     - 'Option 2: set a GPIOTE channel in event mode on PSEL.SCK with toggle polarity and connect it through
       PPI to the SPIM TASKS_STOP.'
     - Remove that PPI/GPIOTE setup again before multi-byte transfers.
+    handled_by:
+    - component: nrfx
+      note: "off by default: define NRF52_ERRATA_58_ENABLE_WORKAROUND as 1 (nrfx v4.7.1)"
+      symbol_or_file: "spim_xfer(), nrfx_spim_irq_handler() in drivers/src/nrfx_spim.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_spim.c#L808"
   detectability: static
   impact: functional
   source:
@@ -375,6 +391,8 @@ records:
     handled_by:
     - component: nrf-mdk
       note: system_nrf52.c
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L214"
   detectability: static
   impact: functional
   source:
@@ -503,6 +521,11 @@ records:
     summary: Configure SAADC fully before enabling it, with TACQ written last before ENABLE.
     steps:
     - Write all SAADC configuration, setting TACQ last, before writing ENABLE.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_saadc_irq_handler() in drivers/src/nrfx_saadc.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_saadc.c#L1093"
   detectability: static
   impact: functional
   source:
@@ -667,6 +690,11 @@ records:
     steps:
     - Do not use a FIELDLOST_SENSE shortcut.
     - After EVENTS_FIELDLOST wait 170 us (>= 0 C) or 270 us (< 0 C) before TASKS_SENSE.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nfct_field_event_handler(), nfct_field_timer_handler(), nrfx_nfct_init() in drivers/src/nrfx_nfct.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_nfct.c#L248"
   detectability: static
   impact: functional
   source:
@@ -1137,6 +1165,8 @@ records:
     handled_by:
     - component: nrf-mdk
       since: 8.9.0
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L254"
   detectability: static
   impact: data_corruption
   source:
@@ -1172,6 +1202,10 @@ records:
     handled_by:
     - component: nrf5-sdk
       since: v13.0.0
+    - component: nrfx
+      note: "off by default: define NRF52_ERRATA_109_ENABLE_WORKAROUND as 1 (nrfx v4.7.1)"
+      symbol_or_file: "pwm_configure(), nrfx_pwm_init(), nrfx_pwm_uninit() in drivers/src/nrfx_pwm.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_pwm.c#L150"
   detectability: static
   impact: data_corruption
   source:
@@ -1235,6 +1269,11 @@ records:
     summary: Delay the LFRC start if it was stopped 66 to 138 us earlier.
     steps:
     - Wait more than 138 us after stopping LFCLK (LFRC source) before starting it again.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_clock_lfclk_start() in drivers/src/nrfx_clock_lfclk.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_clock_lfclk.c#L267"
   detectability: static
   impact: hang_or_reset
   source:
@@ -1271,6 +1310,8 @@ records:
     handled_by:
     - component: nrf-mdk
       since: 8.13.0
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L278"
   detectability: static
   impact: functional
   source:
@@ -1595,6 +1636,11 @@ records:
       reads of LATCH.
     steps:
     - After writing LATCH, perform three dummy reads of LATCH before using its value.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrf_gpio_latches_read_and_clear(), nrf_gpio_pin_latch_clear() in hal/nrf_gpio.h"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/hal/nrf_gpio.h#L1654"
   detectability: static
   impact: functional
   source:
@@ -1725,6 +1771,11 @@ records:
     summary: Do not use 0x88 as an NFCID1 byte; replace it when it comes from FICR.
     steps:
     - Check the FICR NFCID1 bytes and do not use a double-size ID containing 0x88.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_nfct_nfcid1_default_bytes_get() in drivers/src/nrfx_nfct.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_nfct.c#L970"
   detectability: static
   impact: functional
   source:
@@ -1756,6 +1807,11 @@ records:
       undocumented register 0x4000173C.
     steps:
     - After each RADIO POWER enable, set bit 10 of the register at 0x4000173C.
+    handled_by:
+    - component: nrf-mdk
+      note: "nrfx v4.7.1, MDK start-up code"
+      symbol_or_file: "SystemInit() in mdk/nrf52/system_nrf52.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/bsp/stable/mdk/nrf52/system_nrf52.c#L288"
   detectability: static
   impact: functional
   source:
@@ -1831,6 +1887,10 @@ records:
       since: v6.0.0
     - component: s112
       since: v6.0.0
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_clock_lfclk_calibration_start(), nrfx_clock_lfclk_irq_handler() in drivers/src/nrfx_clock_lfclk.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_clock_lfclk.c#L328"
   detectability: static
   impact: functional
   source:
@@ -1897,6 +1957,11 @@ records:
     steps:
     - Set I2S PSEL CONNECT = Connected right before ENABLE = Enabled.
     - Set PSEL CONNECT = Disconnected when disabling I2S.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nrfx_i2s_uninit() in drivers/src/nrfx_i2s.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_i2s.c#L269"
   detectability: static
   impact: functional
   source:
@@ -1936,6 +2001,10 @@ records:
       since: v6.0.0
     - component: s112
       since: v6.0.0
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "clock_stop(), nrfx_clock_hfclk_init(), nrfx_clock_hfclk_irq_handler() in drivers/src/nrfx_clock_hfclk.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_clock_hfclk.c#L69"
   detectability: static
   impact: functional
   source:
@@ -2033,6 +2102,11 @@ records:
     - Save the values at 0x40007640, 0x40007644 and 0x40007648.
     - Write 0 to 0x40007FFC, read it once, then write 1 to it.
     - Restore the saved values, then reconfigure all SAADC registers.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "saadc_generic_mode_set() in drivers/src/nrfx_saadc.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_saadc.c#L300"
   detectability: static
   impact: hang_or_reset
   source:
@@ -2099,6 +2173,10 @@ records:
     handled_by:
     - component: nrf5-sdk
       since: v16.0
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "nfct_field_event_handler() in drivers/src/nrfx_nfct.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_nfct.c#L272"
   detectability: static
   impact: functional
   source:
@@ -2131,6 +2209,11 @@ records:
     summary: If such a device fails at 400 kHz, run TWIM at 390 kHz by writing 0x06200000 to FREQUENCY.
     steps:
     - Write 0x06200000 to TWIM FREQUENCY (390 kHz) instead of the 400 kHz value.
+    handled_by:
+    - component: nrfx
+      note: "nrfx v4.7.1 driver code"
+      symbol_or_file: "twim_configure(), twim_xfer(), nrfx_twim_irq_handler() in drivers/src/nrfx_twim.c"
+      source_url: "https://github.com/NordicSemiconductor/nrfx/blob/v4.7.1/drivers/src/nrfx_twim.c#L165"
   detectability: static
   impact: functional
   source:

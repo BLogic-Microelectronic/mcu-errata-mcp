@@ -511,6 +511,7 @@ def _load(data_dir: str | Path | None, *, check_schema: bool) -> ErrataDataset:
                         )
                     )
                 problems.extend(_check_date_version(file, f"/records/{i}/source/date", r.source, doc))
+                problems.extend(_check_handled_by(file, f"/records/{i}/workaround/handled_by", r))
                 located.append(_Located(r, file, f"/records/{i}"))
 
     problems.extend(_stray_files(root))
@@ -566,6 +567,24 @@ def _check_location(
         out.append(ValidationProblem(file, f"{loc}/vendor", f"is {vendor!r} but file is under {vendor_dir!r}"))
     if family != family_dir:
         out.append(ValidationProblem(file, f"{loc}/family", f"is {family!r} but file is under {family_dir!r}"))
+    return out
+
+
+# Branch names a source_url must not point at: the code there can change.
+_MOVING_REFS = {"main", "master", "develop", "dev", "head", "latest"}
+
+
+def _check_handled_by(file: Path, loc: str, r: ErrataRecord) -> list[ValidationProblem]:
+    """A handled_by source_url (P26) points at a fixed release or commit, not a branch."""
+    out = []
+    for j, h in enumerate(r.workaround.handled_by):
+        if h.source_url is None:
+            continue
+        ref = h.source_url.split("/blob/", 1)[1].split("/", 1)[0]
+        if ref.lower() in _MOVING_REFS:
+            out.append(
+                ValidationProblem(file, f"{loc}/{j}/source_url", f"points at branch {ref!r}; use a tag or commit")
+            )
     return out
 
 
@@ -804,7 +823,13 @@ def _record_from_doc(d: dict[str, Any]) -> ErrataRecord:
             summary=w.get("summary"),
             steps=tuple(w.get("steps", ())),
             handled_by=tuple(
-                HandledBy(component=h["component"], since=h.get("since"), note=h.get("note"))
+                HandledBy(
+                    component=h["component"],
+                    since=h.get("since"),
+                    note=h.get("note"),
+                    symbol_or_file=h.get("symbol_or_file"),
+                    source_url=h.get("source_url"),
+                )
                 for h in w.get("handled_by", ())
             ),
         ),
