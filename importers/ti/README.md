@@ -2125,6 +2125,44 @@ both at the same literature number and revision.
   ("Changes from May 29, 2018 to May 17, 2021" on SLAZ417, "Changes from
   May 12, 2021 to May 17, 2021" on the others).
 
+### MSP430G2132, G2312, G2402, G2412, G2432, G2452 and G2221
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ407, MSP430G2132 Microcontroller Errata | J (2021-05-17) | 12 |
+| SLAZ424, MSP430G2312 Microcontroller Errata | J (2021-05-17) | 12 |
+| SLAZ430, MSP430G2402 Microcontroller Errata | J (2021-05-17) | 12 |
+| SLAZ432, MSP430G2412 Microcontroller Errata | J (2021-05-17) | 12 |
+| SLAZ434, MSP430G2432 Microcontroller Errata | J (2021-05-17) | 12 |
+| SLAZ436, MSP430G2452 Microcontroller Errata | J (2021-05-17) | 12 |
+| SLAZ416, MSP430G2221 Device Erratasheet | H (2018-05) | 14 |
+
+- Found through web searches and the product pages of each part. The
+  tables, section 5 and the revision histories were read from the PDFs.
+- SLAZ407, SLAZ424, SLAZ430, SLAZ432, SLAZ434 and SLAZ436 list the 12
+  advisories of SLAZ422J, each marked for revisions B and A, so none is
+  fixed, and use the SLAZ422J records. Section 5.3 says the devices do not
+  support reading the hardware revision from memory, so the maps use the
+  package marking. SLAZ436J's revision history is "Changes from May 29,
+  2018 to May 17, 2021" and lists updated BCL12, CPU4, USI4 and XOSC5
+  texts; those texts were read on SLAZ436J and say the same as the SLAZ422J
+  summaries. The other five histories end "Changes from May 12, 2021 to
+  May 17, 2021". All six dates are 2021-05-17.
+- SLAZ416H (MSP430G2221) is still in TI's older erratasheet format: it is
+  dated "Revised May 2018" and prints no day anywhere, so its records
+  carry the month 2018-05 with schema_version 0.4 (P21); the product page
+  dates it May 29, 2018, which is not used. It lists the 14 advisories of
+  SLAZ417I for revisions G, F, E and D. Its 14 advisory texts were read and
+  say the same as the SLAZ417I summaries, which the records reuse. Every
+  advisory is marked for all four revisions except XOSC8, which has one
+  mark; the PDF text read here does not show its column, and the records
+  give revision D, where importers/ti/ti_table.py places it from
+  the PDF's layout text (as on SLAZ417I). The sheet has no section 5.3;
+  its section 5 shows the package markings, so the map uses the letter on
+  the package.
+- No MSP430G2113 errata sheet was found by any search or product page, so
+  that part is not included.
+
 ### MSP430G2001, G2101, G2111, G2201, G2211
 
 | Document | Revision (date) | Records |
