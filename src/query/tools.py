@@ -33,6 +33,7 @@ from mcu_errata_mcp.core.resolve import (
 from .peripherals import expand_name, match_kind
 from .ranking import sort_key
 from .project import check_project as _check_project
+from . import sdk as sdk_check
 from .revision_check import revision_check as _revision_check
 from .schemas import (
     CheckBeforeCodingAnswer,
@@ -106,6 +107,7 @@ def make_query_tools(
         chip: str,
         peripheral: str,
         silicon_revision: str | int | None = None,
+        sdk: str | None = None,
     ) -> CheckBeforeCodingAnswer:
         """Call this BEFORE writing or changing code that uses a peripheral of a microcontroller.
 
@@ -121,6 +123,8 @@ def make_query_tools(
           ESP32-D0WD-V3 (revision v3.1)", STM32 REV_ID "0x1001" or revision letter "Z",
           Nordic build code "QIAA-F00" or FICR INFO.VARIANT "AAF0".
           Leave empty if unknown.
+        sdk: optional SDK and version, e.g. "esp-idf 5.1.2", "nrfx 3.4.0": says which
+          workarounds that release already applies.
 
         Apply the workarounds in your code and add a comment citing the errata id.
         """
@@ -137,6 +141,12 @@ def make_query_tools(
             else None
         )
         rev = reading.revision if reading else None
+        user_sdk = None
+        if sdk not in (None, ""):
+            try:
+                user_sdk = sdk_check.parse(sdk)
+            except sdk_check.SdkVersionError as exc:
+                raise ToolError(str(exc)) from exc
         words, read_as = expand_name(peripheral)
 
         matched: list[tuple[ErrataRecord, str]] = []
@@ -167,6 +177,15 @@ def make_query_tools(
             "count": len(matched),
             "errata": [_entry(r, kind, info, rev) for r, kind in matched],
         }
+        if user_sdk is not None:
+            names, version, given = user_sdk
+            label = f"{given} {'.'.join(map(str, version))}"
+            verdicts = {}
+            for entry, (r, _) in zip(out["errata"], matched):
+                v = sdk_check.verdict(r, names, version)
+                if v is not None:
+                    entry["handled_by_your_sdk"] = v
+                    verdicts.setdefault(v, []).append(r.id)
         notes: list[str] = []
         if reading and reading.note:
             notes.append(reading.note)
@@ -214,6 +233,21 @@ def make_query_tools(
             notes.append(PARTIAL_NOTE.format(rev=rev.name))
         if any(r.workaround.handled_by for r, _ in matched):
             notes.append(HANDLED_BY_NOTE)
+        if user_sdk is not None:
+            if verdicts.get("yes"):
+                notes.append(
+                    f"{label} already applies the workaround of {', '.join(verdicts['yes'])}: keep its "
+                    "default code path and do not re-implement it."
+                )
+            if verdicts.get("no"):
+                notes.append(f"{label} is older than the release that applies {', '.join(verdicts['no'])}.")
+            if verdicts.get("unknown"):
+                notes.append(
+                    f"Not known whether {label} applies {', '.join(verdicts['unknown'])}: the code was read "
+                    "in a later release; check your copy at symbol_or_file."
+                )
+            if not verdicts:
+                notes.append(f"No erratum here names {given} as applying its workaround.")
         out["notes"] = notes
         out["sources"] = _sources(dataset, info)
         return out  # type: ignore[return-value]
