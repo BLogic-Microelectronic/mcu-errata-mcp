@@ -28,9 +28,11 @@ from typing import Any
 import yaml
 
 from . import index as _index
+from .boards import BOARDS_FILE, Board, board_names, load_boards
 from .errors import (
     AmbiguousChipError,
     DataValidationError,
+    McuErrataMcpError,
     UnknownChipError,
     UnknownRevisionError,
     ValidationProblem,
@@ -226,7 +228,16 @@ def _variant_word_letter(word: int) -> str | None:
 class ErrataDataset:
     """All errata records and revision maps, validated and indexed. Read-only."""
 
-    def __init__(self, records: Iterable[ErrataRecord], revision_maps: Iterable[RevisionMap]):
+    def __init__(
+        self,
+        records: Iterable[ErrataRecord],
+        revision_maps: Iterable[RevisionMap],
+        boards: Iterable[Board] = (),
+    ):
+        self.boards: tuple[Board, ...] = tuple(boards)
+        self._boards_by_name: dict[str, list[Board]] = {}
+        for b in self.boards:
+            self._boards_by_name.setdefault(b.id.lower(), []).append(b)
         self.records: tuple[ErrataRecord, ...] = tuple(sorted(records, key=lambda r: r.id))
         self.revision_maps: tuple[RevisionMap, ...] = tuple(revision_maps)
         self._by_id = {r.id: r for r in self.records}
@@ -252,6 +263,18 @@ class ErrataDataset:
         self._sorted_chips = tuple(sorted(self._chips, key=lambda c: c.key))
         # find_chips answers by query; the data set never changes.
         self._found: dict[str, tuple[ChipInfo, ...]] = {}
+
+    # -- boards ------------------------------------------------------------- #
+
+    def boards_named(self, name: str, ecosystem: str | None = None) -> list[Board]:
+        """Boards called ``name`` (see ``boards.board_names``), optionally of one build system."""
+        for key in board_names(name):
+            found = [
+                b for b in self._boards_by_name.get(key, []) if ecosystem is None or b.ecosystem == ecosystem
+            ]
+            if found:
+                return found
+        return []
 
     # -- chips -------------------------------------------------------------- #
 
@@ -449,13 +472,14 @@ def is_bundled_data(data_dir: str | Path | None = None) -> bool:
     return True
 
 
-def load_dataset(data_dir: str | Path | None = None) -> ErrataDataset:
+def load_dataset(data_dir: str | Path | None = None, *, with_boards: bool = True) -> ErrataDataset:
     """Load, validate and index every YAML file under ``data_dir``.
 
     Raises DataValidationError listing every problem found (schema errors and
-    cross-file rules) so a contributor sees them all at once.
+    cross-file rules) so a contributor sees them all at once. ``with_boards``
+    False leaves boards.yaml unread (for the script that writes it).
     """
-    return _load(data_dir, check_schema=True)
+    return _load(data_dir, check_schema=True, with_boards=with_boards)
 
 
 def load_bundled_or(data_dir: str | Path | None = None) -> ErrataDataset:
@@ -469,7 +493,7 @@ def load_bundled_or(data_dir: str | Path | None = None) -> ErrataDataset:
     return _load(data_dir, check_schema=not is_bundled_data(data_dir))
 
 
-def _load(data_dir: str | Path | None, *, check_schema: bool) -> ErrataDataset:
+def _load(data_dir: str | Path | None, *, check_schema: bool, with_boards: bool = True) -> ErrataDataset:
     root = Path(data_dir) if data_dir is not None else default_data_dir()
     problems: list[ValidationProblem] = []
     located: list[_Located] = []
@@ -515,11 +539,33 @@ def _load(data_dir: str | Path | None, *, check_schema: bool) -> ErrataDataset:
                 located.append(_Located(r, file, f"/records/{i}"))
 
     problems.extend(_stray_files(root))
+    boards, board_problems = (
+        load_boards(root, check_schema=check_schema, loader=_DataLoader) if with_boards else ((), [])
+    )
+    problems.extend(board_problems)
 
     problems.extend(_check_cross_file(located, maps))
     if problems:
         raise DataValidationError(problems)
-    return ErrataDataset((x.record for x in located), maps)
+    dataset = ErrataDataset((x.record for x in located), maps, boards)
+    if check_schema:
+        problems.extend(_check_board_chips(root, dataset))
+        if problems:
+            raise DataValidationError(problems)
+    return dataset
+
+
+def _check_board_chips(root: Path, dataset: ErrataDataset) -> list[ValidationProblem]:
+    """Every board's chip names exactly one chip group of the data."""
+    from .resolve import resolve_chip  # resolve imports this module
+
+    out = []
+    for i, b in enumerate(dataset.boards):
+        try:
+            resolve_chip(dataset, b.chip, boards=False)
+        except McuErrataMcpError as exc:
+            out.append(ValidationProblem(root / BOARDS_FILE, f"/boards/{i}/chip", f"{b.chip!r}: {exc}"))
+    return out
 
 
 def _stray_files(root: Path) -> list[ValidationProblem]:
@@ -536,7 +582,7 @@ def _stray_files(root: Path) -> list[ValidationProblem]:
         for name in filenames:
             if name.endswith(".yml"):
                 yml.append(Path(dirpath, name))
-            elif name.endswith(".yaml") and depth != 2:
+            elif name.endswith(".yaml") and depth != 2 and not (depth == 0 and name == BOARDS_FILE):
                 misplaced.append(Path(dirpath, name))
     out = [ValidationProblem(p, "", "use the .yaml extension") for p in sorted(yml)]
     out += [

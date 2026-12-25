@@ -128,3 +128,12 @@ def test_tool_over_mcp(dataset):
 
     with pytest.raises(ToolError, match="not a folder"):
         asyncio.run(server.call_tool("check_project", {"path": str(PROJECTS / "nope")}))
+
+
+def test_a_board_alone_names_its_chip(dataset):
+    (t,) = _one(dataset, "pio-board-only")
+    assert t["board"] == "nucleo_l476rg" and t["chip"]["family"] == "stm32l4"
+    assert "platform-ststm32/blob/" in t["notes"][0]
+    (t,) = _one(dataset, "zephyr-board")
+    assert t["board"] == "nrf52840dk/nrf52840" and t["chip"]["part_numbers"] == ["nRF52840"]
+    assert t["errata"].get("i2c")

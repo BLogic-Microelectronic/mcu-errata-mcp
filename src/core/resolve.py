@@ -294,13 +294,28 @@ def _family_names(family: str) -> set[str]:
     return {base, base + "X", base + "XX"}
 
 
+def _board_chip(dataset: ErrataDataset, query: str, named: list, known_series) -> ChipInfo:
+    """The chip group of the boards ``query`` names; ambiguous if they name several."""
+    groups: dict[str, ChipInfo] = {}
+    for b in named:
+        info = resolve_chip(dataset, b.chip, known_series=known_series, boards=False)
+        groups[info.key] = info
+    if len(groups) == 1:
+        return next(iter(groups.values()))
+    raise AmbiguousChipError(query, sorted(groups), _device_ids(list(groups.values())))
+
+
 def resolve_chip(
     dataset: ErrataDataset,
     query: str,
     *,
     known_series: Mapping[str, Iterable[str]] = DEFAULT_KNOWN_SERIES,
+    boards: bool = True,
 ) -> ChipInfo:
     """The one chip group ``query`` refers to.
+
+    With ``boards`` (the default) a board name from data/boards.yaml stands
+    for its chip when no chip group matches.
 
     Raises UnknownChipError (or its subclass ChipNotCoveredError) when nothing
     matches, AmbiguousChipError when several groups match equally well.
@@ -309,6 +324,15 @@ def resolve_chip(
     if not q:
         raise UnknownChipError(query, dataset.known_part_numbers())
     chips = dataset.chips()
+
+    # A "/" never appears in a part number, only in a Zephyr board string
+    # ("nrf52840dk/nrf52811"): answer it from the board list alone, so the
+    # part before the "/" is not read as a chip name.
+    if "/" in q:
+        named = dataset.boards_named(query) if boards else []
+        if not named:
+            raise UnknownChipError(query, dataset.known_part_numbers())
+        return _board_chip(dataset, query, named, known_series)
 
     # 0. A device id ("0x433", "DEV_ID 0x433"), as read from DBGMCU_IDCODE or
     #    FICR INFO.PART, picks the group whose revision map carries it. This
@@ -352,6 +376,12 @@ def resolve_chip(
             kept.append((chip, best))
 
     if not kept:
+        # A board name ("nucleo_f401re", "nrf52840dk/nrf52840") stands for the
+        # chip its definition names (data/boards.yaml). Chip names win: this
+        # runs only when no chip group matches.
+        named = dataset.boards_named(query) if boards else []
+        if named:
+            return _board_chip(dataset, query, named, known_series)
         known = dataset.known_part_numbers()
         if series is not None and not any(
             _compact(_fixed(p)) == _compact(series)

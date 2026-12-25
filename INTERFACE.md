@@ -8,7 +8,7 @@ Import everything from `mcu_errata_mcp.core`.
 ## Loading data
 
 ```python
-load_dataset(data_dir: str | Path | None = None) -> ErrataDataset
+load_dataset(data_dir: str | Path | None = None, *, with_boards: bool = True) -> ErrataDataset
 default_data_dir() -> Path          # $MCU_ERRATA_MCP_DATA_DIR, else bundled data/
 ```
 
@@ -20,6 +20,8 @@ default_data_dir() -> Path          # $MCU_ERRATA_MCP_DATA_DIR, else bundled dat
 ```python
 dataset.records: tuple[ErrataRecord, ...]           # sorted by id
 dataset.revision_maps: tuple[RevisionMap, ...]
+dataset.boards: tuple[Board, ...]                   # data/boards.yaml (P27)
+dataset.boards_named(name: str, ecosystem: str | None = None) -> list[Board]  # "nucleo_f401re", "nrf52dk/nrf52832"
 dataset.chips(vendor: str | None = None) -> list[ChipInfo]
 dataset.find_chips(part_number: str) -> list[ChipInfo]  # most specific match first, exclusions applied
 dataset.find_chip(part_number: str) -> ChipInfo     # most specific match; raises UnknownChipError / AmbiguousChipError (tie)

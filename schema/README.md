@@ -132,6 +132,17 @@ and `ESP32-S3`). The group whose pattern matches the most fixed characters wins;
 only a tie is reported as ambiguous. Revision maps of one family that overlap
 must separate their parts with `excluded_part_prefixes`.
 
+## Development boards
+
+`data/boards.yaml` (`kind: boards`, `schema/boards.schema.json`, its own
+version `"1"`) lists boards and the chip on each: `id` (the board name as a
+build file writes it, `board/soc` for a Zephyr board with several SoCs),
+`ecosystem` (`zephyr` or `platformio`), `name` (optional full name), `chip`
+and `source_url` (the line of the board definition that names the chip, at a
+tag or commit). The loader checks that each `chip` resolves to exactly one
+chip group, that no board is listed twice for one build system and that no
+link points at a branch.
+
 ## Rules checked beyond the schema
 
 The loader (`mcu_errata_mcp.core.load_dataset`) and the validator also check:

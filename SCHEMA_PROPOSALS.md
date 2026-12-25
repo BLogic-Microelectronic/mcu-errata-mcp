@@ -566,3 +566,22 @@ the top errata in ESP-IDF, nrfx and the STM32Cube HAL, shown in
   STM32H7 HAL drivers (pinned to the commit read). `since` is left out where
   no release note or document names the first release.
 - Tests: `tests/core/test_handled_by_sources.py`.
+
+## P27. Development boards (core, query) — done
+
+Raised in the maintainer's plan of 2026-12-25: `data/boards.yaml` for the
+P1 boards, and `resolve_chip` taking board names.
+
+- Data: `data/boards.yaml`, its own schema (`schema/boards.schema.json`,
+  version `"1"`), written by `importers/boards/build_boards.py` from Zephyr
+  v4.5.1 and seven PlatformIO platforms at their release tags. 360 boards,
+  only those whose chip is a P1 chip with data here. Each entry links to the
+  line of the board definition that names the chip.
+- Core: `Board`, `ErrataDataset.boards` and `boards_named()`; the loader
+  checks the file and that each chip resolves to one chip group. A board
+  name resolves only when no chip name matches; a query with `/` is a Zephyr
+  board string and is answered from the board list alone; a Zephyr board
+  with several SoCs is listed per SoC as `board/soc`.
+- Query: `check_project` takes the chip of a PlatformIO `board` or of the
+  board a Zephyr `CMakeLists.txt` sets, and says which board it used.
+- Tests: `tests/core/test_boards.py`, `tests/query/test_check_project.py`.

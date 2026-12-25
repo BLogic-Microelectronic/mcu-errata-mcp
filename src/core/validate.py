@@ -34,7 +34,7 @@ def validate_dirs(dirs: Sequence[Path]) -> tuple[list[ValidationProblem], list[s
             continue
         summaries.append(
             f"{d}: {len(ds.records)} errata record(s), "
-            f"{len(ds.revision_maps)} revision map(s) OK"
+            f"{len(ds.revision_maps)} revision map(s), {len(ds.boards)} board(s) OK"
         )
     return problems, summaries
 

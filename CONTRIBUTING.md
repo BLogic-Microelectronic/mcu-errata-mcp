@@ -159,6 +159,14 @@ them. Do not take an address from memory, from another family's manual or
 from vendor header files, and do not mark a read unverified: leave it out
 instead, and the tool says where to read the revision without giving code.
 
+## Development boards
+
+`data/boards.yaml` is written by `importers/boards/build_boards.py` from the
+boards' own Zephyr and PlatformIO definitions, at release tags; do not edit it
+by hand. To add boards, add the source checkout or widen the chip list in the
+script, run it again and say in the pull request which tags you used. See
+`importers/boards/README.md`.
+
 ## Families with several revision maps and documents
 
 These rules keep a new chip in a known family a data change, not a core change.

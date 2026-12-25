@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/BLogic-Microelectronic/mcu-errata-mcp/schema/boards/v1/boards.schema.json",
+  "title": "mcu-errata-mcp development boards",
+  "description": "Development boards and the chip on each, so a board name can stand for its chip. Each chip is read from the board's own definition in a build system (Zephyr, PlatformIO) at a fixed release.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schema_version", "boards"],
+  "properties": {
+    "kind": {"const": "boards"},
+    "schema_version": {"const": "1"},
+    "boards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ecosystem", "chip", "source_url"],
+        "properties": {
+          "id": {
+            "description": "The board's name in that build system, as a build file writes it (PlatformIO board = ..., Zephyr BOARD). A Zephyr board with several SoCs is listed once per SoC as board/soc.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,79}(/[A-Za-z0-9_]{1,40})?$"
+          },
+          "ecosystem": {"enum": ["zephyr", "platformio"]},
+          "name": {"description": "The board's full name as its definition gives it.", "type": "string", "minLength": 1, "maxLength": 120},
+          "chip": {
+            "description": "The chip as the definition names it, in the spelling the server resolves (see importers/boards/build_boards.py).",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$"
+          },
+          "source_url": {
+            "description": "The line of the definition that names the chip, at a release tag or commit.",
+            "type": "string",
+            "pattern": "^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+/blob/[A-Za-z0-9._-]+/[^\\s#]+#L[0-9]+$"
+          }
+        }
+      }
+    }
+  }
+}
