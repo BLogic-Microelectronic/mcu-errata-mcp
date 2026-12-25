@@ -35,3 +35,43 @@ def test_github_format_writes_annotations_and_summary(tmp_path, monkeypatch, cap
 def test_an_unsupported_folder_says_so(capsys):
     assert check_cli.main([str(PROJECTS / "plain-make"), "--fail-on", "errata"]) == 0
     assert "status" not in capsys.readouterr().out.splitlines()[0]
+
+
+def test_comment_lists_high_impact_errata_most_severe_first(tmp_path, capsys):
+    out = tmp_path / "comment.md"
+    assert check_cli.main([str(PROJECTS / "zephyr-nrf52840"), "--comment", str(out)]) == 0
+    text = out.read_text()
+    assert text.startswith(check_cli.COMMENT_MARKER)
+    levels = [line.split("**")[1] for line in text.splitlines() if line.startswith("- **")]
+    assert levels and all(level in check_cli.HIGH_IMPACT for level in levels)
+    order = [check_cli.SEVERITY.index(level) for level in levels]
+    assert order == sorted(order)
+    assert len(text) < 60_000  # a GitHub comment holds 65,536 characters
+
+
+def test_default_warns_on_high_impact_errata(capsys):
+    assert check_cli.main([str(PROJECTS / "zephyr-nrf52840"), "--format", "github"]) == 0
+    assert "title=mcu-errata-mcp high-impact errata::" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("level", ["hardware_damage", "hang_or_reset", "cosmetic"])
+def test_fail_on_an_impact_level_counts_that_level_and_worse(level):
+    from mcu_errata_mcp.core.loader import load_bundled_or
+    from mcu_errata_mcp.query.project import check_project
+
+    ds = load_bundled_or()
+    answer = check_project(ds, str(PROJECTS / "zephyr-nrf52840"))
+    groups = check_cli.listed(answer, ds)
+    levels = set(check_cli.SEVERITY[: check_cli.SEVERITY.index(level) + 1])
+    expected = sum(1 for _, _, rs in groups for r in rs if r.impact is not None and r.impact.value in levels)
+    assert check_cli.failing(answer, ds, level) == expected
+    assert check_cli.main([str(PROJECTS / "zephyr-nrf52840"), "--fail-on", level]) == (1 if expected else 0)
+
+
+def test_action_inputs_reach_the_script_as_environment():
+    import yaml
+
+    action = yaml.safe_load((Path(__file__).resolve().parents[2] / "check" / "action.yml").read_text())
+    assert set(action["inputs"]) == {"path", "fail-on", "comment", "github-token"}
+    for step in action["runs"]["steps"]:
+        assert "${{ inputs." not in step.get("run", "")

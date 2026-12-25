@@ -1,7 +1,8 @@
 name: mcu-errata-mcp check
 description: >-
   List the silicon errata a firmware project should check, from the chip and
-  peripherals its project files name (STM32CubeMX, PlatformIO, ESP-IDF, Zephyr).
+  peripherals its project files name (STM32CubeMX, PlatformIO, ESP-IDF, Zephyr),
+  and comment the high-impact ones on the pull request.
 author: mcu-errata-mcp
 branding:
   icon: cpu
@@ -12,8 +13,18 @@ inputs:
     description: Project folder to read, relative to the workspace.
     default: "."
   fail-on:
-    description: "never (default) or errata: fail the step when any erratum is listed."
+    description: >-
+      never (default: only warn), errata (fail when any erratum is listed), or an
+      impact level (hardware_damage, security, data_corruption, hang_or_reset,
+      functional, performance, cosmetic): fail on errata of that impact or a more
+      severe one.
     default: never
+  comment:
+    description: "true (default) or false: on a pull request, write the high-impact errata as one comment, updated on each run."
+    default: "true"
+  github-token:
+    description: Token for the comment; it needs pull-requests write permission.
+    default: ${{ github.token }}
 
 runs:
   using: composite
@@ -22,11 +33,39 @@ runs:
       with:
         python-version: "3.12"
     - name: List errata
+      id: check
       shell: bash
       env:
         # Inputs reach the command as environment variables, never as script text.
         INPUT_PATH: ${{ inputs.path }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
-      run: >-
-        uvx --from "$GITHUB_ACTION_PATH/.." mcu-errata-mcp-check "$INPUT_PATH"
-        --format github --fail-on "$INPUT_FAIL_ON"
+      run: |
+        rc=0
+        uvx --from "$GITHUB_ACTION_PATH/.." mcu-errata-mcp-check "$INPUT_PATH" \
+          --format github --fail-on "$INPUT_FAIL_ON" --comment "$RUNNER_TEMP/mcu-errata-comment.md" || rc=$?
+        echo "rc=$rc" >> "$GITHUB_OUTPUT"
+    - name: Comment on the pull request
+      if: inputs.comment == 'true' && github.event.pull_request.number
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR: ${{ github.event.pull_request.number }}
+        REPO: ${{ github.repository }}
+      run: |
+        body="$RUNNER_TEMP/mcu-errata-comment.md"
+        [ -s "$body" ] || exit 0
+        # One comment per pull request: find the earlier one by its marker and update it.
+        id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+          --jq '[.[] | select(.body | startswith("<!-- mcu-errata-mcp check -->"))][0].id // empty' 2>/dev/null) || id=""
+        if [ -n "$id" ]; then
+          gh api -X PATCH "repos/$REPO/issues/comments/$id" -F "body=@$body" > /dev/null || failed=1
+        else
+          gh api -X POST "repos/$REPO/issues/$PR/comments" -F "body=@$body" > /dev/null || failed=1
+        fi
+        if [ -n "${failed:-}" ]; then
+          echo "::warning title=mcu-errata-mcp::Could not comment on the pull request (the token needs pull-requests: write; pull requests from forks get a read-only token). The table is in the job summary."
+        fi
+    - name: Result
+      if: steps.check.outputs.rc != '0'
+      shell: bash
+      run: exit 1

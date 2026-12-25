@@ -1,14 +1,22 @@
 """mcu-errata-mcp-check: list the errata a firmware project should check, for CI.
 
-    mcu-errata-mcp-check [PATH] [--format text|markdown|github] [--fail-on never|errata]
+    mcu-errata-mcp-check [PATH] [--format text|markdown|github] [--fail-on LEVEL] [--comment FILE]
 
 Reads the project with ``check_project`` (the chip and the peripherals its
 project files turn on) and prints, for each target, every erratum of those
 peripherals with its detectability, workaround status and source. With
 ``--format github`` it also prints one notice annotation per project file
 and writes the markdown to ``$GITHUB_STEP_SUMMARY`` when that is set.
-``--fail-on errata`` exits with 1 when any erratum is listed. Read-only, like
-check_project.
+``--comment FILE`` writes a short markdown with the high-impact errata, for a
+pull request comment.
+
+``--fail-on`` sets when the command exits with 1: ``never`` (the default; it
+only warns, with one warning annotation per project file that has
+high-impact errata), ``errata`` (any erratum listed), or an impact level,
+which fails on any listed erratum of that impact or a more severe one, in
+this order: hardware_damage, security, data_corruption, hang_or_reset,
+functional, performance, cosmetic. Errata whose source states no impact
+count only for ``errata``. Read-only, like check_project.
 """
 
 from __future__ import annotations
@@ -26,6 +34,24 @@ from mcu_errata_mcp.core.resolve import record_applies_to_part, resolve_chip
 from .project import check_project
 
 MAX_PER_PERIPHERAL = 50
+MAX_IN_COMMENT = 30
+COMMENT_MARKER = "<!-- mcu-errata-mcp check -->"
+
+# Most severe first; --fail-on LEVEL fails on LEVEL and everything before it.
+SEVERITY = (
+    "hardware_damage",
+    "security",
+    "data_corruption",
+    "hang_or_reset",
+    "functional",
+    "performance",
+    "cosmetic",
+)
+HIGH_IMPACT = SEVERITY[:4]
+
+
+def _at_or_above(level: str) -> set[str]:
+    return set(SEVERITY[: SEVERITY.index(level) + 1])
 
 
 def _errata(ds: ErrataDataset, target: dict[str, Any]) -> list[tuple[str, list]]:
@@ -82,6 +108,62 @@ def markdown(answer: dict[str, Any], ds: ErrataDataset) -> tuple[str, int]:
     return "\n".join(lines), total
 
 
+def listed(answer: dict[str, Any], ds: ErrataDataset) -> list[tuple[dict[str, Any], str, list]]:
+    """(target, peripheral, records) for every target whose chip is known."""
+    out = []
+    for t in answer.get("targets", []) if answer["status"] == "ok" else []:
+        for p, records in _errata(ds, t):
+            out.append((t, p, records))
+    return out
+
+
+def comment(answer: dict[str, Any], ds: ErrataDataset) -> str:
+    """Pull request comment: the high-impact errata of each target, most severe first."""
+    lines = [COMMENT_MARKER, "### Silicon errata to check (mcu-errata-mcp)", ""]
+    if answer["status"] != "ok":
+        return "\n".join(lines + [answer["notes"][0]])
+    by_target: dict[str, list] = {}
+    totals: dict[str, int] = {}
+    for t, p, records in listed(answer, ds):
+        key = f"`{t['file']}`: {t['chip_name']}"
+        totals[key] = totals.get(key, 0) + len(records)
+        by_target.setdefault(key, [])
+        by_target[key] += [(p, r) for r in records if r.impact is not None and r.impact.value in HIGH_IMPACT]
+    for t in answer["targets"]:
+        if t.get("chip") is None:
+            lines.append(f"- `{t['file']}`: chip not found. " + " ".join(t.get("notes", [])))
+    for key, items in by_target.items():
+        items.sort(key=lambda pr: (SEVERITY.index(pr[1].impact.value), pr[0], pr[1].id))
+        if not items:
+            lines += [f"**{key}**: none of its {totals[key]} errata for the peripherals turned on is high-impact.", ""]
+            continue
+        lines += [f"**{key}**: {len(items)} high-impact of {totals[key]} errata for the peripherals turned on.", ""]
+        for p, r in items[:MAX_IN_COMMENT]:
+            lines.append(
+                f"- **{r.impact.value}** · {p}: {_cell(r.title)} (`{r.id}`, "
+                f"[{_cell(r.source.citation())}]({r.source.url}))"
+            )
+        if len(items) > MAX_IN_COMMENT:
+            lines.append(f"- and {len(items) - MAX_IN_COMMENT} more in the job summary.")
+        lines.append("")
+    lines += [
+        "The full table is in the job summary. Workarounds are in the cited documents, or from "
+        "`check_before_coding(chip, peripheral)` with the mcu-errata-mcp server.",
+    ]
+    return "\n".join(lines)
+
+
+def failing(answer: dict[str, Any], ds: ErrataDataset, fail_on: str) -> int:
+    """How many listed errata make --fail-on fail."""
+    if fail_on == "never":
+        return 0
+    groups = listed(answer, ds)
+    if fail_on == "errata":
+        return sum(len(records) for _, _, records in groups)
+    levels = _at_or_above(fail_on)
+    return sum(1 for _, _, records in groups for r in records if r.impact is not None and r.impact.value in levels)
+
+
 def _escape_annotation(text: str) -> str:
     return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
@@ -97,6 +179,13 @@ def annotations(answer: dict[str, Any], root: Path) -> list[str]:
             continue
         n = sum(t["errata"].values())
         per = ", ".join(f"{p} {c}" for p, c in sorted(t["errata"].items())) or "none"
+        high = t.get("high_impact") or []
+        if high:
+            more = " (and more)" if any("high-impact errata; the first" in x for x in t.get("notes", [])) else ""
+            out.append(
+                f"::warning file={path},title=mcu-errata-mcp high-impact errata::"
+                + _escape_annotation(f"{t['chip_name']}: {', '.join(high)}{more}.")
+            )
         out.append(
             f"::notice file={path},title=mcu-errata-mcp::"
             + _escape_annotation(f"{t['chip_name']}: {n} errata for the peripherals turned on ({per}).")
@@ -108,7 +197,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="mcu-errata-mcp-check", description=__doc__.split("\n", 1)[0])
     ap.add_argument("path", nargs="?", default=".")
     ap.add_argument("--format", choices=("text", "markdown", "github"), default="text")
-    ap.add_argument("--fail-on", choices=("never", "errata"), default="never")
+    ap.add_argument("--fail-on", choices=("never", "errata", *SEVERITY), default="never")
+    ap.add_argument("--comment", metavar="FILE", help="write the pull request comment to FILE")
     args = ap.parse_args(argv)
     ds = load_bundled_or()
     answer = check_project(ds, args.path)
@@ -121,8 +211,11 @@ def main(argv: list[str] | None = None) -> int:
             with open(summary, "a", encoding="utf-8") as fh:
                 fh.write(report + "\n")
     print(report)
-    if args.fail_on == "errata" and total:
-        print(f"{total} errata listed (--fail-on errata).", file=sys.stderr)
+    if args.comment:
+        Path(args.comment).write_text(comment(answer, ds) + "\n", encoding="utf-8")
+    bad = failing(answer, ds, args.fail_on)
+    if bad:
+        print(f"{bad} errata at or above --fail-on {args.fail_on}.", file=sys.stderr)
         return 1
     return 0
 
