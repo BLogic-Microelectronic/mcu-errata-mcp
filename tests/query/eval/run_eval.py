@@ -28,7 +28,9 @@ Output: ``<out>/answers/<task>-<with|without>-<n>.md`` and ``<out>/summary.md``
 
 If an agent call fails (non-zero exit, e.g. the CLI is not signed in, or a
 timeout) the run stops at once with exit code 3 and writes no summary: a failed
-call is not an answer, and scoring it would count as "no code".
+call is not an answer, and scoring it would count as "no code". Run the same
+command again with ``--resume`` to keep the answers already saved and go on
+from the call that failed.
 """
 
 from __future__ import annotations
@@ -204,6 +206,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="call no agent: score the answers already in <out>/answers",
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="keep answers already in <out>/answers and call the agent only for the rest",
+    )
     args = parser.parse_args(argv)
     if args.score_only:
         return score_existing(args.out, load_tasks())
@@ -230,6 +237,16 @@ def main(argv: list[str] | None = None) -> int:
                     cmd = claude_command(
                         condition == "with", config.resolve(), empty.resolve()
                     )
+                name = f"{t.id}-{condition}-{n}.md"
+                saved = args.out / "answers" / name
+                if args.resume and saved.exists():
+                    answer = saved.read_text(encoding="utf-8")
+                    verdict = check_answer(t.check, answer)
+                    results.append(
+                        Result(t.id, condition, n, verdict.passed, verdict.reason, name)
+                    )
+                    print(f"{t.id} {condition} #{n}: kept, {verdict.passed}")
+                    continue
                 try:
                     answer = run_agent(cmd, prompt, args.timeout)
                 except AgentError as e:
@@ -241,7 +258,6 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     return 3
                 verdict: Verdict = check_answer(t.check, answer)
-                name = f"{t.id}-{condition}-{n}.md"
                 (args.out / "answers" / name).write_text(answer, encoding="utf-8")
                 results.append(
                     Result(t.id, condition, n, verdict.passed, verdict.reason, name)
