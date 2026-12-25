@@ -56,7 +56,7 @@ def test_output_schemas_name_the_answer_fields(server):
         assert "$defs" not in schema, name  # top-level fields only (compact_output_schema)
 
 
-def test_tools_list_stays_small(server):
+def test_core_tools_list_stays_small(server):
     """tools/list may go to the model in every session: keep it near 2,500 tokens."""
     listed = [t.model_dump(exclude_none=True, by_alias=True) for t in asyncio.run(server.list_tools())]
     assert len(json.dumps(listed, separators=(",", ":"))) < 10_000

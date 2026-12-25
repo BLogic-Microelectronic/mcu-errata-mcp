@@ -49,6 +49,28 @@ jobs:
       - name: Run tests
         run: uv run pytest -q
 
+  performance:
+    name: Performance budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: uv sync --locked
+      # Start-up is measured the way users run the server: from the built
+      # wheel, which carries the prebuilt data index (src/core/index.py).
+      - name: Build and install the wheel
+        run: |
+          uv build --wheel -o "$RUNNER_TEMP/wheel"
+          uv venv "$RUNNER_TEMP/wheel-venv"
+          uv pip install --python "$RUNNER_TEMP/wheel-venv/bin/python" "$RUNNER_TEMP"/wheel/*.whl
+      - name: Check tools/list, list_chips pages and start-up time
+        env:
+          MCU_ERRATA_MCP_WHEEL_PYTHON: ${{ runner.temp }}/wheel-venv/bin/python
+        run: uv run pytest -q tests/core/test_performance_budget.py tests/core/test_list_chips_paging.py
+
   source-tables:
     name: Cross-check records against source documents
     runs-on: ubuntu-latest
