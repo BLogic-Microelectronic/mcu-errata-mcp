@@ -1,0 +1,97 @@
+checked_on: '2026-12-25'
+seed: null
+selection:
+  recheck_of:
+  - 2026-12-18-msp430
+  - 2026-12-18-nordic
+  note: the five records marked mismatch in those rounds, read again after the fixes
+entries:
+- record: ti-msp430f5336-clock-pmm11
+  file: data/ti/msp430f5336/errata-slaz446.yaml
+  document_id: SLAZ446
+  document_revision: AB
+  url: https://www.ti.com/lit/pdf/SLAZ446
+  where: PMM11
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    fixed_in_revision: null
+    title: MCLK can run too fast for a few microseconds after LPM3 or LPM4
+    workaround_status: available
+    steps: 3
+  verdict: match
+  note: 'SLAZ446 Rev AB gives 5, 7.5, 10 and 12.5 MHz and waits of 32, 48, 80 or 100 cycles; the record now says
+    so (fixed in #408).'
+- record: ti-msp430f6730a-core-cpu22
+  file: data/ti/msp430f6730a/errata-slaz651.yaml
+  document_id: SLAZ651
+  document_revision: S
+  url: https://www.ti.com/lit/pdf/SLAZ651
+  where: CPU22
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    fixed_in_revision: null
+    title: Indirect addressing with PC as source skips the next instruction
+    workaround_status: available
+    steps: 2
+  verdict: match
+  note: 'The record now gives only the sheet''s compiler table, with the MSP430-GCC row (fixed in #408).'
+- record: ti-msp430f67771a-core-cpu22
+  file: data/ti/msp430f67771a/errata-slaz594.yaml
+  document_id: SLAZ594
+  document_revision: V
+  url: https://www.ti.com/lit/pdf/SLAZ594
+  where: CPU22
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    - C
+    fixed_in_revision: null
+    title: Indirect addressing with PC as source skips the next instruction
+    workaround_status: available
+    steps: 2
+  verdict: match
+  note: 'Same as ti-msp430f6730a-core-cpu22: only the compiler table, with the MSP430-GCC row (fixed in #408).'
+- record: nordic-nrf52-811-debug-ctrl-ap-erase-wdt-timeout
+  file: data/nordic/nrf52/errata-nrf52811.yaml
+  document_id: nRF52811-Rev2-Errata
+  document_revision: v1.4
+  url: https://docs.nordicsemi.com/r/bundle/errata_nrf52811_rev2/page/err/nrf52811/rev2/latest/anomaly_811_176.html
+  where: Anomaly 176
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - '1'
+    - '2'
+    fixed_in_revision: null
+    title: Full flash erase through CTRL-AP can fail when the WDT is running
+    workaround_status: partial
+    steps: 1
+  verdict: match
+  note: 'The page''s whole workaround is "Try again."; the record now has that one step (fixed in #406).'
+- record: nordic-nrf91-161-usart-tasks-resume-starts-uarte
+  file: data/nordic/nrf91/errata-nrf9161.yaml
+  document_id: nRF9161-Rev1-Errata
+  document_revision: v1.0
+  url: https://docs.nordicsemi.com/r/bundle/errata_nrf9161_rev1/page/err/nrf9161/rev1/latest/anomaly_161_23.html
+  where: Anomaly 23
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - '1'
+    fixed_in_revision: null
+    title: UARTE transmits as soon as it is enabled after TASKS_RESUME or STARTRX/STARTTX
+    workaround_status: available
+    steps: 2
+  verdict: match
+  note: 'ERRORSRC is now cleared only in the RXENABLE step, as on the page (fixed in #406).'

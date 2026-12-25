@@ -37,6 +37,9 @@ in its own pull request.
 | 2026-12-16-ti | 60 TI records, one from each of 60 random documents (seed 2026121660) | 60 | 0 | 0 |
 | 2026-12-18-msp430 | 60 MSP430 records, one from each of 60 random MSP430 documents (seed 2026121860) | 57 | 3 (one PMM11 summary, two CPU22 workarounds; shared by 332 records, fixed in #408) | 0 |
 | 2026-12-18-nordic | 60 Nordic records spread over all 23 Nordic source documents, 1 to 3 each (seed 2026121861) | 58 (22 with a revision the page does not settle; see below) | 2 (two workaround steps, shared by 10 records and fixed in #406) | 0 |
+| 2026-12-25-msp430 | 60 MSP430 records, one from each of 60 random MSP430 documents (seed 2026122560) | 60 | 0 | 0 |
+| 2026-12-25-nordic | 60 Nordic records spread over all 23 Nordic source documents, 1 to 3 each (seed 2026122561) | 60 (22 with a revision the page does not settle) | 0 | 0 |
+| 2026-12-25-recheck | the 5 records marked mismatch in the 2026-12-18 MSP430 and Nordic rounds, read again | 5 | 0 | 0 |
 
 ### What the 60-record rounds show
 
@@ -140,6 +143,24 @@ errata sheet, read through a text copy of the vendor's PDF.
   fixed revision (14 records, all `2`) or Revision 1 on a Revision 3 page
   (8 records). Those values rest on the importer's reading of the other
   revisions' documents; each such entry says so in its note.
+- **Second rounds (2026-12-25), after the fixes:** the five records that
+  did not match on 2026-12-18 (three MSP430, two Nordic) were read again
+  against their documents and all five now match
+  (`2026-12-25-recheck.yaml`). Then a new MSP430 round and a new Nordic round
+  were drawn with new seeds, in the same way as on 2026-12-18:
+  - **MSP430:** one record from each of 60 documents drawn at random from
+    the 432 MSP430 data files. All 60 matched, so the one-sided 95% upper
+    bound (Clopper-Pearson, 0 in 60) is 4.9%, document-weighted and for the
+    checked fields only, as for the ST and TI rounds of 2026-12-16.
+  - **Nordic:** 60 records spread over all 23 documents, each read against
+    its own anomaly page. All 60 matched. As on 2026-12-18, a page does not
+    settle every revision field: in 22 entries the fixed revision (13
+    records) or Revision 1 on a Revision 3 page (9 records) was not checked,
+    and each such entry says so in its note. Records from one document are
+    not independent, so no bound is given.
+
+  With these rounds, the latest 60-record sample for each of ST, TI, MSP430
+  and Nordic has no mismatch.
 - **TI revision tables:** on 2026-12-15, 729 of the 8,041 TI records had a partial
   revision list or a fixed revision. All of them are checked on every CI run
   against their PDF's summary table read with its layout
