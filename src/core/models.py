@@ -300,15 +300,43 @@ class SiliconRevision:
 
 
 @dataclass(frozen=True, slots=True)
+class RegisterRead:
+    """How code reads the revision value (P25), as a vendor document gives it."""
+
+    address: int
+    width: int
+    lsb: int
+    bits: int
+    document_id: str
+    section: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "address": f"0x{self.address:08X}",
+            "width": self.width,
+            "lsb": self.lsb,
+            "bits": self.bits,
+            "document_id": self.document_id,
+            "section": self.section,
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class IdSource:
     """Where software reads the revision value (register/eFuse and field)."""
 
     location: str
     field: str
     notes: str | None = None
+    read: RegisterRead | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return _drop_none(asdict(self))
+        out: dict[str, Any] = {"location": self.location, "field": self.field}
+        if self.notes is not None:
+            out["notes"] = self.notes
+        if self.read is not None:
+            out["read"] = self.read.to_dict()
+        return out
 
 
 @dataclass(frozen=True, slots=True)

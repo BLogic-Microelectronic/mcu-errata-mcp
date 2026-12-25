@@ -226,7 +226,7 @@ instead of writing the rule yourself.
 ## Tools
 
 The core server has three tools; the query extension
-([`src/query/`](src/query/README.md), loaded by default) adds three more and a
+([`src/query/`](src/query/README.md), loaded by default) adds four more and a
 prompt. Chip names are forgiving: full part numbers with package suffixes
 (`STM32F407VGT6`), series (`STM32F407`), modules (`ESP32-S3-WROOM-1`) and
 ESP-IDF target names (`esp32s3`) all resolve to the right chip group.
@@ -239,6 +239,7 @@ ESP-IDF target names (`esp32s3`) all resolve to the right chip group.
 | [`search_errata`](#search_errata) | search by free text, errata id or vendor number |
 | [`list_chips`](#list_chips) | see which chips have data and how to read their silicon revision |
 | [`check_project`](#check_project) | find the chip and enabled peripherals in a project folder |
+| [`get_revision_check`](#get_revision_check) | get C code that reads the chip's silicon revision at run time |
 | prompt `errata_aware_coding` | tell the agent to check errata first and cite workarounds |
 
 ### `check_before_coding`
@@ -364,6 +365,21 @@ over 1 MB and dependency folders such as `.git`, `.pio` and `node_modules`.
 Example: `check_project(path="tests/fixtures/projects/cubemx-f407")` finds
 `STM32F407VGTx` in `f407-i2c.ioc`, with the peripherals `adc`, `clock`, `i2c`
 and `usart` and the errata count of each.
+
+### `get_revision_check`
+
+`get_revision_check(chip)` returns C code that reads the chip's silicon
+revision at run time: a read macro, one macro per revision value and a small
+function, in C99 with only `<stdint.h>`, so it builds freestanding. Code is
+given only where a vendor document prints the register address and the bit
+field, and the answer cites that document and section. For every other chip
+the answer says `no_verified_register` and where to read the revision
+instead (a register name, the package marking), without guessing an address.
+
+Example: `get_revision_check(chip="STM32F373CC")` reads `DBGMCU_IDCODE` at
+`0xE0042000` and takes `REV_ID` from bits 31:16, as RM0313 Rev 7 section
+31.6.1 gives them. Which chips have code is in the revision maps
+(`id_source.read`, see [`schema/README.md`](schema/README.md)).
 
 ### Prompt `errata_aware_coding`
 

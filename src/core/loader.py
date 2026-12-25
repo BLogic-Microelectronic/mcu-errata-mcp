@@ -44,6 +44,7 @@ from .models import (
     IdEncoding,
     IdSource,
     Impact,
+    RegisterRead,
     RevisionMap,
     SiliconRevision,
     SourceRef,
@@ -490,6 +491,7 @@ def _load(data_dir: str | Path | None, *, check_schema: bool) -> ErrataDataset:
             m = _revision_map_from_doc(doc)
             problems.extend(_check_location(file, "", m.vendor, m.family, vendor_dir, family_dir))
             problems.extend(_check_date_version(file, "/source/date", m.source, doc))
+            problems.extend(_check_register_read(file, m, doc))
             if m.id_value_source is not None:
                 if str(doc["schema_version"]) != "0.4":
                     problems.append(ValidationProblem(file, "/id_value_source", "needs schema_version '0.4' in this file"))
@@ -564,6 +566,33 @@ def _check_location(
         out.append(ValidationProblem(file, f"{loc}/vendor", f"is {vendor!r} but file is under {vendor_dir!r}"))
     if family != family_dir:
         out.append(ValidationProblem(file, f"{loc}/family", f"is {family!r} but file is under {family_dir!r}"))
+    return out
+
+
+def _check_register_read(file: Path, m: RevisionMap, doc: dict[str, Any]) -> list[ValidationProblem]:
+    """id_source.read (P25) needs schema 0.4, a document of the map, and a field that fits."""
+    read = m.id_source.read
+    if read is None:
+        return []
+    out = []
+    loc = "/id_source/read"
+    if str(doc["schema_version"]) != "0.4":
+        out.append(ValidationProblem(file, loc, "needs schema_version '0.4' in this file"))
+    docs = {m.source.document_id}
+    if m.id_value_source is not None:
+        docs.add(m.id_value_source.document_id)
+    if read.document_id not in docs:
+        out.append(
+            ValidationProblem(
+                file, f"{loc}/document_id", f"{read.document_id!r} is neither source nor id_value_source of this map"
+            )
+        )
+    if read.lsb + read.bits > read.width:
+        out.append(ValidationProblem(file, loc, f"bits {read.lsb}+{read.bits} do not fit a {read.width}-bit read"))
+    if read.address % (read.width // 8):
+        out.append(ValidationProblem(file, f"{loc}/address", f"is not aligned for a {read.width}-bit read"))
+    if "id_source.read" in m.unverified_fields or "id_source" in m.unverified_fields:
+        out.append(ValidationProblem(file, loc, "a read must be confirmed from its document; leave it out instead"))
     return out
 
 
@@ -802,13 +831,29 @@ def _date_code_from_doc(d: dict[str, Any]) -> DateCode:
     )
 
 
+def _register_read_from_doc(d: dict[str, Any]) -> RegisterRead:
+    return RegisterRead(
+        address=int(d["address"], 16),
+        width=int(d["width"]),
+        lsb=int(d["lsb"]),
+        bits=int(d["bits"]),
+        document_id=str(d["document_id"]),
+        section=str(d["section"]),
+    )
+
+
 def _revision_map_from_doc(d: dict[str, Any]) -> RevisionMap:
     ids = d["id_source"]
     return RevisionMap(
         vendor=d["vendor"],
         family=d["family"],
         part_numbers=tuple(d["part_numbers"]),
-        id_source=IdSource(location=ids["location"], field=ids["field"], notes=ids.get("notes")),
+        id_source=IdSource(
+            location=ids["location"],
+            field=ids["field"],
+            notes=ids.get("notes"),
+            read=_register_read_from_doc(ids["read"]) if "read" in ids else None,
+        ),
         revisions=tuple(
             SiliconRevision(
                 name=r["name"],

@@ -520,3 +520,27 @@ one upper-case letter only.
 - Core and query: no code change; revision names were already free text,
   and `resolve_revision` matches "AA", "ae" and "rev AE".
 - Tests: `tests/core/test_two_letter_revision.py`.
+
+## P25. How code reads the revision value (schema, core, query) — done
+
+Raised for get_revision_check in the maintainer's plan of 2026-12-25, which
+asks for C code that reads the silicon revision and for no register address
+that is not taken from a vendor document with its section.
+
+- Schema: optional `id_source.read` in a revision map, v0.4 files only:
+  `address` (hex), `width` (8, 16 or 32), `lsb` and `bits` (the field),
+  `document_id` (the map's `source` or `id_value_source` document) and
+  `section` (where that document gives the address and the field).
+- Core: `IdSource.read: RegisterRead | None`. The loader rejects a read in an
+  older file, from another document, with a field that does not fit the
+  width, or with an unaligned address.
+- Query: `get_revision_check(chip)` writes C99 code (a read macro, one macro
+  per revision value and a function) only for maps with a read; other maps
+  answer `no_verified_register` with the place to read the revision.
+- Data: the seven STM32F2/F3 maps whose REV_ID values come from RM0033,
+  RM0313 and RM0316 (DBGMCU_IDCODE at 0xE0042000, REV_ID bits 31:16, sections
+  32.6.1, 31.6.1 and 33.6.1), RP2040 (bootrom byte 0x00000013, Table 164),
+  RP2350 (SYSINFO CHIP_ID at 0x40000000, REVISION bits 31:28, Tables 1424 and
+  1425) and TMS320F28004x (REVID at 0x5D00C, SPRZ439I Table 2-1).
+- Tests: `tests/query/test_revision_check.py`, which also compiles every
+  map's code with `gcc -std=c99 -ffreestanding -nostdlib -Wall -Wextra -Werror`.

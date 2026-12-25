@@ -14,6 +14,13 @@ id_source:
   notes: >-
     ES0260 Table 1, note 1: the REV_ID bits of DBGMCU_IDCODE show the revision
     code; the sheet prints no REV_ID value.
+  read:
+    address: "0xE0042000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0316
+    section: "33.6.1"
 id_value_source:
   document_id: RM0316
   document_revision: "10"

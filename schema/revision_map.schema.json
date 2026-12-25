@@ -76,6 +76,20 @@
         "notes": {
           "type": "string",
           "maxLength": 300
+        },
+        "read": {
+          "description": "v0.4 (P25): how code reads the value, copied from a vendor document: the address, the access width, and the field's lowest bit and width. document_id must be the map's source or id_value_source document; section names where the document gives the address and the field. get_revision_check writes C code only for maps that have it.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["address", "width", "lsb", "bits", "document_id", "section"],
+          "properties": {
+            "address": {"type": "string", "pattern": "^0x[0-9A-F]{1,8}$"},
+            "width": {"enum": [8, 16, 32]},
+            "lsb": {"type": "integer", "minimum": 0, "maximum": 31},
+            "bits": {"type": "integer", "minimum": 1, "maximum": 32},
+            "document_id": {"type": "string", "minLength": 1},
+            "section": {"type": "string", "minLength": 1, "maxLength": 80}
+          }
         }
       }
     },
