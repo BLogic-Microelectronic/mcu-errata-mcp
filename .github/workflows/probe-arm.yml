@@ -19,8 +19,15 @@ jobs:
             "M33": "https://documentation-service.arm.com/static/624ffc3364e3265f7c90ab1e",
           }
           for name, url in docs.items():
-              req = urllib.request.Request(url, headers={"User-Agent": "mcu-errata-mcp-probe"})
-              data = urllib.request.urlopen(req, timeout=90).read()
+              data = None
+              for u in (url, url + "?token="):
+                  try:
+                      req = urllib.request.Request(u, headers={"User-Agent": "mcu-errata-mcp-probe"})
+                      data = urllib.request.urlopen(req, timeout=90).read(); url = u; break
+                  except Exception as e:
+                      print(f"##### {name} {u} failed: {e}")
+              if data is None:
+                  continue
               open(f"{name}.pdf", "wb").write(data)
               print(f"##### {name} {url} sha256 {hashlib.sha256(data).hexdigest()} bytes {len(data)}")
               text = subprocess.run(["pdftotext", "-layout", f"{name}.pdf", "-"], capture_output=True).stdout.decode("utf-8", "replace")
