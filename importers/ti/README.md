@@ -2080,6 +2080,41 @@ both at the same literature number and revision.
   ("Changes from May 29, 2018 to May 17, 2021" on SLAZ417, "Changes from
   May 12, 2021 to May 17, 2021" on the others).
 
+### MSP430G2x44 and MSP430G2x55 (SLAZ497 to SLAZ499, SLAZ441, SLAZ515, SLAZ516)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ497, MSP430G2744 Microcontroller Errata | H (2021-05-11) | 30 |
+| SLAZ498, MSP430G2544 Microcontroller Errata | H (2021-05-11) | 30 |
+| SLAZ499, MSP430G2444 Microcontroller Errata | H (2021-05-11) | 30 |
+| SLAZ441, MSP430G2955 Microcontroller Errata | K (2021-05-11) | 23 |
+| SLAZ515, MSP430G2755 Microcontroller Errata | K (2021-05-11) | 23 |
+| SLAZ516, MSP430G2855 Microcontroller Errata | K (2021-05-11) | 23 |
+
+- Found through web searches and the product pages. The tables, section
+  5.3 and the revision histories were read from the PDFs, except SLAZ499H
+  (MSP430G2444), whose product page gave no PDF link: its tables, section
+  5.3 and revision history were read from TI's HTML version.
+- SLAZ497, SLAZ498 and SLAZ499 list 30 of the 39 SLAZ169O (MSP430F2274)
+  advisories (28 functional, EEM20 debug only, CPU19 fixed by compiler), each
+  marked for revisions J and H, so none is fixed, and use the SLAZ169O
+  records. The BCL16, CPU19, CPU45, PORT10, TB16, USCI20, USCI21, USCI27,
+  USCI30 and XOSC5 texts were read on SLAZ497H and say the same. Their
+  cover lines say revised March 2021 while the revision histories end
+  "Changes from October 9, 2019 to May 11, 2021"; 2021-05-11 is used, as
+  for SLAZ164 to SLAZ169.
+- SLAZ441, SLAZ515 and SLAZ516 list 23 advisories (22 functional, CPU4
+  fixed by compiler) for the single revision A. Section 1 prints the TAB26
+  row twice and section 6 its text twice, identically; the data has one
+  TAB26 record per sheet and the test table one TAB26 row. TAB26 (reading
+  TAIV/TBIV with CMP can clear all pending CCIFG flags) is a new summary;
+  CPU4 reuses SLAZ440K and the others the SLAZ171O (MSP430F2330) records,
+  after the TAB26, USCI29, TB2, TB24, USCI22, USCI40 and CPU4 texts were
+  read on SLAZ515K. Their revision histories end "Changes from October 9,
+  2019 to May 11, 2021".
+- Section 5.3 of each sheet says the device does not support reading the
+  hardware revision from memory, so the maps use the package marking.
+
 ### MSP430G2132, G2312, G2402, G2412, G2432, G2452 and G2221
 
 | Document | Revision (date) | Records |
