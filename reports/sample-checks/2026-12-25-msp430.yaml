@@ -1,0 +1,1141 @@
+checked_on: '2026-12-25'
+seed: 2026122560
+selection:
+  since: null
+  docs: 60
+  per_doc: 1
+  vendors:
+  - ti
+  families:
+  - msp430*
+entries:
+- record: ti-msp430afe251-debug-eem20
+  file: data/ti/msp430afe251/errata-slaz112.yaml
+  document_id: SLAZ112
+  document_revision: I
+  url: https://www.ti.com/lit/pdf/SLAZ112
+  where: EEM20
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: The debugger can clear read-sensitive interrupt flags
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430f1132-clock-bcl5
+  file: data/ti/msp430f1132/errata-slaz129.yaml
+  document_id: SLAZ129
+  document_revision: H
+  url: https://www.ti.com/lit/pdf/SLAZ129
+  where: BCL5
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - E
+    - G
+    - I
+    fixed_in_revision: null
+    title: Changing RSELx by two or more steps can put spikes on MCLK
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f2002-debug-eem20
+  file: data/ti/msp430f2002/errata-slaz152.yaml
+  document_id: SLAZ152
+  document_revision: I
+  url: https://www.ti.com/lit/pdf/SLAZ152
+  where: EEM20
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+    - G
+    fixed_in_revision: null
+    title: The debugger can clear read-sensitive interrupt flags
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430f2012-timer-ta12
+  file: data/ti/msp430f2012/errata-slaz155.yaml
+  document_id: SLAZ155
+  document_revision: I
+  url: https://www.ti.com/lit/pdf/SLAZ155
+  where: TA12
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    - C
+    - D
+    - E
+    - F
+    - G
+    fixed_in_revision: null
+    title: Timer_A compare interrupt is lost when CCRx is bumped by one with a slow timer clock
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f2232-usart-usci16
+  file: data/ti/msp430f2232/errata-slaz164.yaml
+  document_id: SLAZ164
+  document_revision: O
+  url: https://www.ti.com/lit/pdf/SLAZ164
+  where: USCI16
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    fixed_in_revision: F
+    title: UART/IrDA baud generator can stop after invalid start bits or a short pulse in a break
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f2272-i2c-usci22
+  file: data/ti/msp430f2272/errata-slaz168.yaml
+  document_id: SLAZ168
+  document_revision: O
+  url: https://www.ti.com/lit/pdf/SLAZ168
+  where: USCI22
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    - F
+    - G
+    - H
+    - I
+    - J
+    fixed_in_revision: null
+    title: I2C master receiver with 10-bit addressing receives instead of sending the second address byte
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f2417-i2c-usci26
+  file: data/ti/msp430f2417/errata-slaz177.yaml
+  document_id: SLAZ177
+  document_revision: T
+  url: https://www.ti.com/lit/pdf/SLAZ177
+  where: USCI26
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - E
+    - F
+    - H
+    fixed_in_revision: null
+    title: I2C bus free time between stop and start can be too short in multi-master use
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430f247-clock-bcl12
+  file: data/ti/msp430f247/errata-slaz180.yaml
+  document_id: SLAZ180
+  document_revision: P
+  url: https://www.ti.com/lit/pdf/SLAZ180
+  where: BCL12
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    - C
+    - D
+    - E
+    fixed_in_revision: null
+    title: Changing RSEL across 12/13 or DCOCTL at RSEL 15 can pause or stop the DCO
+    workaround_status: available
+    steps: 5
+  verdict: null
+  note: null
+- record: ti-msp430f2471-usart-usci21
+  file: data/ti/msp430f2471/errata-slaz181.yaml
+  document_id: SLAZ181
+  document_revision: P
+  url: https://www.ti.com/lit/pdf/SLAZ181
+  where: USCI21
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    - C
+    - D
+    fixed_in_revision: E
+    title: The IrDA receive filter can also reject pulses longer than its set length
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f2481-i2c-usci22
+  file: data/ti/msp430f2481/errata-slaz183.yaml
+  document_id: SLAZ183
+  document_revision: P
+  url: https://www.ti.com/lit/pdf/SLAZ183
+  where: USCI22
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    - C
+    - D
+    - E
+    fixed_in_revision: null
+    title: I2C master receiver with 10-bit addressing receives instead of sending the second address byte
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f2619-gpio-port10
+  file: data/ti/msp430f2619/errata-slaz189.yaml
+  document_id: SLAZ189
+  document_revision: T
+  url: https://www.ti.com/lit/pdf/SLAZ189
+  where: PORT10
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - E
+    - F
+    - H
+    fixed_in_revision: null
+    title: With PxREN and PxSEL both set, the module output drives the pull-up/down selection
+    workaround_status: partial
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430f448-adc-adc10
+  file: data/ti/msp430f448/errata-slaz214.yaml
+  document_id: SLAZ214
+  document_revision: H
+  url: https://www.ti.com/lit/pdf/SLAZ214
+  where: ADC10
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - G
+    fixed_in_revision: null
+    title: BIS or BIC on ADC12OVIE or ADC12TOVIE at the end of a conversion can set ADC12SC again
+    workaround_status: available
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430f5131-debug-eem17
+  file: data/ti/msp430f5131/errata-slaz246.yaml
+  document_id: SLAZ246
+  document_revision: Z
+  url: https://www.ti.com/lit/pdf/SLAZ246
+  where: EEM17
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    fixed_in_revision: null
+    title: Breakpoints right after a flash erase or write halt on the flash instruction
+    workaround_status: partial
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430f5224-rom-bsl11
+  file: data/ti/msp430f5224/errata-slaz260.yaml
+  document_id: SLAZ260
+  document_revision: AB
+  url: https://www.ti.com/lit/pdf/SLAZ260
+  where: BSL11
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    fixed_in_revision: null
+    title: The BSL drives P1.0 high as an output once it is invoked
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f5255-power-pmm14
+  file: data/ti/msp430f5255/errata-slaz536.yaml
+  document_id: SLAZ536
+  document_revision: U
+  url: https://www.ti.com/lit/pdf/SLAZ536
+  where: PMM14
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    fixed_in_revision: null
+    title: Raising the core level with low-side SVS/SVM in full-performance mode resets the device
+    workaround_status: available
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430f5304-adc-adc69
+  file: data/ti/msp430f5304/errata-slaz264.yaml
+  document_id: SLAZ264
+  document_revision: AB
+  url: https://www.ti.com/lit/pdf/SLAZ264
+  where: ADC69
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    - D
+    - E
+    - F
+    fixed_in_revision: null
+    title: ADC12 hangs when its clock source is switched away from a gated SMCLK
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f5325-adc-adc69
+  file: data/ti/msp430f5325/errata-slaz269.yaml
+  document_id: SLAZ269
+  document_revision: AB
+  url: https://www.ti.com/lit/pdf/SLAZ269
+  where: ADC69
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    - D
+    - E
+    - F
+    - G
+    - H
+    - I
+    - K
+    fixed_in_revision: null
+    title: ADC12 hangs when its clock source is switched away from a gated SMCLK
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f5333-power-pmm15
+  file: data/ti/msp430f5333/errata-slaz274.yaml
+  document_id: SLAZ274
+  document_revision: AB
+  url: https://www.ti.com/lit/pdf/SLAZ274
+  where: PMM15
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    fixed_in_revision: null
+    title: The device may not wake from LPM2, LPM3 or LPM4 if an interrupt comes right after entry
+    workaround_status: available
+    steps: 4
+  verdict: null
+  note: null
+- record: ti-msp430f5336-i2c-usci34
+  file: data/ti/msp430f5336/errata-slaz446.yaml
+  document_id: SLAZ446
+  document_revision: AB
+  url: https://www.ti.com/lit/pdf/SLAZ446
+  where: USCI34
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    fixed_in_revision: null
+    title: I2C multi-master transmitter can lose the first bytes while waiting for the bus
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f5437-debug-eem9
+  file: data/ti/msp430f5437/errata-slaz287.yaml
+  document_id: SLAZ287
+  document_revision: AA
+  url: https://www.ti.com/lit/pdf/SLAZ287
+  where: EEM9
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - L
+    - N
+    fixed_in_revision: null
+    title: Combined triggers on PUSH with a value match can be missed
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430f5437a-debug-jtag27
+  file: data/ti/msp430f5437a/errata-slaz288.yaml
+  document_id: SLAZ288
+  document_revision: AC
+  url: https://www.ti.com/lit/pdf/SLAZ288
+  where: JTAG27
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    - C
+    - D
+    - E
+    - F
+    - G
+    - H
+    fixed_in_revision: null
+    title: The device can run code from uninitialized RAM after JTAG or SBW programming
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f5507-adc-adc42
+  file: data/ti/msp430f5507/errata-slaz298.yaml
+  document_id: SLAZ298
+  document_revision: AC
+  url: https://www.ti.com/lit/pdf/SLAZ298
+  where: ADC42
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    - D
+    - E
+    - F
+    fixed_in_revision: null
+    title: ADC12 stops converting when a new conversion is triggered while it is busy
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f5513-i2c-usci39
+  file: data/ti/msp430f5513/errata-slaz302.yaml
+  document_id: SLAZ302
+  document_revision: AC
+  url: https://www.ti.com/lit/pdf/SLAZ302
+  where: USCI39
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    - D
+    - E
+    - F
+    - G
+    - H
+    - I
+    - K
+    fixed_in_revision: null
+    title: Setting GIE while a self-clearing I2C flag is pending can cause unpredictable execution
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f5515-rom-jtag20
+  file: data/ti/msp430f5515/errata-slaz304.yaml
+  document_id: SLAZ304
+  document_revision: AC
+  url: https://www.ti.com/lit/pdf/SLAZ304
+  where: JTAG20
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    - D
+    - E
+    - F
+    - G
+    - H
+    - I
+    - K
+    fixed_in_revision: null
+    title: The documented ways to leave the BSL do not work
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f5526-rom-usb13
+  file: data/ti/msp430f5526/errata-slaz311.yaml
+  document_id: SLAZ311
+  document_revision: AE
+  url: https://www.ti.com/lit/pdf/SLAZ311
+  where: USB13
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - I
+    fixed_in_revision: K
+    title: USB BSL invocation can fail when the device runs from the USB LDO
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f5658-clock-pmm12
+  file: data/ti/msp430f5658/errata-slaz494.yaml
+  document_id: SLAZ494
+  document_revision: AA
+  url: https://www.ti.com/lit/pdf/SLAZ494
+  where: PMM12
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    fixed_in_revision: null
+    title: SMCLK from the DCO runs too fast for a few microseconds after LPM3 or LPM4
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f5659-adc-adc42
+  file: data/ti/msp430f5659/errata-slaz493.yaml
+  document_id: SLAZ493
+  document_revision: AA
+  url: https://www.ti.com/lit/pdf/SLAZ493
+  where: ADC42
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    fixed_in_revision: null
+    title: ADC12 stops converting when a new conversion is triggered while it is busy
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f6435-debug-eem19
+  file: data/ti/msp430f6435/errata-slaz325.yaml
+  document_id: SLAZ325
+  document_revision: AC
+  url: https://www.ti.com/lit/pdf/SLAZ325
+  where: EEM19
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    fixed_in_revision: null
+    title: DMA data can be corrupted when the debugger halts
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f6631-dma-dma4
+  file: data/ti/msp430f6631/errata-slaz329.yaml
+  document_id: SLAZ329
+  document_revision: AC
+  url: https://www.ti.com/lit/pdf/SLAZ329
+  where: DMA4
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    fixed_in_revision: null
+    title: A DMA transfer can corrupt a 20-bit write to a DMA address register
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f6633-usbd-usb12
+  file: data/ti/msp430f6633/errata-slaz331.yaml
+  document_id: SLAZ331
+  document_revision: AC
+  url: https://www.ti.com/lit/pdf/SLAZ331
+  where: USB12
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    fixed_in_revision: null
+    title: Disabling the USB PLL can make the second byte to the host be sent twice
+    workaround_status: partial
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f6638-timer-tab23
+  file: data/ti/msp430f6638/errata-slaz336.yaml
+  document_id: SLAZ336
+  document_revision: AD
+  url: https://www.ti.com/lit/pdf/SLAZ336
+  where: TAB23
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    fixed_in_revision: null
+    title: Reading TAxR/TBxR of a stopped Up-mode timer at CCR0 can return a wrong value
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f6724-lcd-lcdb6
+  file: data/ti/msp430f6724/errata-slaz341.yaml
+  document_id: SLAZ341
+  document_revision: AF
+  url: https://www.ti.com/lit/pdf/SLAZ341
+  where: LCDB6
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: Writing VLCDx or LCDCPEN while the LCD is on can corrupt the display
+    workaround_status: available
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430f6725-power-auxpmm2
+  file: data/ti/msp430f6725/errata-slaz342.yaml
+  document_id: SLAZ342
+  document_revision: AF
+  url: https://www.ti.com/lit/pdf/SLAZ342
+  where: AUXPMM2
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: Latch-up current can appear on the AUXPMM supply pins
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f6726a-adc-adc69
+  file: data/ti/msp430f6726a/errata-slaz652.yaml
+  document_id: SLAZ652
+  document_revision: S
+  url: https://www.ti.com/lit/pdf/SLAZ652
+  where: ADC69
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    fixed_in_revision: null
+    title: ADC12 hangs when its clock source is switched away from a gated SMCLK
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f6730a-i2c-usci36
+  file: data/ti/msp430f6730a/errata-slaz651.yaml
+  document_id: SLAZ651
+  document_revision: S
+  url: https://www.ti.com/lit/pdf/SLAZ651
+  where: USCI36
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    fixed_in_revision: null
+    title: UCLKI cannot clock the eUSCI_B as I2C master
+    workaround_status: available
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430f6731-adc-adc69
+  file: data/ti/msp430f6731/errata-slaz345.yaml
+  document_id: SLAZ345
+  document_revision: AF
+  url: https://www.ti.com/lit/pdf/SLAZ345
+  where: ADC69
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: ADC12 hangs when its clock source is switched away from a gated SMCLK
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f67451a-clock-ucs11
+  file: data/ti/msp430f67451a/errata-slaz570.yaml
+  document_id: SLAZ570
+  document_revision: V
+  url: https://www.ti.com/lit/pdf/SLAZ570
+  where: UCS11
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    - C
+    fixed_in_revision: null
+    title: Writing UCSCTL4 can falsely set the XT1 or XT2 fault flag
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f6748-power-pmm26
+  file: data/ti/msp430f6748/errata-slaz485.yaml
+  document_id: SLAZ485
+  document_revision: AD
+  url: https://www.ti.com/lit/pdf/SLAZ485
+  where: PMM26
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: Pulling RST low during a write to SVSMHCTL or SVSMLCTL can lock up the device
+    workaround_status: available
+    steps: 4
+  verdict: null
+  note: null
+- record: ti-msp430f6765-debug-eem23
+  file: data/ti/msp430f6765/errata-slaz483.yaml
+  document_id: SLAZ483
+  document_revision: AD
+  url: https://www.ti.com/lit/pdf/SLAZ483
+  where: EEM23
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: EEM triggers misfire when modules using wait states are enabled
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430f6766-power-pmm20
+  file: data/ti/msp430f6766/errata-slaz482.yaml
+  document_id: SLAZ482
+  document_revision: AD
+  url: https://www.ti.com/lit/pdf/SLAZ482
+  where: PMM20
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: Fast wake-up from LPM2/3/4 can cause unexpected low-side SVS/SVM events
+    workaround_status: available
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430f6767-adc-adc39
+  file: data/ti/msp430f6767/errata-slaz481.yaml
+  document_id: SLAZ481
+  document_revision: AD
+  url: https://www.ti.com/lit/pdf/SLAZ481
+  where: ADC39
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: ADC10 results can be wrong in extended sample mode with an asynchronous clock
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f67671a-debug-jtag26
+  file: data/ti/msp430f67671a/errata-slaz584.yaml
+  document_id: SLAZ584
+  document_revision: V
+  url: https://www.ti.com/lit/pdf/SLAZ584
+  where: JTAG26
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    - C
+    fixed_in_revision: null
+    title: LPMx.5 debug support was removed from the IDEs because JTAG can fail
+    workaround_status: partial
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430f6767a-comparator-comp10
+  file: data/ti/msp430f6767a/errata-slaz583.yaml
+  document_id: SLAZ583
+  document_revision: V
+  url: https://www.ti.com/lit/pdf/SLAZ583
+  where: COMP10
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    - C
+    fixed_in_revision: null
+    title: Comparator output pin toggles on LPM3/LPM4 entry or exit while disabled
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f67691a-debug-cpu36
+  file: data/ti/msp430f67691a/errata-slaz588.yaml
+  document_id: SLAZ588
+  document_revision: V
+  url: https://www.ti.com/lit/pdf/SLAZ588
+  where: CPU36
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    - C
+    fixed_in_revision: null
+    title: Single-stepping over an INFOD flash erase corrupts the PC
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430f6775a-dma-dma7
+  file: data/ti/msp430f6775a/errata-slaz589.yaml
+  document_id: SLAZ589
+  document_revision: V
+  url: https://www.ti.com/lit/pdf/SLAZ589
+  where: DMA7
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    - C
+    fixed_in_revision: null
+    title: A DMA request during a read-modify-write of an interrupt flag register can lose an interrupt
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430f6776-dma-dma10
+  file: data/ti/msp430f6776/errata-slaz477.yaml
+  document_id: SLAZ477
+  document_revision: AD
+  url: https://www.ti.com/lit/pdf/SLAZ477
+  where: DMA10
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    fixed_in_revision: null
+    title: DMA access to a module that is inserting wait states can break the module
+    workaround_status: available
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430f6777a-spi-usci41
+  file: data/ti/msp430f6777a/errata-slaz593.yaml
+  document_id: SLAZ593
+  document_revision: V
+  url: https://www.ti.com/lit/pdf/SLAZ593
+  where: USCI41
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - B
+    - C
+    fixed_in_revision: null
+    title: The eUSCI_A UCBUSY flag can stay set after an SPI transfer
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430fr2311-timer-tb25
+  file: data/ti/msp430fr2311/errata-slaz679.yaml
+  document_id: SLAZ679
+  document_revision: R
+  url: https://www.ti.com/lit/pdf/SLAZ679
+  where: TB25
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    fixed_in_revision: null
+    title: Timer_B in up mode loads TBxCLn at once with CLLD 0x01 or 0x10
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430fr5724-debug-eem25
+  file: data/ti/msp430fr5724/errata-slaz377.yaml
+  document_id: SLAZ377
+  document_revision: AG
+  url: https://www.ti.com/lit/pdf/SLAZ377
+  where: EEM25
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - H
+    - J
+    fixed_in_revision: null
+    title: Debugging over Spy-Bi-Wire can wake the device from LPMx.5
+    workaround_status: available
+    steps: 1
+  verdict: null
+  note: null
+- record: ti-msp430fr5867-debug-eem31
+  file: data/ti/msp430fr5867/errata-slaz459.yaml
+  document_id: SLAZ459
+  document_revision: Z
+  url: https://www.ti.com/lit/pdf/SLAZ459
+  where: EEM31
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - F
+    - G
+    - H
+    fixed_in_revision: null
+    title: A data breakpoint can be lost on a write to an MPU-protected address
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430fr5972-debug-eem30
+  file: data/ti/msp430fr5972/errata-slaz631.yaml
+  document_id: SLAZ631
+  document_revision: U
+  url: https://www.ti.com/lit/pdf/SLAZ631
+  where: EEM30
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    fixed_in_revision: null
+    title: A breakpoint after wake-up can be missed when the FRAM supply was off
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430fr5986-flash-gc4
+  file: data/ti/msp430fr5986/errata-slaz611.yaml
+  document_id: SLAZ611
+  document_revision: AA
+  url: https://www.ti.com/lit/pdf/SLAZ611
+  where: GC4
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    - D
+    - E
+    fixed_in_revision: null
+    title: A phantom uncorrectable FRAM error can trigger a PUC above 12 MHz
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430fr5988-spi-usci47
+  file: data/ti/msp430fr5988/errata-slaz524.yaml
+  document_id: SLAZ524
+  document_revision: AA
+  url: https://www.ti.com/lit/pdf/SLAZ524
+  where: USCI47
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    - D
+    - E
+    fixed_in_revision: null
+    title: eUSCI SPI slave with UCCKPH = 1 fails if the clock is not idle when it leaves reset
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430fr6872-usart-usci42
+  file: data/ti/msp430fr6872/errata-slaz628.yaml
+  document_id: SLAZ628
+  document_revision: S
+  url: https://www.ti.com/lit/pdf/SLAZ628
+  where: USCI42
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    fixed_in_revision: null
+    title: UART sets UCTXCPTIFG after every byte of a multi-byte transmission
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430fr6979-flash-gc1
+  file: data/ti/msp430fr6979/errata-slaz621.yaml
+  document_id: SLAZ621
+  document_revision: AA
+  url: https://www.ti.com/lit/pdf/SLAZ621
+  where: GC1
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - C
+    - D
+    - E
+    fixed_in_revision: null
+    title: An uncorrectable FRAM bit error does not raise an NMI
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430g2001-flash-flash16
+  file: data/ti/msp430g2001/errata-slaz399.yaml
+  document_id: SLAZ399
+  document_revision: H
+  url: https://www.ti.com/lit/pdf/SLAZ399
+  where: FLASH16
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    - F
+    - G
+    fixed_in_revision: null
+    title: Writing or erasing INFOA with LOCKA set changes main flash at 0xFC40-0xFC7F instead
+    workaround_status: available
+    steps: 3
+  verdict: null
+  note: null
+- record: ti-msp430g2111-timer-ta21
+  file: data/ti/msp430g2111/errata-slaz402.yaml
+  document_id: SLAZ402
+  document_revision: H
+  url: https://www.ti.com/lit/pdf/SLAZ402
+  where: TA21
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    - F
+    - G
+    fixed_in_revision: null
+    title: TAIFG is set wrongly after Timer_A is cleared at TACCR0 and restarted in Up mode
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430g2121-power-sys15
+  file: data/ti/msp430g2121/errata-slaz405.yaml
+  document_id: SLAZ405
+  document_revision: I
+  url: https://www.ti.com/lit/pdf/SLAZ405
+  where: SYS15
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    - F
+    - G
+    fixed_in_revision: null
+    title: LPM3 and LPM4 current is too high after SMCLK switches just before entry
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
+- record: ti-msp430g2131-debug-eem20
+  file: data/ti/msp430g2131/errata-slaz406.yaml
+  document_id: SLAZ406
+  document_revision: I
+  url: https://www.ti.com/lit/pdf/SLAZ406
+  where: EEM20
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - D
+    - E
+    - F
+    - G
+    fixed_in_revision: null
+    title: The debugger can clear read-sensitive interrupt flags
+    workaround_status: none
+    steps: 0
+  verdict: null
+  note: null
+- record: ti-msp430g2513-power-sys15
+  file: data/ti/msp430g2513/errata-slaz438.yaml
+  document_id: SLAZ438
+  document_revision: K
+  url: https://www.ti.com/lit/pdf/SLAZ438
+  where: SYS15
+  page: null
+  reference_only: false
+  checked:
+    affected_silicon_revisions:
+    - A
+    - B
+    - C
+    fixed_in_revision: null
+    title: LPM3 and LPM4 current is too high after SMCLK switches just before entry
+    workaround_status: available
+    steps: 2
+  verdict: null
+  note: null
