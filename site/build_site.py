@@ -83,7 +83,7 @@ def _licence(vendor: str) -> str:
     return 'Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
 
 
-def page(title: str, body: str, *, depth: int, vendor: str | None = None) -> str:
+def page(title: str, body: str, *, depth: int, vendor: str | None = None, description: str | None = None) -> str:
     root = "../" * depth
     licence = _licence(vendor) if vendor else _licence("")
     return f"""<!DOCTYPE html>
@@ -92,11 +92,12 @@ def page(title: str, body: str, *, depth: int, vendor: str | None = None) -> str
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · mcu-errata-mcp</title>
+{f'<meta name="description" content="{e(description)}">' if description else ""}
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
 <header><a href="{root}index.html">mcu-errata-mcp</a> · silicon errata for microcontrollers ·
-<a href="{root}changes.html">release notes</a></header>
+<a href="{root}search.html">search</a> · <a href="{root}changes.html">release notes</a></header>
 <main>
 {body}
 </main>
@@ -223,7 +224,32 @@ def chip_page(ds: ErrataDataset, chip: ChipInfo) -> str:
         "".join(_record(r) for r in records),
         FILTER_JS,
     ]
-    return page(parts, "\n".join(body), depth=2, vendor=chip.vendor)
+    title, description = chip_title(chip, len(records), any(r.reference_only for r in records))
+    return page(title, "\n".join(body), depth=2, vendor=chip.vendor, description=description)
+
+
+def _short_parts(chip: ChipInfo) -> str:
+    """The group's part numbers for a title: all of them, or the first three and a count."""
+    parts = list(chip.part_numbers)
+    text = ", ".join(parts)
+    if len(text) <= 60:
+        return text
+    return ", ".join(parts[:3]) + f" and {len(parts) - 3} more"
+
+
+def chip_title(chip: ChipInfo, count: int, reference_only: bool) -> tuple[str, str]:
+    """Page title and meta description, worded for search engines (plan 2.1)."""
+    parts = _short_parts(chip)
+    vendor = VENDOR_NAMES.get(chip.vendor, chip.vendor)
+    if reference_only:
+        return (
+            f"{parts} silicon errata",
+            f"{count} {vendor} silicon errata for {parts}: erratum ids, affected revisions and links to the vendor document.",
+        )
+    return (
+        f"{parts} silicon errata and workarounds",
+        f"{count} {vendor} silicon errata for {parts}, each with its trigger conditions, workaround and the vendor document.",
+    )
 
 
 def _map_source(chip: ChipInfo) -> str:
@@ -269,7 +295,77 @@ def index_page(ds: ErrataDataset, pages: dict[str, str]) -> str:
 })();
 </script>"""
     )
-    return page("Silicon errata for microcontrollers", "\n".join(body), depth=0)
+    return page(
+        "Silicon errata for microcontrollers",
+        "\n".join(body),
+        depth=0,
+        description=f"{total:,} silicon errata of microcontrollers, with workarounds and the vendor documents, also served to coding agents over MCP.",
+    )
+
+
+SEARCH_JS = """<script>
+(function () {
+  var box = document.getElementById("q"), out = document.getElementById("results"), count = document.getElementById("count");
+  var data = null, LIMIT = 100;
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function run() {
+    if (!data) return;
+    var words = box.value.toLowerCase().split(/\\s+/).filter(Boolean), hits = [];
+    if (words.length) {
+      for (var i = 0; i < data.errata.length && hits.length <= LIMIT; i++) {
+        var r = data.errata[i], text = r[5];
+        if (words.every(function (w) { return text.indexOf(w) >= 0; })) hits.push(r);
+      }
+    }
+    count.textContent = words.length ? (hits.length > LIMIT ? "more than " + LIMIT + " matches, first " + LIMIT + " shown" : hits.length + " matches") : "";
+    out.innerHTML = hits.slice(0, LIMIT).map(function (r) {
+      var g = data.groups[r[2]];
+      return '<li><a href="' + esc(g[0]) + "#" + esc(r[0]) + '">' + esc(r[1]) + "</a> <span class=\\"per\\">" + esc(r[3]) +
+        "</span><br><code>" + esc(r[0]) + "</code> · " + esc(g[1]) + "</li>";
+    }).join("");
+  }
+  fetch("search.json").then(function (r) { return r.json(); }).then(function (d) {
+    d.errata.forEach(function (r) { r.push([r[0], r[1], r[3], r[4], d.groups[r[2]][1]].join(" ").toLowerCase()); });
+    data = d; run();
+  });
+  box.addEventListener("input", run);
+  var q = new URLSearchParams(location.search).get("q"); if (q) box.value = q;
+})();
+</script>"""
+
+
+def search_data(ds: ErrataDataset, pages: dict[str, str]) -> dict:
+    """search.json: chip groups as [page, parts] and errata as [id, title, group, peripheral, vendor number]."""
+    groups: list[list[str]] = []
+    errata: list[list] = []
+    seen: set[str] = set()
+    for chip in sorted(ds.chips(), key=lambda c: c.key):
+        index = len(groups)
+        groups.append([pages[chip.key], ", ".join(chip.part_numbers)])
+        for r in ds.records_for_chip(chip):
+            if r.id in seen:
+                continue
+            seen.add(r.id)
+            errata.append([r.id, r.title, index, r.peripheral, r.vendor_ref or ""])
+    return {"groups": groups, "errata": errata}
+
+
+def search_page() -> str:
+    body = [
+        "<h1>Search the silicon errata</h1>",
+        "<p>Find an erratum by words of its title, its id, the vendor's own number (<code>838869</code>, "
+        "<code>GPIO-3.14</code>), a peripheral or a part number. Every word must match.</p>",
+        '<p class="tools"><input id="q" type="search" placeholder="e.g. STM32F407 i2c, TWAI bus-off, 838869" '
+        'aria-label="Search" autofocus> <span id="count"></span></p>',
+        '<ol id="results"></ol>',
+        SEARCH_JS,
+    ]
+    return page(
+        "Search silicon errata",
+        "\n".join(body),
+        depth=0,
+        description="Search the silicon errata of STM32, ESP32, nRF, MSP430, LPC and other microcontrollers by chip, peripheral or erratum id.",
+    )
 
 
 def _id_pages(ds: ErrataDataset, pages: dict[str, str]) -> dict[str, str]:
@@ -391,6 +487,10 @@ def build(ds: ErrataDataset, out: Path) -> dict[str, str]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(chip_page(ds, chip), encoding="utf-8")
     (out / "index.html").write_text(index_page(ds, pages), encoding="utf-8")
+    (out / "search.html").write_text(search_page(), encoding="utf-8")
+    (out / "search.json").write_text(
+        json.dumps(search_data(ds, pages), separators=(",", ":"), ensure_ascii=False), encoding="utf-8"
+    )
     (out / "chips.json").write_text(
         json.dumps({k: pages[k] for k in sorted(pages)}, indent=0), encoding="utf-8"
     )

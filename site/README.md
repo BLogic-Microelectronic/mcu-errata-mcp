@@ -11,6 +11,13 @@ uv run python site/build_site.py --out _site   # writes _site/, about 40 MB
 python3 -m http.server -d _site 8000            # -d: folder to serve; 8000: port
 ```
 
+`search.html` searches every erratum in the browser: it loads `search.json`
+(each erratum's id, title, peripheral, vendor number and chip group, about
+3 MB) and lists the first 100 that match all the words typed. Page titles are
+worded for search engines ("STM32F405xx, ... silicon errata and
+workarounds"; "silicon errata" alone for reference-only groups), each with a
+meta description.
+
 The pages need no server-side code and load nothing from other sites. Each
 erratum has an anchor (`<group page>#<errata id>`), and `chips.json` maps each
 chip group key to its page.

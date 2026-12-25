@@ -69,3 +69,20 @@ def test_the_bundled_data_builds(tmp_path):
     assert len(pages) >= 700
     page = (tmp_path / "_site" / pages["nordic/nrf52/nRF52840"]).read_text()
     assert "nrfx_twim.c#L165" in page  # handled_by link (P26)
+
+
+def test_titles_and_search_index(built):
+    import json
+
+    ds, out, pages = built
+    for chip in ds.chips():
+        html = (out / pages[chip.key]).read_text()
+        assert "silicon errata" in html.split("<title>", 1)[1].split("</title>", 1)[0]
+        assert '<meta name="description"' in html
+    data = json.loads((out / "search.json").read_text())
+    assert len(data["groups"]) == len(ds.chips())
+    ids = {r[0] for r in data["errata"]}
+    assert ids == {r.id for r in ds.records}
+    for r in data["errata"]:
+        assert (out / data["groups"][r[2]][0]).is_file()
+    assert "search.json" in (out / "search.html").read_text()
