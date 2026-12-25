@@ -188,6 +188,7 @@ def _parse_text_args(values: list[str]) -> dict[str, Path]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", type=Path, default=REPO_ROOT / "data")
+    ap.add_argument("--report", type=Path, help="also write a JSON report (importers/freshness_report.py)")
     ap.add_argument(
         "--text",
         action="append",
@@ -206,6 +207,11 @@ def main(argv: list[str] | None = None) -> int:
     texts = _parse_text_args(args.text)
 
     results = check(args.data, texts, set(args.only))
+    if args.report:
+        sys.path.insert(0, str(REPO_ROOT / "importers"))
+        from freshness_report import write_report
+
+        write_report(args.report, "st", results)
     if not results:
         print("no ST documents cited in the data")
         return 0

@@ -29,7 +29,7 @@ jobs:
       - name: Compare with the current documents
         run: |
           set +e
-          uv run python importers/nordic/nordic_freshness.py
+          uv run python importers/nordic/nordic_freshness.py --report "$RUNNER_TEMP/freshness-nordic.json"
           code=$?
           set -e
           case "$code" in
@@ -37,3 +37,12 @@ jobs:
             1) echo "::warning::a Nordic errata document differs from data/nordic; a person needs to read it."; exit 1 ;;
             *) echo "::error::Could not fetch or read a Nordic errata page (exit $code)."; exit "$code" ;;
           esac
+      # The site's Atom feeds publish this report: document ids and statuses only.
+      - name: Keep the report for the site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: freshness-nordic
+          path: ${{ runner.temp }}/freshness-nordic.json
+          if-no-files-found: ignore
+          retention-days: 90

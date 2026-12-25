@@ -31,7 +31,7 @@ jobs:
       - name: Compare with the current sheets
         run: |
           set +e
-          uv run python importers/st/st_freshness.py
+          uv run python importers/st/st_freshness.py --report "$RUNNER_TEMP/freshness-st.json"
           code=$?
           set -e
           case "$code" in
@@ -39,3 +39,12 @@ jobs:
             1) echo "::warning::an ST errata sheet differs from data/st; a person needs to read the new revision."; exit 1 ;;
             *) echo "::error::Could not fetch or read an ST errata sheet (exit $code)."; exit "$code" ;;
           esac
+      # The site's Atom feeds publish this report: document ids and statuses only.
+      - name: Keep the report for the site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: freshness-st
+          path: ${{ runner.temp }}/freshness-st.json
+          if-no-files-found: ignore
+          retention-days: 90

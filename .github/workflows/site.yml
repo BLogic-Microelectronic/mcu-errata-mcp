@@ -3,16 +3,22 @@ name: Site
 # Builds the static errata site (site/build_site.py) on every change, and
 # publishes it to GitHub Pages from main once the repository variable
 # SITE_DEPLOY is "true" (Pages must first be set to "GitHub Actions" in the
-# repository settings; see site/README.md).
+# repository settings; see site/README.md). It is also rebuilt after each
+# weekly document check, whose reports (document ids and statuses) go into
+# the release notes and the Atom feeds.
 
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: [ST errata sheet check, TI errata document check, Nordic errata document check]
+    types: [completed]
 
 permissions:
   contents: read
+  actions: read  # to download the latest document-check reports
 
 concurrency:
   group: site-${{ github.ref }}
@@ -31,8 +37,21 @@ jobs:
           python-version: "3.13"
       - name: Install
         run: uv sync --locked
+      - name: Download the latest document-check reports
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/freshness"
+          for v in st ti nordic; do
+            run=$(gh api "repos/$REPO/actions/workflows/$v-freshness.yml/runs?branch=main&status=completed&per_page=1" \
+              --jq '.workflow_runs[0].id // empty' 2>/dev/null) || run=""
+            [ -n "$run" ] || continue
+            gh run download "$run" --repo "$REPO" --name "freshness-$v" --dir "$RUNNER_TEMP/freshness/$v" \
+              || echo "no report from the latest $v check"
+          done
       - name: Build
-        run: uv run python site/build_site.py --out _site
+        run: uv run python site/build_site.py --out _site --freshness "$RUNNER_TEMP/freshness"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

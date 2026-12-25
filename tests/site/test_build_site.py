@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import shutil
+import sys
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,7 @@ FIXTURES = REPO / "tests" / "fixtures" / "data"
 def _site():
     spec = importlib.util.spec_from_file_location("build_site", REPO / "site" / "build_site.py")
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["build_site"] = mod  # a dataclass looks its module up here
     spec.loader.exec_module(mod)
     return mod
 
@@ -86,3 +88,34 @@ def test_titles_and_search_index(built):
     for r in data["errata"]:
         assert (out / data["groups"][r[2]][0]).is_file()
     assert "search.json" in (out / "search.html").read_text()
+
+
+def test_freshness_reports_reach_the_notes_and_feeds(tmp_path):
+    import json
+
+    sys.path.insert(0, str(REPO / "importers"))
+    from freshness_report import write_report
+
+    site = _site()
+    load_checks, notes_page, atom = site.load_checks, site.notes_page, site.atom
+
+    class R:
+        def __init__(self, doc, problems, error=None):
+            self.document_id, self.problems, self.error = doc, problems, error
+
+    folder = tmp_path / "fresh"
+    folder.mkdir()
+    write_report(folder / "st.json", "st", [R("ES0182", ["x", "y"]), R("ES0206", []), R("ES0290", [], "timeout")])
+    (folder / "junk.json").write_text(json.dumps({"vendor": "Bad Vendor!", "checked_at": "x", "documents": []}))
+    data = json.loads((folder / "st.json").read_text())
+    assert [d["status"] for d in data["documents"]] == ["differs", "current", "error"]
+    assert data["documents"][0]["problems"] == 2
+
+    reports, checks = load_checks(folder)
+    assert [r["vendor"] for r in reports] == ["st"]
+    assert {(k.document_id, k.status) for k in checks} == {("ES0182", "differs"), ("ES0290", "error")}
+    html = notes_page([], {}, reports)
+    assert "1 no longer matches the data (ES0182)" in html and "could not be read (ES0290)" in html
+
+    feed = atom("t", "feeds/st.atom", [], {}, "https://example.org/", checks)
+    assert feed.count("<entry>") == 2 and "ES0182: the STMicroelectronics document no longer matches" in feed
