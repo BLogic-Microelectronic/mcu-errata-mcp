@@ -226,7 +226,7 @@ instead of writing the rule yourself.
 ## Tools
 
 The core server has three tools; the query extension
-([`src/query/`](src/query/README.md), loaded by default) adds two more and a
+([`src/query/`](src/query/README.md), loaded by default) adds three more and a
 prompt. Chip names are forgiving: full part numbers with package suffixes
 (`STM32F407VGT6`), series (`STM32F407`), modules (`ESP32-S3-WROOM-1`) and
 ESP-IDF target names (`esp32s3`) all resolve to the right chip group.
@@ -238,6 +238,7 @@ ESP-IDF target names (`esp32s3`) all resolve to the right chip group.
 | [`get_workaround`](#get_workaround) | read one erratum in full |
 | [`search_errata`](#search_errata) | search by free text, errata id or vendor number |
 | [`list_chips`](#list_chips) | see which chips have data and how to read their silicon revision |
+| [`check_project`](#check_project) | find the chip and enabled peripherals in a project folder |
 | prompt `errata_aware_coding` | tell the agent to check errata first and cite workarounds |
 
 ### `check_before_coding`
@@ -341,6 +342,28 @@ to read them. Example: `list_chips(vendor="raspberrypi")` shows that the
 RP2040 revision is the bootrom version byte at `0x00000013` (B0 = 1, B1 = 2,
 B2 = 3) and the RP2350 revision is `SYSINFO CHIP_ID.REVISION`. Answers are
 paged (`next_offset`).
+
+### `check_project`
+
+`check_project(path)` reads a firmware project folder and answers, for each
+target it finds, the chip and the peripherals the project turns on, with the
+number of errata per peripheral. The agent then calls `check_before_coding`
+for the peripherals it is about to change.
+
+| Project file | Chip from | Peripherals from |
+| --- | --- | --- |
+| STM32CubeMX `*.ioc` | `Mcu.UserName` | the `Mcu.IPn` lines (`I2C1`, `FDCAN1`, ...) |
+| `platformio.ini` | `board_build.mcu` of each `[env:...]` | none (a board name alone gets a note) |
+| ESP-IDF `sdkconfig`, `sdkconfig.defaults` | `CONFIG_IDF_TARGET` | a few options such as `CONFIG_BT_ENABLED`, `CONFIG_SPIRAM` |
+| Zephyr / nRF Connect SDK `prj.conf` | `CONFIG_SOC` in `build/zephyr/.config`, once built | driver options (`CONFIG_I2C`, `CONFIG_SPI`, `CONFIG_BT`, ...) |
+
+A folder with none of these gets `status: "unsupported"`. The tool only
+reads: it stays inside the folder, follows no symbolic links, and skips files
+over 1 MB and dependency folders such as `.git`, `.pio` and `node_modules`.
+
+Example: `check_project(path="tests/fixtures/projects/cubemx-f407")` finds
+`STM32F407VGTx` in `f407-i2c.ioc`, with the peripherals `adc`, `clock`, `i2c`
+and `usart` and the errata count of each.
 
 ### Prompt `errata_aware_coding`
 
