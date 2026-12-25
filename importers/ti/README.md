@@ -1555,6 +1555,51 @@ both at the same literature number and revision.
   (Timer_D up/down mode fails in high-resolution mode, no workaround); the
   Timer_D advisories use peripheral `timer` and the tag `timer_d`.
 
+### MSP430F5326 to MSP430F5329 (SLAZ270 to SLAZ273)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ270, MSP430F5326 Microcontroller Errata | AB (2021-05-19) | 77 |
+| SLAZ271, MSP430F5327 Microcontroller Errata | AB (2021-05-19) | 77 |
+| SLAZ272, MSP430F5328 Microcontroller Errata | AB (2021-05-19) | 77 |
+| SLAZ273, MSP430F5329 Microcontroller Errata | AB (2021-05-19) | 77 |
+
+- Found through the errata links of the MSP430F532x datasheet (SLAS678G).
+- The section 1 and 2 rows with fewer than eight marks were read in TI's
+  HTML viewer for each sheet (SLAZ273: sections 1 to 4), the advisory lists,
+  TLV table (C to K = 12h to 19h, no J) and revision history ("Changes from
+  April 24, 2019 to May 19, 2021") in each PDF. All four match SLAZ268AB
+  (MSP430F5324) row for row.
+- The records reuse the SLAZ268AB summaries of the same advisory id; no new
+  summaries.
+- SYS14, PMM11, PMM12, RTC6, ADC27 and CPU22, whose wording differs between
+  MSP430 sheets, were read in each PDF on 2026-12-25: SYS14 has the
+  0x0206 to 0x0266 writes with the extra 0x0900/0x0908 block for revision E,
+  PMM11 the 4, 7, 11 and 14 MHz thresholds, PMM12 32 to 100 cycles, RTC6
+  +8/-4 ppm with half the value, ADC27 the REFMSTR/REFCTL0 branches, CPU22
+  only the compiler table. The CPU22 records carry the wording fixed in #408.
+
+### MSP430FR2033 and MSP430FR2032 (SLAZ625, SLAZ626)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ625, MSP430FR2033 Microcontroller Errata | W (2021-05-11) | 24 |
+| SLAZ626, MSP430FR2032 Microcontroller Errata | W (2021-05-11) | 24 |
+
+- Found through a web search that returned each sheet. The section 1 to 4
+  tables (one column, revision B, every row marked), the TLV table (Rev B =
+  20h) and the revision history ("Changes from October 9, 2019 to May 11,
+  2021") were read from each PDF, and the SLAZ625 section 1 table and
+  advisory list also in TI's HTML viewer.
+- Both list the 24 SLAZ550AA/SLAZ551W advisories and use the TABLE_SLAZ550
+  table in the sheet tests. The records reuse the SLAZ551W summaries after
+  the texts of CS11, CS13, SYS23, EEM23, GC4, ADC39, ADC63, RTC15, PMM32,
+  USCI45 and CPU22 were read in both PDFs.
+- USCI45 in these sheets says the stretching happens when UCxCLK is
+  asynchronous to MCLK and does not mention ACLK, so the records reuse the
+  SLAZ519 summary (the wording of 72 sheets) rather than the SLAZ551W one,
+  which names ACLK.
+
 ### MSP430F5309 and MSP430F5310 (SLAZ266, SLAZ267)
 
 | Document | Revision (date) | Records |

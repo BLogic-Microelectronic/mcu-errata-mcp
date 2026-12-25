@@ -8,7 +8,9 @@ It reuses tests/query/eval/run_eval.py (the same prompt line, the empty
 working directory, web tools off for the Claude Code CLI) with this study's
 tasks and checks, and writes ``run.json`` (study version, commit, model label,
 trials) next to the answers before the first agent call. ``--score-only``
-scores answers already saved under ``<out>/answers``.
+scores answers already saved under ``<out>/answers``. ``--resume`` keeps the
+answers already saved (and the first run.json) and calls the agent only for
+the missing ones, for a run that stopped on a failed call or a quota limit.
 """
 
 from __future__ import annotations
@@ -67,6 +69,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--task", action="append")
     ap.add_argument("--timeout", type=float, default=600.0)
     ap.add_argument("--score-only", action="store_true")
+    ap.add_argument("--resume", action="store_true")
     args = ap.parse_args(argv)
     if args.trials < 5 and not args.score_only:
         ap.error("the pre-registration asks for at least 5 trials")
@@ -76,7 +79,13 @@ def main(argv: list[str] | None = None) -> int:
     run_eval.load_tasks = load_tasks
 
     args.out.mkdir(parents=True, exist_ok=True)
-    if not args.score_only:
+    run_json = args.out / "run.json"
+    if args.resume and run_json.exists():
+        recorded = json.loads(run_json.read_text(encoding="utf-8"))
+        same = (recorded.get("model"), recorded.get("trials")) == (args.model, args.trials)
+        if not same:
+            ap.error(f"--resume: {run_json} records another model or trial count")
+    elif not args.score_only:
         meta = {
             "study": "evals/behaviour/preregistered",
             "tasks_version": yaml.safe_load(TASKS.read_text())["version"],
@@ -87,10 +96,12 @@ def main(argv: list[str] | None = None) -> int:
             "agent_without": args.cmd_without or "claude CLI (run_eval.claude_command)",
             "started": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         }
-        (args.out / "run.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        run_json.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     forward = ["--out", str(args.out), "--runs", str(args.trials), "--timeout", str(args.timeout)]
     if args.score_only:
         forward.append("--score-only")
+    if args.resume:
+        forward.append("--resume")
     if args.cmd_with:
         forward += ["--cmd-with", args.cmd_with, "--cmd-without", args.cmd_without or ""]
     for t in args.task or ():
