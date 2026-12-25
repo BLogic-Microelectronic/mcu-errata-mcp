@@ -6,18 +6,48 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Look for the PDF links
+      - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      - name: Latest version and PDF of each document
         run: |
-          for u in \
-            "https://documentation-service.arm.com/documentation/SDEN1068427/1100" \
-            "https://documentation-service.arm.com/documentation/SDEN1068427/1100/en" \
-            "https://documentation-service.arm.com/documentation/EPM039114/30" \
-            "https://documentation-service.arm.com/documentation/EPM039114/30/en" \
-            "https://documentation-service.arm.com/documentation/100166/0001/en" \
-            "https://documentation-service.arm.com/documentation/SDEN1068427" ; do
-            echo "##### $u"
-            curl -sSL -A "mcu-errata-mcp-probe" -o page.html -w "%{http_code} %{url_effective} %{size_download}\n" "$u" || true
-            grep -oE '(https?:)?//documentation-service\.arm\.com/static/[0-9a-f]{24}[^"'"'"' <]*' page.html | sort -u | head -20 || true
-            grep -oE '"(pdf|download)[A-Za-z]*"\s*:\s*"[^"]+"' page.html | head -10 || true
-            head -c 3000 page.html; echo
-          done
+          python3 - <<'PY'
+          import hashlib, json, re, subprocess, urllib.request
+          def get(u):
+              req = urllib.request.Request(u, headers={"User-Agent": "mcu-errata-mcp-probe"})
+              return urllib.request.urlopen(req, timeout=90).read()
+          ids = ["EPM018879", "epm018879", "EPM039114", "epm039114", "EPM039104", "epm039104",
+                 "SDEN1068427", "epm137773", "EPM137773", "SDEN756493",
+                 "ddi0403", "DDI0403", "ddi0553", "DDI0553", "100166", "100165", "ddi0337", "100230"]
+          pdfs = {}
+          for d in ids:
+              try:
+                  meta = json.loads(get(f"https://documentation-service.arm.com/documentation/{d}"))
+              except Exception as e:
+                  print(f"##### {d}: {e}"); continue
+              m = meta.get("metadata", {})
+              link = re.findall(r'https://documentation-service\.arm\.com/static/[0-9a-f]{24}', json.dumps(meta))
+              print(f"##### {d}: version {meta.get('versionLabel')} ({meta.get('version')}) title {meta.get('title')!r} published {m.get('published')} pdf {link[:1]}")
+              if link: pdfs[d] = link[0]
+          want = {"EPM039114": ["Present in", "Fixed in", "r2p", "r1p"], "epm039114": ["Present in", "Fixed in"],
+                  "SDEN1068427": ["Fault Status", "Present in"],
+                  "ddi0403": ["Variant, bits", "Revision, bits", "CPUID Base Register"], "DDI0403": ["Variant, bits", "Revision, bits"],
+                  "ddi0553": ["Variant, bits", "Revision, bits", "CPUID"], "DDI0553": ["Variant, bits"],
+                  "100166": ["CPUID", "0x410FC24"], "100165": ["CPUID"], "ddi0337": ["CPUID"], "100230": ["CPUID"]}
+          for d, url in pdfs.items():
+              if d not in want: continue
+              try:
+                  data = get(url)
+              except Exception as e:
+                  print(f"##### {d} download failed: {e}"); continue
+              open("f.pdf", "wb").write(data)
+              text = subprocess.run(["pdftotext", "-layout", "f.pdf", "-"], capture_output=True).stdout.decode("utf-8", "replace")
+              pages = text.split("\f")
+              print(f"##### {d} {url} sha256 {hashlib.sha256(data).hexdigest()} pages {len(pages)}")
+              if d in ("EPM039114", "epm039114", "SDEN1068427"):
+                  for i, p in enumerate(pages, 1):
+                      print(f"===== {d} page {i}"); print(p)
+              else:
+                  shown = 0
+                  for i, p in enumerate(pages, 1):
+                      if any(k in p for k in want[d]) and shown < 6:
+                          print(f"===== {d} page {i}"); print(p); shown += 1
+          PY
