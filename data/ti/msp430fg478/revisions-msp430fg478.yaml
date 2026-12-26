@@ -1,0 +1,26 @@
+# Silicon revisions of the MSP430FG478, from TI SLAZ371Q section 5. The
+# revision is the letter on the package marking; section 5.3 says the device
+# does not support reading the hardware revision from memory. The advisory
+# tables have one column, revision B.
+# License of this map: CC BY 4.0 (see data/LICENSE).
+schema_version: '0.2'
+kind: revision_map
+vendor: ti
+family: msp430fg478
+part_numbers:
+- MSP430FG478
+cores: null
+id_source:
+  location: Package marking
+  field: Revision letter
+  notes: The device has no memory-mapped hardware revision (SLAZ371Q section 5.3).
+revisions:
+- name: B
+  id_value: B
+source:
+  document_id: SLAZ371
+  document_revision: Q
+  date: '2021-05-17'
+  title: MSP430FG478 Microcontroller Errata
+  url: https://www.ti.com/lit/pdf/SLAZ371
+  section: '5'
