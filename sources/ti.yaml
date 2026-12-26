@@ -1025,6 +1025,13 @@ documents:
   kind: pdf
   sha256: b9dd7bb4506598cf94a4478842bdac31de1803f843f27d2ee579bcbae648e0b1
   sha256_checked: '2026-12-15'
+- document_id: SLAZ365
+  document_revision: 'L'
+  date: '2021-05-17'
+  url: https://www.ti.com/lit/pdf/SLAZ365
+  kind: pdf
+  sha256: d119602af57f192b0a96584a2c14b7650dce7dbe856f48cdcb9a3349ddc0ceaf
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ366
   document_revision: 'Q'
   date: '2021-05-17'
@@ -1242,6 +1249,20 @@ documents:
   kind: pdf
   sha256: 35d64acf53236e8fefc3c7bb33d66eb684ea8d589e1530d4f22fec7d2e53edf3
   sha256_checked: '2026-12-17'
+- document_id: SLAZ205
+  document_revision: 'H'
+  date: '2021-05-11'
+  url: https://www.ti.com/lit/pdf/SLAZ205
+  kind: pdf
+  sha256: 57ef49b3672bbc4880247215e050f5140ec631985db47733fab2fd37080e86c1
+  sha256_checked: '2026-12-26'
+- document_id: SLAZ211
+  document_revision: 'I'
+  date: '2021-05-17'
+  url: https://www.ti.com/lit/pdf/SLAZ211
+  kind: pdf
+  sha256: 6001b4bdf800a7602872546ac26c494be717b32f550608f7bf0305c1f829f57e
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ217
   document_revision: 'P'
   date: '2021-05-17'
@@ -2425,6 +2446,41 @@ documents:
   kind: pdf
   sha256: 84d68d5b64e8f40ec8f6cf0e38d28a2649c8a09f8528df3e3b445f2ccaf12e97
   sha256_checked: '2026-12-17'
+- document_id: SLAZ394
+  document_revision: 'G'
+  date: '2018-05'
+  url: https://www.ti.com/lit/pdf/SLAZ394
+  kind: pdf
+  sha256: f6e9ece05518779c577a06cf146bb935f0d015d9452d113f09ed44995b26d8fe
+  sha256_checked: '2026-12-26'
+- document_id: SLAZ395
+  document_revision: 'G'
+  date: '2018-05'
+  url: https://www.ti.com/lit/pdf/SLAZ395
+  kind: pdf
+  sha256: 74e597810fb7e664f0d0cbd518d291ccb2c79722813546763295360c670af4a3
+  sha256_checked: '2026-12-26'
+- document_id: SLAZ396
+  document_revision: 'G'
+  date: '2018-05'
+  url: https://www.ti.com/lit/pdf/SLAZ396
+  kind: pdf
+  sha256: d700b1eb9666ad5563160a59c53eeaa87e397816a3e5cfedb7bbb07f4d92ab2e
+  sha256_checked: '2026-12-26'
+- document_id: SLAZ397
+  document_revision: 'G'
+  date: '2018-05'
+  url: https://www.ti.com/lit/pdf/SLAZ397
+  kind: pdf
+  sha256: c9e9721a1437f699a5e6cb44634e28e29b79fec1eb85e73ec6f92ec102f8873e
+  sha256_checked: '2026-12-26'
+- document_id: SLAZ398
+  document_revision: 'G'
+  date: '2018-05'
+  url: https://www.ti.com/lit/pdf/SLAZ398
+  kind: pdf
+  sha256: 8d2d5a739a0d85ad1932c3fbe936dbe9dfbc90d43b7824acd912286e6d17a86d
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ391
   document_revision: 'AG'
   date: '2021-08-27'
