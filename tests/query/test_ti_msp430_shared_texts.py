@@ -28,6 +28,14 @@ each sheet (``importers/ti/shared_text_audit.py``) and found five more:
   or REFCTL0) and give no size or cause for the non-linearity.
 - PMM31: 26 MSP430FR58xx/59xx/68xx/69xx sheets add ESI as an SMCLK requester
   and the ESI internal clock as another clock.
+
+A 2026-12-26 check read USCI45 in the 14 sheets whose records said the SPI
+clock stretching needs ACLK as the module clock:
+
+- USCI45: only the six MSP430FR231x/FR235x/FR215x sheets (SLAZ678, SLAZ679,
+  SLAZ695, SLAZ696, SLAZ722, SLAZ723) limit it to UCxCLK = ACLK; the others,
+  SLAZ550 to SLAZ552 and SLAZ660 to SLAZ664 included, say only that UCxCLK
+  is asynchronous to MCLK.
 """
 
 from __future__ import annotations
@@ -84,6 +92,7 @@ def test_pmm_values_follow_each_sheet(ref, low, low_text, high_text):
 USB11_131 = set(['SLAZ317', 'SLAZ318', 'SLAZ319', 'SLAZ320', 'SLAZ321', 'SLAZ322', 'SLAZ323', 'SLAZ328', 'SLAZ329', 'SLAZ330', 'SLAZ331', 'SLAZ332', 'SLAZ333', 'SLAZ334', 'SLAZ335', 'SLAZ336', 'SLAZ337', 'SLAZ490', 'SLAZ493', 'SLAZ494'])
 SYS14_SHORT = set(['SLAZ264', 'SLAZ265', 'SLAZ266', 'SLAZ267', 'SLAZ291', 'SLAZ292', 'SLAZ293', 'SLAZ294', 'SLAZ295', 'SLAZ296', 'SLAZ297', 'SLAZ298', 'SLAZ299', 'SLAZ300', 'SLAZ301'])
 F54_NON_A = {"SLAZ279", "SLAZ281", "SLAZ283", "SLAZ285", "SLAZ287", "SLAZ289"}
+USCI45_ACLK = {"SLAZ678", "SLAZ679", "SLAZ695", "SLAZ696", "SLAZ722", "SLAZ723"}
 PMM31_ESI = set(['SLAZ517', 'SLAZ518', 'SLAZ519', 'SLAZ521', 'SLAZ522', 'SLAZ523', 'SLAZ524', 'SLAZ525', 'SLAZ527', 'SLAZ528', 'SLAZ529', 'SLAZ531', 'SLAZ611', 'SLAZ612', 'SLAZ613', 'SLAZ614', 'SLAZ615', 'SLAZ616', 'SLAZ617', 'SLAZ618', 'SLAZ619', 'SLAZ620', 'SLAZ621', 'SLAZ622', 'SLAZ623', 'SLAZ624'])
 
 
@@ -123,3 +132,13 @@ def test_pmm31_names_esi_where_the_sheet_does():
     assert PMM31_ESI <= {r.source.document_id for r in records}
     for r in records:
         assert ("ESI" in _text(r)) == (r.source.document_id in PMM31_ESI), r.id
+
+
+def test_usci45_names_aclk_only_where_the_sheet_does():
+    records = _records("USCI45")
+    assert len(records) == 94
+    assert USCI45_ACLK <= {r.source.document_id for r in records}
+    for r in records:
+        text = _text(r) + " " + r.title
+        assert "asynchronous to MCLK" in text, r.id
+        assert ("ACLK" in text) == (r.source.document_id in USCI45_ACLK), r.id
