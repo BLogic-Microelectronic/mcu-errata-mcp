@@ -2883,3 +2883,57 @@ The USCI45 section of each of the 14 sheets was read from its PDF:
   ACLK.
 
 tests/query/test_ti_msp430_shared_texts.py pins the six ACLK sheets.
+
+### MSP430FR6043, FR60431, FR6041, FR5043, FR50431, FR5041, FR6007 and FR6005 (SLAZ715, SLAZ728 to SLAZ734)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ715, MSP430FR6043 Microcontroller Errata | B (2021-08-27) | 20 |
+| SLAZ728, MSP430FR60431 Microcontroller Errata | B (2021-08-27) | 20 |
+| SLAZ729, MSP430FR6041 Microcontroller Errata | B (2021-08-27) | 20 |
+| SLAZ730, MSP430FR5043 Microcontroller Errata | B (2021-08-27) | 20 |
+| SLAZ731, MSP430FR50431 Microcontroller Errata | B (2021-08-27) | 20 |
+| SLAZ732, MSP430FR5041 Microcontroller Errata | A (2021-05-17) | 17 |
+| SLAZ733, MSP430FR6007 Microcontroller Errata | B (2021-08-27) | 25 |
+| SLAZ734, MSP430FR6005 Microcontroller Errata | B (2021-08-27) | 25 |
+
+- Found through web searches that returned each sheet in TI's document
+  viewer (SLAZ732 as a PDF link). The section 1 to 4 tables, the TLV table
+  and the revision history were read in the HTML viewer for the seven
+  revision B sheets and from the PDF for SLAZ732A.
+- SLAZ715 and SLAZ728 to SLAZ731 list 20 advisories (17 functional, CPU21,
+  CPU22 and CPU40 fixed by compiler) for revision A (TLV 10h), the only
+  revision. TI's link for SLAZ732 serves revision A ("Changes from May 12,
+  2021 to May 17, 2021"), which comes before the August 2021 revision B of
+  the sister sheets: 17 advisories, without ADC70, ADC71 and TB25.
+- SLAZ733 and SLAZ734 list 25 advisories (20 functional, ADC67 preprogrammed
+  software, JTAG27 debug, CPU21, CPU22 and CPU40 fixed by compiler) for
+  revisions B (TLV 20h) and A (TLV 10h). Their HTML tables mark ADC64, ADC68,
+  USCI41 and JTAG27 for revision B only and the three compiler advisories for
+  revision A only, in both sheets. That is unusual, but it is what both
+  tables say; the records follow them (CPU21, CPU22 and CPU40 get fixed
+  revision B) and the PDF layout check in importers/source_tables.py reads
+  the same marks from the PDFs.
+- Dates: "Changes from May 17, 2021 to August 27, 2021" (SLAZ715, SLAZ733)
+  and "Changes from July 14, 2021 to August 27, 2021" (SLAZ728 to SLAZ731,
+  SLAZ734), each adding ADC70, ADC71 and TB25.
+- The viewer builds every sheet from shared advisory entries with versioned
+  ids. Where an entry id and version are the same as in SLAZ692N, the record
+  reuses the SLAZ692N summary (PMM31 names no ESI). Read texts: ADC68, USCI45
+  in SLAZ715B; ADC64, ADC67, USCI41, JTAG27, USCI45 in SLAZ733B; USCI45,
+  PMM31, CS12, RTC12, ADC69, USCI42, USCI47 and USCI50 in SLAZ732A.
+- New summary ADC68 (ADC12_B can stop converting in extended sample mode,
+  ADC12SHP = 0, with no interrupt flag; recover by switching the module off
+  and on and retriggering; use pulse sample mode), from SLAZ715B.
+- USCI45 in SLAZ715, SLAZ728 to SLAZ732 is a later TI version of the text:
+  besides the clock stretching, one byte of data can sometimes be missing.
+  Those records have their own summary (impact `functional`, tag
+  `data-loss`). SLAZ733 and SLAZ734 carry the SLAZ692 version ("no data
+  loss") and reuse that summary.
+  tests/query/test_ti_msp430_shared_texts.py pins the six sheets
+  (USCI45_BYTE_MISSING) beside the USCI45_ACLK group.
+- ADC67 in SLAZ733 and SLAZ734 gives the lot trace code limit (above
+  88XXXXX not affected), so the records reuse the SLAZ451 summary with
+  `partially_affected_revisions` A and B. ADC64, USCI41 and JTAG27 reuse the
+  SLAZ451, SLAZ338 and SLAZ246 summaries (same register values and tool
+  versions).
