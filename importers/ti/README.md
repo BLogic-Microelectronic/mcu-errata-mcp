@@ -1669,8 +1669,8 @@ both at the same literature number and revision.
   USCI45 and CPU22 were read in both PDFs.
 - USCI45 in these sheets says the stretching happens when UCxCLK is
   asynchronous to MCLK and does not mention ACLK, so the records reuse the
-  SLAZ519 summary (the wording of 72 sheets) rather than the SLAZ551W one,
-  which names ACLK.
+  SLAZ519 summary (the wording of 72 sheets). The SLAZ551W record named
+  ACLK until the 2026-12-26 USCI45 check (see "USCI45 wording per sheet").
 
 ### MSP430F5309 and MSP430F5310 (SLAZ266, SLAZ267)
 
@@ -2830,3 +2830,24 @@ both at the same literature number and revision.
   clocked asynchronously to the CPU; copy the flag to a register or volatile
   variable first), read from SLAZ692N. Peripheral `usart`, tags `eusci` and
   `polling`.
+
+### USCI45 wording per sheet (check of 2026-12-26)
+
+USCI45 (unexpected SPI clock stretching) had two summaries in the MSP430
+records: 80 sheets said the stretching happens when UCxCLK is asynchronous
+to MCLK, 14 said it happens when UCxCLK is ACLK and asynchronous to MCLK.
+The USCI45 section of each of the 14 sheets was read from its PDF:
+
+- SLAZ678R, SLAZ679R, SLAZ695J, SLAZ696H, SLAZ722H and SLAZ723H
+  (MSP430FR231x, FR235x, FR215x; all revised August 2021) do say that it
+  only occurs when UCxCLK is ACLK and asynchronous to MCLK. Their records
+  keep the ACLK summary.
+- SLAZ550AA, SLAZ551W, SLAZ552W, SLAZ660S, SLAZ661T, SLAZ662S, SLAZ663T and
+  SLAZ664S (MSP430FR413x, FR263x/FR253x, FR2433; revised May 2021) say only
+  that UCxCLK is asynchronous to MCLK and never mention ACLK. Their records
+  now use the SLAZ519 summary.
+- Sample sheets of the other group (SLAZ473AG, SLAZ517AG, SLAZ625W,
+  SLAZ627W, SLAZ628S, SLAZ681O, SLAZ692N) were read too and do not mention
+  ACLK.
+
+tests/query/test_ti_msp430_shared_texts.py pins the six ACLK sheets.
