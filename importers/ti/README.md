@@ -2795,3 +2795,38 @@ both at the same literature number and revision.
   SLAZ327AC ones for LCDB5 and LCDB6.
 - Every revision history ends "Changes from August 27, 2021 to September
   2, 2021", so 2021-09-02 is used.
+
+### MSP430FR6047, FR60471, FR6045, FR6037, FR60371 and FR6035 (SLAZ692, SLAZ710 to SLAZ714)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ692, MSP430FR6047 Microcontroller Errata | N (2021-08-27) | 21 |
+| SLAZ710, MSP430FR60471 Microcontroller Errata | I (2021-08-27) | 21 |
+| SLAZ711, MSP430FR6045 Microcontroller Errata | I (2021-08-27) | 21 |
+| SLAZ712, MSP430FR6037 Microcontroller Errata | I (2021-08-27) | 21 |
+| SLAZ713, MSP430FR60371 Microcontroller Errata | I (2021-08-27) | 21 |
+| SLAZ714, MSP430FR6035 Microcontroller Errata | I (2021-08-27) | 21 |
+
+- Found through web searches that returned each sheet in TI's document
+  viewer. The section 1 to 4 tables, the TLV table (Rev A = 10h, Rev B =
+  20h), the advisory list and the revision history were read from each PDF;
+  the SLAZ692 and SLAZ712 section 1 tables also in the HTML viewer. All six
+  list the same 21 advisories (17 functional, ADC67 preprogrammed software,
+  CPU21, CPU22 and CPU40 fixed by compiler), each marked for both revisions,
+  so no record has a fixed revision. The tables list Rev B before Rev A; the
+  maps list A first.
+- Dates come from the revision histories: "Changes from May 11, 2021 to
+  August 27, 2021" (SLAZ692) and "Changes from July 14, 2021 to August 27,
+  2021" (the other five), each adding ADC70, ADC71 and TB25.
+- The records reuse the SLAZ681O (MSP430FR5994) summaries after the texts
+  were read: the full advisory texts in SLAZ692N, and ADC67, PMM31, USCI45,
+  USCI52, CS12, RTC12 and TB25 in the other five. PMM31 names no ESI (not in
+  PMM31_ESI) and USCI45 names UCxCLK.
+- ADC67 in these sheets gives no lot trace code limit, so the records reuse
+  the SLAZ373 summary (the MSP430FR57xx wording, "This sheet gives no lot
+  limit") rather than the SLAZ681O one.
+- New summary: USCI52 (polling an eUSCI interrupt flag with a bit test and
+  conditional jump can make the CPU behave unpredictably when the eUSCI is
+  clocked asynchronously to the CPU; copy the flag to a register or volatile
+  variable first), read from SLAZ692N. Peripheral `usart`, tags `eusci` and
+  `polling`.
