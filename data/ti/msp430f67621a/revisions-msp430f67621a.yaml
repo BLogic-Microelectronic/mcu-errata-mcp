@@ -1,0 +1,25 @@
+# Silicon revisions of the MSP430F67621A, from TI SLAZ659R sections 5 and 6. The
+# revision is the letter on the package marking, or the hardware revision in
+# the device's TLV structure (section 6: Rev B reads 11h).
+# License of this map: CC BY 4.0 (see data/LICENSE).
+schema_version: '0.4'
+kind: revision_map
+vendor: ti
+family: msp430f67621a
+part_numbers:
+- MSP430F67621A
+cores: null
+id_source:
+  location: TLV structure
+  field: Hardware revision (HW_ID)
+  notes: The revision letter is also on the package marking (SLAZ659R section 5).
+revisions:
+- name: B
+  id_value: '0x11'
+source:
+  document_id: SLAZ659
+  document_revision: R
+  date: 2019-03
+  title: MSP430F67621A Device Erratasheet
+  url: https://www.ti.com/lit/pdf/SLAZ659
+  section: '6'
