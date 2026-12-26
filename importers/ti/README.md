@@ -988,6 +988,45 @@ both at the same literature number and revision.
   (written from SLAZ190G) and FLASH19, LCDA3, LCDA5, LCDA7 and USCI28
   (written from SLAZ192L) are new summaries.
 
+### MSP430F415, F417, F4152, F42x0 and FG42x0 (SLAZ193 to SLAZ195, SLAZ198, SLAZ200, SLAZ202, SLAZ360 to SLAZ362)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ193, MSP430F415 Device Erratasheet | F (2018-05) | 12 |
+| SLAZ194, MSP430F4152 Microcontroller Errata | L (2021-05-11) | 29 |
+| SLAZ195, MSP430F417 Device Erratasheet | F (2018-05) | 12 |
+| SLAZ198, MSP430F4250 Device Erratasheet | F (2018-05) | 19 |
+| SLAZ200, MSP430F4260 Device Erratasheet | F (2018-05) | 19 |
+| SLAZ202, MSP430F4270 Device Erratasheet | F (2018-05) | 19 |
+| SLAZ360, MSP430FG4250 Device Erratasheet | F (2018-05) | 19 |
+| SLAZ361, MSP430FG4260 Device Erratasheet | F (2018-05) | 19 |
+| SLAZ362, MSP430FG4270 Device Erratasheet | F (2018-05) | 19 |
+
+- Found through each part's product page (MSP430F415, F417, F4250,
+  F4270, FG4250) or a search for the sheet number; each PDF names its own
+  device. Everything was read from the PDFs.
+- SLAZ194L (MSP430F4152) is a 2021 sheet: one revision column, A, the
+  same 29 advisories as the MSP430F4132 sheet (SLAZ192L), and the SLAZ192L
+  records; revision history "Changes from April 24, 2019 to May 11,
+  2021", so 2021-05-11.
+- The other eight are older "Device Erratasheet" documents, revision F,
+  revised May 2018. Their revision histories give no dates and their
+  section 5 lists only the package markings, so the date is 2018-05
+  (schema 0.4, P21) and the maps use the package-marking letter.
+- F415 and F417: revision columns E and C. PORT4, PORT5 and PORT7 carry
+  one mark each, whose column the PDF text read here does not show. The
+  Cross-check job's table reader (importers/ti/ti_table.py), which places
+  marks by their position in the PDF layout, puts it under C, so the
+  records mark C (fixed_in_revision E). PORT4, PORT5 and PORT7 (SIF pins) are new summaries
+  written from SLAZ195F; XOSC9 reuses SLAZ363L and the rest SLAZ190G.
+- F42x0 and FG42x0: one revision column, A, and the same 19 advisories.
+  DAC2, DAC3, LCDA1, LCDA2, PORT6, SDA3, SDA6 and SDA7 are new summaries
+  written from SLAZ198F, SLAZ200F and SLAZ202F (SDA3 and SDA6 do not
+  reuse the SLAZ153I and SLAZ239Q texts: this SDA6 also names address
+  0x00B8 and bit 0, and this SDA3 gives no interrupt-timing detail);
+  LCDA3, LCDA5 and LCDA7 reuse SLAZ192L and the rest SLAZ190G, after
+  comparing the advisory texts.
+
 ### MSP430F43x, F43x1, F44x, F44x1 (SLAZ204 to SLAZ216)
 
 | Document | Revision (date) | Records |
