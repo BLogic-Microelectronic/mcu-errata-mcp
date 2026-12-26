@@ -491,16 +491,26 @@ def load_dataset(data_dir: str | Path | None = None, *, with_boards: bool = True
 
 def load_bundled_or(data_dir: str | Path | None = None) -> ErrataDataset:
     """Server start-up load: like ``load_dataset``, but the bundled ``data/``
-    skips the JSON Schema step, which takes most of the load time.
+    skips the JSON Schema step and the cross-file rules (duplicate ids,
+    revisions each record names, overlapping revision maps, ...), which take
+    most of the load time.
 
-    CI checks the bundled data against the schema on every change; the
-    cross-file rules still run here. A data directory of your own (argument
-    or $MCU_ERRATA_MCP_DATA_DIR) is checked in full.
+    CI checks the bundled data against the schema and the cross-file rules on
+    every change (the "Validate" job runs ``mcu-errata-mcp-validate``, which
+    calls ``load_dataset``). A data directory of your own (argument or
+    $MCU_ERRATA_MCP_DATA_DIR) is checked in full.
     """
-    return _load(data_dir, check_schema=not is_bundled_data(data_dir))
+    bundled = is_bundled_data(data_dir)
+    return _load(data_dir, check_schema=not bundled, check_cross_file=not bundled)
 
 
-def _load(data_dir: str | Path | None, *, check_schema: bool, with_boards: bool = True) -> ErrataDataset:
+def _load(
+    data_dir: str | Path | None,
+    *,
+    check_schema: bool,
+    with_boards: bool = True,
+    check_cross_file: bool = True,
+) -> ErrataDataset:
     root = Path(data_dir) if data_dir is not None else default_data_dir()
     problems: list[ValidationProblem] = []
     located: list[_Located] = []
@@ -551,7 +561,8 @@ def _load(data_dir: str | Path | None, *, check_schema: bool, with_boards: bool 
     )
     problems.extend(board_problems)
 
-    problems.extend(_check_cross_file(located, maps))
+    if check_cross_file:
+        problems.extend(_check_cross_file(located, maps))
     if problems:
         raise DataValidationError(problems)
     dataset = ErrataDataset((x.record for x in located), maps, boards)
