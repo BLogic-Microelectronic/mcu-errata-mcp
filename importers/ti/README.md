@@ -2224,6 +2224,75 @@ both at the same literature number and revision.
   ("Changes from May 29, 2018 to May 17, 2021" on SLAZ417, "Changes from
   May 12, 2021 to May 17, 2021" on the others).
 
+### MSP430G2210, G2230 and MSP430i20xx (SLAZ693, SLAZ694, SLAZ443, SLAZ673 to SLAZ677)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ694, MSP430G2210 Microcontroller Errata | B (2021-05-11) | 20 |
+| SLAZ693, MSP430G2230 Microcontroller Errata | B (2021-05-11) | 21 |
+| SLAZ676, MSP430I2020 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ674, MSP430I2021 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ675, MSP430I2030 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ673, MSP430I2031 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ443, MSP430I2040 Microcontroller Errata | H (2021-05-11) | 3 |
+| SLAZ677, MSP430I2041 Microcontroller Errata | H (2021-05-11) | 3 |
+
+- Found through web searches and the product pages. SLAZ694, SLAZ693,
+  SLAZ675 and SLAZ443 were read from TI's HTML version (tables, section
+  5.3, revision history), as no PDF link was found for them; SLAZ673,
+  SLAZ674, SLAZ676 and SLAZ677 from the PDFs.
+- SLAZ694B (MSP430G2210) has the same table as SLAZ151H (MSP430F2001) and
+  SLAZ693B (MSP430G2230) the same as SLAZ152I (MSP430F2002): revisions A to
+  G, with BCL9, BCL10, BCL11, BCL13, FLASH22 and PORT10 marked for A to C,
+  BCL14 for D to G, SBW1 (and TA17 on SLAZ694) for A only and XOSC8 for A to
+  E (SLAZ694) or A to D (SLAZ693). The records reuse the SLAZ151H and
+  SLAZ152I records. The BCL9, BCL10, BCL11, BCL13, FLASH22, SBW1, TA17 and
+  XOSC8 texts were read on SLAZ694B and the USI4 and USI5 texts on SLAZ693B;
+  they say the same. Both revision histories are "Changes from May 29, 2018
+  to May 11, 2021".
+- The six MSP430i20xx sheets list USCI41, USCI47 and USCI50 for the single
+  revision C and nothing in sections 2 to 4. USCI47 and USCI50 reuse the
+  SLAZ681O records and USCI41 the SLAZ338AF one, after the texts were read on
+  SLAZ677H and SLAZ673H (USCI47 also on SLAZ675H). Every revision history is
+  "Changes from March 9, 2021 to May 11, 2021".
+- TI's links for two of them cross over: the MSP430I2020 product page links
+  SLAZ673, whose PDF names the MSP430I2031 (its HTML version names the
+  MSP430I2020), and the MSP430I2031 product page links SLAZ676, whose PDF
+  names the MSP430I2020. The records follow the PDFs: SLAZ673 is the
+  MSP430I2031 and SLAZ676 the MSP430I2020. The content of all six is the
+  same.
+- Section 5.3 of each says the device does not support reading the hardware
+  revision from memory, so the maps use the package marking.
+
+### MSP430L092 and MSP430TCH5E (SLAZ065, SLAZ549)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ065, MSP430L092 Microcontroller Errata | R (2021-05-11) | 7 |
+| SLAZ549, MSP430TCH5E Device Erratasheet | F (2019-03) | 20 |
+
+- Found through web searches. Both were read from their PDFs (tables,
+  section 5, revision history and every advisory text).
+- SLAZ065R lists APOOL8, CPU46, EEM18 and PORT19 (functional), EEM23
+  (debug only) and CPU21 and CPU22 (fixed by compiler) for revisions E and
+  D, all marked for both. APOOL8 (the APOOL comparator edge can be missed
+  after APCTL/APCNF changes with the digital filter on; class comparator)
+  and EEM18 (RST/NMI stops working after a download to external memory;
+  class debug) are new summaries. CPU21, CPU22, EEM23 and PORT19 reuse
+  SLAZ314AD and CPU46 SLAZ681O; SLAZ065R's EEM23 has no clause on
+  consecutive breakpoints, like SLAZ314AD. Its CPU22 text is the compiler
+  table that tests/query/test_ti_msp430_shared_texts.py expects, whose count
+  is now 314. The revision history ends "Changes from February 20, 2020 to
+  May 11, 2021". The MSP430C091 and MSP430C092 (ROM versions) have no sheet
+  of their own that a search found; SLAZ065R names only the MSP430L092.
+- SLAZ549F (MSP430TCH5E) is in TI's older erratasheet format, "Revised
+  March 2019" with no day printed, so it carries 2019-03 with
+  schema_version 0.4 (P21). It lists 20 advisories for the single revision
+  A; section 5 shows the package markings only, so the map uses the letter
+  on the package. CPU4 reuses SLAZ440K and the others SLAZ171O, whose texts
+  say the same as the 2019 ones (the USCI29 TRAPINT header note for IAR
+  before v4.22 and CCS before v4.2 included).
+
 ### MSP430G2x44 and MSP430G2x55 (SLAZ497 to SLAZ499, SLAZ441, SLAZ515, SLAZ516)
 
 | Document | Revision (date) | Records |
