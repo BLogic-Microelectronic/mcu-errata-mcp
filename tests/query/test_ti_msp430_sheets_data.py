@@ -4855,9 +4855,9 @@ TABLE_SLAZ218 = {
 }  # fmt: skip
 TABLE_SLAZ193 = {
     "FLL3": "C E",
-    "PORT4": "E",
-    "PORT5": "E",
-    "PORT7": "E",
+    "PORT4": "C",
+    "PORT5": "C",
+    "PORT7": "C",
     "TA12": "C E",
     "TA16": "C E",
     "TA21": "C E",

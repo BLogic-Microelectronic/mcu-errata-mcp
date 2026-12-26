@@ -1010,10 +1010,10 @@ both at the same literature number and revision.
   section 5 lists only the package markings, so the date is 2018-05
   (schema 0.4, P21) and the maps use the package-marking letter.
 - F415 and F417: revision columns E and C. PORT4, PORT5 and PORT7 carry
-  one mark each, whose column the PDF text does not show; the records put
-  it under E and the Cross-check job's table reader
-  (importers/ti/ti_table.py), which places marks by their position in the
-  PDF layout, agrees. PORT4, PORT5 and PORT7 (SIF pins) are new summaries
+  one mark each, whose column the PDF text read here does not show. The
+  Cross-check job's table reader (importers/ti/ti_table.py), which places
+  marks by their position in the PDF layout, puts it under C, so the
+  records mark C (fixed_in_revision E). PORT4, PORT5 and PORT7 (SIF pins) are new summaries
   written from SLAZ195F; XOSC9 reuses SLAZ363L and the rest SLAZ190G.
 - F42x0 and FG42x0: one revision column, A, and the same 19 advisories.
   DAC2, DAC3, LCDA1, LCDA2, PORT6, SDA3, SDA6 and SDA7 are new summaries

@@ -4,8 +4,9 @@
 # The errata tables, package markings and revision history were read from the
 # PDF of SLAZ195F. 12 advisories (10 functional, EEM20 debug only, CPU4 fixed
 # by compiler) are listed for silicon revisions E and C. PORT4, PORT5 and
-# PORT7 have one mark each, under revision E; every other advisory is marked
-# for both.
+# PORT7 have one mark each, under revision C (placed by the repository's table
+# reader, importers/ti/ti_table.py, from the PDF layout); every other advisory
+# is marked for both.
 # PORT4, PORT5 and PORT7 are new summaries written from SLAZ195F; XOSC9 reuses
 # the SLAZ363L record and the others the SLAZ190G (MSP430F412) records of the
 # same advisory id, after comparing the advisory texts.
@@ -49,8 +50,8 @@ records:
   part_numbers:
   - MSP430F417
   affected_silicon_revisions:
-  - E
-  fixed_in_revision: null
+  - C
+  fixed_in_revision: E
   peripheral: gpio
   title: The SIF clock does not reach P2.7 unless P3.0 is also set up
   description_summary: Selecting the secondary function on P2.7 and making it an output does not bring the SIF clock out on
@@ -83,8 +84,8 @@ records:
   part_numbers:
   - MSP430F417
   affected_silicon_revisions:
-  - E
-  fixed_in_revision: null
+  - C
+  fixed_in_revision: E
   peripheral: gpio
   title: The SIF comparator output is not available on P6.3
   description_summary: The SIF comparator output cannot be brought out on pin P6.3.
@@ -112,8 +113,8 @@ records:
   part_numbers:
   - MSP430F417
   affected_silicon_revisions:
-  - E
-  fixed_in_revision: null
+  - C
+  fixed_in_revision: E
   peripheral: gpio
   title: The SIFDAC output is not available on P6.6
   description_summary: The SIF DAC output cannot be brought out on pin P6.6.

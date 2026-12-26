@@ -1109,7 +1109,7 @@ Notes:
   advisory marked for it.
 - MSP430F415 and MSP430F417 (SLAZ193, SLAZ195, May 2018 sheets): package-
   marking letter, revisions E and C. PORT4, PORT5 and PORT7 are listed for
-  revision E only; every other advisory for both.
+  revision C only; every other advisory for both.
 - MSP430F4250, MSP430F4260, MSP430F4270, MSP430FG4250, MSP430FG4260 and
   MSP430FG4270 (SLAZ198, SLAZ200, SLAZ202, SLAZ360 to SLAZ362, May 2018
   sheets): package-marking letter, one revision (A), every advisory marked
