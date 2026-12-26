@@ -1,0 +1,120 @@
+# MSP430I2021 errata from TI SLAZ674H (revision history "Changes from March 9,
+# 2021 to May 11, 2021", so 2021-05-11).
+# Summaries are our own words; read the cited advisory before relying on them.
+# The advisory tables, section 5.3 and the revision history were read from the
+# PDF of SLAZ674H. Three functional advisories (USCI41, USCI47, USCI50) are
+# listed for the single silicon revision C; sections 2 to 4 list none.
+# USCI47 and USCI50 reuse the SLAZ681O (MSP430FR5994) records and USCI41 the
+# SLAZ338AF (MSP430F6720) record; the three texts were read on SLAZ677H and
+# SLAZ673H, and USCI47 on SLAZ675H, and match.
+# License: CC BY 4.0 (see data/LICENSE).
+schema_version: '0.2'
+kind: errata
+records:
+- id: ti-msp430i2021-spi-usci41
+  vendor_ref: USCI41
+  vendor: ti
+  family: msp430i2021
+  part_numbers:
+  - MSP430I2021
+  affected_silicon_revisions:
+  - C
+  fixed_in_revision: null
+  peripheral: spi
+  title: The eUSCI_A UCBUSY flag can stay set after an SPI transfer
+  description_summary: In eUSCI_A SPI mode, UCBUSY can stay at 1 or toggle after a transfer has ended, in master and slave
+    modes and all clock settings. No data is lost, but the clock request stays active and raises low-power current.
+  trigger_conditions:
+  - eUSCI_A is used in SPI mode
+  - Software relies on UCBUSY to detect the end of a transfer
+  impact: performance
+  workaround:
+    status: available
+    summary: Use UCTXIFG and UCRXIFG instead of UCBUSY, and reset the module (UCSWRST) or send a dummy 0x00 byte to drop the
+      extra current.
+    steps:
+    - Check UCTXIFG and UCRXIFG rather than UCBUSY.
+    - To end the extra current, set and clear UCSWRST or transmit a dummy 0x00 byte after the transfer.
+  detectability: static
+  source:
+    document_id: SLAZ674
+    document_revision: H
+    date: '2021-05-11'
+    title: MSP430I2021 Microcontroller Errata
+    url: https://www.ti.com/lit/pdf/SLAZ674
+    section: USCI41
+  tags:
+  - eusci_a
+  - busy-flag
+- id: ti-msp430i2021-spi-usci47
+  vendor_ref: USCI47
+  vendor: ti
+  family: msp430i2021
+  part_numbers:
+  - MSP430I2021
+  affected_silicon_revisions:
+  - C
+  fixed_in_revision: null
+  peripheral: spi
+  title: eUSCI SPI slave with UCCKPH = 1 fails if the clock is not idle when it leaves reset
+  description_summary: 'A SPI slave with UCCKPH = 1 misbehaves if the clock pin is not at its idle level when UCSWRST is cleared:
+    eUSCI_A receives nothing and sends shifted data with the first bit lost; eUSCI_B receives correctly but sends the first
+    byte duplicated or replaced by the second.'
+  trigger_conditions:
+  - eUSCI_A or eUSCI_B is a SPI slave with UCCKPH = 1
+  - The clock pin is not at its idle level (per UCCKPL) when UCSWRST is cleared
+  impact: data_corruption
+  workaround:
+    status: available
+    summary: Use UCCKPH = 0, or have the master hold the clock idle before the slave leaves reset, or on eUSCI_A detect the
+      failure and reset the slave.
+    steps:
+    - 'Option 1: use UCCKPH = 0 for the slave if the application allows.'
+    - 'Option 2: have the SPI master put the clock pin at its idle level before the slave''s UCSWRST is cleared.'
+    - 'Option 3 (eUSCI_A): if UCTXIFG is set twice without UCRXIFG, set and clear UCSWRST to reset the slave and ask the master
+      to resend.'
+  detectability: static
+  source:
+    document_id: SLAZ674
+    document_revision: H
+    date: '2021-05-11'
+    title: MSP430I2021 Microcontroller Errata
+    url: https://www.ti.com/lit/pdf/SLAZ674
+    section: USCI47
+  tags:
+  - slave
+  - clock-phase
+- id: ti-msp430i2021-spi-usci50
+  vendor_ref: USCI50
+  vendor: ti
+  family: msp430i2021
+  part_numbers:
+  - MSP430I2021
+  affected_silicon_revisions:
+  - C
+  fixed_in_revision: null
+  peripheral: spi
+  title: SPI 4-pin master with UCSTEM = 0 can send wrong data written while STE is inactive
+  description_summary: In 4-pin SPI master mode with UCSTEM = 0 (STE as an input against bus conflicts), data written to UCxTXBUF
+    while STE is inactive may not be sent correctly. UCSTEM = 1 is not affected.
+  trigger_conditions:
+  - The eUSCI is a 4-pin SPI master with UCSTEM = 0
+  - Data is written to UCxTXBUF while the STE input is inactive
+  impact: data_corruption
+  workaround:
+    status: available
+    summary: Write UCxTXBUF only while STE is active, and rewrite the data if STE aborts a transfer.
+    steps:
+    - With UCSTEM = 0, write UCxTXBUF only while UCxSTE is in its active state.
+    - If STE going inactive aborts a transfer, write the data to UCxTXBUF again once STE is active.
+  detectability: static
+  source:
+    document_id: SLAZ674
+    document_revision: H
+    date: '2021-05-11'
+    title: MSP430I2021 Microcontroller Errata
+    url: https://www.ti.com/lit/pdf/SLAZ674
+    section: USCI50
+  tags:
+  - master
+  - ste

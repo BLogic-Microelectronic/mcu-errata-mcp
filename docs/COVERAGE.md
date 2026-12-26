@@ -16,13 +16,13 @@ how to give the silicon revision and list the known gaps.
 | Manufacturer | Product lines | Chip groups | Records | Source documents | Record type | Data licence |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | STMicroelectronics (STM32) | STM32 MCUs | 132 | 6,828 | 122 | Full | CC BY 4.0 |
-| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 513 | 20,290 | 516 | Full | CC BY 4.0 |
+| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 523 | 20,376 | 526 | Full | CC BY 4.0 |
 | NXP | LPC, MCX, Kinetis K, i.MX RT | 84 | 1,170 | 85 | Reference-only | CC BY 4.0 |
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | 16 | 564 | 23 | Full | CC BY 4.0 |
 | Espressif (ESP32) | ESP32 series | 11 | 117 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
 | Arm | Cortex-M0+, M4, M7, M33 cores | 4 | 68 | 4 | Reference-only | CC BY 4.0 |
-| **Total** | | **762** | **29,084** | **763** | | |
+| **Total** | | **772** | **29,170** | **773** | | |
 
 ## Chip groups
 
@@ -187,7 +187,7 @@ Notes:
 ### Texas Instruments
 
 <details>
-<summary>All 513 Texas Instruments chip groups</summary>
+<summary>All 523 Texas Instruments chip groups</summary>
 
 | Chips | Source document | Revision (date) | Records |
 | --- | --- | --- | --- |
@@ -274,6 +274,16 @@ Notes:
 | MSP430G2955 | TI SLAZ441 | Rev K (2021-05-11) | 23 |
 | MSP430G2755 | TI SLAZ515 | Rev K (2021-05-11) | 23 |
 | MSP430G2855 | TI SLAZ516 | Rev K (2021-05-11) | 23 |
+| MSP430G2210 | TI SLAZ694 | Rev B (2021-05-11) | 20 |
+| MSP430G2230 | TI SLAZ693 | Rev B (2021-05-11) | 21 |
+| MSP430I2020 | TI SLAZ676 | Rev H (2021-05-11) | 3 |
+| MSP430I2021 | TI SLAZ674 | Rev H (2021-05-11) | 3 |
+| MSP430I2030 | TI SLAZ675 | Rev H (2021-05-11) | 3 |
+| MSP430I2031 | TI SLAZ673 | Rev H (2021-05-11) | 3 |
+| MSP430I2040 | TI SLAZ443 | Rev H (2021-05-11) | 3 |
+| MSP430I2041 | TI SLAZ677 | Rev H (2021-05-11) | 3 |
+| MSP430L092 | TI SLAZ065 | Rev R (2021-05-11) | 7 |
+| MSP430TCH5E | TI SLAZ549 | Rev F (2019-03) | 20 |
 | MSP430G2221 | TI SLAZ416 | Rev H (2018-05) | 14 |
 | MSP430G2153 | TI SLAZ409 | Rev K (2021-05-17) | 20 |
 | MSP430G2203 | TI SLAZ412 | Rev K (2021-05-17) | 20 |
@@ -897,6 +907,16 @@ Notes:
   advisories for revisions H and J; MSP430G2955, MSP430G2755 and MSP430G2855
   (SLAZ441, SLAZ515, SLAZ516): 23 advisories for the single revision A. All
   read from the package marking.
+- MSP430G2210 and MSP430G2230 (SLAZ694, SLAZ693): 20 and 21 advisories for
+  revisions A to G, as on MSP430F2001 and MSP430F2002; BCL9, BCL10, BCL11,
+  BCL13, FLASH22 and PORT10 affect A to C only, BCL14 D to G, SBW1 and TA17
+  A only, XOSC8 A to E (G2210) or A to D (G2230). Package-marking letter.
+- MSP430I2020, MSP430I2021, MSP430I2030, MSP430I2031, MSP430I2040 and
+  MSP430I2041 (SLAZ676, SLAZ674, SLAZ675, SLAZ673, SLAZ443, SLAZ677): three
+  eUSCI advisories for the single revision C, read from the package marking.
+- MSP430L092 (SLAZ065): seven advisories for revisions D and E;
+  MSP430TCH5E (SLAZ549, revised March 2019): 20 advisories for revision A.
+  Package-marking letter.
 - MSP430G2212 and MSP430G2232 (SLAZ414, SLAZ418): 12 advisories for
   revisions A and B. MSP430G2231, MSP430G2131 and MSP430G2121 (SLAZ417,
   SLAZ406, SLAZ405): 14 advisories for revisions D to G, XOSC8 on D only.
