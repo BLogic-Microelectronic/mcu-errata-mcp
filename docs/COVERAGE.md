@@ -16,13 +16,13 @@ how to give the silicon revision and list the known gaps.
 | Manufacturer | Product lines | Chip groups | Records | Source documents | Record type | Data licence |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | STMicroelectronics (STM32) | STM32 MCUs | 132 | 6,828 | 122 | Full | CC BY 4.0 |
-| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 506 | 19,613 | 509 | Full | CC BY 4.0 |
+| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 508 | 19,640 | 511 | Full | CC BY 4.0 |
 | NXP | LPC, MCX, Kinetis K, i.MX RT | 84 | 1,170 | 85 | Reference-only | CC BY 4.0 |
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | 16 | 564 | 23 | Full | CC BY 4.0 |
 | Espressif (ESP32) | ESP32 series | 11 | 117 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
 | Arm | Cortex-M0+, M4, M7, M33 cores | 4 | 68 | 4 | Reference-only | CC BY 4.0 |
-| **Total** | | **755** | **28,407** | **756** | | |
+| **Total** | | **757** | **28,434** | **758** | | |
 
 ## Chip groups
 
@@ -187,7 +187,7 @@ Notes:
 ### Texas Instruments
 
 <details>
-<summary>All 506 Texas Instruments chip groups</summary>
+<summary>All 508 Texas Instruments chip groups</summary>
 
 | Chips | Source document | Revision (date) | Records |
 | --- | --- | --- | --- |
@@ -282,6 +282,8 @@ Notes:
 | MSP430I2031 | TI SLAZ673 | Rev H (2021-05-11) | 3 |
 | MSP430I2040 | TI SLAZ443 | Rev H (2021-05-11) | 3 |
 | MSP430I2041 | TI SLAZ677 | Rev H (2021-05-11) | 3 |
+| MSP430L092 | TI SLAZ065 | Rev R (2021-05-11) | 7 |
+| MSP430TCH5E | TI SLAZ549 | Rev F (2019-03) | 20 |
 | MSP430G2221 | TI SLAZ416 | Rev H (2018-05) | 14 |
 | MSP430G2153 | TI SLAZ409 | Rev K (2021-05-17) | 20 |
 | MSP430G2203 | TI SLAZ412 | Rev K (2021-05-17) | 20 |
@@ -894,6 +896,9 @@ Notes:
 - MSP430I2020, MSP430I2021, MSP430I2030, MSP430I2031, MSP430I2040 and
   MSP430I2041 (SLAZ676, SLAZ674, SLAZ675, SLAZ673, SLAZ443, SLAZ677): three
   eUSCI advisories for the single revision C, read from the package marking.
+- MSP430L092 (SLAZ065): seven advisories for revisions D and E;
+  MSP430TCH5E (SLAZ549, revised March 2019): 20 advisories for revision A.
+  Package-marking letter.
 - MSP430G2212 and MSP430G2232 (SLAZ414, SLAZ418): 12 advisories for
   revisions A and B. MSP430G2231, MSP430G2131 and MSP430G2121 (SLAZ417,
   SLAZ406, SLAZ405): 14 advisories for revisions D to G, XOSC8 on D only.

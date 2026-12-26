@@ -2165,6 +2165,35 @@ both at the same literature number and revision.
 - Section 5.3 of each says the device does not support reading the hardware
   revision from memory, so the maps use the package marking.
 
+### MSP430L092 and MSP430TCH5E (SLAZ065, SLAZ549)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ065, MSP430L092 Microcontroller Errata | R (2021-05-11) | 7 |
+| SLAZ549, MSP430TCH5E Device Erratasheet | F (2019-03) | 20 |
+
+- Found through web searches. Both were read from their PDFs (tables,
+  section 5, revision history and every advisory text).
+- SLAZ065R lists APOOL8, CPU46, EEM18 and PORT19 (functional), EEM23
+  (debug only) and CPU21 and CPU22 (fixed by compiler) for revisions E and
+  D, all marked for both. APOOL8 (the APOOL comparator edge can be missed
+  after APCTL/APCNF changes with the digital filter on; class comparator)
+  and EEM18 (RST/NMI stops working after a download to external memory;
+  class debug) are new summaries. CPU21, CPU22, EEM23 and PORT19 reuse
+  SLAZ314AD and CPU46 SLAZ681O; SLAZ065R's EEM23 has no clause on
+  consecutive breakpoints, like SLAZ314AD. Its CPU22 text is the compiler
+  table that tests/query/test_ti_msp430_shared_texts.py expects, whose count
+  is now 314. The revision history ends "Changes from February 20, 2020 to
+  May 11, 2021". The MSP430C091 and MSP430C092 (ROM versions) have no sheet
+  of their own that a search found; SLAZ065R names only the MSP430L092.
+- SLAZ549F (MSP430TCH5E) is in TI's older erratasheet format, "Revised
+  March 2019" with no day printed, so it carries 2019-03 with
+  schema_version 0.4 (P21). It lists 20 advisories for the single revision
+  A; section 5 shows the package markings only, so the map uses the letter
+  on the package. CPU4 reuses SLAZ440K and the others SLAZ171O, whose texts
+  say the same as the 2019 ones (the USCI29 TRAPINT header note for IAR
+  before v4.22 and CCS before v4.2 included).
+
 ### MSP430G2x44 and MSP430G2x55 (SLAZ497 to SLAZ499, SLAZ441, SLAZ515, SLAZ516)
 
 | Document | Revision (date) | Records |

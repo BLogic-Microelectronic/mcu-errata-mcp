@@ -4676,6 +4676,37 @@ TABLE_SLAZ677 = {
     "USCI47": "C",
     "USCI50": "C",
 }  # fmt: skip
+TABLE_SLAZ065 = {
+    "APOOL8": "D E",
+    "CPU46": "D E",
+    "EEM18": "D E",
+    "PORT19": "D E",
+    "EEM23": "D E",
+    "CPU21": "D E",
+    "CPU22": "D E",
+}  # fmt: skip
+TABLE_SLAZ549 = {
+    "BCL12": "A",
+    "SYS15": "A",
+    "TA12": "A",
+    "TA16": "A",
+    "TA21": "A",
+    "TAB22": "A",
+    "USCI20": "A",
+    "USCI22": "A",
+    "USCI23": "A",
+    "USCI24": "A",
+    "USCI25": "A",
+    "USCI26": "A",
+    "USCI29": "A",
+    "USCI30": "A",
+    "USCI34": "A",
+    "USCI35": "A",
+    "USCI40": "A",
+    "XOSC5": "A",
+    "EEM20": "A",
+    "CPU4": "A",
+}  # fmt: skip
 
 SHEETS = {
     "SLAZ275": Sheet(
@@ -9446,6 +9477,24 @@ SHEETS = {
         ("MSP430I2041",),
         [("C", "C")],
         TABLE_SLAZ677,
+        [],
+    ),
+    "SLAZ065": Sheet(
+        "R",
+        "2021-05-11",
+        "msp430l092",
+        ("MSP430L092",),
+        [("D", "D"), ("E", "E")],
+        TABLE_SLAZ065,
+        [],
+    ),
+    "SLAZ549": Sheet(
+        "F",
+        "2019-03",
+        "msp430tch5e",
+        ("MSP430TCH5E",),
+        [("A", "A")],
+        TABLE_SLAZ549,
         [],
     ),
 }

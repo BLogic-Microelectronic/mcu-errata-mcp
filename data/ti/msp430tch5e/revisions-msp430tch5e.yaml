@@ -1,0 +1,26 @@
+# Silicon revisions of the MSP430TCH5E, from TI SLAZ549F section 5 (package
+# markings for RHB32 and PW28). The revision is the letter on the package
+# marking; this older sheet has no memory-mapped hardware revision section.
+# The advisory tables have a single column, revision A.
+# License of this map: CC BY 4.0 (see data/LICENSE).
+schema_version: '0.4'
+kind: revision_map
+vendor: ti
+family: msp430tch5e
+part_numbers:
+- MSP430TCH5E
+cores: null
+id_source:
+  location: Package marking
+  field: Revision letter
+  notes: SLAZ549F section 5 shows the package markings and gives no memory-mapped hardware revision.
+revisions:
+- name: A
+  id_value: A
+source:
+  document_id: SLAZ549
+  document_revision: F
+  date: 2019-03
+  title: MSP430TCH5E Device Erratasheet
+  url: https://www.ti.com/lit/pdf/SLAZ549
+  section: '5'
