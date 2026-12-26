@@ -129,6 +129,20 @@ def test_skipping_the_schema_keeps_the_cross_file_rules(data_copy):
         _load(data_copy, check_schema=False)
 
 
+def test_a_data_dir_of_your_own_keeps_the_cross_file_rules(data_copy):
+    import shutil
+
+    from mcu_errata_mcp.core import DataValidationError
+    from mcu_errata_mcp.core.loader import load_bundled_or
+
+    # Only the bundled data skips the cross-file rules at start-up (CI checks
+    # them); a directory passed in is checked in full.
+    src = next(data_copy.glob("*/*/*.yaml"))
+    shutil.copy(src, src.with_name("copy-" + src.name))
+    with pytest.raises(DataValidationError):
+        load_bundled_or(data_copy)
+
+
 def test_is_bundled_data(monkeypatch, tmp_path):
     from mcu_errata_mcp.core.loader import (
         DATA_DIR_ENV,
