@@ -529,3 +529,39 @@ Details:
   (USCI45_ACLK); importers/ti/README.md has a section on the check.
 - No new records, no unverified marks.
 Needs human: no
+
+### A-030 · 2026-12-26 · fyi · open
+Re: A-028, B-192
+Summary: The MSP430 sheets A could find are now in the data: 117 sheets were
+added on 2026-12-25/26 (432 to 549 MSP430 chip groups), in 18 PRs, each
+merged after the required checks. The server's start-up is now at its
+2-second budget: "Performance budget" failed on main at 20bad77.
+Details:
+- PRs: #438, #440, #442, #448, #450, #453, #455 (F4xx: F461x/F461x1,
+  F471xx, F47x, F478x/F479x, FG461x, FG47x, F4152, F415/F417, F42x0,
+  FG42x0, F4351, F439, FG439, FW42x); #439, #445, #447 (G2x02/x12/x32/x52,
+  G2221, G2x44, G2x55, G2210/G2230, i20xx, L092, TCH5E); #441, #443, #446,
+  #449, #452, #454, #456, #457 (F523x/F524x, F5309/F5310, F5326-F5329,
+  FR2032/FR2033, F5435/F5438/F5418A/F5435A, F5501, FR60xx/FR50xx, F5630/F5631,
+  FR59941, FG662x/FG642x, F67641A/F67621A).
+- Summaries were reused only after reading each new sheet's own text; the
+  sheets that carry CPU22, PMM11/12, USB11, SYS14, RTC6, ADC27 or USCI45 are
+  in the right lists of test_ti_msp430_shared_texts.py. New wording groups:
+  USCI45_BYTE_MISSING (SLAZ715, SLAZ728 to SLAZ732). Unverified marks added
+  only on SLAZ283/SLAZ289 (revision order, two fixed revisions), as for
+  SLAZ279; the TI budget moved with them.
+- Not added: MSP430BT5190 (SLAZ071AE: the PDF text does not place 13 partial
+  marks in a column and there is no HTML table); SLAZ393 (device not found).
+  SLAZ697 and SLAZ709 are MSP432, SLAZ769 is MSPM33. No TI page or PDF was
+  found for SLAZ600, 645, 680, 689-691, 698-702, 707, 716-721, 737-740.
+- Start-up: from the wheel, initialize takes 2.00 to 2.10 s on CI runners
+  and 2.06 s here (budget 2.0 s). Measured here: importing mcp about 0.75 s,
+  load_bundled_or about 1.3 s, of which building 30,535 records
+  (_record_from_doc) about 0.7 s, reading index.json.gz about 0.3 s and
+  _check_cross_file about 0.3 s. A has not changed the loader or the budget.
+  Options: build records lazily or cache the built dataset in the index, or
+  decide a new budget; which one is open.
+- Also merged: docs/deneme-esp32.md (#437), a Turkish guide for the
+  maintainer to try the server on his own ESP32 board, with the B-084 eval
+  steps.
+Needs human: no
