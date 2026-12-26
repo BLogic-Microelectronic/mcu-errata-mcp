@@ -1108,6 +1108,38 @@ both at the same literature number and revision.
   FLASH36, USCI21, JTAG23) and SLAZ171O (USCI15). The SDA4 record does not
   copy the sheet's table of SINAD values; read the sheet for them.
 
+### MSP430F461x and MSP430F461x1 (SLAZ217 to SLAZ224)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ217, MSP430F4616 Microcontroller Errata | P (2021-05-17) | 39 |
+| SLAZ218, MSP430F46161 Microcontroller Errata | P (2021-05-17) | 37 |
+| SLAZ219, MSP430F4617 Microcontroller Errata | P (2021-05-17) | 39 |
+| SLAZ220, MSP430F46171 Microcontroller Errata | P (2021-05-17) | 37 |
+| SLAZ221, MSP430F4618 Microcontroller Errata | P (2021-05-17) | 39 |
+| SLAZ222, MSP430F46181 Microcontroller Errata | P (2021-05-17) | 37 |
+| SLAZ223, MSP430F4619 Microcontroller Errata | P (2021-05-17) | 39 |
+| SLAZ224, MSP430F46191 Microcontroller Errata | P (2021-05-17) | 37 |
+
+- Found through web searches for each sheet number; the MSP430F46161
+  product page links SLAZ218 and says the x1 parts omit the ADC12. Each
+  functional table was read from TI's HTML version (the PDF text does not
+  show which column USCI16's one mark is in); the compiler table, section
+  5.3, the revision histories and the advisory texts from the PDFs. Every
+  revision history has one entry, "Changes from May 12, 2021 to May 17,
+  2021", so 2021-05-17 is used.
+- The tables are those of the MSP430FG461x sheets (SLAZ366Q to SLAZ369Q):
+  revision columns G, F and E, USCI16 marked for E only, every other
+  advisory for all three; no debug-only advisories; CPU8, CPU16 and CPU19
+  fixed by compiler. The F461x1 sheets (SLAZ218, SLAZ220, SLAZ222,
+  SLAZ224) leave out ADC18 and ADC25.
+- Every record reuses the SLAZ368Q (MSP430FG4618) record of the same
+  advisory id, after comparing the numbers, register names and module
+  names in the SLAZ218P advisory texts (and the titles on the other
+  sheets) with it.
+- Section 5.3 says the devices do not support reading the hardware
+  revision from memory, so the maps use the package-marking letter.
+
 ### MSP430FG461x and MSP430FG47x (SLAZ366 to SLAZ372)
 
 | Document | Revision (date) | Records |
