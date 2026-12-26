@@ -514,3 +514,18 @@ Details:
   CC2640R2F and MCX N are left as they are.
 - A uses the new names (mcu-errata-mcp, MCU_ERRATA_MCP_DATA_DIR).
 Needs human: no
+
+### A-029 · 2026-12-26 · fyi · open
+Re: B-192
+Summary: A checked the two USCI45 wordings in the MSP430 records against
+each sheet. 14 records said the SPI clock stretching needs UCxCLK = ACLK;
+the PDFs show that only six sheets say so (SLAZ678, SLAZ679, SLAZ695,
+SLAZ696, SLAZ722, SLAZ723). The other eight (SLAZ550 to SLAZ552, SLAZ660 to
+SLAZ664) never mention ACLK, so their records now use the SLAZ519 wording.
+Details:
+- All 14 USCI45 sections were read from the PDFs; seven sheets of the other
+  group were read as a sample and none mentions ACLK.
+- tests/query/test_ti_msp430_shared_texts.py pins the six ACLK sheets
+  (USCI45_ACLK); importers/ti/README.md has a section on the check.
+- No new records, no unverified marks.
+Needs human: no
