@@ -1149,22 +1149,22 @@ documents:
   date: '2018-05'
   url: https://www.ti.com/lit/pdf/SLAZ360
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 71d9b84e8f2be2665e8be9c4f9158a7010ac4efebcf98e0aeebd8200b8e7e299
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ361
   document_revision: 'F'
   date: '2018-05'
   url: https://www.ti.com/lit/pdf/SLAZ361
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 8eb82d8935a4ba5942df7ec56b0a5a53f84257cbb1309abfef10fa79a7b9aaea
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ362
   document_revision: 'F'
   date: '2018-05'
   url: https://www.ti.com/lit/pdf/SLAZ362
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: b0f5a2fad75e1f1bd5920066334a35863d49c335ac024fa5f1e8168c1d045e06
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ210
   document_revision: 'I'
   date: '2021-05-17'
@@ -1471,43 +1471,43 @@ documents:
   date: '2018-05'
   url: https://www.ti.com/lit/pdf/SLAZ193
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 98e9712dac8cbd6458102a687f6e8a48ef0faf1f079eb9d166c45de829e752e0
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ194
   document_revision: 'L'
   date: '2021-05-11'
   url: https://www.ti.com/lit/pdf/SLAZ194
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 92f780a6ea46ad5187b77aeb92e5944ea666ae219cc4e5deb0b92e9bc496fb6a
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ195
   document_revision: 'F'
   date: '2018-05'
   url: https://www.ti.com/lit/pdf/SLAZ195
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: ec4ca066c108516605c3cc76a4810492255b54db1fbc08b07279f64a279d2981
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ198
   document_revision: 'F'
   date: '2018-05'
   url: https://www.ti.com/lit/pdf/SLAZ198
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 307e41728ebfbbb45c3bbd88bbfe38cb0ed4732a791391ac52479d2db995d138
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ200
   document_revision: 'F'
   date: '2018-05'
   url: https://www.ti.com/lit/pdf/SLAZ200
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: e54aa57e0a524387c77355a4d339ca5c3871a81e1e0d25e9eeaef37cac50c82d
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ202
   document_revision: 'F'
   date: '2018-05'
   url: https://www.ti.com/lit/pdf/SLAZ202
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: abf0c6f80289c4fffbcd67a1955a55d40c2256b469d9ca01f3a7f0ebba9061e5
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ196
   document_revision: 'I'
   date: '2021-05-19'
