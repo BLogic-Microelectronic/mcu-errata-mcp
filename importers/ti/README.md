@@ -625,6 +625,7 @@ below), in our own words.
 | --- | --- | --- |
 | SLAZ681, MSP430FR5994 Microcontroller Errata | O (2021-08-25) | 20 |
 | SLAZ682, MSP430FR5964 Microcontroller Errata | L (2021-08-25) | 20 |
+| SLAZ683, MSP430FR59941 Microcontroller Errata | L (2021-08-25) | 20 |
 | SLAZ685, MSP430FR5992 Microcontroller Errata | L (2021-08-25) | 20 |
 | SLAZ686, MSP430FR5962 Microcontroller Errata | L (2021-08-25) | 20 |
 
@@ -633,6 +634,9 @@ below), in our own words.
   revision history "Changes from August 5, 2021 to August 25, 2021") with
   the ADC67 text (lot trace code limit 87XXXXX). They list the same 20
   advisories for revision C (21h) as SLAZ681O and reuse its records.
+  SLAZ683L (MSP430FR59941) was added the same way on 2026-12-26 (same
+  tables, TLV value, revision history and ADC67 lot limit); its records reuse
+  the SLAZ682L ones.
 - Written from the PDF the maintainer supplied; `source.url` is TI's
   literature link.
 - One revision, C, read from the package marking or the TLV hardware revision
@@ -2845,6 +2849,8 @@ both at the same literature number and revision.
 
 | Document | Revision (date) | Records |
 | --- | --- | --- |
+| SLAZ315, MSP430F5630 Microcontroller Errata | AC (2021-09-02) | 50 |
+| SLAZ316, MSP430F5631 Microcontroller Errata | AC (2021-09-02) | 50 |
 | SLAZ317, MSP430F5632 Microcontroller Errata | AC (2021-09-02) | 50 |
 | SLAZ318, MSP430F5633 Microcontroller Errata | AC (2021-09-02) | 53 |
 | SLAZ319, MSP430F5634 Microcontroller Errata | AC (2021-09-02) | 53 |
@@ -2866,6 +2872,15 @@ both at the same literature number and revision.
   SLAZ327AC ones for LCDB5 and LCDB6.
 - Every revision history ends "Changes from August 27, 2021 to September
   2, 2021", so 2021-09-02 is used.
+- SLAZ315AC (MSP430F5630) and SLAZ316AC (MSP430F5631) were added later,
+  found through web searches that returned them in TI's HTML viewer. Their
+  section 1 to 4 tables, TLV table (D 22h, E 23h) and revision history
+  ("Changes from August 27, 2021 to September 2, 2021", adding TB25) were
+  read there: the same 50 advisories and marks as SLAZ317AC (no ADC, no
+  DAC5; USB11, BSL6 and BSL7 on revision D only). The viewer lists the same
+  advisory entry ids and versions as SLAZ317AC, so the records reuse the
+  SLAZ317AC ones, and both sheets join the lower PMM11/PMM12 values and the
+  USB11 chapter 1.3.1.3 group in tests/query/test_ti_msp430_shared_texts.py.
 
 ### MSP430FR6047, FR60471, FR6045, FR6037, FR60371 and FR6035 (SLAZ692, SLAZ710 to SLAZ714)
 

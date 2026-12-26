@@ -6,18 +6,18 @@ agree. Every sheet's section was read in CI with
 ``importers/ti/section_variants.py`` and the records were set to their own
 sheet; these tests keep them there.
 
-- CPU22: all 333 sheets give only a compiler table (TI compiler v4.0.x or
+- CPU22: all 336 sheets give only a compiler table (TI compiler v4.0.x or
   later with --silicon_errata=CPU22, MSP430-GCC 4.9 build 167 or later, IAR
   not affected); none tells the reader to avoid @PC in assembly.
-- PMM11: 32 sheets (the same 32 as for PMM12) give DCO thresholds of 5, 7.5, 10 and 12.5 MHz, the others
+- PMM11: 34 sheets (the same 34 as for PMM12) give DCO thresholds of 5, 7.5, 10 and 12.5 MHz, the others
   4, 7, 11 and 14 MHz. All give 32, 48, 80 or 100 wait cycles.
-- PMM12: 32 sheets give 32, 48, 64 or 80 wait cycles, the others 32, 48, 80
+- PMM12: 34 sheets give 32, 48, 64 or 80 wait cycles, the others 32, 48, 80
   or 100.
 
 A second pass compared every erratum carried by 20 or more MSP430 sheets with
 each sheet (``importers/ti/shared_text_audit.py``) and found five more:
 
-- USB11: 20 sheets cite SLAU319 chapter 1.3.1.3, the other 13 chapter 1.3.3.
+- USB11: 22 sheets cite SLAU319 chapter 1.3.1.3, the other 13 chapter 1.3.3.
 - SYS14: 15 sheets (MSP430F5304 to F5510) give only the 0x0900/0x0908
   sequence, with no revision E or F split and no writes to 0x0206 to 0x0266.
 - RTC6: the MSP430F5418, F5419, F5435, F5436, F5437 and F5438 sheets give BCD steps of
@@ -48,12 +48,12 @@ import pytest
 from mcu_errata_mcp.core import load_dataset
 
 _F5_LOW = (
-    "SLAZ274 SLAZ275 SLAZ317 SLAZ318 SLAZ319 SLAZ320 SLAZ321 SLAZ322 SLAZ323 "
+    "SLAZ274 SLAZ275 SLAZ315 SLAZ316 SLAZ317 SLAZ318 SLAZ319 SLAZ320 SLAZ321 SLAZ322 SLAZ323 "
     "SLAZ326 SLAZ327 SLAZ328 SLAZ329 SLAZ330 SLAZ331 SLAZ332 SLAZ333 SLAZ334 "
     "SLAZ335 SLAZ336 SLAZ337 SLAZ446 SLAZ447 SLAZ490 SLAZ491 SLAZ492 SLAZ493 "
     "SLAZ494 SLAZ495 SLAZ496"
 ).split()
-# The same 32 sheets give the lower PMM11 thresholds and PMM12 cycle counts.
+# The same 34 sheets give the lower PMM11 thresholds and PMM12 cycle counts.
 LOW = set(_F5_LOW) | {"SLAZ324", "SLAZ325"}
 
 
@@ -68,7 +68,7 @@ def _text(r) -> str:
 
 def test_cpu22_steps_follow_the_compiler_table():
     records = _records("CPU22")
-    assert len(records) == 333  # includes SLAZ065R (MSP430L092)
+    assert len(records) == 336  # includes SLAZ065R (MSP430L092)
     for r in records:
         steps = " ".join(r.workaround.steps)
         assert "@PC" not in steps, r.id
@@ -84,7 +84,7 @@ def test_cpu22_steps_follow_the_compiler_table():
 )
 def test_pmm_values_follow_each_sheet(ref, low, low_text, high_text):
     records = _records(ref)
-    assert len(records) == 191
+    assert len(records) == 193
     assert low <= {r.source.document_id for r in records}
     for r in records:
         text = _text(r)
@@ -92,7 +92,7 @@ def test_pmm_values_follow_each_sheet(ref, low, low_text, high_text):
         assert want in text and other not in text, r.id
 
 
-USB11_131 = set(['SLAZ317', 'SLAZ318', 'SLAZ319', 'SLAZ320', 'SLAZ321', 'SLAZ322', 'SLAZ323', 'SLAZ328', 'SLAZ329', 'SLAZ330', 'SLAZ331', 'SLAZ332', 'SLAZ333', 'SLAZ334', 'SLAZ335', 'SLAZ336', 'SLAZ337', 'SLAZ490', 'SLAZ493', 'SLAZ494'])
+USB11_131 = set(['SLAZ315', 'SLAZ316', 'SLAZ317', 'SLAZ318', 'SLAZ319', 'SLAZ320', 'SLAZ321', 'SLAZ322', 'SLAZ323', 'SLAZ328', 'SLAZ329', 'SLAZ330', 'SLAZ331', 'SLAZ332', 'SLAZ333', 'SLAZ334', 'SLAZ335', 'SLAZ336', 'SLAZ337', 'SLAZ490', 'SLAZ493', 'SLAZ494'])
 SYS14_SHORT = set(['SLAZ264', 'SLAZ265', 'SLAZ266', 'SLAZ267', 'SLAZ291', 'SLAZ292', 'SLAZ293', 'SLAZ294', 'SLAZ295', 'SLAZ296', 'SLAZ297', 'SLAZ298', 'SLAZ299', 'SLAZ300', 'SLAZ301'])
 F54_NON_A = {"SLAZ279", "SLAZ281", "SLAZ283", "SLAZ285", "SLAZ287", "SLAZ289"}
 USCI45_BYTE_MISSING = {"SLAZ715", "SLAZ728", "SLAZ729", "SLAZ730", "SLAZ731", "SLAZ732"}
@@ -140,7 +140,7 @@ def test_pmm31_names_esi_where_the_sheet_does():
 
 def test_usci45_names_aclk_only_where_the_sheet_does():
     records = _records("USCI45")
-    assert len(records) == 102
+    assert len(records) == 103
     assert USCI45_ACLK <= {r.source.document_id for r in records}
     for r in records:
         text = _text(r) + " " + r.title
