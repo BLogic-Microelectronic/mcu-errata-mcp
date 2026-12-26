@@ -1,0 +1,30 @@
+# Silicon revisions of the MSP430F4793, from TI SLAZ244O section 5. The
+# revision is the letter on the package marking; section 5.3 says the device
+# does not support reading the hardware revision from memory. The advisory
+# tables have columns for revisions J, I and H.
+# License of this map: CC BY 4.0 (see data/LICENSE).
+schema_version: '0.2'
+kind: revision_map
+vendor: ti
+family: msp430f4793
+part_numbers:
+- MSP430F4793
+cores: null
+id_source:
+  location: Package marking
+  field: Revision letter
+  notes: The device has no memory-mapped hardware revision (SLAZ244O section 5.3).
+revisions:
+- name: H
+  id_value: H
+- name: I
+  id_value: I
+- name: J
+  id_value: J
+source:
+  document_id: SLAZ244
+  document_revision: O
+  date: '2021-05-11'
+  title: MSP430F4793 Microcontroller Errata
+  url: https://www.ti.com/lit/pdf/SLAZ244
+  section: '5'
