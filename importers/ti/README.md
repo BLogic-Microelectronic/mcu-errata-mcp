@@ -1019,6 +1019,45 @@ both at the same literature number and revision.
   MPY2, FLL3, US15 and WDG2 from SLAZ354J; PORT3 from SLAZ125F; TA12,
   TA16, TA21, TAB22, CPU4 and XOSC5 from SLAZ440K).
 
+### MSP430F4351, F439, FG439 and FW42x (SLAZ205, SLAZ211, SLAZ365, SLAZ394 to SLAZ398)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ205, MSP430F4351 Microcontroller Errata | H (2021-05-11) | 17 |
+| SLAZ211, MSP430F439 Microcontroller Errata | I (2021-05-17) | 18 |
+| SLAZ365, MSP430FG439 Microcontroller Errata | L (2021-05-17) | 19 |
+| SLAZ394, MSP430FW423 Device Erratasheet | G (2018-05) | 16 |
+| SLAZ395, MSP430FW425 Device Erratasheet | G (2018-05) | 16 |
+| SLAZ396, MSP430FW427 Device Erratasheet | G (2018-05) | 16 |
+| SLAZ397, MSP430FW428 Device Erratasheet | G (2018-05) | 13 |
+| SLAZ398, MSP430FW429 Device Erratasheet | G (2018-05) | 13 |
+
+- Found through searches for each sheet number or part, and the product
+  pages of the MSP430FW425, FW427, FW428 and FW429; each sheet names its
+  own device.
+- SLAZ205H (F4351), SLAZ211I (F439) and SLAZ365L (FG439): functional
+  tables read from TI's HTML versions, the other tables, section 5.3 and
+  the revision histories ("... to May 11, 2021" on SLAZ205H, "... to
+  May 17, 2021" on the others) from the PDFs. The tables are those of the
+  MSP430F4361 (SLAZ207H), F438 (SLAZ210I) and FG438 (SLAZ364L) sheets,
+  and the records reuse those sheets' records of the same ids. Section
+  5.3 says the devices do not support reading the hardware revision from
+  memory, so the maps use the package-marking letter.
+- SLAZ394G to SLAZ398G (FW42x) are older "Device Erratasheet" documents
+  revised May 2018 with no dated revision history, so the date is 2018-05
+  (schema 0.4, P21) and the maps use the package-marking letter. FW423,
+  FW425 and FW427 have revision columns E and C and the MSP430F415 list
+  plus SIF1 to SIF4; PORT4, PORT5 and PORT7 carry one mark each, which
+  the PDF text does not place and which the records put under C, the
+  column the Cross-check table reader (importers/ti/ti_table.py) gives the
+  same rows on SLAZ193F and SLAZ195F and checks here. FW428 and FW429 have
+  one column, E, and no PORT rows.
+- SIF1 to SIF4 (SCAN IF) are new summaries written from SLAZ394G, filed
+  under the peripheral pcnt: schema/peripherals.yaml has no scan-interface
+  name and the SCAN IF is a sensor front end whose processing state
+  machine counts (SIFCNT). PORT4, PORT5 and PORT7 are the SLAZ195F
+  summaries, XOSC9 the SLAZ363L one, the rest SLAZ190G.
+
 ### MSP430F471xx (SLAZ225 to SLAZ238)
 
 | Document | Revision (date) | Records |

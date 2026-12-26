@@ -16,13 +16,13 @@ how to give the silicon revision and list the known gaps.
 | Manufacturer | Product lines | Chip groups | Records | Source documents | Record type | Data licence |
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | STMicroelectronics (STM32) | STM32 MCUs | 132 | 6,828 | 122 | Full | CC BY 4.0 |
-| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 546 | 21,102 | 549 | Full | CC BY 4.0 |
+| Texas Instruments | MSP430, MSPM0, TM4C, C2000, Hercules, SimpleLink CC13xx/CC26xx, AM13E | 554 | 21,230 | 557 | Full | CC BY 4.0 |
 | NXP | LPC, MCX, Kinetis K, i.MX RT | 84 | 1,170 | 85 | Reference-only | CC BY 4.0 |
 | Nordic Semiconductor | nRF52, nRF53, nRF54L, nRF91 | 16 | 564 | 23 | Full | CC BY 4.0 |
 | Espressif (ESP32) | ESP32 series | 11 | 117 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
 | Arm | Cortex-M0+, M4, M7, M33 cores | 4 | 68 | 4 | Reference-only | CC BY 4.0 |
-| **Total** | | **795** | **29,896** | **796** | | |
+| **Total** | | **803** | **30,024** | **804** | | |
 
 ## Chip groups
 
@@ -187,7 +187,7 @@ Notes:
 ### Texas Instruments
 
 <details>
-<summary>All 546 Texas Instruments chip groups</summary>
+<summary>All 554 Texas Instruments chip groups</summary>
 
 | Chips | Source document | Revision (date) | Records |
 | --- | --- | --- | --- |
@@ -563,6 +563,14 @@ Notes:
 | MSP430F448 | TI SLAZ214 | Rev H (2021-05-11) | 22 |
 | MSP430F4481 | TI SLAZ215 | Rev H (2021-05-11) | 17 |
 | MSP430F449 | TI SLAZ216 | Rev H (2021-05-11) | 22 |
+| MSP430F4351 | TI SLAZ205 | Rev H (2021-05-11) | 17 |
+| MSP430F439 | TI SLAZ211 | Rev I (2021-05-17) | 18 |
+| MSP430FG439 | TI SLAZ365 | Rev L (2021-05-17) | 19 |
+| MSP430FW423 | TI SLAZ394 | Rev G (2018-05) | 16 |
+| MSP430FW425 | TI SLAZ395 | Rev G (2018-05) | 16 |
+| MSP430FW427 | TI SLAZ396 | Rev G (2018-05) | 16 |
+| MSP430FW428 | TI SLAZ397 | Rev G (2018-05) | 13 |
+| MSP430FW429 | TI SLAZ398 | Rev G (2018-05) | 13 |
 | MSP430F4616 | TI SLAZ217 | Rev P (2021-05-17) | 39 |
 | MSP430F46161 | TI SLAZ218 | Rev P (2021-05-17) | 37 |
 | MSP430F4617 | TI SLAZ219 | Rev P (2021-05-17) | 39 |
@@ -1110,6 +1118,14 @@ Notes:
   MSP430F423A, MSP430F425A and MSP430F427A (SLAZ190 to SLAZ203, SLAZ448):
   package-marking letter. MPY2 is listed for revisions E and H of the
   F423, F425 and F427; every other advisory for every revision.
+- MSP430F4351 (SLAZ205): package-marking letter, revisions H, I and J, the
+  MSP430F4361 table (XOSC5 for J only). MSP430F439 and MSP430FG439 (SLAZ211,
+  SLAZ365): package-marking letter, revisions B to E, the MSP430F438 and
+  MSP430FG438 tables (DAC4 and US14 for B only, XOSC5 for E only).
+- MSP430FW423, MSP430FW425 and MSP430FW427 (SLAZ394 to SLAZ396, May 2018
+  sheets): package-marking letter, revisions E and C, PORT4, PORT5 and PORT7
+  for C only. MSP430FW428 and MSP430FW429 (SLAZ397, SLAZ398): one revision
+  (E), every advisory marked for it.
 - MSP430F67451, MSP430F67461, MSP430F67491, MSP430F67651, MSP430F67671,
   MSP430F67691, MSP430F67751, MSP430F67761, MSP430F67771 and MSP430F67781
   (SLAZ500, SLAZ501, SLAZ504, SLAZ505, SLAZ507, SLAZ509 to SLAZ513): the
