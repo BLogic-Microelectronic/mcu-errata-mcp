@@ -631,15 +631,15 @@ documents:
   date: '2019-03'
   url: https://www.ti.com/lit/pdf/SLAZ658
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 39f37dc85e838b28d085786351fa0368ff5f233795cabc825b586ae698fe2efd
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ659
   document_revision: 'R'
   date: '2019-03'
   url: https://www.ti.com/lit/pdf/SLAZ659
   kind: pdf
-  sha256: null
-  sha256_checked: null
+  sha256: 4b205772428bfadfbd7a1c97e6ae305f53f08244a8f2fae84faef48e1cb5e70d
+  sha256_checked: '2026-12-26'
 - document_id: SLAZ324
   document_revision: 'AC'
   date: '2021-05-19'

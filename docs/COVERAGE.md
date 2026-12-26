@@ -22,7 +22,7 @@ how to give the silicon revision and list the known gaps.
 | Espressif (ESP32) | ESP32 series | 11 | 117 | 11 | Full | CC BY-SA 4.0 |
 | Raspberry Pi | RP2040, RP2350 | 2 | 47 | 2 | Reference-only | CC BY 4.0 |
 | Arm | Cortex-M0+, M4, M7, M33 cores | 4 | 68 | 4 | Reference-only | CC BY 4.0 |
-| **Total** | | **819** | **30,451** | **820** | | |
+| **Total** | | **821** | **30,535** | **822** | | |
 
 ## Chip groups
 
