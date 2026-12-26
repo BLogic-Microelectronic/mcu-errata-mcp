@@ -1108,6 +1108,40 @@ both at the same literature number and revision.
   FLASH36, USCI21, JTAG23) and SLAZ171O (USCI15). The SDA4 record does not
   copy the sheet's table of SINAD values; read the sheet for them.
 
+### MSP430FG461x and MSP430FG47x (SLAZ366 to SLAZ372)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ366, MSP430FG4616 Microcontroller Errata | Q (2021-05-17) | 39 |
+| SLAZ367, MSP430FG4617 Microcontroller Errata | Q (2021-05-17) | 39 |
+| SLAZ368, MSP430FG4618 Microcontroller Errata | Q (2021-05-17) | 39 |
+| SLAZ369, MSP430FG4619 Microcontroller Errata | Q (2021-05-17) | 39 |
+| SLAZ370, MSP430FG477 Microcontroller Errata | Q (2021-05-17) | 33 |
+| SLAZ371, MSP430FG478 Microcontroller Errata | Q (2021-05-17) | 33 |
+| SLAZ372, MSP430FG479 Microcontroller Errata | Q (2021-05-17) | 33 |
+
+- Found through web searches for each sheet number (and the product pages
+  of the MSP430FG4617 and MSP430FG478). Section 5.3, the revision
+  histories, the advisory texts and the tables of the FG47x sheets were
+  read from the PDFs. Every revision history has one entry ending "to May
+  17, 2021" (from May 12, 2021, or from April 21, 2020 on SLAZ369 and
+  SLAZ372), so 2021-05-17 is used.
+- FG461x: the functional tables have three revision columns (G, F, E) and
+  USCI16 has one mark, whose column a text extract of the PDF does not
+  show, so each functional table was read from TI's HTML version: USCI16
+  is marked for E only on all four sheets, every other advisory for all
+  three. The sheets list no debug-only advisories; CPU8, CPU16 and CPU19
+  are fixed by compiler. RTC1 and TB18 are new summaries written from
+  SLAZ368Q. FLL6 and USCI19 are the SLAZ239Q and SLAZ241O summaries; the
+  others reuse SLAZ192L, SLAZ206H (ADC18, ADC25, TB2, TB16, TB24, WDG2),
+  SLAZ170P (USCI21), SLAZ164O (USCI16, USCI27), SLAZ176T (CPU8, CPU16)
+  and SLAZ186T (DMA3, DMA4), after comparing the texts of SLAZ368Q and
+  SLAZ369Q.
+- FG47x: one revision column, B, and the same 33 advisories as the
+  MSP430F47x sheets (SLAZ239Q), with the same records.
+- Section 5.3 says the devices do not support reading the hardware
+  revision from memory, so the maps use the package-marking letter.
+
 ### MSP430F11x1A, F112x, F113x, F12x, F12x2 (SLAZ125 to SLAZ133)
 
 | Document | Revision (date) | Records |
