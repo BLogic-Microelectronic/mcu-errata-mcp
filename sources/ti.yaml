@@ -2096,6 +2096,13 @@ documents:
   kind: pdf
   sha256: e0c3e71458e730c1166853a17773092fedf81745c294a02ba820787d7cb83e64
   sha256_checked: '2026-12-17'
+- document_id: SLAZ683
+  document_revision: 'L'
+  date: '2021-08-25'
+  url: https://www.ti.com/lit/pdf/SLAZ683
+  kind: pdf
+  sha256: null
+  sha256_checked: null
 - document_id: SLAZ685
   document_revision: 'L'
   date: '2021-08-25'
@@ -2782,6 +2789,20 @@ documents:
   kind: pdf
   sha256: 3127062596bbd62caa6d83301ed33a74b7eeb594c24f927d3ab1c9bbc74c734d
   sha256_checked: '2026-12-13'
+- document_id: SLAZ315
+  document_revision: 'AC'
+  date: '2021-09-02'
+  url: https://www.ti.com/lit/pdf/SLAZ315
+  kind: pdf
+  sha256: null
+  sha256_checked: null
+- document_id: SLAZ316
+  document_revision: 'AC'
+  date: '2021-09-02'
+  url: https://www.ti.com/lit/pdf/SLAZ316
+  kind: pdf
+  sha256: null
+  sha256_checked: null
 - document_id: SLAZ440
   document_revision: 'K'
   date: '2021-05-17'
