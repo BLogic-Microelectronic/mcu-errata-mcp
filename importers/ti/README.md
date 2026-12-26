@@ -2991,3 +2991,35 @@ tests/query/test_ti_msp430_shared_texts.py pins the six ACLK sheets.
   `partially_affected_revisions` A and B. ADC64, USCI41 and JTAG27 reuse the
   SLAZ451, SLAZ338 and SLAZ246 summaries (same register values and tool
   versions).
+
+### MSP430FG6626, FG6625, FG6426 and FG6425 (SLAZ667 to SLAZ670)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ667, MSP430FG6626 Microcontroller Errata | P (2021-08-27) | 35 |
+| SLAZ668, MSP430FG6625 Microcontroller Errata | P (2021-08-27) | 35 |
+| SLAZ669, MSP430FG6426 Microcontroller Errata | P (2021-08-27) | 35 |
+| SLAZ670, MSP430FG6425 Microcontroller Errata | P (2021-08-27) | 35 |
+
+- Found through web searches that returned the sheets in TI's HTML viewer
+  (SLAZ668 also as a PDF link). The section 1 to 4 tables, the TLV table
+  (Rev A = 10h) and the revision history were read in the viewer, and for
+  SLAZ668P also from the PDF, with the full advisory texts.
+- All four list the same 35 advisories (27 functional, BSL14 preprogrammed
+  software, EEM16, EEM17, EEM19 and EEM23 debug, CPU21, CPU22 and CPU40
+  fixed by compiler) with the same advisory entries in the viewer, all for
+  revision A, the only revision, so no record has a fixed revision.
+- Dates: "Changes from May 17, 2021 to August 27, 2021" (SLAZ667) and
+  "Changes from July 14, 2021 to August 27, 2021" (the other three).
+- The records reuse existing summaries whose wording matches SLAZ668P:
+  SLAZ317AC for most advisories; SLAZ252 for PMM11 and PMM12, because these
+  sheets give the 4, 7, 11 and 14 MHz thresholds and 32, 48, 80 and 100
+  wait cycles (not the lower SLAZ317 values); SLAZ322 for DAC5; SLAZ328 for
+  LCDB5 and LCDB6; SLAZ337 for BSL14. EEM23 and the USCI advisories use the
+  MSP430F5xx wording.
+- New summary CTSD1 (CTSD16OFFG is set whenever the CTSD16 is off and not
+  converting, and can only be cleared while it converts, so OFIFG and the
+  oscillator fault NMI are blocked unless the CTSD16 keeps running; keep it
+  converting or poll the individual oscillator fault flags), from SLAZ668P.
+  Peripheral `adc`, workaround `partial` (with the CTSD16 off, no NMI is
+  possible), tags `ctsd16`, `oscillator-fault`, `nmi`.
