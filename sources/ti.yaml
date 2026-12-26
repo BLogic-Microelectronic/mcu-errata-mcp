@@ -626,6 +626,20 @@ documents:
   kind: pdf
   sha256: f639cb83258c61388d9e20f164f71ffe196140b9ed3bd93746dcd37cb7a23f76
   sha256_checked: '2026-12-17'
+- document_id: SLAZ658
+  document_revision: 'R'
+  date: '2019-03'
+  url: https://www.ti.com/lit/pdf/SLAZ658
+  kind: pdf
+  sha256: null
+  sha256_checked: null
+- document_id: SLAZ659
+  document_revision: 'R'
+  date: '2019-03'
+  url: https://www.ti.com/lit/pdf/SLAZ659
+  kind: pdf
+  sha256: null
+  sha256_checked: null
 - document_id: SLAZ324
   document_revision: 'AC'
   date: '2021-05-19'

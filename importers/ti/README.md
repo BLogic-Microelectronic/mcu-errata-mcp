@@ -1599,6 +1599,24 @@ both at the same literature number and revision.
   without AUXPMM1) and reuses the same summaries; the SLAZ646S texts of
   PMM7, PMM11, PMM12, PORT15 and DMA9 were compared with them.
 
+### MSP430F67641A and F67621A (SLAZ658, SLAZ659)
+
+| Document | Revision (date) | Records |
+| --- | --- | --- |
+| SLAZ658, MSP430F67641A Device Erratasheet | R (2019-03) | 42 |
+| SLAZ659, MSP430F67621A Device Erratasheet | R (2019-03) | 42 |
+
+- Found through a web search (TI's PDF links); TI publishes no HTML version.
+- Revision R is dated "February 2015 - Revised March 2019" and the revision
+  history gives no dates, so the records carry the month (schema 0.4).
+- The section 1 to 4 tables (a single Rev B column, every row marked), the
+  TLV table (Rev B = 11h) and the revision history were read from each PDF.
+- Both list the 42 advisories of SLAZ646S to SLAZ657S. SLAZ646S changed
+  nothing after its revision R but the 2021 format, so the records reuse the
+  SLAZ646S summaries; the SLAZ659R texts of PMM7, PMM11 (4, 7, 11 and 14 MHz),
+  PMM12 (32, 48, 80 and 100 cycles), CPU22, DMA9, USCI41 and PORT15, and the
+  SLAZ658R PMM11 and CPU22 texts, were compared with them.
+
 ### MSP430F665x, F645x, F565x and F535x (SLAZ337, SLAZ490 to SLAZ496)
 
 | Document | Revision (date) | Records |
