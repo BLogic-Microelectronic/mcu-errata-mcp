@@ -31,7 +31,7 @@ from mcu_errata_mcp.core import ErrataDataset
 from mcu_errata_mcp.core.loader import load_bundled_or
 from mcu_errata_mcp.core.resolve import record_applies_to_part, resolve_chip
 
-from .project import check_project
+from .project import check_project, errata_for_peripheral
 
 MAX_PER_PERIPHERAL = 50
 MAX_IN_COMMENT = 30
@@ -59,9 +59,10 @@ def _errata(ds: ErrataDataset, target: dict[str, Any]) -> list[tuple[str, list]]
         return []
     info = resolve_chip(ds, target["chip_name"])
     out = []
+    chip_records = ds.records_for_chip(info)
     for p in sorted(target["errata"]):
         records = [
-            r for r in ds.records_for_chip(info, peripheral=p) if record_applies_to_part(r, target["chip_name"], info)
+            r for r in errata_for_peripheral(chip_records, p) if record_applies_to_part(r, target["chip_name"], info)
         ]
         out.append((p, records))
     return out

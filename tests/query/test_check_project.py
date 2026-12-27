@@ -174,3 +174,25 @@ def test_high_impact_errata_are_named(dataset):
     for errata_id in t["high_impact"]:
         r = dataset.get_record(errata_id)
         assert r.impact.value in ("data_corruption", "hang_or_reset", "security", "hardware_damage")
+
+
+@pytest.mark.parametrize("target,chip", [("esp32", "ESP32"), ("esp32s3", "ESP32-S3")])
+def test_a_project_counts_errata_tagged_with_its_peripheral(dataset, tmp_path, target, chip):
+    """Review of main e4cdbe9e, item 3: CONFIG_SPIRAM turns on psram, and the
+    ESP32 psram errata are cache and core errata tagged "psram". check_project
+    and the GitHub Action must count them, as check_before_coding does."""
+    from mcu_errata_mcp.query import check_cli, make_query_tools
+
+    (tmp_path / "CMakeLists.txt").write_text(
+        "cmake_minimum_required(VERSION 3.16)\n"
+        "include($ENV{IDF_PATH}/tools/cmake/project.cmake)\nproject(x)\n"
+    )
+    (tmp_path / "sdkconfig").write_text(f'CONFIG_IDF_TARGET="{target}"\nCONFIG_SPIRAM=y\n')
+    tools = make_query_tools(dataset)
+    expected = {e["id"] for e in tools["check_before_coding"](chip, "psram")["errata"]}
+    assert expected
+    answer = tools["check_project"](str(tmp_path))
+    (t,) = answer["targets"]
+    assert t["errata"]["psram"] == len(expected)
+    listed = {r.id for _, p, rs in check_cli.listed(answer, dataset) if p == "psram" for r in rs}
+    assert listed == expected
