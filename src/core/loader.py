@@ -541,6 +541,10 @@ def _load(
                 if str(doc["schema_version"]) != "0.4":
                     problems.append(ValidationProblem(file, "/id_value_source", "needs schema_version '0.4' in this file"))
                 problems.extend(_check_date_version(file, "/id_value_source/date", m.id_value_source, doc))
+            if m.read_source is not None:
+                if str(doc["schema_version"]) != "0.4":
+                    problems.append(ValidationProblem(file, "/read_source", "needs schema_version '0.4' in this file"))
+                problems.extend(_check_date_version(file, "/read_source/date", m.read_source, doc))
             problems.extend(_check_revision_map(file, m))
         elif not check_rules:
             for i, raw in enumerate(doc["records"]):
@@ -671,10 +675,14 @@ def _check_register_read(file: Path, m: RevisionMap, doc: dict[str, Any]) -> lis
     docs = {m.source.document_id}
     if m.id_value_source is not None:
         docs.add(m.id_value_source.document_id)
+    if m.read_source is not None:
+        docs.add(m.read_source.document_id)
     if read.document_id not in docs:
         out.append(
             ValidationProblem(
-                file, f"{loc}/document_id", f"{read.document_id!r} is neither source nor id_value_source of this map"
+                file,
+                f"{loc}/document_id",
+                f"{read.document_id!r} is neither source, id_value_source nor read_source of this map",
             )
         )
     if read.lsb + read.bits > read.width:
@@ -967,5 +975,6 @@ def _revision_map_from_doc(d: dict[str, Any]) -> RevisionMap:
         excluded_part_prefixes=tuple(d.get("excluded_part_prefixes", ())),
         id_encoding=IdEncoding(d.get("id_encoding", "raw")),
         id_value_source=_source_from_doc(d["id_value_source"]) if d.get("id_value_source") else None,
+        read_source=_source_from_doc(d["read_source"]) if d.get("read_source") else None,
         cores=tuple(d.get("cores") or ()),
     )

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 from mcu_errata_mcp.core import DataValidationError, load_dataset
+from mcu_errata_mcp.query import resolve_chip
 from mcu_errata_mcp.query.revision_check import c_code, revision_check
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "data"
@@ -36,7 +37,7 @@ def test_maps_with_a_read_give_code(dataset):
 
 
 def test_maps_without_a_read_give_no_code(dataset):
-    out = revision_check(dataset, "STM32F407VG")
+    out = revision_check(dataset, "STM32L053R8")
     assert out["status"] == "no_verified_register" and out["code"] is None
     assert out["read_from"] == "DBGMCU_IDCODE, REV_ID"
     assert "source" not in out
@@ -48,6 +49,32 @@ def test_stm32_field_and_shared_values(dataset):
     out = revision_check(dataset, "STM32F205RG")
     assert any("2 and 3" in n for n in out["notes"])
     assert "2 and 3 both read 0x201F" in out["code"]
+
+
+@pytest.mark.parametrize(
+    ("chip", "rm", "section"),
+    [
+        ("STM32F407VG", "RM0090", "38.6.1"),
+        ("STM32F429ZI", "RM0090", "38.6.1"),
+        ("STM32F401RE", "RM0368", "23.6.1"),
+        ("STM32F401CC", "RM0368", "23.6.1"),
+        ("STM32F410RB", "RM0401", "26.6.1"),
+        ("STM32F411CE", "RM0383", "23.6.1"),
+        ("STM32F412ZG", "RM0402", "30.6.1"),
+        ("STM32F413ZH", "RM0430", "34.6.1"),
+        ("STM32F446RE", "RM0390", "33.6.1"),
+        ("STM32F469NI", "RM0386", "37.6.1"),
+    ],
+)
+def test_stm32f4_reads_come_from_the_reference_manual(dataset, chip, rm, section):
+    # P29: the read cites the reference manual (read_source); the REV_ID
+    # values stay those of the errata sheet in source.
+    out = revision_check(dataset, chip)
+    assert out["status"] == "code"
+    assert (out["source"]["document_id"], out["source"]["section"]) == (rm, section)
+    assert "0xE0042000UL" in out["code"] and ">> 16) & 0xFFFFUL" in out["code"]
+    m = resolve_chip(dataset, chip).revision_map
+    assert m.source.document_id.startswith("ES") and m.read_source.document_id == rm
 
 
 def test_rp2040_byte_read(dataset):
@@ -91,6 +118,41 @@ READ = """  read:
 """
 
 
+READ_SOURCE = """read_source:
+  document_id: FAKE-RM0001
+  document_revision: "2"
+  date: 2026-01-01
+  title: Fake reference manual
+  url: https://example.com/fake/FAKE-RM0001.pdf
+  section: "9.1"
+"""
+
+
+def test_a_read_from_the_read_source(tmp_path):
+    data = _with_read(tmp_path, READ.replace("FAKE-ES0001", "FAKE-RM0001"))
+    path = next(data.glob("*/*/revisions-*.yaml"))
+    path.write_text(path.read_text() + READ_SOURCE)
+    ds = load_dataset(data)
+    m = ds.revision_maps[0]
+    assert m.read_source.document_id == "FAKE-RM0001"
+    out = revision_check(ds, m.part_numbers[0])
+    assert out["source"] == {
+        "document_id": "FAKE-RM0001",
+        "document_revision": "2",
+        "section": "1.1",
+        "url": "https://example.com/fake/FAKE-RM0001.pdf",
+    }
+
+
+def test_a_read_source_needs_v04(tmp_path):
+    data = _with_read(tmp_path, "", '"0.2"')
+    path = next(data.glob("*/*/revisions-*.yaml"))
+    path.write_text(path.read_text() + READ_SOURCE)
+    with pytest.raises(DataValidationError) as err:
+        load_dataset(data)
+    assert "/read_source" in str(err.value)
+
+
 def test_a_read_loads_from_a_v04_file(tmp_path):
     ds = load_dataset(_with_read(tmp_path, READ))
     read = ds.revision_maps[0].id_source.read
@@ -101,7 +163,7 @@ def test_a_read_loads_from_a_v04_file(tmp_path):
     "lines, version, message",
     [
         (READ, '"0.2"', "needs schema_version '0.4'"),
-        (READ.replace("FAKE-ES0001", "OTHER-DOC"), '"0.4"', "neither source nor id_value_source"),
+        (READ.replace("FAKE-ES0001", "OTHER-DOC"), '"0.4"', "neither source, id_value_source nor read_source"),
         (READ.replace("lsb: 16", "lsb: 20"), '"0.4"', "do not fit"),
         (READ.replace('"0x10000000"', '"0x10000002"'), '"0.4"', "not aligned"),
     ],

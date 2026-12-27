@@ -41,12 +41,12 @@ def test_st_rev_id_reads_take_bits_31_16():
         assert (read["lsb"], read["bits"]) == (16, 16), path.name
         assert read.get("document_id", "").startswith("RM"), path.name
         reads += 1
-    assert reads >= 7
+    assert reads >= 17
 
 
 def test_get_revision_check_does_not_place_rev_id_in_bits_15_0():
     ds = load_dataset()
-    out = revision_check(ds, "STM32F407VG")
+    out = revision_check(ds, "STM32C011F6")
     assert out["status"] == "no_verified_register"
     assert not any(POSITION_15_0.search(n) for n in out["notes"])
     assert any("bit position, which is not given" in n for n in out["notes"])

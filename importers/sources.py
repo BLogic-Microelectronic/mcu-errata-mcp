@@ -122,7 +122,7 @@ def cited_documents(data_dir: Path = DATA_DIR) -> dict[tuple[str, str], set[Cite
         doc = _load_data(file)
         records = doc.get("records", []) if doc.get("kind") == "errata" else [doc]
         for r in records:
-            for s in (r["source"], r.get("id_value_source")):
+            for s in (r["source"], r.get("id_value_source"), r.get("read_source")):
                 if not s:
                     continue
                 c = Cited(

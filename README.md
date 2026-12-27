@@ -431,7 +431,9 @@ instead (a register name, the package marking), without guessing an address.
 Example: `get_revision_check(chip="STM32F373CC")` reads `DBGMCU_IDCODE` at
 `0xE0042000` and takes `REV_ID` from bits 31:16, as RM0313 Rev 7 section
 31.6.1 gives them. Which chips have code is in the revision maps
-(`id_source.read`, see [`schema/README.md`](schema/README.md)).
+(`id_source.read` and the `read_source` document it cites, see
+[`schema/README.md`](schema/README.md)); all STM32F4 groups have it, from
+their reference manuals.
 
 ### Prompt `errata_aware_coding`
 

@@ -4,7 +4,7 @@
 # apart; the package marking can (Table 2, note 1). The names A and 1 are also
 # the "Rev." columns of Table 3. The DEV_ID is not set: no ST document read for
 # this file states it.
-schema_version: "0.2"
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32f4
@@ -13,7 +13,14 @@ cores: [CORTEX-M4]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0298 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0298 Table 2, note 2); RM0390 section 33.6.1 places it in bits 31:16 and says user software can read the register.
+  read:
+    address: "0xE0042000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0390
+    section: "33.6.1"
 revisions:
   - name: A
     id_value: "0x1000"
@@ -28,3 +35,10 @@ source:
   title: STM32F446xC/xE device errata
   url: https://www.st.com/resource/en/errata_sheet/es0298-stm32f446xcxe-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0390
+  document_revision: "9"
+  date: 2026-02-03
+  title: STM32F446xx advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "33.6.1"

@@ -78,7 +78,7 @@
           "maxLength": 300
         },
         "read": {
-          "description": "v0.4 (P25): how code reads the value, copied from a vendor document: the address, the access width, and the field's lowest bit and width. document_id must be the map's source or id_value_source document; section names where the document gives the address and the field. get_revision_check writes C code only for maps that have it.",
+          "description": "v0.4 (P25): how code reads the value, copied from a vendor document: the address, the access width, and the field's lowest bit and width. document_id must be the map's source, id_value_source or read_source document; section names where the document gives the address and the field. get_revision_check writes C code only for maps that have it.",
           "type": "object",
           "additionalProperties": false,
           "required": ["address", "width", "lsb", "bits", "document_id", "section"],
@@ -114,6 +114,10 @@
     },
     "id_value_source": {
       "description": "v0.4: the vendor document the id_value entries (and device_id, when set) were taken from, when it is not the document in source. ST errata sheets often name the revisions by package marking and point to the reference manual for the REV_ID; the map then keeps the errata sheet in source and the reference manual here. Copied from that document, like source.",
+      "$ref": "common.schema.json#/$defs/source"
+    },
+    "read_source": {
+      "description": "v0.4 (P29): the vendor document id_source.read was taken from, when it is neither source nor id_value_source. An STM32 reference manual gives the DBGMCU_IDCODE address and the REV_ID bits while the errata sheet in source gives the REV_ID values. Copied from that document, like source.",
       "$ref": "common.schema.json#/$defs/source"
     },
     "cores": {
