@@ -182,6 +182,18 @@ straight from GitHub:
 uvx --from git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp mcu-errata-mcp --help
 ```
 
+This command connects to GitHub each time the server starts, to see whether
+the main branch moved, so it needs the network. To run without it, pin a
+commit: after the first run `uvx` starts the server from its cache, offline:
+
+```sh
+uvx --from git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp@<commit> mcu-errata-mcp
+```
+
+`<commit>` is a full commit id from the repository's history. The same
+`@<commit>` works in every client config below. Pinning also keeps the data
+fixed until you move the pin.
+
 The server speaks MCP over stdio. Options: `--data-dir DIR` to serve another
 data directory (or set `MCU_ERRATA_MCP_DATA_DIR`), `--no-extensions` to load
 only the core tools.
@@ -242,7 +254,7 @@ turns on to the job summary:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: BLogic-Microelectronic/mcu-errata-mcp/check@v1
+- uses: BLogic-Microelectronic/mcu-errata-mcp/check@main
   with:
     path: firmware      # default: the repository root
     fail-on: never      # or "errata": fail when any erratum is listed

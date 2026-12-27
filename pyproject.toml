@@ -3,7 +3,9 @@ name = "mcu-errata-mcp"
 version = "0.1.0.dev0"
 description = "Machine-readable MCU silicon errata, served to AI coding agents over MCP."
 readme = "README.md"
-license = "Apache-2.0"
+# The code is Apache-2.0; the bundled errata data is CC-BY-4.0, and the
+# Espressif data (from esp-chip-errata) CC-BY-SA-4.0.
+license = "Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0"
 license-files = ["LICENSE", "data/LICENSE", "data/espressif/LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "BLogic Microelectronic" }]
@@ -23,6 +25,13 @@ dependencies = [
     "pyyaml>=6.0",
     "jsonschema>=4.21",
 ]
+
+[project.urls]
+Homepage = "https://github.com/BLogic-Microelectronic/mcu-errata-mcp"
+Source = "https://github.com/BLogic-Microelectronic/mcu-errata-mcp"
+Issues = "https://github.com/BLogic-Microelectronic/mcu-errata-mcp/issues"
+Changelog = "https://github.com/BLogic-Microelectronic/mcu-errata-mcp/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/BLogic-Microelectronic/mcu-errata-mcp/blob/main/INTERFACE.md"
 
 [project.scripts]
 mcu-errata-mcp = "mcu_errata_mcp.core.server:main"
