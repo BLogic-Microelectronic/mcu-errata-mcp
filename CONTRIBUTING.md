@@ -152,12 +152,25 @@ uv run pytest
 ## Register reads for revision checks
 
 `id_source.read` in a revision map tells `get_revision_check` how code reads
-the revision value. Add it only from a vendor document you have open (the
-map's `source` or `id_value_source`): copy the register address, the access
-width and the field's bits from it, and give the section or table that prints
-them. Do not take an address from memory, from another family's manual or
-from vendor header files, and do not mark a read unverified: leave it out
-instead, and the tool says where to read the revision without giving code.
+the revision value. Add it only from a vendor source you have open: copy the
+register address, the access width and the field's bits from it, and give the
+section, table or file that prints them. The source is one of these:
+
+- a vendor document: the map's `source` or `id_value_source`, or the
+  reference manual named in `read_source`;
+- the vendor's own SDK register headers at a fixed commit, when the manual
+  does not name the register or gives another address than the code that runs
+  on the chip. ESP-IDF is the case today: the ESP32-C2, -C3, -P4 and -S3
+  addresses come from its `reg_base.h` and `efuse_reg.h` at the commit in
+  `importers/espressif/esp_idf_efuse.yaml`. Name the headers as a `kind: git`
+  entry with that commit in `sources/`, write any conflict with the manual in
+  `comm/`, and keep the values in a file that a test checks (as
+  `tests/query/test_esp_idf_efuse.py` does).
+
+Do not take an address from memory, from another family's manual, or from
+header files of a third party or at no fixed commit, and do not mark a read
+unverified: leave it out instead, and the tool says where to read the
+revision without giving code.
 
 ## Development boards
 

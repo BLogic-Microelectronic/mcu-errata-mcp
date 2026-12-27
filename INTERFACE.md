@@ -1,8 +1,8 @@
-# Core interface (schema v0.2)
+# Core interface (schema v0.4)
 
 What `src/core` offers to `src/query` and other extensions. Frozen at
-`schema/v0.1` (PR #1); v0.2 adds to it without removing or renaming anything
-(see `SCHEMA_PROPOSALS.md`). It changes only with explicit maintainer approval.
+`schema/v0.1` (PR #1); v0.2, v0.3 and v0.4 add to it without removing or
+renaming anything (see `SCHEMA_PROPOSALS.md`). It changes only with explicit maintainer approval.
 Import everything from `mcu_errata_mcp.core`.
 
 ## Loading data
@@ -45,6 +45,10 @@ and `4096` compare equal; `"3.0"` and `"v3.0"` compare equal; with
 Peripheral vocabulary: `canonical_peripheral(name) -> str | None` (`"twai"` ->
 `"can"`, unknown -> `None`) and `peripheral_vocabulary() -> PeripheralVocabulary`
 (`canonical_names`, `canonical(name)`, `is_canonical(name)`, `synonyms`).
+`read_peripheral_name(name) -> PeripheralName | None` also reads a numbered
+instance, port or pin (`"I2C1"` -> i2c, `"GPIOA"` and `"PA8"` -> gpio) and
+TI's `"usci"`/`"eusci"` (usart, spi, i2c); `canonical_peripherals(name)` gives
+its canonical names as a tuple.
 
 ## Reading what an agent typed (P12)
 
@@ -56,10 +60,15 @@ resolve_chip(dataset, query: str) -> ChipInfo
     # "esp32s3" and "ESP32-S3-WROOM-1" -> the ESP32-S3 group; "esp32c2" ->
     # ChipNotCoveredError (a series without data, not the shorter ESP32 group);
     # a tie -> AmbiguousChipError, whose device_ids name each candidate's
-    # device id; "0x433" or "DEV_ID 0x433" -> the group with that device_id (P16)
+    # device id; "0x433" or "DEV_ID 0x433" -> the group with that device_id (P16),
+    # and a whole IDCODE ("0x20010411") -> the group with its DEV_ID;
+    # a series name ("STM32WB55", "RP2350") -> its group when all its parts with
+    # data are in one; series_note(dataset, query, chip) then names those parts
 resolve_revision(dataset, chip, value: str | int) -> SiliconRevision
     # name or alias ("v3.1", "Z", "rev Z"), the value read from the chip
     # ("0x1001"), ESP-IDF's MXX integer (301) or a copied esptool line;
+    # a whole STM32 DBGMCU_IDCODE ("0x10076413") gives REV_ID from bits 31:16,
+    # and one whose DEV_ID (bits 11:0) is another chip's -> IdcodeDeviceMismatchError;
     # a bare number below 100 on a vM.X chip -> AmbiguousRevisionError
     # a register value that several revisions share ("0x100F" on STM32F4: Y and 4)
     # -> SharedRevisionValueError, which names them
@@ -78,7 +87,10 @@ with the family's chip groups listed) are `UnknownChipError`s; `AmbiguousRevisio
 (an Espressif "ECO3" given for a vM.X revision) are `AmbiguousRevisionError`s. A new tool that takes a chip or a revision from an
 agent should use these, so every tool reads input the same way.
 
-`SCHEMA_VERSION` is `"0.2"`; `SUPPORTED_SCHEMA_VERSIONS` is `("0.1", "0.2")`.
+`SCHEMA_VERSION` is `"0.4"`; `SUPPORTED_SCHEMA_VERSIONS` is `("0.1", "0.2", "0.3", "0.4")`.
+v0.3 adds reference-only records (`reference_only: true`); v0.4 lets a source
+date be month-only or null and adds the revision-map fields `id_value_source`,
+`read_source` and `id_source.read_bits`. Older files are read as they are.
 
 ## Types (frozen dataclasses, `to_dict()` on each)
 

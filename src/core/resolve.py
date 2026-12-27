@@ -364,6 +364,14 @@ def resolve_chip(
     dev = _device_id_query(q)
     if dev is not None:
         by_id = [c for c in chips if _norm_device_id(c.revision_map.device_id) == dev]
+        if not by_id and dev > 0xFFFF:
+            # A whole STM32 DBGMCU_IDCODE ("0x10076413"): DEV_ID is bits 11:0.
+            by_id = [
+                c
+                for c in chips
+                if "IDCODE" in c.revision_map.id_source.location.upper()
+                and _norm_device_id(c.revision_map.device_id) == dev & 0xFFF
+            ]
         if len(by_id) == 1:
             return by_id[0]
         if len(by_id) > 1:
@@ -602,6 +610,42 @@ def chips_in_text(
 # --------------------------------------------------------------------------- #
 
 
+_IDCODE_RE = re.compile(r"^(?:(?:DBGMCU_)?IDCODE\s*[:=]?\s*)?0x([0-9a-f]{5,8})$", re.IGNORECASE)
+
+
+class IdcodeDeviceMismatchError(UnknownRevisionError):
+    """A whole DBGMCU_IDCODE whose DEV_ID is not this chip group's."""
+
+    def __init__(self, part_number: str, value: str, known: list[str], dev: int, expected: int):
+        super().__init__(part_number, value, known)
+        self.args = (
+            (
+                f"{value} is a DBGMCU_IDCODE with DEV_ID 0x{dev:03X}, but {part_number} has DEV_ID "
+                f"0x{expected:03X}: the value was read from another chip, or the chip name is wrong."
+            ),
+        )
+
+
+def _rev_id_from_idcode(chip: ChipInfo, part: str, text: str, known: list[str]) -> str:
+    """REV_ID from a whole STM32 DBGMCU_IDCODE ("0x10076413" -> "0x1007").
+
+    IDCODE holds REV_ID in bits 31:16 and DEV_ID in bits 11:0. Only for chips
+    whose revisions are read from IDCODE's REV_ID; other text is returned as is.
+    """
+    ids = chip.revision_map.id_source
+    m = _IDCODE_RE.match(text)
+    if not m or "IDCODE" not in ids.location.upper() or ids.field.upper() != "REV_ID":
+        return text
+    value = int(m.group(1), 16)
+    if value <= 0xFFFF:
+        return text
+    dev = value & 0xFFF
+    expected = _norm_device_id(chip.revision_map.device_id)
+    if expected is not None and dev != expected:
+        raise IdcodeDeviceMismatchError(part, text, known, dev, expected)
+    return f"0x{value >> 16:04X}"
+
+
 def uses_version_ids(chip: ChipInfo) -> bool:
     """True if the chip's revisions are 'vM.X' versions (Espressif style).
 
@@ -636,6 +680,7 @@ def resolve_revision(
     known = [r.name for r in chip.revisions]
     text = str(value).strip()
     text = _REV_PREFIX.sub("", text).strip() or text
+    text = _rev_id_from_idcode(chip, part, text, known)
 
     try:
         return dataset.get_revision(chip, text)
