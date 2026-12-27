@@ -1,0 +1,11 @@
+# Manual Nordic freshness check (importers/nordic/README.md, "Monthly manual
+# check"). docs.nordicsemi.com answers GitHub's runners with HTTP 403, so the
+# check that compares data/nordic with Nordic's errata documents is run by a
+# person once a month, from a machine that can read the site, and recorded
+# here. importers/nordic/manual_check_due.py reads this file; the
+# nordic-manual-reminder.yml workflow runs it on the 1st of each month.
+schedule: monthly, in the first week of each month
+# Newest first. Each entry: date (YYYY-MM-DD), result ("current" or
+# "differs"), documents (how many the check read) and a short note. A check
+# that found differences names the PR that fixed them.
+checks: []

@@ -12,9 +12,31 @@ a record whose anomaly the page no longer lists, is reported. The front page
 has no version number, so a new version that only changes an anomaly's text
 is not seen. It writes nothing. The `nordic-freshness.yml` workflow runs it on
 demand only: docs.nordicsemi.com answered GitHub's runners with HTTP 403 on
-the first run, so there is no weekly schedule. Offline: `python
+the first run, so there is no weekly schedule; it is run by hand each month
+instead (see "Monthly manual check" below). Offline: `python
 importers/nordic/nordic_freshness.py --only nRF52840-Rev3-Errata --html
 nRF52840-Rev3-Errata=err_840.html` with a saved copy of the page.
+
+## Monthly manual check
+
+The site's 403 to GitHub's runners is not worked around: the check is run by
+a person in the first week of each month, from a machine that can read
+docs.nordicsemi.com, and the date is kept in
+`reports/freshness/nordic-manual.yaml`. The `nordic-manual-reminder.yml`
+workflow reads that date on the 1st of each month (it reads no Nordic page)
+and fails when no check is recorded or the last one is more than 35 days old.
+
+1. Update `main` and run `uv sync`.
+2. Run `uv run python importers/nordic/nordic_freshness.py`. Each cited
+   document prints `current`, `differs from the data` with the anomalies that
+   differ, or `could not check`.
+3. For a document that differs, read the new anomaly pages and update
+   `data/nordic` in its own pull request, as for any new data.
+4. Add the check at the top of `checks:` in
+   `reports/freshness/nordic-manual.yaml`: the date, `result: current` or
+   `result: differs`, `documents:` (how many documents step 2 read) and a
+   short note naming the pull request of step 3, if there was one.
+   `uv run python importers/nordic/manual_check_due.py` then prints "not due".
 
 Engineering-sample errata are not covered for any chip. Nordic also publishes
 errata for engineering samples of the nRF52810, nRF52811, nRF52820, nRF52832,

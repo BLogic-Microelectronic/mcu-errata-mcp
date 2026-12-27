@@ -5,9 +5,10 @@ name: Nordic errata document check
 # anomaly links compared with the records. Nothing is written.
 #
 # Manual only: docs.nordicsemi.com answered GitHub's runners with HTTP 403 on
-# the first run (2026-12-13), so a weekly schedule would only fail. Run it from
-# the Actions tab, or run importers/nordic/nordic_freshness.py where the site
-# can be read.
+# the first run (2026-12-13), so a weekly schedule would only fail. It is run
+# by hand each month instead, from a machine that can read the site
+# (importers/nordic/README.md, "Monthly manual check"), and
+# nordic-manual-reminder.yml says when that is due.
 
 on:
   workflow_dispatch:
