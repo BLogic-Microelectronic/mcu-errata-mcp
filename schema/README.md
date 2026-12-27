@@ -21,7 +21,10 @@ JSON Schema (draft 2020-12) for the YAML files under `data/`. Version history:
   `id_source.read`, how code reads the revision value (address, access width,
   field bits, and the document and section that give them), and (P29)
   `read_source`, the document that read comes from when it is neither
-  `source` nor `id_value_source`, such as an STM32 reference manual.
+  `source` nor `id_value_source`, such as an STM32 reference manual. Also
+  in v0.4 (P30): `id_source.read_bits`, a revision read bit by bit over one
+  or more registers (Espressif eFuse), with each revision's bit pattern from
+  the source document; a map has `read` or `read_bits`, not both.
 
 The schema changes only through a reviewed change with explicit approval from
 the maintainers.

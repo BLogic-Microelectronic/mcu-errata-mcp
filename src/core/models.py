@@ -329,6 +329,42 @@ class RegisterRead:
 
 
 @dataclass(frozen=True, slots=True)
+class RevisionBit:
+    """One bit of a revision read bit by bit (P30): register name, address, bit."""
+
+    register: str
+    address: int
+    bit: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"register": self.register, "address": f"0x{self.address:08X}", "bit": self.bit}
+
+
+@dataclass(frozen=True, slots=True)
+class RevisionBits:
+    """A revision read bit by bit (P30), most significant bit first.
+
+    ``values`` pairs each revision name with the bit pattern the source
+    document's table gives for it, as a string of 0 and 1 in ``bits`` order.
+    """
+
+    bits: tuple[RevisionBit, ...]
+    values: tuple[tuple[str, str], ...]
+    document_id: str
+    section: str
+    bits_section: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "bits": [b.to_dict() for b in self.bits],
+            "values": dict(self.values),
+            "document_id": self.document_id,
+            "section": self.section,
+            "bits_section": self.bits_section,
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class IdSource:
     """Where software reads the revision value (register/eFuse and field)."""
 
@@ -336,6 +372,8 @@ class IdSource:
     field: str
     notes: str | None = None
     read: RegisterRead | None = None
+    # P30: a revision read bit by bit, instead of read.
+    read_bits: RevisionBits | None = None
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {"location": self.location, "field": self.field}
@@ -343,6 +381,8 @@ class IdSource:
             out["notes"] = self.notes
         if self.read is not None:
             out["read"] = self.read.to_dict()
+        if self.read_bits is not None:
+            out["read_bits"] = self.read_bits.to_dict()
         return out
 
 

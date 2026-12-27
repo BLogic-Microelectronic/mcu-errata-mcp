@@ -47,6 +47,8 @@ from .models import (
     IdSource,
     Impact,
     RegisterRead,
+    RevisionBit,
+    RevisionBits,
     RevisionMap,
     SiliconRevision,
     SourceRef,
@@ -537,6 +539,7 @@ def _load(
             problems.extend(_check_location(file, "", m.vendor, m.family, vendor_dir, family_dir))
             problems.extend(_check_date_version(file, "/source/date", m.source, doc))
             problems.extend(_check_register_read(file, m, doc))
+            problems.extend(_check_revision_bits(file, m, doc))
             if m.id_value_source is not None:
                 if str(doc["schema_version"]) != "0.4":
                     problems.append(ValidationProblem(file, "/id_value_source", "needs schema_version '0.4' in this file"))
@@ -690,6 +693,53 @@ def _check_register_read(file: Path, m: RevisionMap, doc: dict[str, Any]) -> lis
     if read.address % (read.width // 8):
         out.append(ValidationProblem(file, f"{loc}/address", f"is not aligned for a {read.width}-bit read"))
     if "id_source.read" in m.unverified_fields or "id_source" in m.unverified_fields:
+        out.append(ValidationProblem(file, loc, "a read must be confirmed from its document; leave it out instead"))
+    return out
+
+
+def _check_revision_bits(file: Path, m: RevisionMap, doc: dict[str, Any]) -> list[ValidationProblem]:
+    """id_source.read_bits (P30): schema 0.4, documents of the map, patterns that fit."""
+    rb = m.id_source.read_bits
+    if rb is None:
+        return []
+    out = []
+    loc = "/id_source/read_bits"
+    if str(doc["schema_version"]) != "0.4":
+        out.append(ValidationProblem(file, loc, "needs schema_version '0.4' in this file"))
+    if m.id_source.read is not None:
+        out.append(ValidationProblem(file, loc, "a map has read or read_bits, not both"))
+    docs = {m.source.document_id}
+    if m.id_value_source is not None:
+        docs.add(m.id_value_source.document_id)
+    if m.read_source is not None:
+        docs.add(m.read_source.document_id)
+    if rb.document_id not in docs:
+        out.append(
+            ValidationProblem(
+                file,
+                f"{loc}/document_id",
+                f"{rb.document_id!r} is neither source, id_value_source nor read_source of this map",
+            )
+        )
+    names = {n for r in m.revisions for n in r.names()}
+    patterns: dict[str, str] = {}
+    for name, pattern in rb.values:
+        if name not in names:
+            out.append(ValidationProblem(file, f"{loc}/values/{name}", "is not a revision of this map"))
+        if len(pattern) != len(rb.bits):
+            out.append(ValidationProblem(file, f"{loc}/values/{name}", f"has {len(pattern)} bits, bits lists {len(rb.bits)}"))
+        if pattern in patterns:
+            out.append(ValidationProblem(file, f"{loc}/values/{name}", f"reads the same bits as {patterns[pattern]!r}"))
+        patterns.setdefault(pattern, name)
+    addr: dict[str, int] = {}
+    for i, b in enumerate(rb.bits):
+        if b.address % 4:
+            out.append(ValidationProblem(file, f"{loc}/bits/{i}/address", "is not aligned for a 32-bit read"))
+        if addr.setdefault(b.register, b.address) != b.address:
+            out.append(ValidationProblem(file, f"{loc}/bits/{i}/address", f"differs from the other bits of {b.register}"))
+    if len({(b.address, b.bit) for b in rb.bits}) != len(rb.bits):
+        out.append(ValidationProblem(file, f"{loc}/bits", "lists a bit twice"))
+    if "id_source.read_bits" in m.unverified_fields or "id_source" in m.unverified_fields:
         out.append(ValidationProblem(file, loc, "a read must be confirmed from its document; leave it out instead"))
     return out
 
@@ -946,6 +996,19 @@ def _register_read_from_doc(d: dict[str, Any]) -> RegisterRead:
     )
 
 
+def _revision_bits_from_doc(d: dict[str, Any]) -> RevisionBits:
+    return RevisionBits(
+        bits=tuple(
+            RevisionBit(register=str(b["register"]), address=int(b["address"], 16), bit=int(b["bit"]))
+            for b in d["bits"]
+        ),
+        values=tuple((str(k), str(v)) for k, v in d["values"].items()),
+        document_id=str(d["document_id"]),
+        section=str(d["section"]),
+        bits_section=str(d["bits_section"]),
+    )
+
+
 def _revision_map_from_doc(d: dict[str, Any]) -> RevisionMap:
     ids = d["id_source"]
     return RevisionMap(
@@ -957,6 +1020,7 @@ def _revision_map_from_doc(d: dict[str, Any]) -> RevisionMap:
             field=ids["field"],
             notes=ids.get("notes"),
             read=_register_read_from_doc(ids["read"]) if "read" in ids else None,
+            read_bits=_revision_bits_from_doc(ids["read_bits"]) if "read_bits" in ids else None,
         ),
         revisions=tuple(
             SiliconRevision(

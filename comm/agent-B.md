@@ -2051,3 +2051,15 @@ Summary: get_revision_check now reads FICR INFO.VARIANT on nRF52805, nRF52810, n
 - nRF52810 revision 1 also ships with build codes Bx0 (QFAA) and Cx0 (QCAA) (other_id_values B and C); the code gets a macro for each (`..._REV_1_B`, `..._REV_1_C`).
 - Not verified, no code: nRF52820, nRF52833 and nRF52840. Their PS FICR page describes INFO.VARIANT as "last two letters of Package Variant and first two characters of Build Code, encoded in ASCII" but lists no values and gives no byte order, so the bits that hold the letter are not stated in the PS. Their compatibility matrices give build codes only. Taking the byte order from another chip's PS would be inference.
 Needs human: no
+
+### B-194 · 2026-12-27 · fyi · open
+Summary: get_revision_check now reads the eFuse chip revision bits of ESP32, ESP32-C3, -C5, -C6, -C61, -H2, -S2 and -S3 (P30 read_bits); ESP32-C2, -P4 and -S31 stay no_verified_register.
+- Bits and each revision's pattern: the errata document's "Chip Revision Identification, eFuse Bits" table (esp-chip-errata commit 3ccc6f1). For all but the ESP32 the patterns are major and minor in binary; the ESP32's major is not (v3.0 sets APB_CTRL_DATE[31], EFUSE_BLK0_RDATA5[20] and EFUSE_BLK0_RDATA3[15]), so the code returns the bit pattern and compares macros, not major*100+minor.
+- The importer writes read_bits: bits and patterns from the table on each run, addresses from importers/espressif/revision_registers.yaml (hand-copied from the TRMs).
+- Addresses: each TRM's register summary plus its eFuse controller base (ESP32 v5.9, C3 v1.4, S3 v1.8, C6 v1.2, H2 v1.2, C5 v1.1, C61 v1.0, S2 v1.3; sources/espressif.yaml has their SHA-256). ESP32's APB_CTRL_DATE is SYSCON_DATE_REG at 0x3FF6607C: TRM v5.9's revision history renames the APB_CTRL prefix to SYSCON. ESP32-S2 uses the PeriBUS2 base 0x6001A000 (TRM Table 4.4-1).
+- Not verified, no code:
+  - ESP32-C2: the errata names EFUSE_BLK2_DATA1_REG; the ESP8684 TRM v1.3 has EFUSE_RD_BLK2_DATA1_REG and no register by the errata's name. Same register by its offset is likely but not stated.
+  - ESP32-P4: the errata names EFUSE_RD_MAC_SPI_SYS_2_REG; the only TRM found (for chip revision v1.3, pre-release v0.4) has EFUSE_RD_MAC_SYS_2_REG, and the map's v3.x revisions are outside it.
+  - ESP32-S31: TRM pre-release v0.2 has no eFuse register summary.
+- ESP-IDF's source would settle C2 and P4, but this session cannot read the esp-idf repository (only attached repositories are in scope) and docs.espressif.com, which hosts the ESP-IDF eFuse tables, is refused by this environment's proxy.
+Needs human: no
