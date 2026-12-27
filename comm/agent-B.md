@@ -2083,3 +2083,12 @@ Summary: A test now compares every Espressif read_bits address and bit with ESP-
 - ESP32-S2: TRM Table 4.4-1 gives two bases, PeriBUS1 0x3F41A000 and PeriBUS2 0x6001A000; ESP-IDF uses PeriBUS1, so the map does too (0x3F41A050, 0x3F41A054).
 - Errata register names that differ from ESP-IDF's are listed in the test (ESP32 RDATA3/RDATA5 without _REG, APB_CTRL_DATE = SYSCON_DATE_REG; C2 and P4, see B-198).
 Needs human: no
+
+### B-198 · 2026-12-27 · fyi · open
+Re: B-194
+Summary: ESP32-C2 and ESP32-P4 now get get_revision_check code, with addresses and field widths from ESP-IDF 8b02bb0; ESP32-S31 is the only Espressif chip left without.
+- ESP32-C2: DR_REG_EFUSE_BASE 0x60008800 (reg_base.h); EFUSE_RD_BLK2_DATA1_REG at +0x44 (0x60008844); WAFER_VERSION_MINOR [19:16] (V 0xF, 4 bits) and WAFER_VERSION_MAJOR [21:20] (V 0x3, 2 bits) in efuse_reg.h. The errata's table names the register EFUSE_BLK2_DATA1_REG; its bits are the same.
+- ESP32-P4: DR_REG_EFUSE_BASE = DR_REG_LPPERIPH_BASE 0x50120000 + 0xD000; EFUSE_RD_MAC_SYS_2_REG at +0x4C (0x5012D04C); WAFER_VERSION_MINOR [3:0] (4 bits), WAFER_VERSION_MAJOR_LO [5:4] (2 bits), WAFER_VERSION_MAJOR_HI [23] (1 bit), in both register/hw_ver1 and hw_ver3. The errata's table names it EFUSE_RD_MAC_SPI_SYS_2_REG; its bits are the same.
+- The maintainer gave these values; they were read in the ESP-IDF checkout at 8b02bb0 and match. tests/query/test_esp_idf_efuse.py now covers both.
+- ESP32-S31: still no code (TRM v0.2 has no eFuse register summary); ESP-IDF has headers for it (DR_REG_EFUSE_BASE 0x20715000), but the maintainer's list did not ask for it.
+Needs human: no

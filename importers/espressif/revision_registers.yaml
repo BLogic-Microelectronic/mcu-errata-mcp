@@ -7,11 +7,8 @@
 # id_source.read_bits and read_source. A target missing here keeps no read.
 #
 # Not listed, with the reason (comm/agent-B.md B-194):
-#   esp32c2: the errata names EFUSE_BLK2_DATA1_REG; the ESP8684 TRM v1.3 names
-#            only EFUSE_RD_BLK2_DATA1_REG.
-#   esp32p4: the errata names EFUSE_RD_MAC_SPI_SYS_2_REG; the TRM for chip
-#            revision v1.3 (pre-release v0.4) names EFUSE_RD_MAC_SYS_2_REG.
-#   esp32s31: TRM pre-release v0.2 has no eFuse register summary.
+#   esp32s31: TRM pre-release v0.2 has no eFuse register summary, and the
+#            ESP-IDF headers were not checked against it.
 esp32:
   document_id: ESP32-TRM
   document_revision: v5.9
@@ -123,3 +120,32 @@ esp32s2:
     EFUSE_RD_MAC_SPI_SYS_3_REG: 0x3F41A050
     EFUSE_RD_MAC_SPI_SYS_4_REG: 0x3F41A054
   note: Addresses are on PeriBUS1, as in ESP-IDF.
+esp32c2:
+  # ESP-IDF 8b02bb0: reg_base.h DR_REG_EFUSE_BASE 0x60008800; efuse_reg.h
+  # EFUSE_RD_BLK2_DATA1_REG at +0x44 with WAFER_VERSION_MINOR [19:16] (V 0xF)
+  # and WAFER_VERSION_MAJOR [21:20] (V 0x3), the bits the errata table lists
+  # under the name EFUSE_BLK2_DATA1_REG.
+  document_id: ESP-IDF-esp32c2
+  document_revision: 8b02bb0
+  date: "2026-12-25"
+  title: ESP-IDF components/soc/esp32c2 register headers
+  url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/soc/esp32c2/register/soc
+  section: reg_base.h, efuse_reg.h
+  registers:
+    EFUSE_BLK2_DATA1_REG: 0x60008844
+  note: The errata's EFUSE_BLK2_DATA1_REG is ESP-IDF's EFUSE_RD_BLK2_DATA1_REG.
+esp32p4:
+  # ESP-IDF 8b02bb0: reg_base.h DR_REG_EFUSE_BASE = DR_REG_LPPERIPH_BASE
+  # (0x50120000) + 0xD000; efuse_reg.h EFUSE_RD_MAC_SYS_2_REG at +0x4C with
+  # WAFER_VERSION_MINOR [3:0], WAFER_VERSION_MAJOR_LO [5:4] and
+  # WAFER_VERSION_MAJOR_HI [23], the bits the errata table lists under the name
+  # EFUSE_RD_MAC_SPI_SYS_2_REG. register/hw_ver1 and hw_ver3 agree.
+  document_id: ESP-IDF-esp32p4
+  document_revision: 8b02bb0
+  date: "2026-12-25"
+  title: ESP-IDF components/soc/esp32p4 register headers
+  url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/soc/esp32p4/register/hw_ver3/soc
+  section: reg_base.h, efuse_reg.h
+  registers:
+    EFUSE_RD_MAC_SPI_SYS_2_REG: 0x5012D04C
+  note: The errata's EFUSE_RD_MAC_SPI_SYS_2_REG is ESP-IDF's EFUSE_RD_MAC_SYS_2_REG.

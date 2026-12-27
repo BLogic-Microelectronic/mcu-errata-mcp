@@ -124,3 +124,15 @@ documents:
   url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/hal/esp32s3/efuse_hal.c
   kind: git
   commit: 8b02bb0caf82d78220da9e776d8fba8aa391f375
+- document_id: ESP-IDF-esp32c2
+  document_revision: '8b02bb0'
+  date: '2026-12-25'
+  url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/soc/esp32c2/register/soc
+  kind: git
+  commit: 8b02bb0caf82d78220da9e776d8fba8aa391f375
+- document_id: ESP-IDF-esp32p4
+  document_revision: '8b02bb0'
+  date: '2026-12-25'
+  url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/soc/esp32p4/register/hw_ver3/soc
+  kind: git
+  commit: 8b02bb0caf82d78220da9e776d8fba8aa391f375

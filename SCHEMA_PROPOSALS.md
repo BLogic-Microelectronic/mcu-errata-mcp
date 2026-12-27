@@ -668,7 +668,8 @@ reads one field of one register, so it cannot say this.
   Reference Manual's register summary and eFuse controller base address
   (`read_source`). On the ESP32, the errata's APB_CTRL_DATE is SYSCON_DATE_REG
   in TRM v5.9, whose revision history renames the APB_CTRL prefix to SYSCON.
-  ESP32-C2, -P4 and -S31 keep no code (comm/agent-B.md B-194).
+  ESP32-C2, -P4 and -S31 kept no code at first (comm/agent-B.md B-194);
+  C2 and P4 were added from ESP-IDF 8b02bb0's register headers (B-198).
 - Exceptions (added 2026-12-27, maintainer's item 2): `read_bits.exceptions`
   lists cases where the vendor's own code reads a revision other than the bits
   say: the revision, the register fields it tests (register, address, lsb,
