@@ -18,28 +18,28 @@ cores: null
 id_source:
   location: eFuse (chip revision vM.X)
   field: major and minor chip revision
-  notes: 'Bits and patterns: the errata document''s eFuse bit table. Addresses: ESP32-C3-TRM register
-    summary and eFuse base. ESP-IDF''s esp_chip_info_t.revision gives major*100+minor (301 = v3.1); the
-    generated code returns the bit pattern.'
+  notes: 'Bits and patterns: the errata document''s eFuse bit table. Addresses: ESP-IDF-esp32c3 register
+    headers. ESP-IDF''s esp_chip_info_t.revision gives major*100+minor (301 = v3.1); the generated code
+    returns the bit pattern.'
   read_bits:
     bits:
     - register: EFUSE_RD_MAC_SPI_SYS_5_REG
-      address: '0x6001A058'
+      address: '0x60008858'
       bit: 25
     - register: EFUSE_RD_MAC_SPI_SYS_5_REG
-      address: '0x6001A058'
+      address: '0x60008858'
       bit: 24
     - register: EFUSE_RD_MAC_SPI_SYS_5_REG
-      address: '0x6001A058'
+      address: '0x60008858'
       bit: 23
     - register: EFUSE_RD_MAC_SPI_SYS_3_REG
-      address: '0x6001A050'
+      address: '0x60008850'
       bit: 20
     - register: EFUSE_RD_MAC_SPI_SYS_3_REG
-      address: '0x6001A050'
+      address: '0x60008850'
       bit: 19
     - register: EFUSE_RD_MAC_SPI_SYS_3_REG
-      address: '0x6001A050'
+      address: '0x60008850'
       bit: 18
     values:
       v0.0: '000000'
@@ -48,8 +48,8 @@ id_source:
       v0.3: '000011'
       v0.4: '000100'
       v1.1: '010001'
-    document_id: ESP32-C3-TRM
-    section: 4.4, Table 3.3-3
+    document_id: ESP-IDF-esp32c3
+    section: reg_base.h, efuse_reg.h
     bits_section: Chip Revision Identification, eFuse Bits
 id_encoding: major_minor_mxx
 revisions:
@@ -74,9 +74,9 @@ source:
   title: ESP32-C3 Series SoC Errata
   archive_url: https://github.com/espressif/esp-chip-errata/blob/3ccc6f185bf255c6821765abdbbda243952e05df/docs/en/01-chip-identification/esp32c3/efuse-field-identification.rst
 read_source:
-  document_id: ESP32-C3-TRM
-  document_revision: v1.4
-  date: '2026-03-26'
-  title: ESP32-C3 Technical Reference Manual
-  url: https://documentation.espressif.com/esp32-c3_technical_reference_manual_en.pdf
-  section: 4.4, Table 3.3-3
+  document_id: ESP-IDF-esp32c3
+  document_revision: 8b02bb0
+  date: '2026-12-25'
+  title: ESP-IDF components/soc/esp32c3 register headers
+  url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/soc/esp32c3/register/soc
+  section: reg_base.h, efuse_reg.h

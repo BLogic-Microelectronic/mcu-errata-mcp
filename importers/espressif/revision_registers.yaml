@@ -2,7 +2,8 @@
 # documents' "Chip Revision Identification, eFuse Bits" table names each bit by
 # register; the addresses below come from the target's Technical Reference
 # Manual: its eFuse register summary (an offset) plus the eFuse controller base
-# address of its memory map. esp_errata_import.py turns them into
+# address of its memory map, or, where the TRM disagrees with ESP-IDF, from
+# ESP-IDF's register headers. esp_errata_import.py turns them into
 # id_source.read_bits and read_source. A target missing here keeps no read.
 #
 # Not listed, with the reason (comm/agent-B.md B-194):
@@ -27,16 +28,19 @@ esp32:
     APB_CTRL_DATE: 0x3FF6607C
   note: APB_CTRL_DATE is SYSCON_DATE_REG (APB_CTRL renamed SYSCON in the TRM).
 esp32c3:
-  document_id: ESP32-C3-TRM
-  document_revision: v1.4
-  date: "2026-03-26"
-  title: ESP32-C3 Technical Reference Manual
-  url: https://documentation.espressif.com/esp32-c3_technical_reference_manual_en.pdf
-  section: 4.4, Table 3.3-3
-  # eFuse Controller base 0x6001A000 (Table 3.3-3) + offsets 0x50, 0x58 (4.4).
+  # ESP-IDF, not the TRM: TRM v1.4 Table 3.3-3 puts the eFuse Controller at
+  # 0x6001_A000, but ESP-IDF's reg_base.h (DR_REG_EFUSE_BASE) gives 0x60008800,
+  # inside the TRM's "Low-Power Management" range 0x6000_8000-0x6000_8FFF. The
+  # offsets 0x50 and 0x58 agree (TRM 4.4, efuse_reg.h). comm/agent-B.md B-195.
+  document_id: ESP-IDF-esp32c3
+  document_revision: 8b02bb0
+  date: "2026-12-25"
+  title: ESP-IDF components/soc/esp32c3 register headers
+  url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/soc/esp32c3/register/soc
+  section: reg_base.h, efuse_reg.h
   registers:
-    EFUSE_RD_MAC_SPI_SYS_3_REG: 0x6001A050
-    EFUSE_RD_MAC_SPI_SYS_5_REG: 0x6001A058
+    EFUSE_RD_MAC_SPI_SYS_3_REG: 0x60008850
+    EFUSE_RD_MAC_SPI_SYS_5_REG: 0x60008858
 esp32s3:
   document_id: ESP32-S3-TRM
   document_revision: v1.8

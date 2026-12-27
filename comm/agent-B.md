@@ -2063,3 +2063,11 @@ Summary: get_revision_check now reads the eFuse chip revision bits of ESP32, ESP
   - ESP32-S31: TRM pre-release v0.2 has no eFuse register summary.
 - ESP-IDF's source would settle C2 and P4, but this session cannot read the esp-idf repository (only attached repositories are in scope) and docs.espressif.com, which hosts the ESP-IDF eFuse tables, is refused by this environment's proxy.
 Needs human: no
+
+### B-195 · 2026-12-27 · fyi · open
+Re: B-194
+Summary: ESP32-C3's eFuse base was wrong in get_revision_check: TRM v1.4 and ESP-IDF disagree, and the map now follows ESP-IDF (0x60008800).
+- TRM v1.4 (2026-03-26), Table 3.3-3, re-read: "eFuse Controller 0x6001_A000 - 0x6001_AFFF"; 0x6000_8000 - 0x6000_8FFF is "Low-Power Management". ESP-IDF 8b02bb0, components/soc/esp32c3/register/soc/reg_base.h: `#define DR_REG_EFUSE_BASE 0x60008800`. The register offsets agree (0x50, 0x58: TRM 4.4 and efuse_reg.h).
+- The maintainer reported the difference and asked to use ESP-IDF's address. EFUSE_RD_MAC_SPI_SYS_3_REG is now 0x60008850 and SYS_5 0x60008858; read_source is ESP-IDF-esp32c3 (commit 8b02bb0).
+- Not settled from documents alone: which one the silicon answers at. ESP-IDF is the code that runs on the chip, so its value is used.
+Needs human: no
