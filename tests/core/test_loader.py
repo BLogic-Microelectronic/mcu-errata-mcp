@@ -170,3 +170,32 @@ def test_old_data_dir_variable_still_works(monkeypatch, tmp_path):
     assert default_data_dir() == tmp_path / "old"
     monkeypatch.setenv(DATA_DIR_ENV, str(tmp_path / "new"))
     assert default_data_dir() == tmp_path / "new"
+
+
+
+def test_deferred_dataset_waits_for_the_load_and_forwards(dataset):
+    import threading
+
+    from mcu_errata_mcp.core.server import DeferredDataset
+
+    gate = threading.Event()
+
+    def load():
+        gate.wait(5)
+        return dataset
+
+    deferred = DeferredDataset(load)
+    gate.set()
+    assert deferred.chips() == dataset.chips()
+    assert deferred.records is dataset.records
+
+
+def test_deferred_dataset_raises_the_load_error_on_use():
+    from mcu_errata_mcp.core.server import DeferredDataset
+
+    def load():
+        raise RuntimeError("broken data")
+
+    deferred = DeferredDataset(load)
+    with pytest.raises(RuntimeError, match="broken data"):
+        deferred.chips()
