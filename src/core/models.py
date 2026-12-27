@@ -341,6 +341,44 @@ class RevisionBit:
 
 
 @dataclass(frozen=True, slots=True)
+class FieldCondition:
+    """A register field that must hold ``value`` (P30 exceptions)."""
+
+    register: str
+    address: int
+    lsb: int
+    bits: int
+    value: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "register": self.register,
+            "address": f"0x{self.address:08X}",
+            "lsb": self.lsb,
+            "bits": self.bits,
+            "value": self.value,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class RevisionException:
+    """When every condition holds, the vendor's code reads ``revision`` whatever the bits say."""
+
+    revision: str
+    when: tuple[FieldCondition, ...]
+    document_id: str
+    section: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "revision": self.revision,
+            "when": [c.to_dict() for c in self.when],
+            "document_id": self.document_id,
+            "section": self.section,
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class RevisionBits:
     """A revision read bit by bit (P30), most significant bit first.
 
@@ -353,15 +391,19 @@ class RevisionBits:
     document_id: str
     section: str
     bits_section: str
+    exceptions: tuple[RevisionException, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "bits": [b.to_dict() for b in self.bits],
             "values": dict(self.values),
             "document_id": self.document_id,
             "section": self.section,
             "bits_section": self.bits_section,
         }
+        if self.exceptions:
+            out["exceptions"] = [e.to_dict() for e in self.exceptions]
+        return out
 
 
 @dataclass(frozen=True, slots=True)

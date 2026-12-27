@@ -165,7 +165,7 @@ def test_nrf52_without_info_variant_values_gets_no_code(dataset, chip):
 ESP_TRM = {
     "ESP32": ("ESP32-TRM", "0x3FF5A014UL"),
     "ESP32-C3": ("ESP-IDF-esp32c3", "0x60008858UL"),
-    "ESP32-S3": ("ESP32-S3-TRM", "0x60007058UL"),
+    "ESP32-S3": ("ESP-IDF-esp32s3", "0x60007058UL"),
     "ESP32-C6": ("ESP32-C6-TRM", "0x600B0850UL"),
     "ESP32-H2": ("ESP32-H2-TRM", "0x600B0850UL"),
     "ESP32-C5": ("ESP32-C5-TRM", "0x600B484CUL"),
@@ -179,6 +179,20 @@ def test_esp32c3_uses_the_esp_idf_efuse_base(dataset):
     # 0x60008800, which its drivers use; the map follows ESP-IDF (comm B-195).
     code = revision_check(dataset, "ESP32-C3")["code"]
     assert "0x60008850UL" in code and "0x60008858UL" in code and "0x6001A0" not in code
+
+
+def test_esp32s3_eco0_reads_as_v0_0(dataset):
+    # ESP-IDF 8b02bb0 hal/esp32s3/efuse_hal.c is_eco0(): minor low bits 0 and
+    # eFuse block version v1.1 mean v0.0, whatever SYS_5[25:23] holds.
+    out = revision_check(dataset, "ESP32-S3")
+    code = out["code"]
+    assert "#define MCU_ERRATA_ESP32_S3_EFUSE_RD_SYS_PART1_DATA4_REG_ADDR 0x6000706CUL" in code
+    assert "MCU_ERRATA_ESP32_S3_EFUSE_RD_MAC_SPI_SYS_3_REG_ADDR >> 18) & 0x7UL) == 0UL" in code
+    assert "MCU_ERRATA_ESP32_S3_EFUSE_RD_SYS_PART1_DATA4_REG_ADDR >> 0) & 0x3UL) == 1UL" in code
+    assert "MCU_ERRATA_ESP32_S3_EFUSE_RD_MAC_SPI_SYS_3_REG_ADDR >> 24) & 0x7UL) == 1UL" in code
+    assert "return MCU_ERRATA_ESP32_S3_REV_V0_0;" in code
+    (exc,) = resolve_chip(dataset, "ESP32-S3").revision_map.id_source.read_bits.exceptions
+    assert exc.revision == "v0.0" and exc.section == "hal/esp32s3/efuse_hal.c is_eco0()"
 
 
 @pytest.mark.parametrize("chip", sorted(ESP_TRM))
@@ -358,4 +372,39 @@ def test_read_bits_load_and_give_code(tmp_path):
 def test_bad_read_bits_are_rejected(tmp_path, lines, version, message):
     with pytest.raises(DataValidationError) as err:
         load_dataset(_with_read(tmp_path, lines, version))
+    assert message in str(err.value)
+
+
+EXCEPTION = """    exceptions:
+      - revision: A
+        when:
+          - register: FAKE_HI
+            address: "0x10000004"
+            lsb: 4
+            bits: 2
+            value: 1
+        document_id: FAKE-ES0001
+        section: "1.3"
+"""
+
+
+def test_read_bits_exception_gives_an_early_return(tmp_path):
+    ds = load_dataset(_with_read(tmp_path, READ_BITS + EXCEPTION))
+    code = revision_check(ds, "ACME100xx")["code"]
+    assert "MCU_ERRATA_ACME100XX_FAKE_HI_ADDR >> 4) & 0x3UL) == 1UL) {" in code
+    assert "return MCU_ERRATA_ACME100XX_REV_A;" in code
+
+
+@pytest.mark.parametrize(
+    "lines, message",
+    [
+        (EXCEPTION.replace("revision: A", "revision: Z"), "has no pattern in values"),
+        (EXCEPTION.replace("value: 1", "value: 4"), "does not fit 2 bits"),
+        (EXCEPTION.replace('"0x10000004"', '"0x10000010"'), "differs from the other uses of FAKE_HI"),
+        (EXCEPTION.replace("        document_id: FAKE-ES0001", "        document_id: OTHER"), "neither source"),
+    ],
+)
+def test_bad_read_bits_exceptions_are_rejected(tmp_path, lines, message):
+    with pytest.raises(DataValidationError) as err:
+        load_dataset(_with_read(tmp_path, READ_BITS + lines))
     assert message in str(err.value)

@@ -440,8 +440,9 @@ nRF52810, nRF52811 and nRF52832 read the build code letter from FICR
 INFO.VARIANT, as their Product Specifications give it. ESP32, ESP32-C3, -C5,
 -C6, -C61, -H2, -S2 and -S3 read the eFuse bits of their errata document's
 chip revision table (`id_source.read_bits`) at the addresses of their
-Technical Reference Manual; the code returns the bit pattern, and each
-revision has a macro.
+Technical Reference Manual or ESP-IDF; the code returns the bit pattern, and
+each revision has a macro. On the ESP32-S3 it first checks ESP-IDF's v0.0
+exception (eFuse block version v1.1).
 
 ### Prompt `errata_aware_coding`
 

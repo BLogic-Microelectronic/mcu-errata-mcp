@@ -903,7 +903,7 @@ def _read_bits(
     missing = sorted({r for r, _ in bits} - set(addresses))
     if missing:
         raise ImportErrorReport(f"{doc.series}: revision_registers.yaml has no address for {missing}")
-    return {
+    out: dict[str, Any] = {
         "bits": [
             {"register": r, "address": f"0x{int(addresses[r]):08X}", "bit": b} for r, b in bits
         ],
@@ -912,6 +912,31 @@ def _read_bits(
         "section": regs["section"],
         "bits_section": "Chip Revision Identification, eFuse Bits",
     }
+    exceptions = []
+    for e in regs.get("exceptions") or ():
+        when = []
+        for c in e["when"]:
+            if c["register"] not in addresses:
+                raise ImportErrorReport(
+                    f"{doc.series}: revision_registers.yaml has no address for {c['register']}"
+                )
+            when.append(
+                {
+                    "register": c["register"],
+                    "address": f"0x{int(addresses[c['register']]):08X}",
+                    "lsb": int(c["lsb"]),
+                    "bits": int(c["bits"]),
+                    "value": int(c["value"]),
+                }
+            )
+        if e["revision"] not in patterns:
+            raise ImportErrorReport(f"{doc.series}: exception for {e['revision']}, which the table does not list")
+        exceptions.append(
+            {"revision": e["revision"], "when": when, "document_id": regs["document_id"], "section": e["section"]}
+        )
+    if exceptions:
+        out["exceptions"] = exceptions
+    return out
 
 
 def _clean(value: Any) -> Any:

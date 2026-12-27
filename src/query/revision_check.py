@@ -214,6 +214,9 @@ def _c_code_bits(info: ChipInfo) -> str:
     regs: dict[str, int] = {}
     for b in rb.bits:
         regs.setdefault(b.register, b.address)
+    for r in rb.exceptions:
+        for c in r.when:
+            regs.setdefault(c.register, c.address)
     for reg, addr in regs.items():
         lines.append(f"#define {key}_{_ident(reg)}_ADDR 0x{addr:08X}UL")
     terms = []
@@ -226,12 +229,18 @@ def _c_code_bits(info: ChipInfo) -> str:
     for name, pattern in rb.values:
         if name in names:
             lines.append(f"#define {key}_REV_{_ident(name)} 0x{int(pattern, 2):X}UL /* bits {pattern} */")
-    lines += [
-        "",
-        f"static inline uint32_t {fn}(void)",
-        "{",
-        f"    return {key}_REV_READ();",
-        "}",
-        "",
-    ]
+    lines += ["", f"static inline uint32_t {fn}(void)", "{"]
+    for r in rb.exceptions:
+        edoc = _document(m, r.document_id)
+        tests = " &&\n        ".join(
+            f"((*(volatile const uint32_t *){key}_{_ident(c.register)}_ADDR >> {c.lsb}) & 0x{(1 << c.bits) - 1:X}UL) == {c.value}UL"
+            for c in r.when
+        )
+        lines += [
+            f"    /* {edoc.document_id} {edoc.document_revision}, {r.section}: these fields read as {r.revision}. */",
+            f"    if ({tests}) {{",
+            f"        return {key}_REV_{_ident(r.revision)};",
+            "    }",
+        ]
+    lines += [f"    return {key}_REV_READ();", "}", ""]
     return "\n".join(lines)

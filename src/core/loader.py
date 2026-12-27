@@ -47,8 +47,10 @@ from .models import (
     IdSource,
     Impact,
     RegisterRead,
+    FieldCondition,
     RevisionBit,
     RevisionBits,
+    RevisionException,
     RevisionMap,
     SiliconRevision,
     SourceRef,
@@ -737,6 +739,28 @@ def _check_revision_bits(file: Path, m: RevisionMap, doc: dict[str, Any]) -> lis
             out.append(ValidationProblem(file, f"{loc}/bits/{i}/address", "is not aligned for a 32-bit read"))
         if addr.setdefault(b.register, b.address) != b.address:
             out.append(ValidationProblem(file, f"{loc}/bits/{i}/address", f"differs from the other bits of {b.register}"))
+    known = dict(rb.values)
+    for i, e in enumerate(rb.exceptions):
+        eloc = f"{loc}/exceptions/{i}"
+        if e.revision not in known:
+            out.append(ValidationProblem(file, f"{eloc}/revision", "has no pattern in values"))
+        if e.document_id not in docs:
+            out.append(
+                ValidationProblem(
+                    file,
+                    f"{eloc}/document_id",
+                    f"{e.document_id!r} is neither source, id_value_source nor read_source of this map",
+                )
+            )
+        for j, c in enumerate(e.when):
+            if c.lsb + c.bits > 32:
+                out.append(ValidationProblem(file, f"{eloc}/when/{j}", f"bits {c.lsb}+{c.bits} do not fit a 32-bit read"))
+            if c.value >= 1 << c.bits:
+                out.append(ValidationProblem(file, f"{eloc}/when/{j}/value", f"does not fit {c.bits} bits"))
+            if c.address % 4:
+                out.append(ValidationProblem(file, f"{eloc}/when/{j}/address", "is not aligned for a 32-bit read"))
+            if addr.setdefault(c.register, c.address) != c.address:
+                out.append(ValidationProblem(file, f"{eloc}/when/{j}/address", f"differs from the other uses of {c.register}"))
     if len({(b.address, b.bit) for b in rb.bits}) != len(rb.bits):
         out.append(ValidationProblem(file, f"{loc}/bits", "lists a bit twice"))
     if "id_source.read_bits" in m.unverified_fields or "id_source" in m.unverified_fields:
@@ -1006,6 +1030,24 @@ def _revision_bits_from_doc(d: dict[str, Any]) -> RevisionBits:
         document_id=str(d["document_id"]),
         section=str(d["section"]),
         bits_section=str(d["bits_section"]),
+        exceptions=tuple(
+            RevisionException(
+                revision=str(e["revision"]),
+                when=tuple(
+                    FieldCondition(
+                        register=str(c["register"]),
+                        address=int(c["address"], 16),
+                        lsb=int(c["lsb"]),
+                        bits=int(c["bits"]),
+                        value=int(c["value"]),
+                    )
+                    for c in e["when"]
+                ),
+                document_id=str(e["document_id"]),
+                section=str(e["section"]),
+            )
+            for e in d.get("exceptions", ())
+        ),
     )
 
 
