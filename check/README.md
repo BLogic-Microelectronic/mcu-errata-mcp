@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: BLogic-Microelectronic/mcu-errata-mcp/check@v1
+      - uses: BLogic-Microelectronic/mcu-errata-mcp/check@main
         with:
           path: firmware            # project folder; default: the repository root
           fail-on: data_corruption  # default never: only warn
