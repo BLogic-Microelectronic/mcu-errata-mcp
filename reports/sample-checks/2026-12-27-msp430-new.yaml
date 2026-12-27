@@ -25,7 +25,7 @@ entries:
     title: The debugger can clear read-sensitive interrupt flags
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f4152-flash-flash27
   file: data/ti/msp430f4152/errata-slaz194.yaml
@@ -42,7 +42,7 @@ entries:
     title: The EEI feature can stall a segment erase when GIE is clear
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f417-gpio-port4
   file: data/ti/msp430f417/errata-slaz195.yaml
@@ -59,7 +59,7 @@ entries:
     title: The SIF clock does not reach P2.7 unless P3.0 is also set up
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f4616-core-cpu8
   file: data/ti/msp430f4616/errata-slaz217.yaml
@@ -78,7 +78,7 @@ entries:
     title: An odd value written to SP has its LSB cleared on first use
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f46171-core-cpu8
   file: data/ti/msp430f46171/errata-slaz220.yaml
@@ -97,7 +97,7 @@ entries:
     title: An odd value written to SP has its LSB cleared on first use
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f4619-rtc-rtc1
   file: data/ti/msp430f4619/errata-slaz223.yaml
@@ -116,7 +116,7 @@ entries:
     title: The RTC counts days and months wrongly in BCD mode
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f46191-watchdog-wdg2
   file: data/ti/msp430f46191/errata-slaz224.yaml
@@ -135,7 +135,7 @@ entries:
     title: A flash controller key violation also sets the watchdog interrupt flag
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f47126-i2c-usci28
   file: data/ti/msp430f47126/errata-slaz225.yaml
@@ -152,7 +152,7 @@ entries:
     title: An I2C interrupt flag cleared automatically right after its request can jump to the reset vector
     workaround_status: available
     steps: 3
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f47127-lcd-lcda5
   file: data/ti/msp430f47127/errata-slaz226.yaml
@@ -169,7 +169,7 @@ entries:
     title: The first COMx/Sx cycle after LCD_A is enabled is half as long
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f47173-i2c-usci25
   file: data/ti/msp430f47173/errata-slaz230.yaml
@@ -186,7 +186,7 @@ entries:
     title: TXIFG stays set after a NACK when a restart is pending
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f47177-clock-fll3
   file: data/ti/msp430f47177/errata-slaz232.yaml
@@ -203,7 +203,7 @@ entries:
     title: An FLL divider of 8 can give an unstable MCLK frequency
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f47186-i2c-usci25
   file: data/ti/msp430f47186/errata-slaz234.yaml
@@ -220,7 +220,7 @@ entries:
     title: TXIFG stays set after a NACK when a restart is pending
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f47187-timer-tb24
   file: data/ti/msp430f47187/errata-slaz235.yaml
@@ -237,7 +237,7 @@ entries:
     title: TBIFG is set wrongly after Timer_B is cleared at TBCCR0 and restarted in Up mode
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f47193-flash-flash27
   file: data/ti/msp430f47193/errata-slaz236.yaml
@@ -254,7 +254,7 @@ entries:
     title: The EEI feature can stall a segment erase when GIE is clear
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f477-flash-flash19
   file: data/ti/msp430f477/errata-slaz239.yaml
@@ -271,7 +271,7 @@ entries:
     title: The EEI feature does not resume an erase correctly when code runs from RAM
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f478-spi-usci40
   file: data/ti/msp430f478/errata-slaz240.yaml
@@ -288,7 +288,7 @@ entries:
     title: SPI slave with UCCKPH=1 shifts every byte after the first by one bit
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f4783-usart-usci21
   file: data/ti/msp430f4783/errata-slaz241.yaml
@@ -307,7 +307,7 @@ entries:
     title: The IrDA receive filter can also reject pulses longer than its set length
     workaround_status: available
     steps: 3
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f4784-debug-eem20
   file: data/ti/msp430f4784/errata-slaz242.yaml
@@ -326,7 +326,7 @@ entries:
     title: The debugger can clear read-sensitive interrupt flags
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f4793-clock-fll7
   file: data/ti/msp430f4793/errata-slaz244.yaml
@@ -345,7 +345,7 @@ entries:
     title: Flash write or erase may not complete when the flash controller is clocked from MCLK
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5232-i2c-usci34
   file: data/ti/msp430f5232/errata-slaz541.yaml
@@ -362,7 +362,7 @@ entries:
     title: I2C multi-master transmitter can lose the first bytes while waiting for the bus
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5244-power-sys16
   file: data/ti/msp430f5244/errata-slaz546.yaml
@@ -379,7 +379,7 @@ entries:
     title: A fast VCC ramp after power-up can cause a false brownout reset
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5247-debug-eem17
   file: data/ti/msp430f5247/errata-slaz547.yaml
@@ -396,7 +396,7 @@ entries:
     title: Breakpoints right after a flash erase or write halt on the flash instruction
     workaround_status: partial
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5326-core-cpu22
   file: data/ti/msp430f5326/errata-slaz270.yaml
@@ -420,7 +420,7 @@ entries:
     title: Indirect addressing with PC as source skips the next instruction
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5328-rom-bsl6
   file: data/ti/msp430f5328/errata-slaz272.yaml
@@ -439,7 +439,7 @@ entries:
     title: USB BSL can stop responding after USB suspend or reset events
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5418a-debug-jtag26
   file: data/ti/msp430f5418a/errata-slaz280.yaml
@@ -462,7 +462,7 @@ entries:
     title: LPMx.5 debug support was removed from the IDEs because JTAG can fail
     workaround_status: partial
     steps: 3
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5435-core-cpu39
   file: data/ti/msp430f5435/errata-slaz283.yaml
@@ -480,7 +480,7 @@ entries:
     title: Single-stepping over an instruction that clears GIE corrupts the PC
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5435a-adc-adc27
   file: data/ti/msp430f5435a/errata-slaz284.yaml
@@ -501,7 +501,7 @@ entries:
     title: ADC12_A linearity is out of spec with the internal reference unbuffered above 2.7 MHz
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5438-flash-flash28
   file: data/ti/msp430f5438/errata-slaz289.yaml
@@ -518,7 +518,7 @@ entries:
     title: Flash reads are unreliable at core voltage level 0 or 1
     workaround_status: partial
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5630-i2c-usci39
   file: data/ti/msp430f5630/errata-slaz315.yaml
@@ -536,7 +536,7 @@ entries:
     title: Setting GIE while a self-clearing I2C flag is pending can cause unpredictable execution
     workaround_status: available
     steps: 3
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f5631-core-cpu21
   file: data/ti/msp430f5631/errata-slaz316.yaml
@@ -554,7 +554,7 @@ entries:
     title: POPM to the status register with an interrupt pending can hang the device
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f67621a-adc-adc39
   file: data/ti/msp430f67621a/errata-slaz659.yaml
@@ -571,7 +571,7 @@ entries:
     title: ADC10 results can be wrong in extended sample mode with an asynchronous clock
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430f67641a-debug-eem8
   file: data/ti/msp430f67641a/errata-slaz658.yaml
@@ -588,7 +588,7 @@ entries:
     title: Debugger cannot halt the device during repeat burst-block DMA
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fg4260-timer-tab22
   file: data/ti/msp430fg4260/errata-slaz361.yaml
@@ -605,7 +605,7 @@ entries:
     title: A watchdog reset can corrupt TACTL/TBCTL and TAIV/TBIV
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fg4270-core-cpu4
   file: data/ti/msp430fg4270/errata-slaz362.yaml
@@ -622,7 +622,7 @@ entries:
     title: PUSH cannot use the constant generator values 4 and 8
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fg439-clock-xosc9
   file: data/ti/msp430fg439/errata-slaz365.yaml
@@ -642,7 +642,7 @@ entries:
     title: XT1 in HF mode may not work above 4 MHz below 2.0 V
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fg4617-timer-ta18
   file: data/ti/msp430fg4617/errata-slaz367.yaml
@@ -661,7 +661,7 @@ entries:
     title: A MOV write to TACTL can clear TAR
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fg478-timer-ta21
   file: data/ti/msp430fg478/errata-slaz371.yaml
@@ -678,7 +678,7 @@ entries:
     title: TAIFG is set wrongly after Timer_A is cleared at TACCR0 and restarted in Up mode
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fg6626-spi-usci40
   file: data/ti/msp430fg6626/errata-slaz667.yaml
@@ -695,7 +695,7 @@ entries:
     title: USCI_A SPI slave with UCCKPH = 1 shifts transmit data by one bit after the first byte
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fr2032-spi-usci41
   file: data/ti/msp430fr2032/errata-slaz626.yaml
@@ -712,7 +712,7 @@ entries:
     title: The eUSCI_A UCBUSY flag can stay set after an SPI transfer
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fr5041-rtc-rtc12
   file: data/ti/msp430fr5041/errata-slaz732.yaml
@@ -729,7 +729,7 @@ entries:
     title: RTCTCOK is not kept after waking from LPM3.5
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fr5043-rtc-rtc12
   file: data/ti/msp430fr5043/errata-slaz730.yaml
@@ -746,7 +746,7 @@ entries:
     title: RTCTCOK is not kept after waking from LPM3.5
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fr6035-adc-adc65
   file: data/ti/msp430fr6035/errata-slaz714.yaml
@@ -764,7 +764,7 @@ entries:
     title: ADC12_B keeps its clock on between conversions in sequence modes
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fr60371-rtc-rtc12
   file: data/ti/msp430fr60371/errata-slaz713.yaml
@@ -782,7 +782,7 @@ entries:
     title: RTCTCOK is not kept after waking from LPM3.5
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fr6041-rtc-rtc12
   file: data/ti/msp430fr6041/errata-slaz729.yaml
@@ -799,7 +799,7 @@ entries:
     title: RTCTCOK is not kept after waking from LPM3.5
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fr60431-core-cpu22
   file: data/ti/msp430fr60431/errata-slaz728.yaml
@@ -816,7 +816,7 @@ entries:
     title: Indirect addressing with PC as source skips the next instruction
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fr6047-spi-usci45
   file: data/ti/msp430fr6047/errata-slaz692.yaml
@@ -834,7 +834,7 @@ entries:
     title: SPI clock can stretch when UCxCLK is asynchronous to MCLK
     workaround_status: available
     steps: 1
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fw423-watchdog-wdg2
   file: data/ti/msp430fw423/errata-slaz394.yaml
@@ -852,7 +852,7 @@ entries:
     title: A flash controller key violation also sets the watchdog interrupt flag
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fw425-timer-tab22
   file: data/ti/msp430fw425/errata-slaz395.yaml
@@ -870,7 +870,7 @@ entries:
     title: A watchdog reset can corrupt TACTL/TBCTL and TAIV/TBIV
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fw428-clock-fll3
   file: data/ti/msp430fw428/errata-slaz397.yaml
@@ -887,7 +887,7 @@ entries:
     title: An FLL divider of 8 can give an unstable MCLK frequency
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430fw429-debug-eem20
   file: data/ti/msp430fw429/errata-slaz398.yaml
@@ -904,7 +904,7 @@ entries:
     title: The debugger can clear read-sensitive interrupt flags
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430g2432-debug-eem20
   file: data/ti/msp430g2432/errata-slaz434.yaml
@@ -922,7 +922,7 @@ entries:
     title: The debugger can clear read-sensitive interrupt flags
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430g2444-spi-usci40
   file: data/ti/msp430g2444/errata-slaz499.yaml
@@ -940,7 +940,7 @@ entries:
     title: SPI slave with UCCKPH=1 shifts every byte after the first by one bit
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430g2452-clock-xosc5
   file: data/ti/msp430g2452/errata-slaz436.yaml
@@ -958,7 +958,7 @@ entries:
     title: Oscillator fault detection can miss a failing LF crystal
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430g2544-clock-bcl12
   file: data/ti/msp430g2544/errata-slaz498.yaml
@@ -976,7 +976,7 @@ entries:
     title: Changing RSEL across 12/13 or DCOCTL at RSEL 15 can pause or stop the DCO
     workaround_status: available
     steps: 5
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430g2755-timer-ta21
   file: data/ti/msp430g2755/errata-slaz515.yaml
@@ -993,7 +993,7 @@ entries:
     title: TAIFG is set wrongly after Timer_A is cleared at TACCR0 and restarted in Up mode
     workaround_status: none
     steps: 0
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430i2021-spi-usci41
   file: data/ti/msp430i2021/errata-slaz674.yaml
@@ -1010,7 +1010,7 @@ entries:
     title: The eUSCI_A UCBUSY flag can stay set after an SPI transfer
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430i2030-spi-usci47
   file: data/ti/msp430i2030/errata-slaz675.yaml
@@ -1027,7 +1027,7 @@ entries:
     title: eUSCI SPI slave with UCCKPH = 1 fails if the clock is not idle when it leaves reset
     workaround_status: available
     steps: 3
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430i2040-spi-usci41
   file: data/ti/msp430i2040/errata-slaz443.yaml
@@ -1044,7 +1044,7 @@ entries:
     title: The eUSCI_A UCBUSY flag can stay set after an SPI transfer
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430l092-core-cpu22
   file: data/ti/msp430l092/errata-slaz065.yaml
@@ -1062,7 +1062,7 @@ entries:
     title: Indirect addressing with PC as source skips the next instruction
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
 - record: ti-msp430tch5e-i2c-usci22
   file: data/ti/msp430tch5e/errata-slaz549.yaml
@@ -1079,5 +1079,5 @@ entries:
     title: I2C master receiver with 10-bit addressing receives instead of sending the second address byte
     workaround_status: available
     steps: 2
-  verdict: null
+  verdict: match
   note: null
