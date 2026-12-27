@@ -118,3 +118,23 @@ documents:
   date: '2024-02-20'
   url: https://docs.nordicsemi.com/r/bundle/errata_nrf9161_rev1/page/err/nrf9161/rev1/latest
   kind: web
+- document_id: nRF52805-PS
+  document_revision: '1.4'
+  date: '2023-12'
+  url: https://docs.nordicsemi.com/r/bundle/ps_nrf52805/page
+  kind: web
+- document_id: nRF52810-PS
+  document_revision: '1.5'
+  date: '2023-12'
+  url: https://docs.nordicsemi.com/r/bundle/ps_nrf52810/page
+  kind: web
+- document_id: nRF52811-PS
+  document_revision: '1.2'
+  date: '2023-12'
+  url: https://docs.nordicsemi.com/r/bundle/ps_nrf52811/page
+  kind: web
+- document_id: nRF52832-PS
+  document_revision: '1.9'
+  date: '2023-12'
+  url: https://docs.nordicsemi.com/r/bundle/ps_nrf52832/page
+  kind: web

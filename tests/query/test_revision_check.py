@@ -125,6 +125,38 @@ def test_stm32f1_groups_whose_sheet_says_firmware_reads_zero_get_no_code(dataset
     assert any("reads the register as 0" in n for n in out["notes"])
 
 
+@pytest.mark.parametrize(
+    ("chip", "doc", "values"),
+    [
+        ("nRF52805", "nRF52805-PS", {"1": 0x41, "2": 0x42}),
+        ("nRF52810", "nRF52810-PS", {"1": 0x41, "2": 0x44, "3": 0x45}),
+        ("nRF52811", "nRF52811-PS", {"1": 0x41, "2": 0x42}),
+        ("nRF52832", "nRF52832-PS", {"1": 0x42, "2": 0x45, "3": 0x47}),
+    ],
+)
+def test_nrf52_reads_the_info_variant_letter(dataset, chip, doc, values):
+    # The PS enumeration (e.g. nRF52832 AAG0 = 0x41414730) puts the build
+    # code letter in bits 15:8 of FICR INFO.VARIANT; the macros are its ASCII code.
+    out = revision_check(dataset, chip)
+    assert out["status"] == "code"
+    assert (out["source"]["document_id"], out["source"]["section"]) == (doc, "FICR, INFO.VARIANT")
+    code = out["code"]
+    assert "0x10000104UL" in code and ">> 8) & 0xFFUL" in code
+    key = "MCU_ERRATA_" + chip.upper()
+    for name, value in values.items():
+        assert f"#define {key}_REV_{name} 0x{value:X}UL" in code
+    if chip == "nRF52810":  # revision 1 also reads B (QFAA) or C (QCAA), P15
+        assert f"#define {key}_REV_1_B 0x42UL" in code and f"#define {key}_REV_1_C 0x43UL" in code
+
+
+@pytest.mark.parametrize("chip", ["nRF52820", "nRF52833", "nRF52840"])
+def test_nrf52_without_info_variant_values_gets_no_code(dataset, chip):
+    # Their Product Specifications list no INFO.VARIANT values, so the
+    # letter's byte is not given there.
+    out = revision_check(dataset, chip)
+    assert out["status"] == "no_verified_register" and out["code"] is None
+
+
 def test_rp2040_byte_read(dataset):
     code = revision_check(dataset, "RP2040")["code"]
     assert "*(volatile const uint8_t *)MCU_ERRATA_RP2040_REV_ADDR" in code

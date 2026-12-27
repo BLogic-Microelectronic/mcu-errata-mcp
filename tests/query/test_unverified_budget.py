@@ -61,6 +61,10 @@ REVISION_MAP_BUDGET = {
     # revisions (rNpN) but not the CPUID values each one reads.
     "arm": 4,
     "espressif": 0,
+    # device_id (FICR INFO.PART) comes from the Product Specification, not the
+    # errata document, so every nRF52 map marks it; where the PS lists no
+    # INFO.VARIANT values (nRF52820, nRF52833, nRF52840 and others) id_source
+    # is marked too.
     "nordic": 16,
     # LPC55S6x, i.MX RT1170, LPC84x and LPC804: the sheets give revisions by
     # package marking only, with no register value. MCX A17x and A15x/A14x:

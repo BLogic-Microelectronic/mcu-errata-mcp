@@ -16,7 +16,7 @@ import re
 from typing import Any
 
 from mcu_errata_mcp.core import ErrataDataset
-from mcu_errata_mcp.core.models import ChipInfo, RevisionMap
+from mcu_errata_mcp.core.models import ChipInfo, IdEncoding, RevisionMap
 from mcu_errata_mcp.core.resolve import resolve_chip
 
 NO_READ_NOTE = (
@@ -80,6 +80,15 @@ def _shared_values(m: RevisionMap) -> list[tuple[list[str], str]]:
     return [(names, shown[v]) for v, names in by_value.items() if len(names) > 1]
 
 
+def _value(m: RevisionMap, value: str | None) -> int | None:
+    """The number code reads for ``value``: a hex or decimal value, or, for a
+    Nordic build code letter (``id_encoding: build_code_letter``), its ASCII code,
+    which is how FICR INFO.VARIANT stores it."""
+    if m.id_encoding is IdEncoding.BUILD_CODE_LETTER and value is not None and re.fullmatch(r"[A-Z]", str(value)):
+        return ord(str(value))
+    return _number(value)
+
+
 def _number(value: str | None) -> int | None:
     if value is None:
         return None
@@ -120,6 +129,8 @@ def c_code(info: ChipInfo) -> str:
         f" * bits {hi}:{read.lsb} of {article} {read.width}-bit read"
         f" ({doc.document_id} rev {doc.document_revision}, {where}).",
     ]
+    if m.id_encoding is IdEncoding.BUILD_CODE_LETTER:
+        lines.append(" * The value is the ASCII code of the build code's hardware version letter.")
     for names, value in _shared_values(m):
         lines.append(f" * {' and '.join(names)} both read {value}; check the package marking.")
     lines += [
@@ -131,12 +142,19 @@ def c_code(info: ChipInfo) -> str:
     ]
     seen: set[str] = set()
     for r in m.revisions:
-        v = _number(r.id_value)
+        v = _value(m, r.id_value)
         name = f"{key}_REV_{_ident(r.name)}"
         if v is None or name in seen:
             continue
         seen.add(name)
         lines.append(f"#define {name} 0x{v:X}UL")
+        # P15: other values that also read as this revision get a macro each.
+        for other in r.other_id_values:
+            ov = _value(m, other)
+            oname = f"{name}_{_ident(other)}"
+            if ov is not None and oname not in seen:
+                seen.add(oname)
+                lines.append(f"#define {oname} 0x{ov:X}UL")
     lines += [
         "",
         f"static inline uint32_t {fn}(void)",
