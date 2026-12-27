@@ -47,8 +47,11 @@ def test_every_board_is_pinned_and_p1(dataset):
     ecosystems = {b.ecosystem for b in dataset.boards}
     assert ecosystems == {"zephyr", "platformio"}
     kinds = _build().KINDS
+    # Zephyr boards are the P1 kinds; PlatformIO boards are every board whose
+    # definition names a chip with data (review of main e4cdbe9e, item 6).
     for b in dataset.boards:
-        assert any(p.search(b.id) or (b.name and p.search(b.name)) for p in kinds.values()), b.id
+        if b.ecosystem == "zephyr":
+            assert any(p.search(b.id) or (b.name and p.search(b.name)) for p in kinds.values()), b.id
     for b in dataset.boards:
         repo = "zephyrproject-rtos/zephyr" if b.ecosystem == "zephyr" else "platformio/platform-"
         assert b.source_url.startswith(f"https://github.com/{repo}"), b.id
@@ -62,6 +65,20 @@ def _build():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+@pytest.mark.parametrize(
+    "board,family",
+    [
+        ("bluepill_f103c8", "stm32f1"),
+        ("blackpill_f411ce", "stm32f4"),
+        ("esp32doit-devkit-v1", "esp32"),
+        ("seeed_xiao_esp32s3", "esp32s3"),
+        ("nano33ble", "nrf52"),
+    ],
+)
+def test_platformio_boards_beyond_the_p1_kinds(dataset, board, family):
+    assert resolve_chip(dataset, board).family == family, board
 
 
 def test_plan_board_kinds_and_full_names(dataset):

@@ -1,11 +1,567 @@
 # Development boards and the chip on each, as their Zephyr and PlatformIO
-# board definitions name it at the release in each source_url. The P1
-# boards of the target list (Nucleo, Discovery, Pico, ESP32 DevKit, nRF DK,
-# TI LaunchPad, Teensy 4.x, FRDM) whose chip has data here. Written by
+# board definitions name it at the release in each source_url: every
+# PlatformIO board of the platforms read whose chip has data here, and the
+# Zephyr boards of the P1 kinds (Nucleo, Discovery, Pico, ESP32 DevKit,
+# nRF DK, TI LaunchPad, Teensy 4.x, FRDM). Written by
 # importers/boards/build_boards.py: do not edit by hand, run it again.
 kind: boards
 schema_version: "1"
 boards:
+  - id: "1bitsy_stm32f415rgt"
+    ecosystem: platformio
+    name: "1Bitsy"
+    chip: "STM32F415RGT"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/1bitsy_stm32f415rgt.json#L7"
+  - id: "4d_systems_esp32s3_gen4_r8n16"
+    ecosystem: platformio
+    name: "4D Systems GEN4-ESP32 16MB (ESP32S3-R8N16)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/4d_systems_esp32s3_gen4_r8n16.json#L26"
+  - id: "96b_nitrogen"
+    ecosystem: platformio
+    name: "96Boards Nitrogen"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/96b_nitrogen.json#L5"
+  - id: "acsip_s76s"
+    ecosystem: platformio
+    name: "ACSIP S76S"
+    chip: "STM32L073RZ"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/acsip_s76s.json#L9"
+  - id: "adafruit_camera_esp32s3"
+    ecosystem: platformio
+    name: "Adafruit pyCamera S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_camera_esp32s3.json#L32"
+  - id: "adafruit_clue_nrf52840"
+    ecosystem: platformio
+    name: "Adafruit CLUE nRF52840"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/adafruit_clue_nrf52840.json#L25"
+  - id: "adafruit_cplaynrf52840"
+    ecosystem: platformio
+    name: "Circuit Playground Bluefruit"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/adafruit_cplaynrf52840.json#L25"
+  - id: "adafruit_feather_esp32_v2"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32 V2"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32_v2.json#L18"
+  - id: "adafruit_feather_esp32c6"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32-C6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32c6.json#L21"
+  - id: "adafruit_feather_esp32s2"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32-S2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32s2.json#L31"
+  - id: "adafruit_feather_esp32s2_reversetft"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32-S2 Reverse TFT"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32s2_reversetft.json#L30"
+  - id: "adafruit_feather_esp32s2_tft"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32-S2 TFT"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32s2_tft.json#L31"
+  - id: "adafruit_feather_esp32s3"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32-S3 2MB PSRAM"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32s3.json#L32"
+  - id: "adafruit_feather_esp32s3_nopsram"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32-S3 No PSRAM"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32s3_nopsram.json#L32"
+  - id: "adafruit_feather_esp32s3_reversetft"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32-S3 Reverse TFT"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32s3_reversetft.json#L33"
+  - id: "adafruit_feather_esp32s3_tft"
+    ecosystem: platformio
+    name: "Adafruit Feather ESP32-S3 TFT"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_feather_esp32s3_tft.json#L33"
+  - id: "adafruit_feather_f405"
+    ecosystem: platformio
+    name: "Adafruit Feather STM32F405"
+    chip: "STM32F405RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/adafruit_feather_f405.json#L10"
+  - id: "adafruit_feather_nrf52832"
+    ecosystem: platformio
+    name: "Adafruit Bluefruit nRF52832 Feather"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/adafruit_feather_nrf52832.json#L29"
+  - id: "adafruit_feather_nrf52840"
+    ecosystem: platformio
+    name: "Adafruit Feather nRF52840 Express"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/adafruit_feather_nrf52840.json#L29"
+  - id: "adafruit_feather_nrf52840_sense"
+    ecosystem: platformio
+    name: "Adafruit Feather Bluefruit Sense"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/adafruit_feather_nrf52840_sense.json#L29"
+  - id: "adafruit_funhouse_esp32s2"
+    ecosystem: platformio
+    name: "Adafruit FunHouse"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_funhouse_esp32s2.json#L30"
+  - id: "adafruit_itsybitsy_esp32"
+    ecosystem: platformio
+    name: "Adafruit ItsyBitsy ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_itsybitsy_esp32.json#L19"
+  - id: "adafruit_itsybitsy_nrf52840"
+    ecosystem: platformio
+    name: "ItsyBitsy nRF52840 Express"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/adafruit_itsybitsy_nrf52840.json#L29"
+  - id: "adafruit_ledglasses_nrf52840"
+    ecosystem: platformio
+    name: "Adafruit LED Glasses Driver nRF52840"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/adafruit_ledglasses_nrf52840.json#L29"
+  - id: "adafruit_magtag29_esp32s2"
+    ecosystem: platformio
+    name: "Adafruit MagTag 2.9"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_magtag29_esp32s2.json#L30"
+  - id: "adafruit_matrixportal_esp32s3"
+    ecosystem: platformio
+    name: "Adafruit MatrixPortal ESP32-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_matrixportal_esp32s3.json#L32"
+  - id: "adafruit_metro_esp32s2"
+    ecosystem: platformio
+    name: "Adafruit Metro ESP32-S2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_metro_esp32s2.json#L30"
+  - id: "adafruit_metro_esp32s3"
+    ecosystem: platformio
+    name: "Adafruit Metro ESP32-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_metro_esp32s3.json#L33"
+  - id: "adafruit_metro_nrf52840"
+    ecosystem: platformio
+    name: "Metro nRF52840 Express"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/adafruit_metro_nrf52840.json#L29"
+  - id: "adafruit_qtpy_esp32"
+    ecosystem: platformio
+    name: "Adafruit QT Py ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_qtpy_esp32.json#L18"
+  - id: "adafruit_qtpy_esp32c3"
+    ecosystem: platformio
+    name: "Adafruit QT Py ESP32-C3"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_qtpy_esp32c3.json#L21"
+  - id: "adafruit_qtpy_esp32s2"
+    ecosystem: platformio
+    name: "Adafruit QT Py ESP32-S2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_qtpy_esp32s2.json#L30"
+  - id: "adafruit_qtpy_esp32s3_n4r2"
+    ecosystem: platformio
+    name: "Adafruit QT Py ESP32-S3 (4M Flash 2M PSRAM)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_qtpy_esp32s3_n4r2.json#L32"
+  - id: "adafruit_qtpy_esp32s3_nopsram"
+    ecosystem: platformio
+    name: "Adafruit QT Py ESP32-S3 No PSRAM"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_qtpy_esp32s3_nopsram.json#L31"
+  - id: "adafruit_qualia_s3_rgb666"
+    ecosystem: platformio
+    name: "Adafruit Qualia ESP32-S3 RGB666"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/adafruit_qualia_s3_rgb666.json#L33"
+  - id: "afroflight_f103cb"
+    ecosystem: platformio
+    name: "AfroFlight Rev5 (8MHz)"
+    chip: "STM32F103CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/afroflight_f103cb.json#L10"
+  - id: "agafia_sg0"
+    ecosystem: platformio
+    name: "Sigma IC AGAFIA SG0"
+    chip: "STM32G071RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/agafia_sg0.json#L13"
+  - id: "airm2m_core_esp32c3"
+    ecosystem: platformio
+    name: "AirM2M CORE ESP32C3"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/airm2m_core_esp32c3.json#L14"
+  - id: "alksesp32"
+    ecosystem: platformio
+    name: "ALKS ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/alksesp32.json#L11"
+  - id: "arduino_nano_esp32"
+    ecosystem: platformio
+    name: "Arduino Nano ESP32"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/arduino_nano_esp32.json#L29"
+  - id: "armed_v1"
+    ecosystem: platformio
+    name: "3D Printer Controller"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/armed_v1.json#L10"
+  - id: "armstrap_eagle1024"
+    ecosystem: platformio
+    name: "Armstrap Eagle 1024"
+    chip: "STM32F417VGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/armstrap_eagle1024.json#L7"
+  - id: "armstrap_eagle2048"
+    ecosystem: platformio
+    name: "Armstrap Eagle 2048"
+    chip: "STM32F427VIT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/armstrap_eagle2048.json#L7"
+  - id: "armstrap_eagle512"
+    ecosystem: platformio
+    name: "Armstrap Eagle 512"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/armstrap_eagle512.json#L7"
+  - id: "atd147_s3"
+    ecosystem: platformio
+    name: "ArtronShop ATD1.47-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/atd147_s3.json#L24"
+  - id: "atmegazero_esp32s2"
+    ecosystem: platformio
+    name: "EspinalLab ATMegaZero ESP32-S2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/atmegazero_esp32s2.json#L21"
+  - id: "aventen_s3_sync"
+    ecosystem: platformio
+    name: "Aventen S3 Sync"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/aventen_s3_sync.json#L24"
+  - id: "az-delivery-devkit-v4"
+    ecosystem: platformio
+    name: "AZ-Delivery ESP-32 Dev Kit C V4"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/az-delivery-devkit-v4.json#L11"
+  - id: "b96b_aerocore2"
+    ecosystem: platformio
+    name: "96Boards Neonkey"
+    chip: "STM32F427VIT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/b96b_aerocore2.json#L7"
+  - id: "b96b_argonkey"
+    ecosystem: platformio
+    name: "96Boards Argonkey (STEVAL-MKI187V1)"
+    chip: "STM32F412CG"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/b96b_argonkey.json#L6"
+  - id: "b96b_f446ve"
+    ecosystem: platformio
+    name: "96Boards B96B-F446VE"
+    chip: "STM32F446VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/b96b_f446ve.json#L6"
+  - id: "b96b_neonkey"
+    ecosystem: platformio
+    name: "96Boards Neonkey"
+    chip: "STM32F411CE"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/b96b_neonkey.json#L6"
+  - id: "bbcmicrobit_v2"
+    ecosystem: platformio
+    name: "BBC micro:bit V2"
+    chip: "nRF52833"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/bbcmicrobit_v2.json#L10"
+  - id: "bee_data_logger"
+    ecosystem: platformio
+    name: "Smart Bee Data Logger"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/bee_data_logger.json#L22"
+  - id: "bee_motion"
+    ecosystem: platformio
+    name: "Smart Bee Motion"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/bee_motion.json#L20"
+  - id: "bee_motion_mini"
+    ecosystem: platformio
+    name: "Smart Bee Motion Mini"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/bee_motion_mini.json#L15"
+  - id: "bee_motion_s3"
+    ecosystem: platformio
+    name: "Smart Bee Motion S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/bee_motion_s3.json#L22"
+  - id: "bee_s3"
+    ecosystem: platformio
+    name: "Smart Bee S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/bee_s3.json#L22"
+  - id: "black_f407ve"
+    ecosystem: platformio
+    name: "Black STM32F407VE"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/black_f407ve.json#L13"
+  - id: "black_f407vg"
+    ecosystem: platformio
+    name: "Black STM32F407VG"
+    chip: "STM32F407VGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/black_f407vg.json#L13"
+  - id: "black_f407ze"
+    ecosystem: platformio
+    name: "Black STM32F407ZE"
+    chip: "STM32F407ZET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/black_f407ze.json#L13"
+  - id: "black_f407zg"
+    ecosystem: platformio
+    name: "Black STM32F407ZG"
+    chip: "STM32F407ZGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/black_f407zg.json#L13"
+  - id: "blackpill_f103c8"
+    ecosystem: platformio
+    name: "BlackPill F103C8"
+    chip: "STM32F103C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/blackpill_f103c8.json#L20"
+  - id: "blackpill_f103c8_128"
+    ecosystem: platformio
+    name: "BlackPill F103C8 (128k)"
+    chip: "STM32F103C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/blackpill_f103c8_128.json#L20"
+  - id: "blackpill_f401cc"
+    ecosystem: platformio
+    name: "WeAct Studio BlackPill V2.0 (STM32F401CC)"
+    chip: "STM32F401CCU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/blackpill_f401cc.json#L13"
+  - id: "blackpill_f401ce"
+    ecosystem: platformio
+    name: "WeAct Studio BlackPill V3.0 (STM32F401CE)"
+    chip: "STM32F401CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/blackpill_f401ce.json#L13"
+  - id: "blackpill_f411ce"
+    ecosystem: platformio
+    name: "WeAct Studio BlackPill V2.0 (STM32F411CE)"
+    chip: "STM32F411CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/blackpill_f411ce.json#L13"
+  - id: "blue_f407ve_mini"
+    ecosystem: platformio
+    name: "Blue STM32F407VE Mini"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/blue_f407ve_mini.json#L10"
+  - id: "bluepill_f103c6"
+    ecosystem: platformio
+    name: "BluePill F103C6"
+    chip: "STM32F103C6T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/bluepill_f103c6.json#L17"
+  - id: "bluepill_f103c8"
+    ecosystem: platformio
+    name: "BluePill F103C8"
+    chip: "STM32F103C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/bluepill_f103c8.json#L20"
+  - id: "bluepill_f103c8_128k"
+    ecosystem: platformio
+    name: "BluePill F103C8 (128k)"
+    chip: "STM32F103C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/bluepill_f103c8_128k.json#L20"
+  - id: "blues_cygnet"
+    ecosystem: platformio
+    name: "Blues Cygnet"
+    chip: "STM32L433CCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/blues_cygnet.json#L13"
+  - id: "blues_swan_r5"
+    ecosystem: platformio
+    name: "Blues Swan R5"
+    chip: "STM32L4R5ZIY6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/blues_swan_r5.json#L13"
+  - id: "bluey"
+    ecosystem: platformio
+    name: "Bluey nRF52832 IoT"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/bluey.json#L10"
+  - id: "bpi-bit"
+    ecosystem: platformio
+    name: "BPI-Bit"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/bpi-bit.json#L11"
+  - id: "bpi_leaf_s3"
+    ecosystem: platformio
+    name: "BPI-Leaf-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/bpi_leaf_s3.json#L23"
+  - id: "btt_ebb42_v1_1"
+    ecosystem: platformio
+    name: "Big Tree Tech EBB42 V1.1"
+    chip: "STM32G0B1RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/btt_ebb42_v1_1.json#L13"
+  - id: "bw_swan_r5"
+    ecosystem: platformio
+    name: "BluesWireless Swan R5"
+    chip: "STM32L4R5ZIY6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/bw_swan_r5.json#L13"
+  - id: "calliopemini_v3"
+    ecosystem: platformio
+    name: "Calliope Mini v3"
+    chip: "nRF52833"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/calliopemini_v3.json#L16"
+  - id: "cezerio_dev_esp32c6"
+    ecosystem: platformio
+    name: "cezerio dev ESP32C6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/cezerio_dev_esp32c6.json#L18"
+  - id: "cezerio_mini_dev_esp32c6"
+    ecosystem: platformio
+    name: "cezerio mini dev ESP32C6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/cezerio_mini_dev_esp32c6.json#L18"
+  - id: "cicada_l082cz"
+    ecosystem: platformio
+    name: "Cicada-L082CZ"
+    chip: "STM32L082CZY6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/cicada_l082cz.json#L17"
+  - id: "cloud_jam"
+    ecosystem: platformio
+    name: "RushUp Cloud-JAM"
+    chip: "STM32F401RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/cloud_jam.json#L7"
+  - id: "cloud_jam_l4"
+    ecosystem: platformio
+    name: "RushUp Cloud-JAM L4"
+    chip: "STM32L476RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/cloud_jam_l4.json#L6"
+  - id: "cnrs_aw2eth"
+    ecosystem: platformio
+    name: "CNRS AW2ETH"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/cnrs_aw2eth.json#L13"
+  - id: "connaxio_espoir"
+    ecosystem: platformio
+    name: "Connaxio's Espoir"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/connaxio_espoir.json#L15"
+  - id: "coreboard_f401rc"
+    ecosystem: platformio
+    name: "Core board F401RCT6"
+    chip: "STM32F401RCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/coreboard_f401rc.json#L10"
+  - id: "cricket_l082cz"
+    ecosystem: platformio
+    name: "Cricket-L082CZ"
+    chip: "STM32L082CZY6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/cricket_l082cz.json#L17"
+  - id: "cytron_maker_feather_aiot_s3"
+    ecosystem: platformio
+    name: "Cytron Maker Feather AIoT S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/cytron_maker_feather_aiot_s3.json#L25"
+  - id: "d-duino-32"
+    ecosystem: platformio
+    name: "D-duino-32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/d-duino-32.json#L11"
+  - id: "delta_dfbm_nq620"
+    ecosystem: platformio
+    name: "Delta DFBM-NQ620"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/delta_dfbm_nq620.json#L10"
+  - id: "demo_f030f4"
+    ecosystem: platformio
+    name: "Demo F030F4"
+    chip: "STM32F030F4P6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/demo_f030f4.json#L6"
+  - id: "deneyapkart"
+    ecosystem: platformio
+    name: "Deneyap Kart"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/deneyapkart.json#L18"
+  - id: "deneyapkart1A"
+    ecosystem: platformio
+    name: "Deneyap Kart 1A"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/deneyapkart1A.json#L18"
+  - id: "deneyapkart1Av2"
+    ecosystem: platformio
+    name: "Deneyap Kart 1A v2"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/deneyapkart1Av2.json#L25"
+  - id: "deneyapkartg"
+    ecosystem: platformio
+    name: "Deneyap Kart G"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/deneyapkartg.json#L15"
+  - id: "deneyapmini"
+    ecosystem: platformio
+    name: "Deneyap Mini"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/deneyapmini.json#L20"
+  - id: "deneyapminiv2"
+    ecosystem: platformio
+    name: "Deneyap Mini v2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/deneyapminiv2.json#L21"
+  - id: "denky32"
+    ecosystem: platformio
+    name: "Denky32 (WROOM32)"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/denky32.json#L16"
+  - id: "denky_d4"
+    ecosystem: platformio
+    name: "Denky D4 (PICO-V3-02)"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/denky_d4.json#L14"
+  - id: "devebox_h743vitx"
+    ecosystem: platformio
+    name: "DevEBox H743VITX"
+    chip: "STM32H743VIT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/devebox_h743vitx.json#L13"
+  - id: "devebox_h750vbtx"
+    ecosystem: platformio
+    name: "DevEBox H750VBTX"
+    chip: "STM32H750VBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/devebox_h750vbtx.json#L13"
+  - id: "dfrobot_beetle_esp32c3"
+    ecosystem: platformio
+    name: "DFRobot Beetle ESP32-C3"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_beetle_esp32c3.json#L25"
+  - id: "dfrobot_beetle_esp32c6"
+    ecosystem: platformio
+    name: "DFRobot Beetle ESP32-C6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_beetle_esp32c6.json#L15"
+  - id: "dfrobot_edge101"
+    ecosystem: platformio
+    name: "DFRobot Edge101 IOT Controller"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_edge101.json#L22"
+  - id: "dfrobot_firebeetle2_esp32c5"
+    ecosystem: platformio
+    name: "DFRobot Firebeetle 2 ESP32-C5"
+    chip: "ESP32C5"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_firebeetle2_esp32c5.json#L15"
+  - id: "dfrobot_firebeetle2_esp32c6"
+    ecosystem: platformio
+    name: "DFRobot FireBeetle 2 ESP32-C6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_firebeetle2_esp32c6.json#L15"
+  - id: "dfrobot_firebeetle2_esp32e"
+    ecosystem: platformio
+    name: "DFRobot Firebeetle 2 ESP32-E"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_firebeetle2_esp32e.json#L15"
+  - id: "dfrobot_firebeetle2_esp32s3"
+    ecosystem: platformio
+    name: "DFRobot Firebeetle 2 ESP32-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_firebeetle2_esp32s3.json#L26"
+  - id: "dfrobot_lorawan_esp32s3"
+    ecosystem: platformio
+    name: "DFRobot LoRaWAN ESP32-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_lorawan_esp32s3.json#L17"
+  - id: "dfrobot_romeo_esp32s3"
+    ecosystem: platformio
+    name: "DFRobot Romeo ESP32-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dfrobot_romeo_esp32s3.json#L25"
   - id: "disco_b_g431b_esc1"
     ecosystem: platformio
     name: "ST B-G431B-ESC1 Discovery"
@@ -166,6 +722,81 @@ boards:
     name: "ST STM32L4+ Discovery kit IoT node"
     chip: "STM32L4S5VIT6"
     source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/disco_l4s5i_iot01a.json#L9"
+  - id: "diymore_f407vgt"
+    ecosystem: platformio
+    name: "F407VG"
+    chip: "STM32F407VGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/diymore_f407vgt.json#L10"
+  - id: "dpu_esp32"
+    ecosystem: platformio
+    name: "TAMC DPU ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/dpu_esp32.json#L17"
+  - id: "dwm1001_dev"
+    ecosystem: platformio
+    name: "decaWave DWM1001 Module Development Board"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/dwm1001_dev.json#L10"
+  - id: "ebyte_e77_dev"
+    ecosystem: platformio
+    name: "Ebyte E77 Dev Board"
+    chip: "STM32WLE5CC"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/ebyte_e77_dev.json#L13"
+  - id: "econode_l082cz"
+    ecosystem: platformio
+    name: "Econode-L082CZ"
+    chip: "STM32L082CZY6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/econode_l082cz.json#L13"
+  - id: "edgebox-esp-100"
+    ecosystem: platformio
+    name: "Seeed Studio Edgebox-ESP-100"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/edgebox-esp-100.json#L18"
+  - id: "electronut_blip"
+    ecosystem: platformio
+    name: "ElectronutLabs Blip"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/electronut_blip.json#L5"
+  - id: "electronut_papyr"
+    ecosystem: platformio
+    name: "ElectronutLabs Papyr"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/electronut_papyr.json#L5"
+  - id: "electrosmith_daisy"
+    ecosystem: platformio
+    name: "Electrosmith Daisy"
+    chip: "STM32H750IBK6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/electrosmith_daisy.json#L13"
+  - id: "electrosmith_daisy_patch_sm"
+    ecosystem: platformio
+    name: "Electrosmith Daisy Patch SM"
+    chip: "STM32H750IBK6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/electrosmith_daisy_patch_sm.json#L14"
+  - id: "electrosmith_daisy_petal_sm"
+    ecosystem: platformio
+    name: "Electrosmith Daisy Petal SM"
+    chip: "STM32H750IBK6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/electrosmith_daisy_petal_sm.json#L14"
+  - id: "elektor_f072c8"
+    ecosystem: platformio
+    name: "Elektor LoRa Node Core F072C8 (64 kB)"
+    chip: "STM32F072C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/elektor_f072c8.json#L13"
+  - id: "elektor_f072cb"
+    ecosystem: platformio
+    name: "Elektor LoRa Node Core F072C8 (128 kB)"
+    chip: "STM32F072C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/elektor_f072cb.json#L13"
+  - id: "elmo_f411re"
+    ecosystem: platformio
+    name: "Espotel LoRa Module"
+    chip: "STM32F411RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/elmo_f411re.json#L6"
+  - id: "esp-wrover-kit"
+    ecosystem: platformio
+    name: "Espressif ESP-WROVER-KIT"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp-wrover-kit.json#L17"
   - id: "esp32-c3-devkitc-02"
     ecosystem: platformio
     name: "Espressif ESP32-C3-DevKitC-02"
@@ -176,6 +807,11 @@ boards:
     name: "Espressif ESP32-C3-DevKitM-1"
     chip: "ESP32C3"
     source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-c3-devkitm-1.json#L11"
+  - id: "esp32-c3-m1i-kit"
+    ecosystem: platformio
+    name: "Ai-Thinker ESP-C3-M1-I-Kit"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-c3-m1i-kit.json#L14"
   - id: "esp32-c5-devkitc-1"
     ecosystem: platformio
     name: "Espressif ESP32-C5-DevKitC-1"
@@ -191,11 +827,61 @@ boards:
     name: "Espressif ESP32-C6-DevKitM-1"
     chip: "ESP32C6"
     source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-c6-devkitm-1.json#L8"
+  - id: "esp32-devkitlipo"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-DevKit-LiPo"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-devkitlipo.json#L12"
+  - id: "esp32-evb"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-EVB"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-evb.json#L12"
+  - id: "esp32-gateway"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-GATEWAY"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-gateway.json#L12"
   - id: "esp32-h2-devkitm-1"
     ecosystem: platformio
     name: "Espressif ESP32-H2-DevKitM-1"
     chip: "ESP32H2"
     source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-h2-devkitm-1.json#L16"
+  - id: "esp32-pico-devkitm-2"
+    ecosystem: platformio
+    name: "Espressif ESP32-PICO-DevKitM-2"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-pico-devkitm-2.json#L14"
+  - id: "esp32-poe"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-PoE"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-poe.json#L12"
+  - id: "esp32-poe-iso"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-PoE-ISO"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-poe-iso.json#L12"
+  - id: "esp32-pro"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-PRO"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-pro.json#L11"
+  - id: "esp32-s2-franzininho"
+    ecosystem: platformio
+    name: "Franzininho WiFi Board"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-s2-franzininho.json#L10"
+  - id: "esp32-s2-kaluga-1"
+    ecosystem: platformio
+    name: "Espressif ESP32-S2-Kaluga-1 Kit"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-s2-kaluga-1.json#L10"
+  - id: "esp32-s2-saola-1"
+    ecosystem: platformio
+    name: "Espressif ESP32-S2-Saola-1"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-s2-saola-1.json#L11"
   - id: "esp32-s3-devkitc-1"
     ecosystem: platformio
     name: "Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)"
@@ -206,16 +892,951 @@ boards:
     name: "Espressif ESP32-S3-DevKitM-1"
     chip: "ESP32S3"
     source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-s3-devkitm-1.json#L23"
+  - id: "esp32-sbc-fabgl"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-SBC-FABGL"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32-sbc-fabgl.json#L16"
+  - id: "esp320"
+    ecosystem: platformio
+    name: "Electronic SweetPeas ESP320"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp320.json#L11"
+  - id: "esp32c3-devkitlipo"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-C3-DevKit-Lipo"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32c3-devkitlipo.json#L14"
+  - id: "esp32c6-evb"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-C6-EVB"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32c6-evb.json#L14"
+  - id: "esp32cam"
+    ecosystem: platformio
+    name: "AI Thinker ESP32-CAM"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32cam.json#L12"
   - id: "esp32dev"
     ecosystem: platformio
     name: "Espressif ESP32 Dev Module"
     chip: "ESP32"
     source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32dev.json#L11"
+  - id: "esp32doit-devkit-v1"
+    ecosystem: platformio
+    name: "DOIT ESP32 DEVKIT V1"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32doit-devkit-v1.json#L11"
+  - id: "esp32doit-espduino"
+    ecosystem: platformio
+    name: "DOIT ESPduino32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32doit-espduino.json#L11"
+  - id: "esp32s2-devkitlipo"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-S2-DevKit-Lipo"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32s2-devkitlipo.json#L13"
+  - id: "esp32s2-devkitlipo-usb"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-S2-DevKit-Lipo-USB"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32s2-devkitlipo-usb.json#L15"
+  - id: "esp32s3-devkitlipo"
+    ecosystem: platformio
+    name: "OLIMEX ESP32-S3-DevKit-Lipo"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32s3-devkitlipo.json#L16"
+  - id: "esp32s3_powerfeather"
+    ecosystem: platformio
+    name: "ESP32-S3 PowerFeather"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32s3_powerfeather.json#L22"
+  - id: "esp32s3box"
+    ecosystem: platformio
+    name: "Espressif ESP32-S3-Box"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32s3box.json#L23"
+  - id: "esp32s3camlcd"
+    ecosystem: platformio
+    name: "ESP32S3 CAM LCD"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32s3camlcd.json#L25"
+  - id: "esp32s3usbotg"
+    ecosystem: platformio
+    name: "Espressif ESP32-S3-USB-OTG"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32s3usbotg.json#L22"
+  - id: "esp32thing"
+    ecosystem: platformio
+    name: "SparkFun ESP32 Thing"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32thing.json#L11"
+  - id: "esp32thing_plus"
+    ecosystem: platformio
+    name: "SparkFun ESP32 Thing Plus"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32thing_plus.json#L12"
+  - id: "esp32vn-iot-uno"
+    ecosystem: platformio
+    name: "ESP32vn IoT Uno"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/esp32vn-iot-uno.json#L11"
+  - id: "espea32"
+    ecosystem: platformio
+    name: "April Brother ESPea32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/espea32.json#L11"
+  - id: "espectro32"
+    ecosystem: platformio
+    name: "ESPectro32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/espectro32.json#L11"
+  - id: "espino32"
+    ecosystem: platformio
+    name: "ESPino32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/espino32.json#L11"
+  - id: "etboard"
+    ecosystem: platformio
+    name: "ETBoard"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/etboard.json#L11"
+  - id: "eval_f072vb"
+    ecosystem: platformio
+    name: "STM32F072-EVAL"
+    chip: "STM32F072VBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/eval_f072vb.json#L6"
+  - id: "eval_f107vc"
+    ecosystem: platformio
+    name: "STM3210C-EVAL"
+    chip: "STM32F107VCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/eval_f107vc.json#L6"
+  - id: "eval_f373vc"
+    ecosystem: platformio
+    name: "STM32373C-EVAL"
+    chip: "STM32F373VCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/eval_f373vc.json#L6"
+  - id: "eval_l073z"
+    ecosystem: platformio
+    name: "ST STM32L073Z-EVAL"
+    chip: "STM32L073VZT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/eval_l073z.json#L6"
+  - id: "featheresp32"
+    ecosystem: platformio
+    name: "Adafruit ESP32 Feather"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/featheresp32.json#L11"
+  - id: "featheresp32-s2"
+    ecosystem: platformio
+    name: "Adafruit ESP32-S2 Feather Development Board"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/featheresp32-s2.json#L29"
+  - id: "firebeetle32"
+    ecosystem: platformio
+    name: "FireBeetle-ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/firebeetle32.json#L11"
+  - id: "fk407m1"
+    ecosystem: platformio
+    name: "FK407M1"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/fk407m1.json#L10"
+  - id: "fm-devkit"
+    ecosystem: platformio
+    name: "ESP32 FM DevKit"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/fm-devkit.json#L11"
+  - id: "franzininho_wifi_esp32s2"
+    ecosystem: platformio
+    name: "Franzininho WiFi"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/franzininho_wifi_esp32s2.json#L20"
+  - id: "franzininho_wifi_msc_esp32s2"
+    ecosystem: platformio
+    name: "Franzininho WiFi MSC"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/franzininho_wifi_msc_esp32s2.json#L22"
   - id: "frdm_k64f"
     ecosystem: platformio
     name: "Freescale Kinetis FRDM-K64F"
     chip: "MK64FN1M0VLL12"
     source_url: "https://github.com/platformio/platform-freescalekinetis/blob/v11.1.0/boards/frdm_k64f.json#L5"
+  - id: "freenove_esp32_s3_wroom"
+    ecosystem: platformio
+    name: "Freenove ESP32-S3 WROOM N8R8 (8MB Flash / 8MB PSRAM)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/freenove_esp32_s3_wroom.json#L27"
+  - id: "freenove_esp32_wrover"
+    ecosystem: platformio
+    name: "Freenove ESP32-Wrover"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/freenove_esp32_wrover.json#L16"
+  - id: "frogboard"
+    ecosystem: platformio
+    name: "Frog Board ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/frogboard.json#L11"
+  - id: "ftswarmcontrolusbc"
+    ecosystem: platformio
+    name: "Elektrofuzzis ftSwarmControl USB-C"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ftswarmcontrolusbc.json#L25"
+  - id: "ftswarmcontrolusbmicro"
+    ecosystem: platformio
+    name: "Elektrofuzzis ftSwarmControl USBMicro"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ftswarmcontrolusbmicro.json#L24"
+  - id: "ftswarmduino"
+    ecosystem: platformio
+    name: "Elektrofuzzis ftSwarmDuino"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ftswarmduino.json#L25"
+  - id: "ftswarmjst"
+    ecosystem: platformio
+    name: "Elektrofuzzis ftSwarmJST"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ftswarmjst.json#L18"
+  - id: "ftswarmpwrdrive"
+    ecosystem: platformio
+    name: "Elektrofuzzis ftSwarmPwrDrive"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ftswarmpwrdrive.json#L25"
+  - id: "ftswarmrc"
+    ecosystem: platformio
+    name: "ftSwarmRC"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ftswarmrc.json#L25"
+  - id: "ftswarmrs"
+    ecosystem: platformio
+    name: "ftSwarmRS"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ftswarmrs.json#L25"
+  - id: "ftswarmxl"
+    ecosystem: platformio
+    name: "Elektrofuzzis ftSwarmXL"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ftswarmxl.json#L25"
+  - id: "fysetc_s6"
+    ecosystem: platformio
+    name: "FYSETC S6"
+    chip: "STM32F446VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/fysetc_s6.json#L11"
+  - id: "geekble_nano_esp32s3"
+    ecosystem: platformio
+    name: "Geekble nano ESP32-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/geekble_nano_esp32s3.json#L22"
+  - id: "genericSTM32F103C4"
+    ecosystem: platformio
+    name: "STM32F103C4 (6k RAM. 16k Flash)"
+    chip: "STM32F103C4T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103C4.json#L7"
+  - id: "genericSTM32F103C6"
+    ecosystem: platformio
+    name: "STM32F103C6 (10k RAM. 32k Flash)"
+    chip: "STM32F103C6T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103C6.json#L7"
+  - id: "genericSTM32F103C8"
+    ecosystem: platformio
+    name: "STM32F103C8 (20k RAM. 64k Flash)"
+    chip: "STM32F103C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103C8.json#L17"
+  - id: "genericSTM32F103CB"
+    ecosystem: platformio
+    name: "STM32F103CB (20k RAM. 128k Flash)"
+    chip: "STM32F103CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103CB.json#L17"
+  - id: "genericSTM32F103R4"
+    ecosystem: platformio
+    name: "STM32F103R4 (6k RAM. 16k Flash)"
+    chip: "STM32F103R4T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103R4.json#L7"
+  - id: "genericSTM32F103R6"
+    ecosystem: platformio
+    name: "STM32F103R6 (10k RAM. 32k Flash)"
+    chip: "STM32F103R6T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103R6.json#L7"
+  - id: "genericSTM32F103R8"
+    ecosystem: platformio
+    name: "STM32F103R8 (20k RAM. 64 Flash)"
+    chip: "STM32F103R8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103R8.json#L17"
+  - id: "genericSTM32F103RB"
+    ecosystem: platformio
+    name: "STM32F103RB (20k RAM. 128k Flash)"
+    chip: "STM32F103RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103RB.json#L17"
+  - id: "genericSTM32F103RC"
+    ecosystem: platformio
+    name: "STM32F103RC (48k RAM. 256k Flash)"
+    chip: "STM32F103RCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103RC.json#L17"
+  - id: "genericSTM32F103RD"
+    ecosystem: platformio
+    name: "STM32F103RD (64k RAM. 384k Flash)"
+    chip: "STM32F103RDT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103RD.json#L7"
+  - id: "genericSTM32F103RE"
+    ecosystem: platformio
+    name: "STM32F103RE (64k RAM. 512k Flash)"
+    chip: "STM32F103RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103RE.json#L17"
+  - id: "genericSTM32F103RF"
+    ecosystem: platformio
+    name: "STM32F103RF (96k RAM. 768k Flash)"
+    chip: "STM32F103RFT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103RF.json#L7"
+  - id: "genericSTM32F103RG"
+    ecosystem: platformio
+    name: "STM32F103RG (96k RAM. 1024k Flash)"
+    chip: "STM32F103RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103RG.json#L7"
+  - id: "genericSTM32F103T4"
+    ecosystem: platformio
+    name: "STM32F103T4 (6k RAM. 16k Flash)"
+    chip: "STM32F103T4U6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103T4.json#L7"
+  - id: "genericSTM32F103T6"
+    ecosystem: platformio
+    name: "STM32F103T6 (10k RAM. 32k Flash)"
+    chip: "STM32F103T6U6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103T6.json#L7"
+  - id: "genericSTM32F103T8"
+    ecosystem: platformio
+    name: "STM32F103T8 (20k RAM. 64k Flash)"
+    chip: "STM32F103T8U6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103T8.json#L17"
+  - id: "genericSTM32F103TB"
+    ecosystem: platformio
+    name: "STM32F103TB (20k RAM. 128k Flash)"
+    chip: "STM32F103TBU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103TB.json#L17"
+  - id: "genericSTM32F103V8"
+    ecosystem: platformio
+    name: "STM32F103V8 (20k RAM. 64k Flash)"
+    chip: "STM32F103V8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103V8.json#L7"
+  - id: "genericSTM32F103VB"
+    ecosystem: platformio
+    name: "STM32F103VB (20k RAM. 128k Flash)"
+    chip: "STM32F103VBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103VB.json#L17"
+  - id: "genericSTM32F103VC"
+    ecosystem: platformio
+    name: "STM32F103VC (48k RAM. 256k Flash)"
+    chip: "STM32F103VCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103VC.json#L17"
+  - id: "genericSTM32F103VD"
+    ecosystem: platformio
+    name: "STM32F103VD (64k RAM. 384k Flash)"
+    chip: "STM32F103VDT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103VD.json#L17"
+  - id: "genericSTM32F103VE"
+    ecosystem: platformio
+    name: "STM32F103VE (64k RAM. 512k Flash)"
+    chip: "STM32F103VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103VE.json#L17"
+  - id: "genericSTM32F103VF"
+    ecosystem: platformio
+    name: "STM32F103VF (96k RAM. 768k Flash)"
+    chip: "STM32F103VFT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103VF.json#L7"
+  - id: "genericSTM32F103VG"
+    ecosystem: platformio
+    name: "STM32F103VG (96k RAM. 1024k Flash)"
+    chip: "STM32F103VGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103VG.json#L7"
+  - id: "genericSTM32F103ZC"
+    ecosystem: platformio
+    name: "STM32F103ZC (48k RAM. 256k Flash)"
+    chip: "STM32F103ZCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103ZC.json#L17"
+  - id: "genericSTM32F103ZD"
+    ecosystem: platformio
+    name: "STM32F103ZD (64k RAM. 384k Flash)"
+    chip: "STM32F103ZDT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103ZD.json#L17"
+  - id: "genericSTM32F103ZE"
+    ecosystem: platformio
+    name: "STM32F103ZE (64k RAM. 512k Flash)"
+    chip: "STM32F103ZET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103ZE.json#L17"
+  - id: "genericSTM32F103ZF"
+    ecosystem: platformio
+    name: "STM32F103ZF (96k RAM. 768k Flash)"
+    chip: "STM32F103ZFT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103ZF.json#L7"
+  - id: "genericSTM32F103ZG"
+    ecosystem: platformio
+    name: "STM32F103ZG (96k RAM. 1024k Flash)"
+    chip: "STM32F103ZGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F103ZG.json#L7"
+  - id: "genericSTM32F303CB"
+    ecosystem: platformio
+    name: "STM32F303CB (32k RAM. 128k Flash)"
+    chip: "STM32F303CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F303CB.json#L7"
+  - id: "genericSTM32F373RC"
+    ecosystem: platformio
+    name: "STM32F373RC (32k RAM. 256k Flash)"
+    chip: "STM32F373RCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F373RC.json#L7"
+  - id: "genericSTM32F401CB"
+    ecosystem: platformio
+    name: "STM32F401CB (64k RAM. 128k Flash)"
+    chip: "STM32F401CBU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F401CB.json#L7"
+  - id: "genericSTM32F401CC"
+    ecosystem: platformio
+    name: "STM32F401CC (64k RAM. 256k Flash)"
+    chip: "STM32F401CCU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F401CC.json#L7"
+  - id: "genericSTM32F401CD"
+    ecosystem: platformio
+    name: "STM32F401CD (96k RAM. 384k Flash)"
+    chip: "STM32F401CDU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F401CD.json#L7"
+  - id: "genericSTM32F401CE"
+    ecosystem: platformio
+    name: "STM32F401CE (96k RAM. 512k Flash)"
+    chip: "STM32F401CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F401CE.json#L7"
+  - id: "genericSTM32F401RB"
+    ecosystem: platformio
+    name: "STM32F401RB (64k RAM. 128k Flash)"
+    chip: "STM32F401RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F401RB.json#L7"
+  - id: "genericSTM32F401RC"
+    ecosystem: platformio
+    name: "STM32F401RC (64k RAM. 256k Flash)"
+    chip: "STM32F401RCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F401RC.json#L7"
+  - id: "genericSTM32F401RD"
+    ecosystem: platformio
+    name: "STM32F401RD (96k RAM. 384k Flash)"
+    chip: "STM32F401RDT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F401RD.json#L7"
+  - id: "genericSTM32F401RE"
+    ecosystem: platformio
+    name: "STM32F401RE (96k RAM. 512k Flash)"
+    chip: "STM32F401RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F401RE.json#L7"
+  - id: "genericSTM32F405RG"
+    ecosystem: platformio
+    name: "STM32F405RG (128k RAM. 1024k Flash)"
+    chip: "STM32F405RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F405RG.json#L7"
+  - id: "genericSTM32F407IGT6"
+    ecosystem: platformio
+    name: "STM32F407IG (192k RAM. 1024k Flash)"
+    chip: "STM32F407IGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F407IGT6.json#L17"
+  - id: "genericSTM32F407VET6"
+    ecosystem: platformio
+    name: "STM32F407VE (192k RAM. 512k Flash)"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F407VET6.json#L17"
+  - id: "genericSTM32F407VGT6"
+    ecosystem: platformio
+    name: "STM32F407VG (128k RAM. 1024k Flash)"
+    chip: "STM32F407VGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F407VGT6.json#L17"
+  - id: "genericSTM32F410C8"
+    ecosystem: platformio
+    name: "STM32F410C8 (32k RAM. 64k Flash)"
+    chip: "STM32F410C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F410C8.json#L7"
+  - id: "genericSTM32F410CB"
+    ecosystem: platformio
+    name: "STM32F410CB (32k RAM. 128k Flash)"
+    chip: "STM32F410CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F410CB.json#L7"
+  - id: "genericSTM32F410R8"
+    ecosystem: platformio
+    name: "STM32F410R8 (32k RAM. 64k Flash)"
+    chip: "STM32F410R8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F410R8.json#L7"
+  - id: "genericSTM32F410RB"
+    ecosystem: platformio
+    name: "STM32F410RB (32k RAM. 128k Flash)"
+    chip: "STM32F410RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F410RB.json#L7"
+  - id: "genericSTM32F411CC"
+    ecosystem: platformio
+    name: "STM32F411CC (128k RAM. 256k Flash)"
+    chip: "STM32F411CCU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F411CC.json#L7"
+  - id: "genericSTM32F411CE"
+    ecosystem: platformio
+    name: "STM32F411CE (128k RAM. 512k Flash)"
+    chip: "STM32F411CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F411CE.json#L7"
+  - id: "genericSTM32F411RC"
+    ecosystem: platformio
+    name: "STM32F411RC (128k RAM. 256k Flash)"
+    chip: "STM32F411RCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F411RC.json#L7"
+  - id: "genericSTM32F411RE"
+    ecosystem: platformio
+    name: "STM32F411RE (128k RAM. 512k Flash)"
+    chip: "STM32F411RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F411RE.json#L7"
+  - id: "genericSTM32F412CE"
+    ecosystem: platformio
+    name: "STM32F412CE (256k RAM. 512k Flash)"
+    chip: "STM32F412CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F412CE.json#L7"
+  - id: "genericSTM32F412CG"
+    ecosystem: platformio
+    name: "STM32F412CG (256k RAM. 1024k Flash)"
+    chip: "STM32F412CGU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F412CG.json#L7"
+  - id: "genericSTM32F412RE"
+    ecosystem: platformio
+    name: "STM32F412RE (256k RAM. 512k Flash)"
+    chip: "STM32F412RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F412RE.json#L7"
+  - id: "genericSTM32F412RG"
+    ecosystem: platformio
+    name: "STM32F412RG (256k RAM. 1024k Flash)"
+    chip: "STM32F412RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F412RG.json#L7"
+  - id: "genericSTM32F413CG"
+    ecosystem: platformio
+    name: "STM32F413CG (320k RAM. 1024k Flash)"
+    chip: "STM32F413CGU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F413CG.json#L7"
+  - id: "genericSTM32F413CH"
+    ecosystem: platformio
+    name: "STM32F413CH (320k RAM. 1536k Flash)"
+    chip: "STM32F413CHU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F413CH.json#L7"
+  - id: "genericSTM32F413RG"
+    ecosystem: platformio
+    name: "STM32F413RG (320k RAM. 1024k Flash)"
+    chip: "STM32F413RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F413RG.json#L7"
+  - id: "genericSTM32F413RH"
+    ecosystem: platformio
+    name: "STM32F413RH (320k RAM. 1536k Flash)"
+    chip: "STM32F413RHT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F413RH.json#L7"
+  - id: "genericSTM32F415RG"
+    ecosystem: platformio
+    name: "STM32F415RG (128k RAM. 1024k Flash)"
+    chip: "STM32F415RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F415RG.json#L7"
+  - id: "genericSTM32F417VE"
+    ecosystem: platformio
+    name: "STM32F417VE (128k RAM. 512k Flash)"
+    chip: "STM32F417VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F417VE.json#L7"
+  - id: "genericSTM32F417VG"
+    ecosystem: platformio
+    name: "STM32F417VG (128k RAM. 1024k Flash)"
+    chip: "STM32F417VGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F417VG.json#L7"
+  - id: "genericSTM32F423CH"
+    ecosystem: platformio
+    name: "STM32F423CH (320k RAM. 1536k Flash)"
+    chip: "STM32F423CHU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F423CH.json#L7"
+  - id: "genericSTM32F423RH"
+    ecosystem: platformio
+    name: "STM32F423RH (320k RAM. 1536k Flash)"
+    chip: "STM32F423RHT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F423RH.json#L7"
+  - id: "genericSTM32F446RC"
+    ecosystem: platformio
+    name: "STM32F446RC (128k RAM. 256k Flash)"
+    chip: "STM32F446RCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F446RC.json#L7"
+  - id: "genericSTM32F446RE"
+    ecosystem: platformio
+    name: "STM32F446RE (128k RAM. 512k Flash)"
+    chip: "STM32F446RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32F446RE.json#L7"
+  - id: "genericSTM32G431CB"
+    ecosystem: platformio
+    name: "STM32G431CB (32k RAM. 128k Flash)"
+    chip: "STM32G431CBU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32G431CB.json#L7"
+  - id: "genericSTM32H750VB"
+    ecosystem: platformio
+    name: "STM32H750VBT6 (1024k RAM. 128k Flash)"
+    chip: "STM32H750VBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/genericSTM32H750VB.json#L7"
+  - id: "giga_r1_m4"
+    ecosystem: platformio
+    name: "Arduino Giga R1 (M4 core)"
+    chip: "STM32H747XIH6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/giga_r1_m4.json#L11"
+  - id: "giga_r1_m7"
+    ecosystem: platformio
+    name: "Arduino Giga R1 (M7 core)"
+    chip: "STM32H747XIH6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/giga_r1_m7.json#L11"
+  - id: "gnat_l082cz"
+    ecosystem: platformio
+    name: "Gnat-L082CZ"
+    chip: "STM32L082CZY6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/gnat_l082cz.json#L17"
+  - id: "grasshopper_l082cz"
+    ecosystem: platformio
+    name: "Grasshopper-L082CZ"
+    chip: "STM32L082CZY6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/grasshopper_l082cz.json#L17"
+  - id: "hackaBLE"
+    ecosystem: platformio
+    name: "hackaBLE"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/hackaBLE.json#L10"
+  - id: "healthypi4"
+    ecosystem: platformio
+    name: "ProtoCentral HealthyPi 4"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/healthypi4.json#L11"
+  - id: "heltec_capsule_sensor_V3"
+    ecosystem: platformio
+    name: "Heltec Capsule Sensor v3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_capsule_sensor_V3.json#L26"
+  - id: "heltec_vision_master_e213"
+    ecosystem: platformio
+    name: "Heltec Vision Master E213"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_vision_master_e213.json#L32"
+  - id: "heltec_vision_master_e290"
+    ecosystem: platformio
+    name: "Heltec Vision Master E290"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_vision_master_e290.json#L32"
+  - id: "heltec_vision_master_t190"
+    ecosystem: platformio
+    name: "Heltec Vision Master T190"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_vision_master_t190.json#L32"
+  - id: "heltec_wifi_kit_32"
+    ecosystem: platformio
+    name: "Heltec WiFi Kit 32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wifi_kit_32.json#L11"
+  - id: "heltec_wifi_kit_32_v2"
+    ecosystem: platformio
+    name: "Heltec WiFi Kit 32 (V2)"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wifi_kit_32_v2.json#L12"
+  - id: "heltec_wifi_kit_32_V3"
+    ecosystem: platformio
+    name: "Heltec WiFi Kit 32 (V3)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wifi_kit_32_V3.json#L23"
+  - id: "heltec_wifi_lora_32"
+    ecosystem: platformio
+    name: "Heltec WiFi LoRa 32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wifi_lora_32.json#L11"
+  - id: "heltec_wifi_lora_32_V2"
+    ecosystem: platformio
+    name: "Heltec WiFi LoRa 32 (V2)"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wifi_lora_32_V2.json#L12"
+  - id: "heltec_wifi_lora_32_V3"
+    ecosystem: platformio
+    name: "Heltec WiFi LoRa 32 (V3)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wifi_lora_32_V3.json#L23"
+  - id: "heltec_wifi_lora_32_V4"
+    ecosystem: platformio
+    name: "Heltec WiFi LoRa 32 v4"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wifi_lora_32_V4.json#L26"
+  - id: "heltec_wireless_bridge"
+    ecosystem: platformio
+    name: "Heltec Wireless Bridge"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wireless_bridge.json#L22"
+  - id: "heltec_wireless_paper"
+    ecosystem: platformio
+    name: "Heltec Wireless Paper"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wireless_paper.json#L31"
+  - id: "heltec_wireless_shell_V3"
+    ecosystem: platformio
+    name: "Heltec Wireless Shell v3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wireless_shell_V3.json#L25"
+  - id: "heltec_wireless_stick"
+    ecosystem: platformio
+    name: "Heltec Wireless Stick"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wireless_stick.json#L12"
+  - id: "heltec_wireless_stick_lite"
+    ecosystem: platformio
+    name: "Heltec Wireless Stick Lite"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wireless_stick_lite.json#L11"
+  - id: "heltec_wireless_stick_lite_v3"
+    ecosystem: platformio
+    name: "Heltec Wireless Stick Lite v3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wireless_stick_lite_v3.json#L31"
+  - id: "heltec_wireless_stick_v3"
+    ecosystem: platformio
+    name: "Heltec Wireless Stick v3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wireless_stick_v3.json#L31"
+  - id: "heltec_wireless_tracker"
+    ecosystem: platformio
+    name: "Heltec Wireless Tracker"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/heltec_wireless_tracker.json#L32"
+  - id: "hexiwear"
+    ecosystem: platformio
+    name: "Hexiwear"
+    chip: "MK64FN1M0VDC12"
+    source_url: "https://github.com/platformio/platform-freescalekinetis/blob/v11.1.0/boards/hexiwear.json#L5"
+  - id: "holyiot_yj16019"
+    ecosystem: platformio
+    name: "Holyiot YJ-16019"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/holyiot_yj16019.json#L5"
+  - id: "honeylemon"
+    ecosystem: platformio
+    name: "HONEYLemon"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/honeylemon.json#L11"
+  - id: "hornbill32dev"
+    ecosystem: platformio
+    name: "Hornbill ESP32 Dev"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/hornbill32dev.json#L11"
+  - id: "hornbill32minima"
+    ecosystem: platformio
+    name: "Hornbill ESP32 Minima"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/hornbill32minima.json#L11"
+  - id: "hy_tinystm103tb"
+    ecosystem: platformio
+    name: "Tiny STM103T"
+    chip: "STM32F103TBU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/hy_tinystm103tb.json#L17"
+  - id: "IBMEthernetKit"
+    ecosystem: platformio
+    name: "Ethernet IoT Starter Kit"
+    chip: "MK64FN1M0VLL12"
+    source_url: "https://github.com/platformio/platform-freescalekinetis/blob/v11.1.0/boards/IBMEthernetKit.json#L5"
+  - id: "imbrios-logsens-v1p1"
+    ecosystem: platformio
+    name: "Imbrios LogSens V1P1"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/imbrios-logsens-v1p1.json#L11"
+  - id: "inex_openkb"
+    ecosystem: platformio
+    name: "INEX OpenKB"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/inex_openkb.json#L11"
+  - id: "intorobot"
+    ecosystem: platformio
+    name: "IntoRobot Fig"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/intorobot.json#L11"
+  - id: "iotaap_magnolia"
+    ecosystem: platformio
+    name: "IoTaaP Magnolia"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/iotaap_magnolia.json#L11"
+  - id: "iotbusio"
+    ecosystem: platformio
+    name: "oddWires IoT-Bus Io"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/iotbusio.json#L11"
+  - id: "iotbusproteus"
+    ecosystem: platformio
+    name: "oddWires IoT-Bus Proteus"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/iotbusproteus.json#L11"
+  - id: "ioxesp32"
+    ecosystem: platformio
+    name: "ArtronShop IOXESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ioxesp32.json#L11"
+  - id: "ioxesp32ps"
+    ecosystem: platformio
+    name: "ArtronShop IOXESP32PS"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ioxesp32ps.json#L16"
+  - id: "kb32-ft"
+    ecosystem: platformio
+    name: "MakerAsia KB32-FT"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/kb32-ft.json#L16"
+  - id: "kits-edu"
+    ecosystem: platformio
+    name: "KITS ESP32 EDU"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/kits-edu.json#L11"
+  - id: "labplus_mpython"
+    ecosystem: platformio
+    name: "Labplus mPython"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/labplus_mpython.json#L12"
+  - id: "laird_bl652_dvk"
+    ecosystem: platformio
+    name: "BL652 Development Kit"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/laird_bl652_dvk.json#L5"
+  - id: "laird_bl653_dvk"
+    ecosystem: platformio
+    name: "BL653 Development Kit"
+    chip: "nRF52833"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/laird_bl653_dvk.json#L5"
+  - id: "laird_bl654_dvk"
+    ecosystem: platformio
+    name: "BL654 Development Kit"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/laird_bl654_dvk.json#L5"
+  - id: "laird_pinnacle_100_dvk"
+    ecosystem: platformio
+    name: "Laird Connectivity Pinnacle 100 DVK"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/laird_pinnacle_100_dvk.json#L5"
+  - id: "leafony_ap03"
+    ecosystem: platformio
+    name: "Leafony Systems AP03"
+    chip: "STM32L452RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/leafony_ap03.json#L10"
+  - id: "lilka_v2"
+    ecosystem: platformio
+    name: "Lilka v2"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lilka_v2.json#L35"
+  - id: "lilygo-t-display"
+    ecosystem: platformio
+    name: "LilyGo T-Display"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lilygo-t-display.json#L21"
+  - id: "lilygo-t-display-s3"
+    ecosystem: platformio
+    name: "LilyGo T-Display-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lilygo-t-display-s3.json#L25"
+  - id: "lilygo-t3-s3"
+    ecosystem: platformio
+    name: "LilyGo T3-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lilygo-t3-s3.json#L19"
+  - id: "lilygo_t3_stm32_v1"
+    ecosystem: platformio
+    name: "LilyGo T3-STM32"
+    chip: "STM32WLE5CCU7"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/lilygo_t3_stm32_v1.json#L13"
+  - id: "lionbit"
+    ecosystem: platformio
+    name: "Lion:Bit Dev Board"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lionbit.json#L16"
+  - id: "lionbits3"
+    ecosystem: platformio
+    name: "Lion:Bit S3 STEM Dev Board"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lionbits3.json#L22"
+  - id: "lolin32"
+    ecosystem: platformio
+    name: "WEMOS LOLIN32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin32.json#L11"
+  - id: "lolin32_lite"
+    ecosystem: platformio
+    name: "WEMOS LOLIN32 Lite"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin32_lite.json#L11"
+  - id: "lolin_c3_mini"
+    ecosystem: platformio
+    name: "WEMOS LOLIN C3 Mini"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin_c3_mini.json#L21"
+  - id: "lolin_d32"
+    ecosystem: platformio
+    name: "WEMOS LOLIN D32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin_d32.json#L11"
+  - id: "lolin_d32_pro"
+    ecosystem: platformio
+    name: "WEMOS LOLIN D32 PRO"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin_d32_pro.json#L11"
+  - id: "lolin_s2_mini"
+    ecosystem: platformio
+    name: "WEMOS LOLIN S2 Mini"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin_s2_mini.json#L22"
+  - id: "lolin_s2_pico"
+    ecosystem: platformio
+    name: "WEMOS LOLIN S2 PICO"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin_s2_pico.json#L21"
+  - id: "lolin_s3"
+    ecosystem: platformio
+    name: "WEMOS LOLIN S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin_s3.json#L26"
+  - id: "lolin_s3_mini"
+    ecosystem: platformio
+    name: "WEMOS LOLIN S3 Mini"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin_s3_mini.json#L22"
+  - id: "lolin_s3_pro"
+    ecosystem: platformio
+    name: "WEMOS LOLIN S3 PRO"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lolin_s3_pro.json#L25"
+  - id: "lopy"
+    ecosystem: platformio
+    name: "Pycom LoPy"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lopy.json#L11"
+  - id: "lopy4"
+    ecosystem: platformio
+    name: "Pycom LoPy4"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/lopy4.json#L11"
+  - id: "lora_e5_dev_board"
+    ecosystem: platformio
+    name: "SeeedStudio LoRa E5 Dev Board"
+    chip: "STM32WLE5JC"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/lora_e5_dev_board.json#L13"
+  - id: "lora_e5_mini"
+    ecosystem: platformio
+    name: "SeeedStudio LoRa-E5 mini"
+    chip: "STM32WLE5JC"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/lora_e5_mini.json#L10"
+  - id: "lpc11u68"
+    ecosystem: platformio
+    name: "LPCXpresso11U68"
+    chip: "LPC11U68"
+    source_url: "https://github.com/platformio/platform-nxplpc/blob/v11.1.0/boards/lpc11u68.json#L5"
+  - id: "lpc1768"
+    ecosystem: platformio
+    name: "NXP mbed LPC1768"
+    chip: "LPC1768"
+    source_url: "https://github.com/platformio/platform-nxplpc/blob/v11.1.0/boards/lpc1768.json#L5"
+  - id: "lpc54114"
+    ecosystem: platformio
+    name: "NXP LPCXpresso54114"
+    chip: "LPC54114J256BD64"
+    source_url: "https://github.com/platformio/platform-nxplpc/blob/v11.1.0/boards/lpc54114.json#L5"
+  - id: "lpc546xx"
+    ecosystem: platformio
+    name: "NXP LPCXpresso54608"
+    chip: "LPC54608ET512"
+    source_url: "https://github.com/platformio/platform-nxplpc/blob/v11.1.0/boards/lpc546xx.json#L5"
+  - id: "lpcxpresso55s16"
+    ecosystem: platformio
+    name: "NXP LPCXpresso55S16"
+    chip: "LPC55S16"
+    source_url: "https://github.com/platformio/platform-nxplpc/blob/v11.1.0/boards/lpcxpresso55s16.json#L5"
   - id: "lpmsp430f5529"
     ecosystem: platformio
     name: "TI LaunchPad MSP-EXP430F5529LP"
@@ -271,6 +1892,11 @@ boards:
     name: "TI LaunchPad MSP-EXP430G2 w/ MSP430G2231"
     chip: "MSP430G2231"
     source_url: "https://github.com/platformio/platform-timsp430/blob/v2.4.0/boards/lpmsp430g2231.json#L12"
+  - id: "lpmsp430g2452"
+    ecosystem: platformio
+    name: "TI LaunchPad MSP-EXP430G2 w/ MSP430G2452"
+    chip: "MSP430G2452"
+    source_url: "https://github.com/platformio/platform-timsp430/blob/v2.4.0/boards/lpmsp430g2452.json#L12"
   - id: "lpmsp430g2553"
     ecosystem: platformio
     name: "TI LaunchPad MSP-EXP430G2553LP"
@@ -286,6 +1912,336 @@ boards:
     name: "TI LaunchPad (Tiva C) w/ tm4c129 (120MHz)"
     chip: "TM4C1294NCPDT"
     source_url: "https://github.com/platformio/platform-titiva/blob/v3.1.0/boards/lptm4c1294ncpdt.json#L14"
+  - id: "m5stack-atom"
+    ecosystem: platformio
+    name: "M5Stack-ATOM"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-atom.json#L11"
+  - id: "m5stack-atoms3"
+    ecosystem: platformio
+    name: "M5Stack AtomS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-atoms3.json#L23"
+  - id: "m5stack-capsule"
+    ecosystem: platformio
+    name: "M5Stack Capsule"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-capsule.json#L17"
+  - id: "m5stack-cardputer"
+    ecosystem: platformio
+    name: "M5Stack Cardputer"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-cardputer.json#L17"
+  - id: "m5stack-core-esp32"
+    ecosystem: platformio
+    name: "M5Stack Core ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-core-esp32.json#L11"
+  - id: "m5stack-core-esp32-16M"
+    ecosystem: platformio
+    name: "M5Stack Core ESP32 16M"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-core-esp32-16M.json#L11"
+  - id: "m5stack-core2"
+    ecosystem: platformio
+    name: "M5Stack Core2"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-core2.json#L12"
+  - id: "m5stack-coreink"
+    ecosystem: platformio
+    name: "M5Stack-Core Ink"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-coreink.json#L11"
+  - id: "m5stack-cores3"
+    ecosystem: platformio
+    name: "M5Stack CoreS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-cores3.json#L25"
+  - id: "m5stack-dial"
+    ecosystem: platformio
+    name: "M5Stack Dial"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-dial.json#L17"
+  - id: "m5stack-dinmeter"
+    ecosystem: platformio
+    name: "M5Stack DinMeter"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-dinmeter.json#L17"
+  - id: "m5stack-fire"
+    ecosystem: platformio
+    name: "M5Stack FIRE"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-fire.json#L17"
+  - id: "m5stack-grey"
+    ecosystem: platformio
+    name: "M5Stack GREY ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-grey.json#L11"
+  - id: "m5stack-nanoc6"
+    ecosystem: platformio
+    name: "M5Stack NanoC6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-nanoc6.json#L15"
+  - id: "m5stack-paper"
+    ecosystem: platformio
+    name: "M5Stack M5Paper"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-paper.json#L19"
+  - id: "m5stack-poe-cam"
+    ecosystem: platformio
+    name: "M5Stack PoE CAM"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-poe-cam.json#L18"
+  - id: "m5stack-stamp-c3"
+    ecosystem: platformio
+    name: "M5Stack Stamp-C3"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-stamp-c3.json#L15"
+  - id: "m5stack-stamps3"
+    ecosystem: platformio
+    name: "M5Stack StampS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-stamps3.json#L23"
+  - id: "m5stack-station"
+    ecosystem: platformio
+    name: "M5Stack Station"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-station.json#L11"
+  - id: "m5stack-stickc-plus"
+    ecosystem: platformio
+    name: "M5Stack StickC-Plus"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-stickc-plus.json#L15"
+  - id: "m5stack-stickc-plus2"
+    ecosystem: platformio
+    name: "M5Stack StickC-Plus2"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-stickc-plus2.json#L19"
+  - id: "m5stack-timer-cam"
+    ecosystem: platformio
+    name: "M5Stack Timer CAM"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-timer-cam.json#L16"
+  - id: "m5stack-tough"
+    ecosystem: platformio
+    name: "M5Stack Tough"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-tough.json#L19"
+  - id: "m5stack-unit-cam"
+    ecosystem: platformio
+    name: "M5Stack Unit CAM"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-unit-cam.json#L18"
+  - id: "m5stack-unit-cams3"
+    ecosystem: platformio
+    name: "M5Stack Unit CamS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stack-unit-cams3.json#L19"
+  - id: "m5stamp-pico"
+    ecosystem: platformio
+    name: "M5Stamp-Pico"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stamp-pico.json#L11"
+  - id: "m5stick-c"
+    ecosystem: platformio
+    name: "M5Stack StickC"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/m5stick-c.json#L15"
+  - id: "magicbit"
+    ecosystem: platformio
+    name: "MagicBit"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/magicbit.json#L11"
+  - id: "malyanm200_f070cb"
+    ecosystem: platformio
+    name: "M200 V2"
+    chip: "STM32F070CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/malyanm200_f070cb.json#L14"
+  - id: "malyanm200_f103cb"
+    ecosystem: platformio
+    name: "Malyan M200 V1"
+    chip: "STM32F103CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/malyanm200_f103cb.json#L21"
+  - id: "malyanm300_f070cb"
+    ecosystem: platformio
+    name: "M300"
+    chip: "STM32F070CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/malyanm300_f070cb.json#L14"
+  - id: "maple"
+    ecosystem: platformio
+    name: "Maple"
+    chip: "STM32F103RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/maple.json#L17"
+  - id: "maple_mini_b20"
+    ecosystem: platformio
+    name: "Maple Mini Bootloader 2.0"
+    chip: "STM32F103CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/maple_mini_b20.json#L17"
+  - id: "maple_mini_origin"
+    ecosystem: platformio
+    name: "Maple Mini Original"
+    chip: "STM32F103CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/maple_mini_origin.json#L20"
+  - id: "maple_ret6"
+    ecosystem: platformio
+    name: "Maple (RET6)"
+    chip: "STM32F103RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/maple_ret6.json#L17"
+  - id: "mgbot-iotik32a"
+    ecosystem: platformio
+    name: "MGBOT IOTIK 32A"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/mgbot-iotik32a.json#L11"
+  - id: "mgbot-iotik32b"
+    ecosystem: platformio
+    name: "MGBOT IOTIK 32B"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/mgbot-iotik32b.json#L11"
+  - id: "mhetesp32devkit"
+    ecosystem: platformio
+    name: "MH ET LIVE ESP32DevKIT"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/mhetesp32devkit.json#L11"
+  - id: "mhetesp32minikit"
+    ecosystem: platformio
+    name: "MH ET LIVE ESP32MiniKit"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/mhetesp32minikit.json#L11"
+  - id: "microduino-core-esp32"
+    ecosystem: platformio
+    name: "Microduino Core ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/microduino-core-esp32.json#L11"
+  - id: "microduino32_flash"
+    ecosystem: platformio
+    name: "Microduino Core STM32 to Flash"
+    chip: "STM32F103CBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/microduino32_flash.json#L17"
+  - id: "micros2"
+    ecosystem: platformio
+    name: "microS2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/micros2.json#L23"
+  - id: "mimxrt1060_evk"
+    ecosystem: platformio
+    name: "NXP i.MX RT1060 Evaluation Kit"
+    chip: "MIMXRT1062DVL6A"
+    source_url: "https://github.com/platformio/platform-nxpimxrt/blob/v7.7.0/boards/mimxrt1060_evk.json#L5"
+  - id: "minimain_esp32s2"
+    ecosystem: platformio
+    name: "Department of Alchemy MiniMain ESP32-S2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/minimain_esp32s2.json#L25"
+  - id: "mkr_sharky"
+    ecosystem: platformio
+    name: "MKR Sharky"
+    chip: "STM32WB55CG"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/mkr_sharky.json#L7"
+  - id: "mote_l152rc"
+    ecosystem: platformio
+    name: "NAMote72"
+    chip: "STM32L152RC"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/mote_l152rc.json#L6"
+  - id: "motorgo_mini_1"
+    ecosystem: platformio
+    name: "MotorGo Mini 1 (ESP32-S3)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/motorgo_mini_1.json#L19"
+  - id: "mts_dragonfly_f411re"
+    ecosystem: platformio
+    name: "MTS Dragonfly"
+    chip: "STM32F411RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/mts_dragonfly_f411re.json#L5"
+  - id: "mts_mdot_f405rg"
+    ecosystem: platformio
+    name: "MultiTech mDot"
+    chip: "STM32F411RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/mts_mdot_f405rg.json#L5"
+  - id: "mts_mdot_f411re"
+    ecosystem: platformio
+    name: "MultiTech mDot F411"
+    chip: "STM32F411RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/mts_mdot_f411re.json#L6"
+  - id: "mxchip_az3166"
+    ecosystem: platformio
+    name: "Microsoft Azure IoT Development Kit (MXChip AZ3166)"
+    chip: "STM32F412ZGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/mxchip_az3166.json#L10"
+  - id: "namino_arancio"
+    ecosystem: platformio
+    name: "Namino Arancio"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/namino_arancio.json#L21"
+  - id: "namino_rosso"
+    ecosystem: platformio
+    name: "Namino Rosso"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/namino_rosso.json#L21"
+  - id: "nano32"
+    ecosystem: platformio
+    name: "MakerAsia Nano32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/nano32.json#L11"
+  - id: "nano33ble"
+    ecosystem: platformio
+    name: "Arduino Nano 33 BLE"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/nano33ble.json#L20"
+  - id: "nanorp2040connect"
+    ecosystem: platformio
+    name: "Arduino Nano RP2040 Connect"
+    chip: "RP2040"
+    source_url: "https://github.com/platformio/platform-raspberrypi/blob/v1.20.0/boards/nanorp2040connect.json#L17"
+  - id: "nebulas3"
+    ecosystem: platformio
+    name: "Kinetic Dynamics Nebula S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/nebulas3.json#L24"
+  - id: "netduino2plus"
+    ecosystem: platformio
+    name: "N2+"
+    chip: "STM32F405RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/netduino2plus.json#L13"
+  - id: "nicla_sense_me"
+    ecosystem: platformio
+    name: "Arduino Nicla Sense ME"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/nicla_sense_me.json#L16"
+  - id: "nicla_vision"
+    ecosystem: platformio
+    name: "Arduino Nicla Vision"
+    chip: "STM32H747XIH6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/nicla_vision.json#L11"
+  - id: "nicla_vision_m4"
+    ecosystem: platformio
+    name: "Arduino Nicla Vision (M4 core)"
+    chip: "STM32H747XIH6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/nicla_vision_m4.json#L11"
+  - id: "nina_w10"
+    ecosystem: platformio
+    name: "u-blox NINA-W10 series"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/nina_w10.json#L12"
+  - id: "node32s"
+    ecosystem: platformio
+    name: "Node32s"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/node32s.json#L11"
+  - id: "nodemcu-32s"
+    ecosystem: platformio
+    name: "NodeMCU-32S"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/nodemcu-32s.json#L11"
+  - id: "nodemcu-32s2"
+    ecosystem: platformio
+    name: "Ai-Thinker NodeMCU-32S2 (ESP-12K)"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/nodemcu-32s2.json#L11"
+  - id: "nrf52832_mdk"
+    ecosystem: platformio
+    name: "Makerdiary nRF52832-MDK"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/nrf52832_mdk.json#L5"
   - id: "nrf52833_dk"
     ecosystem: platformio
     name: "Nordic nRF52833-DK"
@@ -296,11 +2252,26 @@ boards:
     name: "Nordic nRF52840-DK"
     chip: "nRF52840"
     source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/nrf52840_dk.json#L10"
+  - id: "nrf52840_dk_adafruit"
+    ecosystem: platformio
+    name: "Nordic nRF52840-DK (Adafruit BSP)"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/nrf52840_dk_adafruit.json#L17"
+  - id: "nrf52840_mdk"
+    ecosystem: platformio
+    name: "Makerdiary nRF52840-MDK"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/nrf52840_mdk.json#L5"
   - id: "nrf52_dk"
     ecosystem: platformio
     name: "Nordic nRF52-DK"
     chip: "nRF52832"
     source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/nrf52_dk.json#L10"
+  - id: "nscreen-32"
+    ecosystem: platformio
+    name: "YeaCreate NSCREEN-32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/nscreen-32.json#L17"
   - id: "nucleo_c031c6"
     ecosystem: platformio
     name: "ST Nucleo C031C6"
@@ -596,11 +2567,391 @@ boards:
     name: "ST Nucleo WL55JC"
     chip: "STM32WL55JC"
     source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/nucleo_wl55jc.json#L10"
+  - id: "odroid_esp32"
+    ecosystem: platformio
+    name: "ODROID-GO"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/odroid_esp32.json#L11"
+  - id: "olimex_e407"
+    ecosystem: platformio
+    name: "STM32-E407"
+    chip: "STM32F407ZGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/olimex_e407.json#L7"
+  - id: "olimex_f103"
+    ecosystem: platformio
+    name: "Olimex STM32-H103"
+    chip: "STM32F103RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/olimex_f103.json#L7"
+  - id: "olimex_h407"
+    ecosystem: platformio
+    name: "STM32-H407"
+    chip: "STM32F407ZGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/olimex_h407.json#L7"
+  - id: "olimex_p405"
+    ecosystem: platformio
+    name: "Olimex STM32-P405"
+    chip: "STM32F405RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/olimex_p405.json#L7"
+  - id: "olimexino"
+    ecosystem: platformio
+    name: "OLIMEXINO-STM32"
+    chip: "STM32F103RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/olimexino.json#L7"
+  - id: "olimexino_stm32f3"
+    ecosystem: platformio
+    name: "Olimex OLIMEXINO-STM32F3"
+    chip: "STM32F303RCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/olimexino_stm32f3.json#L7"
+  - id: "onehorse32dev"
+    ecosystem: platformio
+    name: "Onehorse ESP32 Dev Module"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/onehorse32dev.json#L11"
+  - id: "opta"
+    ecosystem: platformio
+    name: "Arduino Opta"
+    chip: "STM32H747XIH6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/opta.json#L11"
+  - id: "opta_m4"
+    ecosystem: platformio
+    name: "Arduino Opta (M4 core)"
+    chip: "STM32H747XIH6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/opta_m4.json#L11"
+  - id: "oroca_edubot"
+    ecosystem: platformio
+    name: "OROCA EduBot"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/oroca_edubot.json#L12"
+  - id: "particle_argon"
+    ecosystem: platformio
+    name: "Particle Argon"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/particle_argon.json#L5"
+  - id: "particle_boron"
+    ecosystem: platformio
+    name: "Particle Boron"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/particle_boron.json#L5"
+  - id: "particle_xenon"
+    ecosystem: platformio
+    name: "Particle Xenon"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/particle_xenon.json#L17"
   - id: "pico"
     ecosystem: platformio
     name: "Raspberry Pi Pico"
     chip: "RP2040"
     source_url: "https://github.com/platformio/platform-raspberrypi/blob/v1.20.0/boards/pico.json#L13"
+  - id: "pico32"
+    ecosystem: platformio
+    name: "ESP32 Pico Kit"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/pico32.json#L11"
+  - id: "piconomix_px_her0"
+    ecosystem: platformio
+    name: "Piconomix PX-HER0"
+    chip: "STM32L072RB"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/piconomix_px_her0.json#L9"
+  - id: "piranha_esp32"
+    ecosystem: platformio
+    name: "Fishino Piranha ESP-32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/piranha_esp32.json#L11"
+  - id: "pocket_32"
+    ecosystem: platformio
+    name: "Dongsen Tech Pocket 32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/pocket_32.json#L11"
+  - id: "portenta_h7_m4"
+    ecosystem: platformio
+    name: "Arduino Portenta H7 (M4 core)"
+    chip: "STM32H747XIH6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/portenta_h7_m4.json#L11"
+  - id: "portenta_h7_m7"
+    ecosystem: platformio
+    name: "Arduino Portenta H7 (M7 core)"
+    chip: "STM32H747XIH6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/portenta_h7_m7.json#L11"
+  - id: "prntr_v2"
+    ecosystem: platformio
+    name: "PrntrBoard V2"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/prntr_v2.json#L11"
+  - id: "pybstick26_duino"
+    ecosystem: platformio
+    name: "PYBSTICK26 Duino"
+    chip: "STM32F072RB"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/pybstick26_duino.json#L10"
+  - id: "pybstick26_lite"
+    ecosystem: platformio
+    name: "PYBStick Lite 26"
+    chip: "STM32F401CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/pybstick26_lite.json#L10"
+  - id: "pybstick26_pro"
+    ecosystem: platformio
+    name: "PYBStick 26 Pro"
+    chip: "STM32F412RE"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/pybstick26_pro.json#L10"
+  - id: "pybstick26_std"
+    ecosystem: platformio
+    name: "PYBStick Standard 26"
+    chip: "STM32F411CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/pybstick26_std.json#L10"
+  - id: "pycom_gpy"
+    ecosystem: platformio
+    name: "Pycom GPy"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/pycom_gpy.json#L11"
+  - id: "qchip"
+    ecosystem: platformio
+    name: "Qchip"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/qchip.json#L11"
+  - id: "quantum"
+    ecosystem: platformio
+    name: "Noduino Quantum"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/quantum.json#L11"
+  - id: "rak811_tracker"
+    ecosystem: platformio
+    name: "RAK811 LoRa Tracker"
+    chip: "STM32L151RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/rak811_tracker.json#L9"
+  - id: "rak811_tracker_32"
+    ecosystem: platformio
+    name: "RAK811 LoRa Tracker"
+    chip: "STM32L151RBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/rak811_tracker_32.json#L12"
+  - id: "raytac_mdbt50q_rx"
+    ecosystem: platformio
+    name: "Raytac MDBT50Q-RX Dongle"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/raytac_mdbt50q_rx.json#L25"
+  - id: "redbear_blenano2"
+    ecosystem: platformio
+    name: "RedBearLab BLE Nano 2"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/redbear_blenano2.json#L10"
+  - id: "redbear_blend2"
+    ecosystem: platformio
+    name: "RedBearLab Blend 2"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/redbear_blend2.json#L10"
+  - id: "redpill_esp32s3"
+    ecosystem: platformio
+    name: "Munich Labs RedPill ESP32-S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/redpill_esp32s3.json#L24"
+  - id: "reel_board"
+    ecosystem: platformio
+    name: "PHYTEC reel board"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/reel_board.json#L5"
+  - id: "reel_board_v2"
+    ecosystem: platformio
+    name: "PHYTEC reel board v2"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/reel_board_v2.json#L5"
+  - id: "remram_v1"
+    ecosystem: platformio
+    name: "3D printer controller"
+    chip: "STM32F765VIT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/remram_v1.json#L9"
+  - id: "rhf76_052"
+    ecosystem: platformio
+    name: "RHF76 052"
+    chip: "STM32L051C8T6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/rhf76_052.json#L10"
+  - id: "rhombio_l476dmw1k"
+    ecosystem: platformio
+    name: "L476DMW1K"
+    chip: "STM32L476VGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/rhombio_l476dmw1k.json#L6"
+  - id: "roboheart_hercules"
+    ecosystem: platformio
+    name: "RoboHeart Hercules"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/roboheart_hercules.json#L16"
+  - id: "robotdyn_blackpill_f303cc"
+    ecosystem: platformio
+    name: "BlackPill F303CC"
+    chip: "STM32F303CCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/robotdyn_blackpill_f303cc.json#L7"
+  - id: "rumba32_f446ve"
+    ecosystem: platformio
+    name: "3D Printer control board"
+    chip: "STM32F446RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/rumba32_f446ve.json#L9"
+  - id: "ruuvitag"
+    ecosystem: platformio
+    name: "Ruuvi Tag"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/ruuvitag.json#L5"
+  - id: "rymcu-esp32-c3-devkitm-1"
+    ecosystem: platformio
+    name: "RYMCU ESP32-C3-DevKitM-1"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/rymcu-esp32-c3-devkitm-1.json#L11"
+  - id: "rymcu-esp32-devkitc"
+    ecosystem: platformio
+    name: "RYMCU ESP32-DevKitC"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/rymcu-esp32-devkitc.json#L11"
+  - id: "rymcu-esp32-s3-devkitc-1"
+    ecosystem: platformio
+    name: "RYMCU ESP32-S3-DevKitC-1-N8R2 (8 MB QD, 2 MB PSRAM)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/rymcu-esp32-s3-devkitc-1.json#L24"
+  - id: "rymcu_f407ve"
+    ecosystem: platformio
+    name: "RYMCU STM32F407VE (192k RAM. 512k Flash)"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/rymcu_f407ve.json#L20"
+  - id: "rymcu_nebulapi_f103ve"
+    ecosystem: platformio
+    name: "RYMCU Nebula Pi F103VE (64k RAM. 512k Flash)"
+    chip: "STM32F103VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/rymcu_nebulapi_f103ve.json#L20"
+  - id: "s_odi_ultra"
+    ecosystem: platformio
+    name: "S.ODI Ultra v1"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/s_odi_ultra.json#L11"
+  - id: "sakuraio_evb_01"
+    ecosystem: platformio
+    name: "sakura.io Evaluation Board"
+    chip: "STM32F411RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/sakuraio_evb_01.json#L6"
+  - id: "sdt52832b"
+    ecosystem: platformio
+    name: "SDT52832B"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/sdt52832b.json#L9"
+  - id: "seeed_xiao_esp32c3"
+    ecosystem: platformio
+    name: "Seeed Studio XIAO ESP32C3"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/seeed_xiao_esp32c3.json#L25"
+  - id: "seeed_xiao_esp32c6"
+    ecosystem: platformio
+    name: "Seeed Studio XIAO ESP32C6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/seeed_xiao_esp32c6.json#L22"
+  - id: "seeed_xiao_esp32s3"
+    ecosystem: platformio
+    name: "Seeed Studio XIAO ESP32S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/seeed_xiao_esp32s3.json#L30"
+  - id: "seeedArchMax"
+    ecosystem: platformio
+    name: "Seeed Arch Max"
+    chip: "STM32F407VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/seeedArchMax.json#L6"
+  - id: "seeedArchPro"
+    ecosystem: platformio
+    name: "Seeed Arch Pro"
+    chip: "LPC1768"
+    source_url: "https://github.com/platformio/platform-nxplpc/blob/v11.1.0/boards/seeedArchPro.json#L5"
+  - id: "sensebox_mcu_esp32s2"
+    ecosystem: platformio
+    name: "senseBox MCU-S2 ESP32-S2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sensebox_mcu_esp32s2.json#L32"
+  - id: "sensesiot_weizen"
+    ecosystem: platformio
+    name: "LOGISENSES Senses Weizen"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sensesiot_weizen.json#L11"
+  - id: "sg-o_airMon"
+    ecosystem: platformio
+    name: "SG-O AirMon"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sg-o_airMon.json#L11"
+  - id: "silica_sensor_node"
+    ecosystem: platformio
+    name: "ST Sensor Node"
+    chip: "STM32L476JG"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/silica_sensor_node.json#L6"
+  - id: "sparkfun_esp32_iot_redboard"
+    ecosystem: platformio
+    name: "SparkFun ESP32 IoT RedBoard"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sparkfun_esp32_iot_redboard.json#L15"
+  - id: "sparkfun_esp32c5_thing_plus"
+    ecosystem: platformio
+    name: "SparkFun ESP32-C5 Thing Plus"
+    chip: "ESP32C5"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sparkfun_esp32c5_thing_plus.json#L17"
+  - id: "sparkfun_esp32micromod"
+    ecosystem: platformio
+    name: "SparkFun ESP32 MicroMod"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sparkfun_esp32micromod.json#L11"
+  - id: "sparkfun_esp32s2_thing_plus"
+    ecosystem: platformio
+    name: "SparkFun ESP32-S2 Thing Plus"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sparkfun_esp32s2_thing_plus.json#L17"
+  - id: "sparkfun_esp32s2_thing_plus_c"
+    ecosystem: platformio
+    name: "SparkFun ESP32 Thing Plus C"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sparkfun_esp32s2_thing_plus_c.json#L12"
+  - id: "sparkfun_esp32s3_thing_plus"
+    ecosystem: platformio
+    name: "SparkFun ESP32-S3 Thing Plus"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sparkfun_esp32s3_thing_plus.json#L17"
+  - id: "sparkfun_lora_gateway_1-channel"
+    ecosystem: platformio
+    name: "SparkFun LoRa Gateway 1-Channel"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/sparkfun_lora_gateway_1-channel.json#L11"
+  - id: "sparkfun_micromod_f405"
+    ecosystem: platformio
+    name: "SparkFun MicroMod STM32F405"
+    chip: "STM32F405RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/sparkfun_micromod_f405.json#L13"
+  - id: "sparky_v1"
+    ecosystem: platformio
+    name: "Sparky V1 F303"
+    chip: "STM32F303CCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/sparky_v1.json#L10"
+  - id: "st3dp001_eval"
+    ecosystem: platformio
+    name: "3DP001V1 Evaluation board for 3D printer"
+    chip: "STM32F401VET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/st3dp001_eval.json#L10"
+  - id: "stct_nrf52_minidev"
+    ecosystem: platformio
+    name: "Taida Century nRF52 mini board"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/stct_nrf52_minidev.json#L10"
+  - id: "steval_fcu001v1"
+    ecosystem: platformio
+    name: "STEVAL-FCU001V1 Flight controller unit evaluation board"
+    chip: "STM32F401CCU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/steval_fcu001v1.json#L6"
+  - id: "steval_mksboxv1"
+    ecosystem: platformio
+    name: "SensorTile.box"
+    chip: "STM32L4R9ZI"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/steval_mksboxv1.json#L9"
+  - id: "stm32f4stamp"
+    ecosystem: platformio
+    name: "STM32F4Stamp F405"
+    chip: "STM32F405RGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/stm32f4stamp.json#L13"
+  - id: "storm32_v1_31_rc"
+    ecosystem: platformio
+    name: "STorM32 BGC v1.31 RC"
+    chip: "STM32F103RCT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/storm32_v1_31_rc.json#L10"
+  - id: "tamc_termod_s3"
+    ecosystem: platformio
+    name: "TAMC Termod S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/tamc_termod_s3.json#L25"
   - id: "teensy40"
     ecosystem: platformio
     name: "Teensy 4.0"
@@ -611,6 +2962,571 @@ boards:
     name: "Teensy 4.1"
     chip: "MIMXRT1062"
     source_url: "https://github.com/platformio/platform-teensy/blob/v6.1.0/boards/teensy41.json#L10"
+  - id: "teensymm"
+    ecosystem: platformio
+    name: "SparkFun MicroMod Teensy"
+    chip: "MIMXRT1062"
+    source_url: "https://github.com/platformio/platform-teensy/blob/v6.1.0/boards/teensymm.json#L10"
+  - id: "thingpulse_epulse_feather"
+    ecosystem: platformio
+    name: "ThingPulse ePulse Feather"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/thingpulse_epulse_feather.json#L19"
+  - id: "thingpulse_epulse_feather_c6"
+    ecosystem: platformio
+    name: "ThingPulse ePulse Feather C6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/thingpulse_epulse_feather_c6.json#L15"
+  - id: "thingy_52"
+    ecosystem: platformio
+    name: "Nordic Thingy:52 (nRF52-PCA20020)"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/thingy_52.json#L5"
+  - id: "thunder_pack"
+    ecosystem: platformio
+    name: "ThunderPack v1.0"
+    chip: "STM32L072KZ"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/thunder_pack.json#L9"
+  - id: "thunder_pack_f411"
+    ecosystem: platformio
+    name: "ThunderPack v1.1+"
+    chip: "STM32F411CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/thunder_pack_f411.json#L10"
+  - id: "tinypico"
+    ecosystem: platformio
+    name: "Unexpected Maker TinyPICO"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/tinypico.json#L16"
+  - id: "trueverit-iot-driver"
+    ecosystem: platformio
+    name: "Trueverit ESP32 Universal IoT Driver"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/trueverit-iot-driver.json#L11"
+  - id: "trueverit-iot-driver-mk2"
+    ecosystem: platformio
+    name: "Trueverit ESP32 Universal IoT Driver MK II"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/trueverit-iot-driver-mk2.json#L11"
+  - id: "trueverit-iot-driver-mk3"
+    ecosystem: platformio
+    name: "Trueverit ESP32 Universal IoT Driver MK III"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/trueverit-iot-driver-mk3.json#L11"
+  - id: "ttgo-lora32-v1"
+    ecosystem: platformio
+    name: "TTGO LoRa32-OLED V1"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-lora32-v1.json#L11"
+  - id: "ttgo-lora32-v2"
+    ecosystem: platformio
+    name: "TTGO LoRa32-OLED V2"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-lora32-v2.json#L11"
+  - id: "ttgo-lora32-v21"
+    ecosystem: platformio
+    name: "TTGO LoRa32-OLED v2.1.6"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-lora32-v21.json#L11"
+  - id: "ttgo-t-beam"
+    ecosystem: platformio
+    name: "TTGO T-Beam"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-t-beam.json#L11"
+  - id: "ttgo-t-oi-plus"
+    ecosystem: platformio
+    name: "TTGO T-OI PLUS RISC-V ESP32-C3"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-t-oi-plus.json#L11"
+  - id: "ttgo-t-watch"
+    ecosystem: platformio
+    name: "TTGO T-Watch"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-t-watch.json#L17"
+  - id: "ttgo-t1"
+    ecosystem: platformio
+    name: "TTGO T1"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-t1.json#L11"
+  - id: "ttgo-t7-v13-mini32"
+    ecosystem: platformio
+    name: "TTGO T7 V1.3 Mini32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-t7-v13-mini32.json#L11"
+  - id: "ttgo-t7-v14-mini32"
+    ecosystem: platformio
+    name: "TTGO T7 V1.4 Mini32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/ttgo-t7-v14-mini32.json#L11"
+  - id: "turta_iot_node"
+    ecosystem: platformio
+    name: "Turta IoT Node"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/turta_iot_node.json#L11"
+  - id: "ublox_bmd345eval_nrf52840"
+    ecosystem: platformio
+    name: "u-blox BMD-345-EVAL"
+    chip: "nRF52840"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/ublox_bmd345eval_nrf52840.json#L5"
+  - id: "ublox_evk_nina_b1"
+    ecosystem: platformio
+    name: "u-blox EVK-NINA-B1"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/ublox_evk_nina_b1.json#L10"
+  - id: "um_bling"
+    ecosystem: platformio
+    name: "Unexpected Maker BLING"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_bling.json#L20"
+  - id: "um_edges3_d"
+    ecosystem: platformio
+    name: "Unexpected Maker EdgeS3[D]"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_edges3_d.json#L20"
+  - id: "um_feathers2"
+    ecosystem: platformio
+    name: "Unexpected Maker FeatherS2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_feathers2.json#L21"
+  - id: "um_feathers2_neo"
+    ecosystem: platformio
+    name: "Unexpected Maker FeatherS2 Neo"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_feathers2_neo.json#L21"
+  - id: "um_feathers3"
+    ecosystem: platformio
+    name: "Unexpected Maker FeatherS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_feathers3.json#L25"
+  - id: "um_feathers3neo"
+    ecosystem: platformio
+    name: "Unexpected Maker FeatherS3 Neo"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_feathers3neo.json#L20"
+  - id: "um_nanos3"
+    ecosystem: platformio
+    name: "Unexpected Maker NanoS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_nanos3.json#L25"
+  - id: "um_omgs3"
+    ecosystem: platformio
+    name: "Unexpected Maker OMGS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_omgs3.json#L20"
+  - id: "um_pros3"
+    ecosystem: platformio
+    name: "Unexpected Maker PROS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_pros3.json#L25"
+  - id: "um_rmp"
+    ecosystem: platformio
+    name: "Unexpected Maker RMP"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_rmp.json#L21"
+  - id: "um_squixl"
+    ecosystem: platformio
+    name: "Unexpected Maker SQUIXL"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_squixl.json#L21"
+  - id: "um_tinyc6"
+    ecosystem: platformio
+    name: "Unexpected Maker TinyC6"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_tinyc6.json#L17"
+  - id: "um_tinys2"
+    ecosystem: platformio
+    name: "Unexpected Maker TinyS2"
+    chip: "ESP32S2"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_tinys2.json#L21"
+  - id: "um_tinys3"
+    ecosystem: platformio
+    name: "Unexpected Maker TinyS3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/um_tinys3.json#L25"
+  - id: "unphone7"
+    ecosystem: platformio
+    name: "unPhone 7"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/unphone7.json#L14"
+  - id: "unphone8"
+    ecosystem: platformio
+    name: "unPhone 8"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/unphone8.json#L19"
+  - id: "unphone9"
+    ecosystem: platformio
+    name: "unPhone 9"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/unphone9.json#L25"
+  - id: "upesy_edu_esp32"
+    ecosystem: platformio
+    name: "uPesy EDU ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/upesy_edu_esp32.json#L13"
+  - id: "upesy_esp32c3_basic"
+    ecosystem: platformio
+    name: "uPesy ESP32C3 Basic"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/upesy_esp32c3_basic.json#L21"
+  - id: "upesy_esp32c3_mini"
+    ecosystem: platformio
+    name: "uPesy ESP32C3 Mini"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/upesy_esp32c3_mini.json#L21"
+  - id: "upesy_esp32s3_basic"
+    ecosystem: platformio
+    name: "uPesy ESP32S3 Basic"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/upesy_esp32s3_basic.json#L26"
+  - id: "upesy_wroom"
+    ecosystem: platformio
+    name: "uPesy ESP32 Wroom DevKit"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/upesy_wroom.json#L11"
+  - id: "upesy_wrover"
+    ecosystem: platformio
+    name: "uPesy ESP32 Wrover DevKit"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/upesy_wrover.json#L16"
+  - id: "vake_v1"
+    ecosystem: platformio
+    name: "VAkE v1.0"
+    chip: "STM32F446RET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/vake_v1.json#L9"
+  - id: "valtrack_v4_mfw_esp32_c3"
+    ecosystem: platformio
+    name: "Valetron Systems VALTRACK-V4MVF"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/valtrack_v4_mfw_esp32_c3.json#L21"
+  - id: "valtrack_v4_vts_esp32_c3"
+    ecosystem: platformio
+    name: "Valetron Systems VALTRACK-V4VTS"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/valtrack_v4_vts_esp32_c3.json#L21"
+  - id: "vbluno52"
+    ecosystem: platformio
+    name: "VNG VBLUno52"
+    chip: "nRF52832"
+    source_url: "https://github.com/platformio/platform-nordicnrf52/blob/v11.1.0/boards/vbluno52.json#L5"
+  - id: "vccgnd_f103zet6"
+    ecosystem: platformio
+    name: "VCCGND F103ZET6 Mini"
+    chip: "STM32F103ZET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/vccgnd_f103zet6.json#L7"
+  - id: "vccgnd_f407zg_mini"
+    ecosystem: platformio
+    name: "VCCGND F407ZGT6 Mini"
+    chip: "STM32F407ZGT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/vccgnd_f407zg_mini.json#L10"
+  - id: "vintlabs-devkit-v1"
+    ecosystem: platformio
+    name: "VintLabs ESP32 Devkit"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/vintlabs-devkit-v1.json#L11"
+  - id: "watchy"
+    ecosystem: platformio
+    name: "SQFMI Watchy v2.0"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/watchy.json#L12"
+  - id: "waveshare_esp32_c5_lcd_1_47"
+    ecosystem: platformio
+    name: "Waveshare ESP32-C5-LCD-1.47"
+    chip: "ESP32C5"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_c5_lcd_1_47.json#L16"
+  - id: "waveshare_esp32_c5_zero"
+    ecosystem: platformio
+    name: "Waveshare ESP32-C5-Zero"
+    chip: "ESP32C5"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_c5_zero.json#L16"
+  - id: "waveshare_esp32_c6_zero"
+    ecosystem: platformio
+    name: "Waveshare ESP32-C6-Zero"
+    chip: "ESP32C6"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_c6_zero.json#L15"
+  - id: "waveshare_esp32_s3_lcd_146"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-LCD-1.46"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_lcd_146.json#L18"
+  - id: "waveshare_esp32_s3_lcd_147"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-LCD-1.47"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_lcd_147.json#L19"
+  - id: "waveshare_esp32_s3_lcd_169"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-LCD-1.69"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_lcd_169.json#L17"
+  - id: "waveshare_esp32_s3_lcd_185"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-LCD-1.85"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_lcd_185.json#L18"
+  - id: "waveshare_esp32_s3_matrix"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Matrix"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_matrix.json#L16"
+  - id: "waveshare_esp32_s3_relay_6ch"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Relay-6CH"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_relay_6ch.json#L17"
+  - id: "waveshare_esp32_s3_rgb_matrix"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-RGB-Matrix"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_rgb_matrix.json#L20"
+  - id: "waveshare_esp32_s3_touch_amoled_143"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-AMOLED-1.43"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_amoled_143.json#L17"
+  - id: "waveshare_esp32_s3_touch_amoled_164"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-AMOLED-1.64"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_amoled_164.json#L17"
+  - id: "waveshare_esp32_s3_touch_amoled_18"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-AMOLED-1.8"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_amoled_18.json#L17"
+  - id: "waveshare_esp32_s3_touch_amoled_191"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-AMOLED-1.91"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_amoled_191.json#L17"
+  - id: "waveshare_esp32_s3_touch_amoled_206"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-AMOLED-2.06"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_amoled_206.json#L19"
+  - id: "waveshare_esp32_s3_touch_amoled_241"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-AMOLED-2.41"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_amoled_241.json#L17"
+  - id: "waveshare_esp32_s3_touch_lcd_146"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-1.46"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_146.json#L18"
+  - id: "waveshare_esp32_s3_touch_lcd_169"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-1.69"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_169.json#L17"
+  - id: "waveshare_esp32_s3_touch_lcd_185"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-1.85"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_185.json#L18"
+  - id: "waveshare_esp32_s3_touch_lcd_185_box"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-1.85-BOX"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_185_box.json#L18"
+  - id: "waveshare_esp32_s3_touch_lcd_21"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-2.1"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_21.json#L19"
+  - id: "waveshare_esp32_s3_touch_lcd_28"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-2.8"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_28.json#L18"
+  - id: "waveshare_esp32_s3_touch_lcd_4"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-4"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_4.json#L17"
+  - id: "waveshare_esp32_s3_touch_lcd_43"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-4.3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_43.json#L17"
+  - id: "waveshare_esp32_s3_touch_lcd_43B"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-4.3B"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_43B.json#L17"
+  - id: "waveshare_esp32_s3_touch_lcd_43C"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-4.3C"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_43C.json#L20"
+  - id: "waveshare_esp32_s3_touch_lcd_5"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-5"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_5.json#L17"
+  - id: "waveshare_esp32_s3_touch_lcd_5B"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-5B"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_5B.json#L17"
+  - id: "waveshare_esp32_s3_touch_lcd_7"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-7"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_7.json#L17"
+  - id: "waveshare_esp32_s3_touch_lcd_7c"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-7C-BOX"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_touch_lcd_7c.json#L20"
+  - id: "waveshare_esp32_s3_zero"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Zero"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32_s3_zero.json#L17"
+  - id: "waveshare_esp32c3_zero"
+    ecosystem: platformio
+    name: "Waveshare ESP32-C3-Zero"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32c3_zero.json#L15"
+  - id: "waveshare_esp32s3_touch_lcd_128"
+    ecosystem: platformio
+    name: "Waveshare ESP32-S3-Touch-LCD-1.28 (16 MB QD, 2MB PSRAM)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/waveshare_esp32s3_touch_lcd_128.json#L24"
+  - id: "waveshare_open103z"
+    ecosystem: platformio
+    name: "Waveshare Open103Z"
+    chip: "STM32F103ZET6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/waveshare_open103z.json#L7"
+  - id: "we_oceanus1"
+    ecosystem: platformio
+    name: "WE Oceanus-I Module"
+    chip: "STM32WLE5CCU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/we_oceanus1.json#L13"
+  - id: "we_oceanus1_ev"
+    ecosystem: platformio
+    name: "WE Oceanus-I EV"
+    chip: "STM32WLE5CCU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/we_oceanus1_ev.json#L13"
+  - id: "weact_g474ceu6"
+    ecosystem: platformio
+    name: "WeAct Studio STM32G474 CoreBoard"
+    chip: "STM32G474CEU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/weact_g474ceu6.json#L13"
+  - id: "weact_mini_h743vitx"
+    ecosystem: platformio
+    name: "WeAct Studio MiniSTM32H743VITX"
+    chip: "STM32H743VIT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/weact_mini_h743vitx.json#L13"
+  - id: "weact_mini_h750vbtx"
+    ecosystem: platformio
+    name: "WeAct Studio MiniSTM32H750VBTX"
+    chip: "STM32H750VBT6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/weact_mini_h750vbtx.json#L13"
+  - id: "weactstudio_esp32c3coreboard"
+    ecosystem: platformio
+    name: "WeAct Studio ESP32C3CoreBoard"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/weactstudio_esp32c3coreboard.json#L21"
+  - id: "wemos_d1_mini32"
+    ecosystem: platformio
+    name: "WEMOS D1 MINI ESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wemos_d1_mini32.json#L11"
+  - id: "wemos_d1_uno32"
+    ecosystem: platformio
+    name: "WEMOS D1 R32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wemos_d1_uno32.json#L11"
+  - id: "wemosbat"
+    ecosystem: platformio
+    name: "WeMos WiFi and Bluetooth Battery"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wemosbat.json#L11"
+  - id: "wesp32"
+    ecosystem: platformio
+    name: "Silicognition wESP32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wesp32.json#L11"
+  - id: "widora-air"
+    ecosystem: platformio
+    name: "Widora AIR"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/widora-air.json#L11"
+  - id: "wifiduino32"
+    ecosystem: platformio
+    name: "Blinker WiFiduino32"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wifiduino32.json#L11"
+  - id: "wifiduino32c3"
+    ecosystem: platformio
+    name: "Blinker WiFiduinoV2 (ESP32-C3)"
+    chip: "ESP32C3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wifiduino32c3.json#L14"
+  - id: "wifiduino32s3"
+    ecosystem: platformio
+    name: "Blinker WiFiduino32S3"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wifiduino32s3.json#L22"
+  - id: "wipy3"
+    ecosystem: platformio
+    name: "Pycom WiPy3"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wipy3.json#L11"
+  - id: "wraith32_v1"
+    ecosystem: platformio
+    name: "Wraith V1 ESC"
+    chip: "STM32F051K6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/wraith32_v1.json#L9"
+  - id: "wt32-eth01"
+    ecosystem: platformio
+    name: "Wireless-Tag WT32-ETH01 Ethernet Module"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/wt32-eth01.json#L13"
+  - id: "xdot_l151cc"
+    ecosystem: platformio
+    name: "MultiTech xDot"
+    chip: "STM32L151CCU6"
+    source_url: "https://github.com/platformio/platform-ststm32/blob/v20.1.0/boards/xdot_l151cc.json#L6"
+  - id: "xinabox_cw02"
+    ecosystem: platformio
+    name: "XinaBox CW02"
+    chip: "ESP32"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/xinabox_cw02.json#L11"
+  - id: "yb_esp32s3_amp"
+    ecosystem: platformio
+    name: "YelloByte YB-ESP32-S3-AMP"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/yb_esp32s3_amp.json#L19"
+  - id: "yb_esp32s3_amp_v2"
+    ecosystem: platformio
+    name: "YelloByte YB-ESP32-S3-AMP (v2)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/yb_esp32s3_amp_v2.json#L18"
+  - id: "yb_esp32s3_amp_v3"
+    ecosystem: platformio
+    name: "YelloByte YB-ESP32-S3-AMP (v3)"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/yb_esp32s3_amp_v3.json#L19"
+  - id: "yb_esp32s3_dac"
+    ecosystem: platformio
+    name: "YelloByte YB-ESP32-S3-DAC"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/yb_esp32s3_dac.json#L19"
+  - id: "yb_esp32s3_drv"
+    ecosystem: platformio
+    name: "YelloByte YB-ESP32-S3-DRV"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/yb_esp32s3_drv.json#L19"
+  - id: "yb_esp32s3_eth"
+    ecosystem: platformio
+    name: "YelloByte YB-ESP32-S3-ETH"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/yb_esp32s3_eth.json#L17"
+  - id: "yb_esp32s3_rs485"
+    ecosystem: platformio
+    name: "YelloByte YB-ESP32-S3-RS485"
+    chip: "ESP32S3"
+    source_url: "https://github.com/platformio/platform-espressif32/blob/v9.0.0/boards/yb_esp32s3_rs485.json#L19"
   - id: "b_g474e_dpow1"
     ecosystem: zephyr
     name: "B-G474E-DPOW1 Discovery"

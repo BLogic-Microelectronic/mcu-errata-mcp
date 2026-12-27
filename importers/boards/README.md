@@ -30,12 +30,15 @@ line guarded by that SoC.
 
 ## Which boards are kept
 
-The P1 boards of the target list, by kind (`KINDS` in the script, matched on
-the board's id or full name): Nucleo, Discovery, Raspberry Pi Pico and Pico 2,
-ESP32 DevKit, nRF DK, TI LaunchPad, Teensy 4.x and FRDM. The DevKits must be
-Espressif's own and the Picos Raspberry Pi's (the definition's vendor). A
-board is written only when its chip name resolves to exactly one chip group
-in the data, after the spelling changes listed in the script's docstring.
+PlatformIO: every board of the platforms above whose definition names a chip
+with data here, whoever makes the board (Blue Pill, Black Pill, Seeed XIAO,
+Arduino Nano 33 BLE, the many third-party ESP32 boards). Zephyr: the P1 boards
+of the target list, by kind (`KINDS` in the script, matched on the board's id
+or full name): Nucleo, Discovery, Raspberry Pi Pico and Pico 2, ESP32 DevKit,
+nRF DK, TI LaunchPad, Teensy 4.x and FRDM; the DevKits must be Espressif's own
+and the Picos Raspberry Pi's (the definition's vendor). A board is written
+only when its chip name resolves to exactly one chip group in the data, after
+the spelling changes listed in the script's docstring.
 
 No board is added by hand, and boards whose chip has no data here are left
 out (for example the Nucleo-F439ZI: there is no STM32F439 data). The plan
