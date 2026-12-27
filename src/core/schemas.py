@@ -165,6 +165,7 @@ class GetErrataAnswer(TypedDict):
     chip: ChipRef
     silicon_revision: str | None
     peripheral: str | None
+    peripheral_recognized: NotRequired[bool]
     count: int
     errata: list[ErratumEntry | ShortErratumEntry]
     by_peripheral: NotRequired[dict[str, int]]

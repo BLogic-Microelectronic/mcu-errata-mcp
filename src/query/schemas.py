@@ -118,6 +118,7 @@ class CheckBeforeCodingAnswer(TypedDict):
     chip: ChipRef
     peripheral: str
     peripheral_read_as: NotRequired[list[str]]
+    peripheral_recognized: NotRequired[bool]
     silicon_revision: str | None
     count: int
     errata: list[ErratumEntry]

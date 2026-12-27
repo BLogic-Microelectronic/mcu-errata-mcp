@@ -19,7 +19,7 @@ from .loader import ErrataDataset
 from .models import ChipInfo, ErrataRecord, IdEncoding
 from .resolve import read_revision, record_applies_to_part, resolve_chip
 from .schemas import GetErrataAnswer, GetWorkaroundAnswer, ListChipsAnswer
-from .vocabulary import canonical_peripheral
+from .vocabulary import PeripheralName, read_peripheral_name
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -111,7 +111,7 @@ def make_core_tools(dataset: ErrataDataset) -> dict[str, Callable[..., Any]]:
         silicon_revision: name ("A", "v3.1") or the value read from the chip ("0x1000";
           ESP-IDF's 301; Nordic build code "QIAA-F00" or FICR INFO.VARIANT "AAF0").
           Leave empty if unknown: every revision is included.
-        peripheral: e.g. "adc", "i2c", "can"; "twai", "uart" are accepted. Empty for all.
+        peripheral: e.g. "adc", "uart", "twai", "I2C1". Empty for all.
 
         Entries carry a one-line workaround; get_workaround(id) has the steps. A chip with
         many errata and no peripheral gets short entries and a count per peripheral.
@@ -161,9 +161,18 @@ def make_core_tools(dataset: ErrataDataset) -> dict[str, Callable[..., Any]]:
                 f"{what} only to {', '.join(parts)}, not to {chip.strip()}; "
                 f"{'it is' if n == 1 else 'they are'} left out."
             )
+        reading_name = read_peripheral_name(peripheral) if peripheral else None
+        if reading_name is not None and reading_name.how != "name":
+            notes.append(_read_as_note(peripheral, reading_name))
         if peripheral and not records and not other_parts:
             known = dataset.peripherals(info)
-            notes.append(f"No errata for this peripheral. Peripherals with errata: {', '.join(known)}.")
+            if reading_name is None:
+                out["peripheral_recognized"] = False
+                notes.append(_unknown_name_note(peripheral, known))
+            else:
+                notes.append(
+                    f"No errata for this peripheral. Peripherals with errata: {', '.join(known)}."
+                )
         if any(r.partially_affected_revisions for r in records):
             notes.append(PARTIAL_NOTE)
         if any(r.workaround.handled_by for r in records):
@@ -251,7 +260,33 @@ def make_core_tools(dataset: ErrataDataset) -> dict[str, Callable[..., Any]]:
 
 def _peripheral_name(name: str) -> str:
     n = name.strip().lower()
-    return canonical_peripheral(n) or n
+    reading = read_peripheral_name(n)
+    if reading is None or reading.how == "umbrella":
+        return n
+    return reading.canonical[0]
+
+
+def _read_as_note(name: str, reading: PeripheralName) -> str:
+    """Say how a numbered, port or umbrella name was read."""
+    given = name.strip()
+    blocks = ", ".join(reading.canonical)
+    if reading.how == "umbrella":
+        return (
+            f"'{given}' holds several serial blocks; errata for {blocks} are listed, "
+            "because the documents file them under those names."
+        )
+    return (
+        f"'{given}' was read as {blocks}: errata name the block, not each instance, port "
+        f"or pin, so every {blocks} erratum on this chip is listed."
+    )
+
+
+def _unknown_name_note(name: str, known: list[str]) -> str:
+    return (
+        f"mcu-errata-mcp does not know the peripheral name '{name.strip()}', so this is "
+        "not an answer that it has no errata. Peripherals with errata on this chip: "
+        f"{', '.join(known) if known else 'none'}. Call again with one of these."
+    )
 
 
 def _revision_location(chip: ChipInfo) -> str:
