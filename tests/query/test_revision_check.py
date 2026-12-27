@@ -164,7 +164,7 @@ def test_nrf52_without_info_variant_values_gets_no_code(dataset, chip):
 
 ESP_TRM = {
     "ESP32": ("ESP32-TRM", "0x3FF5A014UL"),
-    "ESP32-C3": ("ESP32-C3-TRM", "0x6001A058UL"),
+    "ESP32-C3": ("ESP-IDF-esp32c3", "0x60008858UL"),
     "ESP32-S3": ("ESP32-S3-TRM", "0x60007058UL"),
     "ESP32-C6": ("ESP32-C6-TRM", "0x600B0850UL"),
     "ESP32-H2": ("ESP32-H2-TRM", "0x600B0850UL"),
@@ -172,6 +172,13 @@ ESP_TRM = {
     "ESP32-C61": ("ESP32-C61-TRM", "0x600B484CUL"),
     "ESP32-S2": ("ESP32-S2-TRM", "0x6001A054UL"),
 }
+
+
+def test_esp32c3_uses_the_esp_idf_efuse_base(dataset):
+    # TRM v1.4 Table 3.3-3 says 0x6001_A000; ESP-IDF reg_base.h (8b02bb0) says
+    # 0x60008800, which its drivers use; the map follows ESP-IDF (comm B-195).
+    code = revision_check(dataset, "ESP32-C3")["code"]
+    assert "0x60008850UL" in code and "0x60008858UL" in code and "0x6001A0" not in code
 
 
 @pytest.mark.parametrize("chip", sorted(ESP_TRM))

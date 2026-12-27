@@ -834,9 +834,14 @@ def build_revision_map(
         "(e.g. 301 = v3.1); esptool prints 'revision vM.X'."
     )
     if regs:
+        where = (
+            "register headers"
+            if str(regs["document_id"]).startswith("ESP-IDF")
+            else "register summary and eFuse base"
+        )
         notes = (
             "Bits and patterns: the errata document's eFuse bit table. Addresses: "
-            f"{regs['document_id']} register summary and eFuse base. ESP-IDF's "
+            f"{regs['document_id']} {where}. ESP-IDF's "
             "esp_chip_info_t.revision gives major*100+minor (301 = v3.1); the "
             "generated code returns the bit pattern."
         )

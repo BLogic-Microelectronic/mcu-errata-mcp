@@ -77,13 +77,6 @@ documents:
   kind: pdf
   sha256: 1007b90e6fafc16541d693d7444b63e1c5b01e46e60cce9b6810e02340a64b82
   sha256_checked: '2026-12-27'
-- document_id: ESP32-C3-TRM
-  document_revision: 'v1.4'
-  date: '2026-03-26'
-  url: https://documentation.espressif.com/esp32-c3_technical_reference_manual_en.pdf
-  kind: pdf
-  sha256: 90ef825653e7a2657dc1bb294041aace9f9b69da87d775c2f1b5bd11eb317423
-  sha256_checked: '2026-12-27'
 - document_id: ESP32-S3-TRM
   document_revision: 'v1.8'
   date: '2026-03'
@@ -126,3 +119,9 @@ documents:
   kind: pdf
   sha256: 686f173e83212cdcdece789a72c8262c5ff164908108d31369d7326cc2159855
   sha256_checked: '2026-12-27'
+- document_id: ESP-IDF-esp32c3
+  document_revision: '8b02bb0'
+  date: '2026-12-25'
+  url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/soc/esp32c3/register/soc
+  kind: git
+  commit: 8b02bb0caf82d78220da9e776d8fba8aa391f375
