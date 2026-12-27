@@ -116,8 +116,10 @@ esp32s2:
   title: ESP32-S2 Technical Reference Manual
   url: https://documentation.espressif.com/esp32-s2_technical_reference_manual_en.pdf
   section: 4.5, Table 4.4-1
-  # PeriBUS2 base 0x6001A000 (Table 4.4-1) + offsets 0x50, 0x54 (4.5).
+  # PeriBUS1 base 0x3F41A000 (Table 4.4-1, which also gives PeriBUS2
+  # 0x6001A000) + offsets 0x50, 0x54 (4.5). ESP-IDF's reg_base.h uses the same
+  # PeriBUS1 base (DR_REG_EFUSE_BASE 0x3f41A000).
   registers:
-    EFUSE_RD_MAC_SPI_SYS_3_REG: 0x6001A050
-    EFUSE_RD_MAC_SPI_SYS_4_REG: 0x6001A054
-  note: Addresses are on PeriBUS2.
+    EFUSE_RD_MAC_SPI_SYS_3_REG: 0x3F41A050
+    EFUSE_RD_MAC_SPI_SYS_4_REG: 0x3F41A054
+  note: Addresses are on PeriBUS1, as in ESP-IDF.

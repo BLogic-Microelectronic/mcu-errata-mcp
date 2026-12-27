@@ -20,26 +20,26 @@ id_source:
   field: major and minor chip revision
   notes: 'Bits and patterns: the errata document''s eFuse bit table. Addresses: ESP32-S2-TRM register
     summary and eFuse base. ESP-IDF''s esp_chip_info_t.revision gives major*100+minor (301 = v3.1); the
-    generated code returns the bit pattern. Addresses are on PeriBUS2.'
+    generated code returns the bit pattern. Addresses are on PeriBUS1, as in ESP-IDF.'
   read_bits:
     bits:
     - register: EFUSE_RD_MAC_SPI_SYS_3_REG
-      address: '0x6001A050'
+      address: '0x3F41A050'
       bit: 19
     - register: EFUSE_RD_MAC_SPI_SYS_3_REG
-      address: '0x6001A050'
+      address: '0x3F41A050'
       bit: 18
     - register: EFUSE_RD_MAC_SPI_SYS_3_REG
-      address: '0x6001A050'
+      address: '0x3F41A050'
       bit: 20
     - register: EFUSE_RD_MAC_SPI_SYS_4_REG
-      address: '0x6001A054'
+      address: '0x3F41A054'
       bit: 6
     - register: EFUSE_RD_MAC_SPI_SYS_4_REG
-      address: '0x6001A054'
+      address: '0x3F41A054'
       bit: 5
     - register: EFUSE_RD_MAC_SPI_SYS_4_REG
-      address: '0x6001A054'
+      address: '0x3F41A054'
       bit: 4
     values:
       v0.0: '000000'
