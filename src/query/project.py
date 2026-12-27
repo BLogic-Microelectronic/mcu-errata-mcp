@@ -36,10 +36,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from mcu_errata_mcp.core import ErrataDataset
+from mcu_errata_mcp.core import ErrataDataset, ErrataRecord
 from mcu_errata_mcp.core.errors import McuErrataMcpError
 from mcu_errata_mcp.core.resolve import record_applies_to_part, resolve_chip, resolve_revision
 from mcu_errata_mcp.core.vocabulary import canonical_peripheral
+
+from .peripherals import expand_name, match_kind
 
 MAX_FILE_BYTES = 1_000_000
 MAX_ENTRIES = 20_000
@@ -183,10 +185,11 @@ def _answer(dataset: ErrataDataset, t: Target) -> dict[str, Any]:
     counts: dict[str, int] = {}
     high: list[str] = []
     if info is not None:
+        chip_records = dataset.records_for_chip(info)
         for p in sorted(set(t.peripherals)):
             records = [
                 r
-                for r in dataset.records_for_chip(info, peripheral=p)
+                for r in errata_for_peripheral(chip_records, p)
                 if record_applies_to_part(r, t.chip_name or "", info) and _from(r, info, earliest)
             ]
             if records:
@@ -203,6 +206,21 @@ def _answer(dataset: ErrataDataset, t: Target) -> dict[str, Any]:
     if notes:
         out["notes"] = notes
     return out
+
+
+def errata_for_peripheral(records: list[ErrataRecord], peripheral: str) -> list[ErrataRecord]:
+    """The records check_before_coding lists for ``peripheral``: its direct errata
+    and those tagged with it (an ESP32 cache erratum tagged "psram"), in the same
+    order of match kind."""
+    words = expand_name(peripheral)[0]
+    direct, related = [], []
+    for r in records:
+        kind = match_kind(r, words)
+        if kind == "peripheral":
+            direct.append(r)
+        elif kind == "related":
+            related.append(r)
+    return direct + related
 
 
 def _place(file: str, line: int | None) -> str:
