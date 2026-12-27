@@ -38,6 +38,7 @@ in its own pull request.
 | 2026-12-18-msp430 | 60 MSP430 records, one from each of 60 random MSP430 documents (seed 2026121860) | 57 | 3 (one PMM11 summary, two CPU22 workarounds; shared by 332 records, fixed in #408) | 0 |
 | 2026-12-18-nordic | 60 Nordic records spread over all 23 Nordic source documents, 1 to 3 each (seed 2026121861) | 58 (22 with a revision the page does not settle; see below) | 2 (two workaround steps, shared by 10 records and fixed in #406) | 0 |
 | 2026-12-25-msp430 | 60 MSP430 records, one from each of 60 random MSP430 documents (seed 2026122560) | 60 | 0 | 0 |
+| 2026-12-27-msp430-new | 60 MSP430 records, one from each of 60 of the 117 MSP430 documents added on 2026-12-25/26 (seed 2026122760) | 60 | 0 | 0 |
 | 2026-12-25-nordic | 60 Nordic records spread over all 23 Nordic source documents, 1 to 3 each (seed 2026122561) | 60 (22 with a revision the page does not settle) | 0 | 0 |
 | 2026-12-25-recheck | the 5 records marked mismatch in the 2026-12-18 MSP430 and Nordic rounds, read again | 5 | 0 | 0 |
 
