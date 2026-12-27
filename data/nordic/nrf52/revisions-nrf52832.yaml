@@ -8,10 +8,10 @@
 #
 # The revision is the first letter of the build code (hardware version), printed
 # on the package marking after the package and function variant codes
-# (e.g. QFAA-G00). device_id and id_source come from the Product Specification,
-# not from the errata document cited below, so they are listed in
-# unverified_fields.
-schema_version: "0.2"
+# (e.g. QFAA-G00). device_id comes from the Product Specification, not from the errata
+# document cited below, so it is listed in unverified_fields. The INFO.VARIANT
+# read comes from the Product Specification's FICR chapter (read_source).
+schema_version: "0.4"
 kind: revision_map
 vendor: nordic
 family: nrf52
@@ -21,10 +21,14 @@ cores: null
 id_source:
   location: Package marking or FICR INFO.VARIANT
   field: Build code, first letter (hardware version)
-  notes: >-
-    FICR INFO.PART (0x10000100) reads 0x52832. FICR INFO.VARIANT (0x10000104)
-    holds the variant and build code in ASCII, e.g. 'AAG0' for a QFAA part of
-    revision 3.
+  notes: FICR INFO.VARIANT (0x10000104) holds four ASCII characters; the nRF52832-PS enumeration (AAG0 = 0x41414730) puts the hardware version letter, the build code's first character, in bits 15:8.
+  read:
+    address: "0x10000104"
+    width: 32
+    lsb: 8
+    bits: 8
+    document_id: nRF52832-PS
+    section: "FICR, INFO.VARIANT"
 id_encoding: build_code_letter
 revisions:
   - name: "1"
@@ -43,4 +47,11 @@ source:
   title: nRF52832 Revision 3 Errata
   url: https://docs.nordicsemi.com/r/bundle/errata_nrf52832_rev3/page/err/nrf52832/rev3/latest/err_832.html
   section: Introduction
-unverified_fields: [device_id, id_source]
+unverified_fields: [device_id]
+read_source:
+  document_id: nRF52832-PS
+  document_revision: "1.9"
+  date: "2023-12"
+  title: nRF52832 Product Specification
+  url: https://docs.nordicsemi.com/r/bundle/ps_nrf52832/page/ficr.html
+  section: "FICR, INFO.VARIANT"

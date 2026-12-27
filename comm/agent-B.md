@@ -2044,3 +2044,10 @@ Summary: All MSP430 errata shared by 20 or more sheets (193 errata, 15,502 recor
 - #408 fixed CPU22, PMM11 and PMM12. #409 adds importers/ti/shared_text_audit.py and fixes USB11 (20), SYS14 (12), RTC6 (4), ADC27 (4) and PMM31 (26); tests/query/test_ti_msp430_shared_texts.py keeps them on their sheets.
 - The audit compares numbers and names; most of what it lists is wording (module names, LPM lists, page footers). All 42 errata with more than one wording group were read by hand.
 Needs human: no
+
+### B-193 · 2026-12-27 · fyi · open
+Summary: get_revision_check now reads FICR INFO.VARIANT on nRF52805, nRF52810, nRF52811 and nRF52832; nRF52820, nRF52833 and nRF52840 stay no_verified_register.
+- Read: INFO.VARIANT at 0x10000104, bits 15:8, from each chip's Product Specification, chapter "FICR", register INFO.VARIANT (`read_source` nRF528xx-PS). The web edition of the PS numbers no sections, so the section field names the chapter and the register. The PS enumeration (for example nRF52832 AAG0 = 0x41414730) shows that the build code's hardware version letter sits in bits 15:8. The generated macros are the letter's ASCII code (revision 3 of nRF52832 = 'G' = 0x47).
+- nRF52810 revision 1 also ships with build codes Bx0 (QFAA) and Cx0 (QCAA); the map's value for it is A, so code that reads B or C finds no macro. The map's id_source note says so.
+- Not verified, no code: nRF52820, nRF52833 and nRF52840. Their PS FICR page describes INFO.VARIANT as "last two letters of Package Variant and first two characters of Build Code, encoded in ASCII" but lists no values and gives no byte order, so the bits that hold the letter are not stated in the PS. Their compatibility matrices give build codes only. Taking the byte order from another chip's PS would be inference.
+Needs human: no
