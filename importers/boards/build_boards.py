@@ -15,7 +15,8 @@ in the data, after these spelling changes and nothing else: upper case;
 the ``_CPUAPP``-style core suffix of a Nordic SoC dropped; for STM32 a
 trailing ``XX``-style wildcard (``STM32F401XE``) dropped; NXP's ``M`` put in
 front of ``IMXRT`` (``imxrt1062`` is the MIMXRT1062). Only boards of the
-kinds in ``KINDS`` (the P1 boards of the target list) are written.
+kinds in ``KINDS`` (the P1 boards of the target list) are written for
+Zephyr; every PlatformIO board whose definition names such a chip is written.
 
 Usage (each checkout at the tag given with it)::
 
@@ -129,7 +130,7 @@ def platformio_boards(root: Path, tag: str):
         lines = text.splitlines()
         rel = bj.relative_to(root).as_posix()
         names = []
-        mcu = doc.get("build", {}).get("mcu")
+        mcu = (doc.get("build", {}).get("mcu") or "").strip()  # some definitions end in a space
         if mcu:
             names.append((mcu, f"{base}{rel}#L{_line(lines, MCU_KEY)}"))
         svd = doc.get("debug", {}).get("svd_path")
@@ -174,14 +175,17 @@ def main(argv: list[str] | None = None) -> int:
                         continue
                 if found:
                     break
-            if found and _kind(board, full_name, maker):
+            # Zephyr: the P1 kinds only. PlatformIO: every board of the platforms
+            # read whose own definition names a chip with data here.
+            if found and (ecosystem == "platformio" or _kind(board, full_name, maker)):
                 entries.append((ecosystem, board, full_name, found[1], url))
     entries.sort(key=lambda e: (e[0], e[1].lower()))
     out = [
         "# Development boards and the chip on each, as their Zephyr and PlatformIO",
-        "# board definitions name it at the release in each source_url. The P1",
-        "# boards of the target list (Nucleo, Discovery, Pico, ESP32 DevKit, nRF DK,",
-        "# TI LaunchPad, Teensy 4.x, FRDM) whose chip has data here. Written by",
+        "# board definitions name it at the release in each source_url: every",
+        "# PlatformIO board of the platforms read whose chip has data here, and the",
+        "# Zephyr boards of the P1 kinds (Nucleo, Discovery, Pico, ESP32 DevKit,",
+        "# nRF DK, TI LaunchPad, Teensy 4.x, FRDM). Written by",
         "# importers/boards/build_boards.py: do not edit by hand, run it again.",
         "kind: boards",
         'schema_version: "1"',

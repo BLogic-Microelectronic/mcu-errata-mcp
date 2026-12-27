@@ -258,11 +258,14 @@ prompt. Chip names are forgiving: full part numbers with package suffixes
 (`STM32F407VGT6`), series (`STM32F407`), modules (`ESP32-S3-WROOM-1`),
 ESP-IDF target names (`esp32s3`) and development boards (`nucleo_f401re`,
 `nrf52840dk/nrf52840`, `Raspberry Pi Pico 2`) all resolve to the right chip
-group. The boards come from [`data/boards.yaml`](data/boards.yaml): the
-Zephyr and PlatformIO definitions of ST Nucleo and Discovery boards, Raspberry
-Pi Pico and Pico 2, Espressif's ESP32 DevKits, Nordic DKs, TI LaunchPads,
-Teensy 4.0 and 4.1 and NXP FRDM boards whose chip has data here, each with a
-link to the line of the definition that names its chip. A board is found by
+group. The boards come from [`data/boards.yaml`](data/boards.yaml): every
+board of the PlatformIO platforms for ST, Espressif, Nordic, NXP, Raspberry Pi,
+Teensy and TI whose definition names a chip that has data here (Blue Pill and
+Black Pill boards, third-party ESP32 boards, Arduino Nano 33 BLE and the like),
+and the Zephyr definitions of ST Nucleo and Discovery boards, Raspberry Pi Pico
+and Pico 2, Espressif's ESP32 DevKits, Nordic DKs, TI LaunchPads, Teensy 4.0
+and 4.1 and NXP FRDM boards, each with a link to the line of the definition
+that names its chip. A board is found by
 its id or its full name.
 
 A board name is used only when no chip name matches, and a Zephyr board with
