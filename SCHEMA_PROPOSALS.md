@@ -613,3 +613,28 @@ so that Arm's shared core errata can be tied to a chip.
   with the core revision to pass when the map gives it.
 - Tests: `tests/core/test_core_fields.py`.
 
+
+## P29. The document a register read comes from (schema, core, query) — done
+
+Raised for get_revision_check in the maintainer's list of 2026-12-27 (item 4),
+which asks for every address and bit field from the vendor's reference manual
+with its section. STM32 errata sheets give the REV_ID values but not the
+register's bit layout; the reference manual gives the address and the field
+but, for some families (RM0368, RM0401, RM0402, RM0430), no REV_ID values. A
+read had to cite the map's `source` or `id_value_source`, so the manual could
+not be cited without also claiming the values came from it.
+
+- Schema: optional `read_source` on a revision map (v0.4 files only), a
+  source block like `source`: the document `id_source.read` was taken from
+  when it is neither `source` nor `id_value_source`. `id_source.read.document_id`
+  may now name it.
+- Core: `RevisionMap.read_source`. The loader checks its schema version and
+  date like `id_value_source`.
+- Query: `get_revision_check` cites `read_source` when the read names it.
+- Data: the ten STM32F4 maps (RM0090 38.6.1, RM0368 23.6.1, RM0383 23.6.1,
+  RM0401 26.6.1, RM0402 30.6.1, RM0430 34.6.1, RM0390 33.6.1, RM0386
+  37.6.1): DBGMCU_IDCODE at 0xE0042000, 32-bit read, REV_ID bits 31:16; each
+  manual says user software can read the register. The REV_ID values stay
+  those of each errata sheet; where the manual also lists them (RM0090,
+  RM0383, RM0390, RM0386) they agree.
+- Tests: `tests/query/test_revision_check.py`.

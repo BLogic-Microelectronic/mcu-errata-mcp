@@ -5,7 +5,7 @@
 # Table 2 gives one REV_ID to three markings (merged cell): 4, 5 and B all read
 # 0x2003. A REV_ID read from the chip cannot tell these revisions apart; the
 # package marking can (Table 2, note 1).
-schema_version: "0.2"
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32f4
@@ -14,7 +14,14 @@ cores: [CORTEX-M4]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0206 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0206 Table 2, note 2); RM0090 section 38.6.1 places it in bits 31:16 and says user software can read the register.
+  read:
+    address: "0xE0042000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0090
+    section: "38.6.1"
 revisions:
   - name: A
     id_value: "0x1000"
@@ -40,3 +47,10 @@ source:
   title: STM32F427/437xx and STM32F429/439xx device errata
   url: https://www.st.com/resource/en/errata_sheet/es0206-stm32f427437-and-stm32f429439-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0090
+  document_revision: "23"
+  date: 2026-11-30
+  title: STM32F405/415, STM32F407/417, STM32F427/437 and STM32F429/439 advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/dm00031020-stm32f405-415-stm32f407-417-stm32f427-437-and-stm32f429-439-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf
+  section: "38.6.1"

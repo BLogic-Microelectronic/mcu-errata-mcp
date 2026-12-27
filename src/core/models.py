@@ -362,6 +362,8 @@ class RevisionMap:
     id_encoding: IdEncoding = IdEncoding.RAW
     # v0.4: the document the id_values come from, when it is not ``source``.
     id_value_source: SourceRef | None = None
+    # P29: the document id_source.read comes from, when it is neither of the above.
+    read_source: SourceRef | None = None
     # P28: the cores the cited errata document names (data/arm part numbers).
     cores: tuple[str, ...] = ()
 
@@ -384,6 +386,7 @@ class RevisionMap:
                 "revisions": [r.to_dict() for r in self.revisions],
                 "source": self.source.to_dict(),
                 "id_value_source": self.id_value_source.to_dict() if self.id_value_source else None,
+                "read_source": self.read_source.to_dict() if self.read_source else None,
                 "unverified_fields": list(self.unverified_fields),
             }
         )

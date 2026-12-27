@@ -19,7 +19,9 @@ JSON Schema (draft 2020-12) for the YAML files under `data/`. Version history:
   come from when that is not the document in `source`; a map with it must say
   `"0.4"`. Also in v0.4 (P25, from the maintainer's plan of 2026-12-25):
   `id_source.read`, how code reads the revision value (address, access width,
-  field bits, and the document and section that give them).
+  field bits, and the document and section that give them), and (P29)
+  `read_source`, the document that read comes from when it is neither
+  `source` nor `id_value_source`, such as an STM32 reference manual.
 
 The schema changes only through a reviewed change with explicit approval from
 the maintainers.

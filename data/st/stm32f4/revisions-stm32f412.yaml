@@ -6,7 +6,7 @@
 # marking can (Table 2, note 1). The DEV_ID of this group is not set here: no
 # ST document read for this file states it. Table 1 also lists the part
 # number STM32F412GDIE.
-schema_version: "0.2"
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32f4
@@ -15,7 +15,14 @@ cores: [CORTEX-M4]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0305 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0305 Table 2, note 2); RM0402 section 30.6.1 places it in bits 31:16 and says user software can read the register.
+  read:
+    address: "0xE0042000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0402
+    section: "30.6.1"
 revisions:
   - name: Z
     id_value: "0x1001"
@@ -34,3 +41,10 @@ source:
   title: STM32F412xE and STM32F412xG device errata
   url: https://www.st.com/resource/en/errata_sheet/es0305-stm32f412xe-and-stm32f412xg-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0402
+  document_revision: "7"
+  date: 2025-02-26
+  title: STM32F412 advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0402-stm32f412-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "30.6.1"

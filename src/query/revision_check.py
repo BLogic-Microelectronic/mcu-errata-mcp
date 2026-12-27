@@ -62,6 +62,8 @@ def revision_check(dataset: ErrataDataset, chip: str) -> dict[str, Any]:
 
 
 def _document(m: RevisionMap, document_id: str):
+    if m.read_source is not None and m.read_source.document_id == document_id:
+        return m.read_source
     if m.id_value_source is not None and m.id_value_source.document_id == document_id:
         return m.id_value_source
     return m.source
