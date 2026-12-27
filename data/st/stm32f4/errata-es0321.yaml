@@ -490,6 +490,7 @@ records:
   trigger_conditions:
   - Backup domain supply drops into a window of a few mV between about 100 mV and 700 mV
   - Device powered on again from that state
+  impact: data_corruption
   workaround:
     status: available
     summary: Let VDD and VBAT fall below 100 mV for more than 200 ms before power-on, or erase the backup
@@ -528,6 +529,7 @@ records:
   - Dual-bank flash mode
   - Data cache enabled (DCEN)
   - Writing one bank while reading data from the other
+  impact: data_corruption
   workaround:
     status: available
     summary: Before any flash write, clear DCEN in FLASH_ACR; after it, reset the cache by setting then
@@ -731,6 +733,7 @@ records:
   trigger_conditions:
   - WFDIS set in FMC_BCR1 (write FIFO disabled)
   - Two reads close together while the controller waits for the write FIFO to empty
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the write FIFO enabled.
@@ -870,6 +873,7 @@ records:
   trigger_conditions:
   - Memory-mapped mode
   - Timeout counter enabled (TCEN = 1)
+  impact: hang_or_reset
   workaround:
     status: partial
     summary: Disable the timeout counter, and abort after each memory-mapped read if needed.
@@ -972,6 +976,7 @@ records:
   - Hardware flow control disabled
   - Underrun occurs
   - 3 PCLK2 periods + 3 SDIOCLK periods >= (32 / bus width) SDIO_CK periods
+  impact: data_corruption
   workaround:
     status: available
     summary: 'Avoid that clock ratio: raise the APB2 clock, lower the bus width, or lower SDIO_CK.'
@@ -1552,6 +1557,7 @@ records:
     wrongly, and calendar writes made while INITF is briefly low are ignored, corrupting the calendar.
   trigger_conditions:
   - INIT in RTC_ISR set again within one or two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD if set and wait for RSF before re-entering init mode;
@@ -2282,6 +2288,7 @@ records:
   - SPI or I2S master receive
   - Long SCK feedback delay from low VDD, high temperature, high SCK load or low SCK pin speed
   - High APB clock relative to the SCK pin speed setting
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or raise the SCK pin speed in GPIOx_OSPEEDR; the document gives APB limits
@@ -2362,6 +2369,7 @@ records:
   - SPI full-duplex master or slave mode with hardware CRC enabled
   - Transmit and receive handled by DMA with unequal counts (receive count includes the CRC)
   - DMA service of TXE delayed in a following transfer, for example by other bus matrix traffic
+  impact: data_corruption
   workaround:
     status: available
     summary: 'Make sure the pending signal is cleared before each transfer: equal DMA counts, or an SPI
@@ -2432,6 +2440,7 @@ records:
   - OTG_FS in device mode
   - A transmit FIFO write sequence is interrupted by accesses to OTG_FS endpoint registers (for example
     from an interrupt handler)
+  impact: data_corruption
   workaround:
     status: available
     summary: Make transmit FIFO write sequences atomic with respect to other OTG_FS register accesses.
@@ -2466,6 +2475,7 @@ records:
   trigger_conditions:
   - OTG_FS host mode
   - Low-speed device connected through a hub
+  impact: hang_or_reset
   workaround:
     status: none
     summary: The document says extra capacitance on the data lines can reduce how often it happens.
@@ -2635,6 +2645,7 @@ records:
   trigger_conditions:
   - OTG_HS in device mode
   - Transmit FIFO write sequence interrupted by accesses to OTG_HS endpoint registers
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep FIFO write sequences uninterrupted by other OTG_HS accesses; using the OTG_HS DMA mode
@@ -2670,6 +2681,7 @@ records:
   trigger_conditions:
   - OTG_HS host using the on-chip full-speed PHY (DM/DP pins)
   - Low-speed device connected through a hub
+  impact: hang_or_reset
   workaround:
     status: none
     summary: The document says extra capacitance on the data lines can reduce how often it happens.
@@ -2799,6 +2811,7 @@ records:
   trigger_conditions:
   - Transmit threshold (non store-and-forward) mode
   - TxFIFO write rate close to or slightly below the read rate
+  impact: data_corruption
   workaround:
     status: available
     summary: Use transmit store-and-forward mode by setting TSF in ETH_DMAOMR.
@@ -2834,6 +2847,7 @@ records:
   - Receive threshold mode
   - RxFIFO overflow on the penultimate word of a frame
   - Frame length 4n+1 bytes after CRC/pad stripping
+  impact: data_corruption
   workaround:
     status: available
     summary: Run the RxFIFO in store-and-forward mode.

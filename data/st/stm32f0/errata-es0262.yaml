@@ -708,6 +708,7 @@ records:
     wrongly, and calendar writes made while INITF is briefly low are ignored, corrupting the calendar.
   trigger_conditions:
   - INIT in RTC_ISR set again within one or two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD if set and wait for RSF before re-entering init mode;
@@ -1372,6 +1373,7 @@ records:
   trigger_conditions:
   - USART in SPI slave mode
   - Baud rate low compared with kernel and APB clocks
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for over half a clock cycle before treating
@@ -1406,6 +1408,7 @@ records:
   trigger_conditions:
   - USART in UART mode
   - Short low glitch on RX in the second half of the stop bit
+  impact: data_corruption
   workaround:
     status: none
   detectability: documentation_only
@@ -1509,6 +1512,7 @@ records:
   - SPI CRC enabled
   - Transfer managed by software with CRCNEXT set
   - Another peripheral completes a DMA transfer on the channel mapped to the SPI
+  impact: data_corruption
   workaround:
     status: partial
     summary: Do not let another peripheral use the SPI's DMA channel at the same time.
@@ -1695,6 +1699,7 @@ records:
   trigger_conditions:
   - HDMI-CEC transmission
   - Start bit corrupted by another device on the line
+  impact: data_corruption
   workaround:
     status: partial
     summary: Run a software timeout from setting TXSOM (restarted on arbitration loss or reception, stopped

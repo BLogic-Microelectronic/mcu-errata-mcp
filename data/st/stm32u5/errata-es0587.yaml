@@ -162,6 +162,7 @@ records:
   - Debug mode with DBG_STOP set in DBGMCU_CR
   - Stop mode entry
   - Wakeup from an SRD peripheral other than EXTI during the entry sequence
+  impact: hang_or_reset
   workaround:
     status: none
   detectability: static
@@ -579,6 +580,7 @@ records:
   - OCTOSPI_AR written with an address that is odd (two bytes per cycle) or not a multiple of four (four
     bytes per cycle)
   - Switch to memory-mapped mode without triggering the indirect write
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -609,6 +611,7 @@ records:
   trigger_conditions:
   - Memory-mapped reads of 8 or 16 bits that skip the end of a four-byte window
   - Next read in the following window before the prefetch ends
+  impact: data_corruption
   workaround:
     status: available
     summary: Use 32-bit memory-mapped reads (caches for the CPU, 32-bit system DMA), or delay the next
@@ -645,6 +648,7 @@ records:
   trigger_conditions:
   - HyperBus memory with DQS
   - TACC below 6
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Configure the memory and the controller for at least six latency cycles.
@@ -748,6 +752,7 @@ records:
     the cache refilling a line.
   trigger_conditions:
   - Wrap transaction followed by a linear read with the same MSB start address
+  impact: data_corruption
   workaround:
     status: none
     summary: None. Other masters should not linearly read the address range a wrap has just covered.
@@ -810,6 +815,7 @@ records:
   - MTYP = 011 (OctaRAM)
   - Memory that adds write latency on refresh collision
   - Variable latency mode
+  impact: data_corruption
   workaround:
     status: partial
     summary: Put the memory in fixed latency mode.
@@ -1501,6 +1507,7 @@ records:
   trigger_conditions:
   - USART receiving in any mode except synchronous slave
   - Noisy receive line
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the receive line clean or filter out the glitches.
@@ -1568,6 +1575,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while receiving
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1630,6 +1638,7 @@ records:
   trigger_conditions:
   - LPUART transmitting
   - Kernel clock / baud rate is non-integer and between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate, or oversample with a faster clock on the receiver.
@@ -1667,6 +1676,7 @@ records:
   - CRCEN = 0
   - TSIZE > 0
   - CRCSIZE < 00111
+  impact: data_corruption
   workaround:
     status: available
     summary: Leave CRCSIZE at its default 00111 while receiving with CRC off and TSIZE > 0.

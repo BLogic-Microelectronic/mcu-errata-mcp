@@ -96,6 +96,7 @@ records:
   - Dual-bank mode
   - Data cache enabled
   - Read from one bank while programming the other
+  impact: data_corruption
   workaround:
     status: available
     summary: Clear DCEN before such flash writes, then reset the cache with DCRST and enable it again.
@@ -133,6 +134,7 @@ records:
   trigger_conditions:
   - AHB prescaler HPRE[3:0] set to divide SYSCLK by four or more
   - System reset during a Flash access
+  impact: hang_or_reset
   workaround:
     status: none
     summary: Keep the AHB prescaler at divide-by-two or less.
@@ -408,6 +410,7 @@ records:
   trigger_conditions:
   - OBL_LAUNCH used to reload option bytes
   - Data in SRAM1 or SRAM3 must survive it
+  impact: data_corruption
   workaround:
     status: partial
     summary: Keep data that must survive OBL_LAUNCH in SRAM2.
@@ -477,6 +480,7 @@ records:
   trigger_conditions:
   - Reset or power-down during a flash program or erase
   - Later read of the interrupted location
+  impact: data_corruption
   workaround:
     status: available
     summary: Erase the page or pages that hold the interrupted location.
@@ -886,6 +890,7 @@ records:
   trigger_conditions:
   - FMC write FIFO enabled
   - Synchronous PSRAM written with bursts mixed with single-byte writes
+  impact: data_corruption
   workaround:
     status: available
     summary: Use asynchronous write mode or disable the write FIFO.
@@ -1088,6 +1093,7 @@ records:
   trigger_conditions:
   - OCTOSPI disabled while BUSY = 1 during a memory-mapped write
   - Another memory-mapped write afterwards
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Wait for BUSY to clear before disabling, or reset OCTOSPI when it stalls.
@@ -1125,6 +1131,7 @@ records:
   trigger_conditions:
   - Dual-quad configuration with Flash memories
   - Write request with an odd byte count followed by a non-contiguous write
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Use even-length writes only, or reset OCTOSPI when it stalls.
@@ -1362,6 +1369,7 @@ records:
   trigger_conditions:
   - SDR octal-SPI mode
   - Memory-mapped read of the last byte of the DEVSIZE space
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Read the last byte in indirect mode, or set DEVSIZE larger than the memory.
@@ -1436,6 +1444,7 @@ records:
   trigger_conditions:
   - Mode other than DTR octal-SPI
   - First memory-mapped write with BUSY = 0 is to an odd address
+  impact: data_corruption
   workaround:
     status: available
     summary: 'Keep BUSY set: disable the timeout counter, do not abort, and do a dummy read once memory-mapped
@@ -1580,6 +1589,7 @@ records:
   trigger_conditions:
   - DQSE set
   - Data read in single-, dual- or quad-SPI mode
+  impact: data_corruption
   workaround:
     status: none
     summary: Use DQS only in octal-SPI mode.
@@ -1687,6 +1697,7 @@ records:
   trigger_conditions:
   - Memory-mapped writes with the timeout counter enabled
   - Sequential writes not a multiple of four bytes, then a write to a non-consecutive address
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Disable the timeout, or always write in four-byte accesses.
@@ -1724,6 +1735,7 @@ records:
     requires.
   trigger_conditions:
   - Unaligned write access to an OCTOSPIM configuration register
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Write OCTOSPIM registers with aligned accesses only.
@@ -2635,6 +2647,7 @@ records:
     wrongly, and calendar writes made while INITF is briefly low are ignored, corrupting the calendar.
   trigger_conditions:
   - INIT in RTC_ISR set again within one or two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD if set and wait for RSF before re-entering init mode;
@@ -3063,6 +3076,7 @@ records:
   trigger_conditions:
   - USART in SPI slave mode
   - Baud rate low compared with kernel and APB clocks
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for over half a clock cycle before treating
@@ -3099,6 +3113,7 @@ records:
   trigger_conditions:
   - USART in UART mode
   - Short low glitch on RX in the second half of the stop bit
+  impact: data_corruption
   workaround:
     status: none
   detectability: documentation_only
@@ -3130,6 +3145,7 @@ records:
   trigger_conditions:
   - LPUART
   - Short low glitch on RX in the second half of the stop bit
+  impact: data_corruption
   workaround:
     status: none
   detectability: documentation_only
@@ -3368,6 +3384,7 @@ records:
   - OTG_FS in device mode
   - A transmit FIFO write sequence is interrupted by accesses to OTG_FS endpoint registers (for example
     from an interrupt handler)
+  impact: data_corruption
   workaround:
     status: available
     summary: Make transmit FIFO write sequences atomic with respect to other OTG_FS register accesses.

@@ -264,6 +264,7 @@ records:
     the previous or the new data is lost but OVR may not be set.
   trigger_conditions:
   - ADC_DR read in the same APB cycle as a new conversion result is written
+  impact: data_corruption
   workaround:
     status: available
     summary: Read each result before the next one becomes available.
@@ -347,6 +348,7 @@ records:
   trigger_conditions:
   - SPI CRC enabled with software-driven transfer
   - Another peripheral uses the same DMA channel near the end of the SPI transfer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Use DMA for the SPI transfers where possible.
@@ -758,6 +760,7 @@ records:
   - One bank synchronous with WAITEN set, another bank with WAITEN cleared
   - Memory asserts NWAIT during the burst read
   - Next access is to the bank with WAITEN cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: Set WAITEN with the same wait polarity on every static bank and pull PD6 up.
@@ -791,6 +794,7 @@ records:
   - One bank with BUSTURN > 0
   - Another bank asynchronous with BUSTURN = 0
   - Read from the first bank followed by a write to the second
+  impact: hang_or_reset
   workaround:
     status: available
     summary: 'Give all used banks the same kind of BUSTURN setting: all zero or all non-zero.'

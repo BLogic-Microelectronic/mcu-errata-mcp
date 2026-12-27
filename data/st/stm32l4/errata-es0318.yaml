@@ -272,6 +272,7 @@ records:
   trigger_conditions:
   - ADC enabled with the temperature sensor channel (CH17SEL)
   - Stop 1 or Stop 2 entry
+  impact: data_corruption
   workaround:
     status: available
     summary: Disable the ADCs that use the temperature sensor, or clear CH17SEL in ADCx_CCR, before entering
@@ -541,6 +542,7 @@ records:
   trigger_conditions:
   - Reset or power-down during a flash program or erase
   - Later read of the interrupted location
+  impact: data_corruption
   workaround:
     status: available
     summary: Erase the page or pages that hold the interrupted location.
@@ -689,6 +691,7 @@ records:
     power-off, its power-on reset can be missed and the backup registers come up with unpredictable values.
   trigger_conditions:
   - VBAT/VDD drop that stays between about 100 and 700 mV
+  impact: data_corruption
   workaround:
     status: available
     summary: Hold VDD and VBAT below 100 mV for over 200 ms before power-on, or check BORRSTF at boot
@@ -993,6 +996,7 @@ records:
   trigger_conditions:
   - Memory-mapped mode
   - Timeout counter enabled (TCEN = 1)
+  impact: hang_or_reset
   workaround:
     status: partial
     summary: Disable the timeout counter, and abort after each memory-mapped read if needed.
@@ -2011,6 +2015,7 @@ records:
     wrongly, and calendar writes made while INITF is briefly low are ignored, corrupting the calendar.
   trigger_conditions:
   - INIT in RTC_ISR set again within one or two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD if set and wait for RSF before re-entering init mode;
@@ -2646,6 +2651,7 @@ records:
   trigger_conditions:
   - Any mode except synchronous slave
   - Noisy RX line with short low glitches in the stop bit
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the receive line free of noise, or filter out the glitches.
@@ -2682,6 +2688,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Leave ABREN set.
@@ -2788,6 +2795,7 @@ records:
   trigger_conditions:
   - LPUART transmitter
   - Kernel clock / baud rate is a non-integer between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the LPUART kernel clock or lower the baud rate; on the receiver side, oversample from

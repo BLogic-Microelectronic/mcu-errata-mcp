@@ -125,9 +125,11 @@ def comment(answer: dict[str, Any], ds: ErrataDataset) -> str:
         return "\n".join(lines + [answer["notes"][0]])
     by_target: dict[str, list] = {}
     totals: dict[str, int] = {}
+    unstated: dict[str, int] = {}
     for t, p, records in listed(answer, ds):
         key = f"`{t['file']}`: {t['chip_name']}"
         totals[key] = totals.get(key, 0) + len(records)
+        unstated[key] = unstated.get(key, 0) + sum(1 for r in records if r.impact is None)
         by_target.setdefault(key, [])
         by_target[key] += [(p, r) for r in records if r.impact is not None and r.impact.value in HIGH_IMPACT]
     for t in answer["targets"]:
@@ -135,10 +137,27 @@ def comment(answer: dict[str, Any], ds: ErrataDataset) -> str:
             lines.append(f"- `{t['file']}`: chip not found. " + " ".join(t.get("notes", [])))
     for key, items in by_target.items():
         items.sort(key=lambda pr: (SEVERITY.index(pr[1].impact.value), pr[0], pr[1].id))
+        # The documents leave the effect of many errata unstated: an erratum with no
+        # impact is not known to be harmless, so say how many there are.
+        blank = unstated[key]
+        unstated_text = (
+            f" {blank} of them {'has' if blank == 1 else 'have'} no impact stated in "
+            f"{'its' if blank == 1 else 'their'} source document; read "
+            f"{'it' if blank == 1 else 'them'} too."
+            if blank
+            else ""
+        )
         if not items:
-            lines += [f"**{key}**: none of its {totals[key]} errata for the peripherals turned on is high-impact.", ""]
+            if blank:
+                lines += [
+                    f"**{key}**: {totals[key]} errata for the peripherals turned on; none is "
+                    f"stated to be high-impact.{unstated_text}",
+                    "",
+                ]
+            else:
+                lines += [f"**{key}**: none of its {totals[key]} errata for the peripherals turned on is high-impact.", ""]
             continue
-        lines += [f"**{key}**: {len(items)} high-impact of {totals[key]} errata for the peripherals turned on.", ""]
+        lines += [f"**{key}**: {len(items)} high-impact of {totals[key]} errata for the peripherals turned on.{unstated_text}", ""]
         for p, r in items[:MAX_IN_COMMENT]:
             lines.append(
                 f"- **{r.impact.value}** · {p}: {_cell(r.title)} (`{r.id}`, "
@@ -218,6 +237,14 @@ def main(argv: list[str] | None = None) -> int:
     if bad:
         print(f"{bad} errata at or above --fail-on {args.fail_on}.", file=sys.stderr)
         return 1
+    if args.fail_on in SEVERITY:
+        blank = sum(1 for _, _, records in listed(answer, ds) for r in records if r.impact is None)
+        if blank:
+            print(
+                f"{blank} listed errata have no impact stated in their source document; "
+                f"--fail-on {args.fail_on} does not count them. Read them in the report.",
+                file=sys.stderr,
+            )
     return 0
 
 

@@ -521,6 +521,7 @@ records:
   trigger_conditions:
   - DMA2 handles concurrent requests from AHB and APB2 peripherals
   - A DMA2 stream accesses QUADSPI, an FSMC FIFO device or GPIO registers through the AHB peripheral port
+  impact: data_corruption
   workaround:
     status: available
     summary: Route those DMA2 transfers through the DMA2 AHB memory port instead of the peripheral port.
@@ -559,6 +560,7 @@ records:
   trigger_conditions:
   - Backup domain supply drops into a window of a few mV between about 100 mV and 700 mV
   - Device powered on again from that state
+  impact: data_corruption
   workaround:
     status: available
     summary: Let VDD and VBAT fall below 100 mV for more than 200 ms before power-on, or erase the backup
@@ -730,6 +732,7 @@ records:
   trigger_conditions:
   - WFDIS set in FSMC_BCR1 (write FIFO disabled)
   - Two reads close together while the controller waits for the write FIFO to empty
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the write FIFO enabled.
@@ -840,6 +843,7 @@ records:
   trigger_conditions:
   - Memory-mapped mode
   - Timeout counter enabled (TCEN = 1)
+  impact: hang_or_reset
   workaround:
     status: partial
     summary: Disable the timeout counter, and abort after each memory-mapped read if needed.
@@ -948,6 +952,7 @@ records:
   - Hardware flow control disabled
   - Underrun occurs
   - 3 PCLK2 periods + 3 SDIOCLK periods >= (32 / bus width) SDIO_CK periods
+  impact: data_corruption
   workaround:
     status: available
     summary: 'Avoid that clock ratio: raise the APB2 clock, lower the bus width, or lower SDIO_CK.'
@@ -1409,6 +1414,7 @@ records:
     wrongly, and calendar writes made while INITF is briefly low are ignored, corrupting the calendar.
   trigger_conditions:
   - INIT in RTC_ISR set again within one or two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD if set and wait for RSF before re-entering init mode;
@@ -2454,6 +2460,7 @@ records:
   - SPI or I2S master receive
   - Long SCK feedback delay from low VDD, high temperature, high SCK load or low SCK pin speed
   - High APB clock relative to the SCK pin speed setting
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or raise the SCK pin speed in GPIOx_OSPEEDR; the document gives APB limits
@@ -2567,6 +2574,7 @@ records:
   - OTG_FS in device mode
   - A transmit FIFO write sequence is interrupted by accesses to OTG_FS endpoint registers (for example
     from an interrupt handler)
+  impact: data_corruption
   workaround:
     status: available
     summary: Make transmit FIFO write sequences atomic with respect to other OTG_FS register accesses.
@@ -2603,6 +2611,7 @@ records:
   trigger_conditions:
   - OTG_FS in host mode
   - Low-speed device connected through a hub
+  impact: hang_or_reset
   workaround:
     status: none
     summary: No workaround; more capacitance on the data lines may make it rarer.

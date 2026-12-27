@@ -115,6 +115,7 @@ records:
   trigger_conditions:
   - Flash prefetch enabled
   - EDATA access directly after a non-EDATA access with an ECC error
+  impact: data_corruption
   workaround:
     status: available
     summary: In the ECC handler, disable prefetch and access both locations again to see which one fails.
@@ -496,6 +497,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -552,6 +554,7 @@ records:
     gives 3.41), the jitter can desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock to baud rate ratio between 3 and 4 and not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate on the transmitter, or oversample on the receiver.

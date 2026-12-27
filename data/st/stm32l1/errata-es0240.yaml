@@ -358,6 +358,7 @@ records:
   trigger_conditions:
   - Read protection level 2 with the BOOT pins selecting system memory, or
   - BFB2 reset with the BOOT pins selecting main flash
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the stack top below the end of SRAM and reload MSP from the vector table in Reset_Handler.
@@ -518,6 +519,7 @@ records:
   trigger_conditions:
   - Bank 1 configured with CBURSTRW set (synchronous write)
   - NOR/PSRAM bank 2 to 4 used in asynchronous mode
+  impact: hang_or_reset
   workaround:
     status: available
     summary: When mixing synchronous and asynchronous banks, do synchronous writes through a bank other
@@ -1426,6 +1428,7 @@ records:
     too early and writes in that window are ignored, which can corrupt the calendar.
   trigger_conditions:
   - INIT mode entered again right after leaving it
+  impact: data_corruption
   workaround:
     status: available
     summary: Wait for RSF before entering initialisation mode again.
@@ -2129,6 +2132,7 @@ records:
   trigger_conditions:
   - SPI or I2S master receiving
   - High APB clock with a slow or heavily loaded SCK pad
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or raise the SCK pad output speed.
@@ -2162,6 +2166,7 @@ records:
   trigger_conditions:
   - SPI CRC enabled
   - Another peripheral using the SPI's DMA channel
+  impact: data_corruption
   workaround:
     status: partial
     summary: Do not share the SPI's DMA channel with another peripheral.
@@ -2224,6 +2229,7 @@ records:
   trigger_conditions:
   - Full-duplex DMA with CRC
   - Receive DMA counter larger than transmit counter
+  impact: data_corruption
   workaround:
     status: available
     summary: Use equal DMA counters and read the CRC by software, or reset the SPI before each transfer.
@@ -2318,6 +2324,7 @@ records:
   trigger_conditions:
   - SPI master transmit with CRC enabled
   - SCK feedback delay above two APB periods
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or raise the SCK pin output speed, using the limits listed under 2.13.3.

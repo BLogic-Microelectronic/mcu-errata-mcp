@@ -360,6 +360,7 @@ records:
     output logic is not disabled properly.
   trigger_conditions:
   - PE2 in AF2 (TIM3_ETR)
+  impact: data_corruption
   workaround:
     status: available
     summary: Use PD2 with AF2 for TIM3_ETR.
@@ -1088,6 +1089,7 @@ records:
     too early and writes in that window are ignored, which can corrupt the calendar.
   trigger_conditions:
   - INIT mode entered again right after leaving it
+  impact: data_corruption
   workaround:
     status: available
     summary: Wait for RSF before entering initialisation mode again.
@@ -1582,6 +1584,7 @@ records:
     the second half of the stop bit can corrupt received data.
   trigger_conditions:
   - Noise on the receive line during the stop bit
+  impact: data_corruption
   workaround:
     status: available
     summary: Use a noiseless receive line or filter the glitches.
@@ -1615,6 +1618,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared during reception
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1773,6 +1777,7 @@ records:
     data received by the LPUART.
   trigger_conditions:
   - Noise on the LPUART receive line during the stop bit
+  impact: data_corruption
   workaround:
     status: available
     summary: Use a noiseless receive line or filter the glitches.
@@ -1806,6 +1811,7 @@ records:
     the receiver can lose sync.
   trigger_conditions:
   - LPUART kernel clock to baud rate ratio between 3 and 4, not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the LPUART kernel clock or lower the baud rate; on the receiver side, oversample from
@@ -1911,6 +1917,7 @@ records:
   trigger_conditions:
   - SPI or I2S master receiving
   - High APB clock with a slow or heavily loaded SCK pad
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or raise the SCK pad output speed.
@@ -1945,6 +1952,7 @@ records:
   trigger_conditions:
   - SPI CRC enabled
   - Another peripheral using the SPI's DMA channel
+  impact: data_corruption
   workaround:
     status: partial
     summary: Do not share the SPI's DMA channel with another peripheral.
@@ -2009,6 +2017,7 @@ records:
   trigger_conditions:
   - Full-duplex DMA with CRC
   - Receive DMA counter larger than transmit counter
+  impact: data_corruption
   workaround:
     status: available
     summary: Use equal DMA counters and read the CRC by software, or reset the SPI before each transfer.

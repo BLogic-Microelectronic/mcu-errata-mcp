@@ -140,7 +140,7 @@ def _fields(r: ErrataRecord) -> dict[str, str]:
 
 def _word_hits(word: str, fields: dict[str, str], record: ErrataRecord) -> int:
     score = 0
-    synonyms, _ = expand_name(word)
+    synonyms = expand_name(word).words
     if compact(record.peripheral) in synonyms:
         score += _WEIGHTS["peripheral"]
     if any(compact(t) in synonyms for t in record.tags):
@@ -242,7 +242,7 @@ def peripheral_only_matches(
     ]
     if not words:
         return [], []
-    groups = [expand_name(w)[0] for w in words]
+    groups = [expand_name(w).words for w in words]
     shown_ids = {h.record.id for h in shown}
     left_out = [
         r

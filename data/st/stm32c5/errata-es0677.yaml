@@ -140,6 +140,7 @@ records:
   trigger_conditions:
   - SYSCLK set to 144 MHz
   - Ethernet register access by the CPU, a DMA or the bus matrix
+  impact: data_corruption
   workaround:
     status: none
     summary: None.
@@ -167,6 +168,7 @@ records:
   trigger_conditions:
   - SYSCLK set to 144 MHz
   - Ethernet DMA transfers to or from flash, SRAM or XSPI memory
+  impact: data_corruption
   workaround:
     status: none
     summary: None.
@@ -227,6 +229,7 @@ records:
   trigger_conditions:
   - ENABLE cleared while BUSY is still set
   - New XSPI transaction request during that window
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Complete all current transactions, using synchronization barriers, before clearing ENABLE.
@@ -258,6 +261,7 @@ records:
   trigger_conditions:
   - Read of the last memory address
   - New request before the I/O pin data are fetched
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not access the last memory address.
@@ -647,6 +651,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -703,6 +708,7 @@ records:
     gives 3.41), the jitter can desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock to baud rate ratio between 3 and 4 and not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate on the transmitter, or oversample on the receiver.

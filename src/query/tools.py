@@ -30,7 +30,7 @@ from mcu_errata_mcp.core.resolve import (
     resolve_chip,
 )
 
-from .peripherals import expand_name, match_kind
+from .peripherals import compact, expand_name, match_kind
 from .ranking import sort_key
 from .project import check_project as _check_project
 from . import sdk as sdk_check
@@ -117,7 +117,7 @@ def make_query_tools(
 
         chip: part number, series or dev board, e.g. "ESP32-S3", "STM32F407VG", "nucleo_f401re".
         peripheral: block you are coding for, e.g. "adc", "uart", "i2c", "can"/"twai",
-          "pwm"/"ledc". Synonyms and names such as "adc_continuous" are understood.
+          "pwm"/"ledc". Synonyms, "I2C1" and "adc_continuous" work.
         silicon_revision: if known, e.g. "v3.1", ESP-IDF's 301, esptool's "Chip is
           ESP32-D0WD-V3 (revision v3.1)", STM32 REV_ID "0x1001" or "Z", Nordic "QIAA-F00".
         sdk: e.g. "esp-idf 5.1.2", "nrfx 3.4.0": marks workarounds that release applies.
@@ -143,7 +143,8 @@ def make_query_tools(
                 user_sdk = sdk_check.parse(sdk)
             except sdk_check.SdkVersionError as exc:
                 raise ToolError(str(exc)) from exc
-        words, read_as = expand_name(peripheral)
+        name = expand_name(peripheral)
+        words, read_as = name.words, name.read_as
 
         matched: list[tuple[ErrataRecord, str]] = []
         not_affecting: list[ErrataRecord] = []
@@ -160,8 +161,10 @@ def make_query_tools(
                 continue
             matched.append((record, kind))
         matched.sort(
-            key=lambda rk: sort_key(
-                rk[0], match=rk[1], chip=info, revision_known=rev is not None
+            key=lambda rk: (
+                # "adc2": errata tagged with that instance before the rest of adc.
+                0 if name.instance and _names_instance(rk[0], name.instance) else 1,
+                *sort_key(rk[0], match=rk[1], chip=info, revision_known=rev is not None),
             )
         )
 
@@ -185,13 +188,40 @@ def make_query_tools(
         notes: list[str] = []
         if reading and reading.note:
             notes.append(reading.note)
-        if read_as:
+        if name.how == "instance":
+            blocks = ", ".join(read_as)
+            notes.append(
+                f"'{peripheral.strip()}' was read as {blocks}: errata name the block, not each "
+                f"instance, port or pin, so every {blocks} erratum on this chip is listed"
+                + (
+                    "; those that name this instance come first."
+                    if any(_names_instance(r, name.instance) for r, _ in matched)
+                    else "."
+                )
+            )
+        elif name.how == "umbrella":
+            notes.append(
+                f"'{peripheral.strip()}' holds several serial blocks; errata for "
+                f"{', '.join(read_as)} are listed, because the documents file them under those names."
+            )
+        elif read_as:
             notes.append(
                 f"'{peripheral.strip()}' is not a peripheral name mcu-errata-mcp knows; it was "
                 f"read as {', '.join(read_as)}. Call again with another name if that is wrong."
             )
+        unrecognized = (
+            name.how == "unknown" and not matched and not not_affecting and not other_parts
+        )
         if matched:
             notes.append(APPLY_NOTE)
+        elif unrecognized:
+            known = dataset.peripherals(info)
+            out["peripheral_recognized"] = False
+            notes.append(
+                f"mcu-errata-mcp does not know the peripheral name '{peripheral.strip()}', so "
+                "this is not an answer that it has no errata. Peripherals with errata on this "
+                f"chip: {', '.join(known) if known else 'none'}. Call again with one of these."
+            )
         else:
             notes.append(
                 _none_found_note(dataset, info, peripheral, rev, not_affecting)
@@ -435,6 +465,13 @@ def _entry(
     if r.reference_only:
         entry["reference_only"] = True
     return entry
+
+
+def _names_instance(record: ErrataRecord, instance: str) -> bool:
+    """True if the record's peripheral or a tag is exactly this instance ("adc2")."""
+    return compact(record.peripheral) == instance or any(
+        compact(t) == instance for t in record.tags
+    )
 
 
 def _search_entry(r: ErrataRecord) -> dict[str, Any]:

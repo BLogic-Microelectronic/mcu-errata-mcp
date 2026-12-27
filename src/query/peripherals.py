@@ -16,8 +16,14 @@ from __future__ import annotations
 
 import re
 from itertools import pairwise
+from typing import NamedTuple
 
-from mcu_errata_mcp.core import ErrataRecord, peripheral_vocabulary
+from mcu_errata_mcp.core import (
+    ErrataRecord,
+    PeripheralName,
+    peripheral_vocabulary,
+    read_peripheral_name,
+)
 
 # Extra query words, grouped with the core name(s) they mean. A group that
 # shares a word with a core group is merged into it. Compare compacted (lower
@@ -105,15 +111,49 @@ for _group in SYNONYM_GROUPS:
         _BY_WORD[_w] = _group
 
 
+def _canonical(group: frozenset[str]) -> str:
+    """The core vocabulary name of a synonym group (its first word if none)."""
+    keys = {compact(k): k for k in peripheral_vocabulary().synonyms}
+    return min((keys[w] for w in group if w in keys), default=min(group))
+
+
+# Every search word, mapped to the core name of its group: read_peripheral_name
+# uses it so "serial1" or "tim16" are read like "usart" and "timer".
+_KNOWN: dict[str, tuple[str, ...]] = {w: (_canonical(g),) for w, g in _BY_WORD.items()}
+
+
+class NameReading(NamedTuple):
+    """How a peripheral name in a query was read.
+
+    words: compacted names to match against a record's peripheral and tags.
+    read_as: core names to report when the name was not one of them.
+    how: "name" (a known word), "instance" (a numbered instance, port or pin:
+      "I2C1", "GPIOA", "PA8"), "umbrella" (TI's "usci": usart, spi and i2c),
+      "compound" (an ESP-IDF style name such as "adc_continuous") or
+      "unknown" (nothing in it names a block).
+    instance: for "instance", the name as given, compacted ("adc2"), so records
+      tagged with that exact instance can be put first; else "".
+    """
+
+    words: frozenset[str]
+    read_as: tuple[str, ...]
+    how: str
+    instance: str = ""
+
+
+def _read(word: str) -> PeripheralName | None:
+    return read_peripheral_name(word, _KNOWN)
+
+
 def is_peripheral_word(word: str) -> bool:
-    """True if ``word`` names a peripheral (core vocabulary or a search extra)."""
-    return compact(word) in _BY_WORD
+    """True if ``word`` names a peripheral (core vocabulary or a search extra),
+    numbered instances and GPIO ports included ("i2c1", "gpioa")."""
+    return compact(word) in _BY_WORD or _read(word) is not None
 
 
 def expand(peripheral: str) -> frozenset[str]:
     """The compacted synonym group of ``peripheral`` (just itself if unknown)."""
-    c = compact(peripheral)
-    return _BY_WORD.get(c, frozenset({c}))
+    return expand_name(peripheral).words
 
 
 # Leading words of ESP-IDF component and STM32 HAL names that do not name a
@@ -121,33 +161,46 @@ def expand(peripheral: str) -> frozenset[str]:
 _NAME_PREFIXES = frozenset({"esp", "driver", "hal", "ll", "soc"})
 
 
-def _canonical(group: frozenset[str]) -> str:
-    """The core vocabulary name of a synonym group (its first word if none)."""
-    keys = {compact(k): k for k in peripheral_vocabulary().synonyms}
-    return min((keys[w] for w in group if w in keys), default=min(group))
+def _group_of(canonical: str) -> frozenset[str]:
+    c = compact(canonical)
+    return _BY_WORD.get(c, frozenset({c}))
 
 
-def expand_name(peripheral: str) -> tuple[frozenset[str], tuple[str, ...]]:
+def expand_name(peripheral: str) -> NameReading:
     """Synonym words for ``peripheral``, read part by part when it is a compound name.
 
-    A known word ("twai", "usb-otg", "deep sleep") expands to its group, and the
-    second value is empty. An unknown compound name such as ESP-IDF's
+    A known word ("twai", "usb-otg", "deep sleep") expands to its group. A
+    numbered instance, GPIO port or pin ("I2C1", "HRTIM1", "GPIOA", "PA8")
+    expands to its block's group plus the name itself, so records tagged with
+    that instance ("adc2") can come first. TI's "usci"/"eusci" expand to the
+    usart, spi and i2c groups. An unknown compound name such as ESP-IDF's
     "adc_continuous", "esp_sleep" or "spi_master" is split at its separators;
-    every part (or pair of adjacent parts) that names a peripheral adds its group,
-    and the second value lists those peripherals so the answer can say how the
-    name was read. A name with no known part expands to itself.
+    every part (or pair of adjacent parts) that names a peripheral adds its
+    group. A name with no known part expands to itself.
     """
     c = compact(peripheral)
     if c in _BY_WORD:
-        return _BY_WORD[c], ()
+        return NameReading(_BY_WORD[c], (), "name")
+    reading = _read(peripheral)
+    if reading is not None:
+        groups = [_group_of(n) for n in reading.canonical]
+        words = frozenset().union(*groups)
+        if reading.how == "instance":
+            words = words | {c}
+            return NameReading(words, reading.canonical, "instance", c)
+        if reading.how == "umbrella":
+            return NameReading(words, reading.canonical, "umbrella")
+        return NameReading(words, (), "name")
     parts = [p for p in re.split(r"[^a-z0-9]+", peripheral.lower()) if p]
     while parts and parts[0] in _NAME_PREFIXES:
         parts = parts[1:]
     candidates = parts + [a + b for a, b in pairwise(parts)]
     groups = list(dict.fromkeys(_BY_WORD[w] for w in candidates if w in _BY_WORD))
     if not groups:
-        return frozenset({c}), ()
-    return frozenset().union(*groups), tuple(_canonical(g) for g in groups)
+        return NameReading(frozenset({c}), (), "unknown")
+    return NameReading(
+        frozenset().union(*groups), tuple(_canonical(g) for g in groups), "compound"
+    )
 
 
 def match_kind(record: ErrataRecord, words: frozenset[str]) -> str | None:

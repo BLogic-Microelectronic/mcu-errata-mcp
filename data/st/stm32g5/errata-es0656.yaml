@@ -64,6 +64,7 @@ records:
   trigger_conditions:
   - Device with 128 or 256 Kbytes of flash
   - Byte access to the last flash address
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Read the end of flash with a half-word or word access instead of a byte access.
@@ -178,6 +179,7 @@ records:
     or TPIU_PSCR, which are in the trace port clock domain, can lock up the core and halt the whole system.
   trigger_conditions:
   - Software or debugger access to one of the listed TPIU registers
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Set TRCENA in DEMCR first and keep noninvasive debug enabled.
@@ -484,6 +486,7 @@ records:
   trigger_conditions:
   - XSPI in OctaRAM mode (MTYP = 011)
   - Memory that adds write latency on a refresh collision
+  impact: data_corruption
   workaround:
     status: partial
     summary: Use the memory's fixed latency mode for such parts.
@@ -515,6 +518,7 @@ records:
   trigger_conditions:
   - XSPI disabled (ENABLE cleared) while BUSY is still set
   - New transaction request during that window
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Make sure every transaction has completed, using barriers, before clearing ENABLE.
@@ -547,6 +551,7 @@ records:
   trigger_conditions:
   - Read of the last memory address
   - New request before the data is taken from the I/O pins
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not access the last memory address.
@@ -1309,6 +1314,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1367,6 +1373,7 @@ records:
     gives 3.41), the jitter can desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock to baud rate ratio between 3 and 4 and not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate on the transmitter, or oversample on the receiver.

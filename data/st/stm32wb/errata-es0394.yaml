@@ -207,6 +207,7 @@ records:
   trigger_conditions:
   - Stop 1 or Stop 2 entry
   - Temperature sensor channel and its ADC enabled
+  impact: data_corruption
   workaround:
     status: available
     summary: Disable the ADC using the temperature sensor, or clear CH17SEL, before Stop.
@@ -525,6 +526,7 @@ records:
     same location, can corrupt FLASH_ECCR.
   trigger_conditions:
   - Reset or power-down during flash program or erase
+  impact: data_corruption
   workaround:
     status: available
     summary: Erase the pages holding the interrupted location.
@@ -651,6 +653,7 @@ records:
   trigger_conditions:
   - DBG_STOP set in DBGMCU
   - SysTick running during Stop
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Disable SysTick before entering Stop when DBG_STOP is set.
@@ -712,6 +715,7 @@ records:
   - LDO configuration
   - VDD above 2.5 V
   - RF activity starting
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Add the series inductor and resistor between VLXSMPS and VFBSMPS described in AN5290.
@@ -743,6 +747,7 @@ records:
   - WLCSP100 package
   - SMPS bypass mode
   - RF activity starting
+  impact: hang_or_reset
   workaround:
     status: none
     summary: None.
@@ -942,6 +947,7 @@ records:
     values.
   trigger_conditions:
   - Backup domain supply dropping to between 100 mV and 700 mV
+  impact: data_corruption
   workaround:
     status: available
     summary: Let the supplies fall below 100 mV for 200 ms, or detect a power-on at boot and reset the
@@ -1043,6 +1049,7 @@ records:
   trigger_conditions:
   - CPU2 running
   - C2HPRE changed by CPU1
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Leave C2HPRE alone once CPU2 runs and let CPU2 switch the clock through the system command.
@@ -1110,6 +1117,7 @@ records:
   - Debug emulation active
   - CPU in low-power mode
   - HALT/RUN from the debugger
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Detach and re-attach before HALT/RUN, enable the debug wake-up on EXTI, and set breakpoints
@@ -1507,6 +1515,7 @@ records:
   trigger_conditions:
   - Memory-mapped mode
   - TCEN=1 in QUADSPI_CR
+  impact: hang_or_reset
   workaround:
     status: partial
     summary: Disable the timeout counter and abort after memory-mapped reads to release chip select.
@@ -1976,6 +1985,7 @@ records:
     too early and writes in that window are ignored, which can corrupt the calendar.
   trigger_conditions:
   - INIT mode entered again right after leaving it
+  impact: data_corruption
   workaround:
     status: available
     summary: Wait for RSF before entering initialisation mode again.
@@ -2214,6 +2224,7 @@ records:
   trigger_conditions:
   - USART in SPI slave mode
   - Low baud rate compared with kernel and APB clocks
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for over half a clock period.
@@ -2247,6 +2258,7 @@ records:
     the second half of the stop bit can corrupt received data.
   trigger_conditions:
   - Noise on the receive line during the stop bit
+  impact: data_corruption
   workaround:
     status: available
     summary: Use a noiseless receive line or filter the glitches.
@@ -2281,6 +2293,7 @@ records:
     data.
   trigger_conditions:
   - LPUART kernel clock to BRR ratio between 3 and 4, not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the LPUART kernel clock or lower the baud rate; on the receiver side, oversample from
@@ -2386,6 +2399,7 @@ records:
   trigger_conditions:
   - Full-duplex DMA with CRC
   - Receive DMA counter larger than transmit counter
+  impact: data_corruption
   workaround:
     status: available
     summary: Use equal DMA counters and read the CRC by software, or reset the SPI before each transfer.
