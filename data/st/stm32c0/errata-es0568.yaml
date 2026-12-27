@@ -119,6 +119,7 @@ records:
     and not wake up.
   trigger_conditions:
   - HSIDIV[2:0] not zero when entering Stop mode
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Set HSIDIV to 0 before Stop entry and restore it after wakeup.
@@ -577,6 +578,7 @@ records:
     or corrupt calendar registers.
   trigger_conditions:
   - INIT set again within two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD and wait for RSF before entering it again.
@@ -839,6 +841,7 @@ records:
   - USART in SPI slave mode
   - Low baud rate relative to USART kernel and APB clocks
   - Peripheral disabled as soon as TC is set
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for more than half a clock period.
@@ -873,6 +876,7 @@ records:
   trigger_conditions:
   - UART mode, oversampling by 8 or 16, one or two stop bits
   - Noise on the receive line during the stop bit
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -900,6 +904,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.

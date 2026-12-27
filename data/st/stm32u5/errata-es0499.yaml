@@ -194,6 +194,7 @@ records:
   - Entry into Stop 2 or Stop 3 mode
   - PLL2, PLL3, HSI48 or SHSI still enabled
   - Wakeup request during the entry sequence
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Switch these clocks off and wait for their ready flags to clear before entering Stop 2 or
@@ -435,6 +436,7 @@ records:
   - ICACHE or DCACHE1 enabled
   - Exit from Stop 2 or Stop 3 mode
   - First access hits the line accessed last before entry
+  impact: data_corruption
   workaround:
     status: available
     summary: Make the first access after exit hit another line (or read two other lines and discard them),
@@ -711,6 +713,7 @@ records:
   - Debug mode with DBG_STOP set in DBGMCU_CR
   - Stop mode entry
   - Wakeup from an SRD peripheral other than EXTI during the entry sequence
+  impact: hang_or_reset
   workaround:
     status: none
   detectability: static
@@ -909,6 +912,7 @@ records:
   - Entry into Stop 0-3, Standby or Shutdown executed from flash
   - Asynchronous wakeup or interrupt just before entry
   - Flash prefetch on with four or more wait states, or GPDMA, DMA2D or SDMMC reading flash during entry
+  impact: hang_or_reset
   workaround:
     status: partial
     summary: Keep other masters off flash during entry and disable prefetch; with prefetch kept and four
@@ -1158,6 +1162,7 @@ records:
   trigger_conditions:
   - Synchronous PSRAM on the FMC with the write FIFO enabled
   - Byte writes mixed with burst writes
+  impact: data_corruption
   workaround:
     status: available
     summary: 'Avoid byte writes to PSRAM: map it cacheable write-back through DCACHE1 and set SDMMC, GPDMA
@@ -1301,6 +1306,7 @@ records:
   - Two OCTOSPIs multiplexed on one bus by the I/O manager
   - At least one reading
   - At least one in clock mode 3 without DQS on reads
+  impact: data_corruption
   workaround:
     status: available
     summary: Use clock mode 0.
@@ -1336,6 +1342,7 @@ records:
   trigger_conditions:
   - I/O manager multiplexed mode with one memory or a two-memory combo
   - Indirect mode accesses from both OCTOSPIs
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Enable an automatic transfer split so the owner releases the bus, or launch each transfer
@@ -1373,6 +1380,7 @@ records:
   trigger_conditions:
   - CSBOUND set in OCTOSPI_CR
   - 8- or 16-bit read in the last word of a page followed by a read of the next page's first word
+  impact: data_corruption
   workaround:
     status: partial
     summary: Read the OCTOSPI memory with 32-bit accesses only.
@@ -1414,6 +1422,7 @@ records:
   - OCTOSPI_AR written with an address that is odd (two bytes per cycle) or not a multiple of four (four
     bytes per cycle)
   - Switch to memory-mapped mode without triggering the indirect write
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -1443,6 +1452,7 @@ records:
   trigger_conditions:
   - Memory-mapped reads of 8 or 16 bits that skip the end of a four-byte window
   - Next read in the following window before the prefetch ends
+  impact: data_corruption
   workaround:
     status: available
     summary: Use 32-bit memory-mapped reads (caches for the CPU, 32-bit DMA, padded DMA2D lines), or delay
@@ -1483,6 +1493,7 @@ records:
   trigger_conditions:
   - HyperBus memory with DQS
   - TACC below 6
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Configure the memory and the controller for at least six latency cycles.
@@ -1589,6 +1600,7 @@ records:
     the cache refilling a line.
   trigger_conditions:
   - Wrap transaction followed by a linear read with the same MSB start address
+  impact: data_corruption
   workaround:
     status: none
     summary: None. Other masters should not linearly read the address range a wrap has just covered.
@@ -1653,6 +1665,7 @@ records:
   - MTYP = 011 (OctaRAM)
   - Memory that adds write latency on refresh collision
   - Variable latency mode
+  impact: data_corruption
   workaround:
     status: partial
     summary: Put the memory in fixed latency mode.
@@ -2514,6 +2527,7 @@ records:
   trigger_conditions:
   - USART receiving in any mode except synchronous slave
   - Noisy receive line
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the receive line clean or filter out the glitches.
@@ -2686,6 +2700,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while receiving
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -2825,6 +2840,7 @@ records:
   trigger_conditions:
   - LPUART transmitting
   - Kernel clock / baud rate is non-integer and between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate, or oversample with a faster clock on the receiver.
@@ -2863,6 +2879,7 @@ records:
   - CRCEN = 0
   - TSIZE > 0
   - CRCSIZE < 00111
+  impact: data_corruption
   workaround:
     status: available
     summary: Leave CRCSIZE at its default 00111 while receiving with CRC off and TSIZE > 0.
@@ -3175,6 +3192,7 @@ records:
   trigger_conditions:
   - OTG_FS host
   - Low-speed device behind a hub
+  impact: hang_or_reset
   workaround:
     status: none
     summary: None. More capacitance on the data lines may reduce how often it happens.
@@ -3209,6 +3227,7 @@ records:
   trigger_conditions:
   - Slave (non-DMA) mode with AHB SINGLE burst writes to the TxFIFO
   - Register access for another endpoint or channel between the last two pushes of a packet
+  impact: data_corruption
   workaround:
     status: available
     summary: In device mode use one packet per IN transfer; in host mode send full packets and the final
@@ -3357,6 +3376,7 @@ records:
   trigger_conditions:
   - UCPD transmit by software writes to UCPD_TXDR
   - TXHRST at the moment of an underflow
+  impact: data_corruption
   workaround:
     status: available
     summary: Feed UCPD_TXDR by DMA (TXDMAEN); retransmission then recovers a bad CRC.

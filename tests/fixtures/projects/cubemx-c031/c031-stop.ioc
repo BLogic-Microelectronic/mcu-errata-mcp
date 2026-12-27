@@ -1,0 +1,14 @@
+#MicroXplorer Configuration settings - do not modify
+File.Version=6
+Mcu.Family=STM32C0
+Mcu.IP0=I2C1
+Mcu.IP1=NVIC
+Mcu.IP2=RCC
+Mcu.IP3=SYS
+Mcu.IP4=USART2
+Mcu.IP5=ADC1
+Mcu.IPNb=6
+Mcu.Name=STM32C031C(4-6)Tx
+Mcu.Package=LQFP48
+Mcu.UserName=STM32C031C6Tx
+ProjectManager.ProjectName=c031-stop

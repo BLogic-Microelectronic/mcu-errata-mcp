@@ -1826,3 +1826,20 @@ needs its columns added to `COLUMNS`.
   reader now also stops at that heading (before, the body headings
   overwrote every row with no cells); the function column may hold "®"
   ("Cortex®-M7" on the 2.1.1 row).
+
+## st_impact.py: impact from the sheet's own words
+
+`impact` is set only where the errata sheet states the effect. Most ST
+descriptions do not name it; `st_impact.py` finds the ones that do. It reads
+`pdftotext -layout` output of the cited sheets, looks up each record's
+section, and sets `data_corruption`, `hang_or_reset` or `hardware_damage`
+when the description says so ("corrupted", "data loss", "deadlock", "hang",
+"hard fault", "lock up", "permanent damage"), skipping negated uses ("is not
+corrupted"). It never sets `functional`: a sheet that does not state an
+effect leaves the field empty.
+
+    mkdir -p /tmp/st-pdf /tmp/st-txt
+    # download each sheet named in the records' source.url into /tmp/st-pdf, then:
+    for f in /tmp/st-pdf/*.pdf; do pdftotext -layout "$f" /tmp/st-txt/"$(basename "${f%.pdf}").txt"; done
+    python3 -I importers/st/st_impact.py --text /tmp/st-txt          # list what it would set
+    python3 -I importers/st/st_impact.py --text /tmp/st-txt --write  # edit data/st

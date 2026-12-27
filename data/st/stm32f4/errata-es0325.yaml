@@ -507,6 +507,7 @@ records:
   trigger_conditions:
   - DMA2 handles concurrent requests from AHB and APB2 peripherals
   - A DMA2 stream accesses QUADSPI, an FSMC FIFO device or GPIO registers through the AHB peripheral port
+  impact: data_corruption
   workaround:
     status: available
     summary: Route those DMA2 transfers through the DMA2 AHB memory port instead of the peripheral port.
@@ -544,6 +545,7 @@ records:
   trigger_conditions:
   - Backup domain supply drops into a window of a few mV between about 100 mV and 700 mV
   - Device powered on again from that state
+  impact: data_corruption
   workaround:
     status: available
     summary: Let VDD and VBAT fall below 100 mV for more than 200 ms before power-on, or erase the backup
@@ -1024,6 +1026,7 @@ records:
     wrongly, and calendar writes made while INITF is briefly low are ignored, corrupting the calendar.
   trigger_conditions:
   - INIT in RTC_ISR set again within one or two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD if set and wait for RSF before re-entering init mode;
@@ -2003,6 +2006,7 @@ records:
   - SPI or I2S master receive
   - Long SCK feedback delay from low VDD, high temperature, high SCK load or low SCK pin speed
   - High APB clock relative to the SCK pin speed setting
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or raise the SCK pin speed in GPIOx_OSPEEDR; the document gives APB limits

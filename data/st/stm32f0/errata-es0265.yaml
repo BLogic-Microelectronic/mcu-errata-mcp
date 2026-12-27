@@ -675,6 +675,7 @@ records:
     wrongly, and calendar writes made while INITF is briefly low are ignored, corrupting the calendar.
   trigger_conditions:
   - INIT in RTC_ISR set again within one or two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD if set and wait for RSF before re-entering init mode;
@@ -1363,6 +1364,7 @@ records:
   trigger_conditions:
   - USART in SPI slave mode
   - Baud rate low compared with kernel and APB clocks
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for over half a clock cycle before treating
@@ -1397,6 +1399,7 @@ records:
   trigger_conditions:
   - USART in UART mode
   - Short low glitch on RX in the second half of the stop bit
+  impact: data_corruption
   workaround:
     status: none
   detectability: documentation_only
@@ -1503,6 +1506,7 @@ records:
   - SPI or I2S master receiving
   - Large SCK feedback delay (slow SCK pad, heavy load, low VDD, high temperature)
   - APB clock above the sheet's limit for the SCK output speed
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or raise the SCK pad speed.
@@ -1540,6 +1544,7 @@ records:
   - SPI CRC enabled
   - Transfer managed by software with CRCNEXT set
   - Another peripheral completes a DMA transfer on the channel mapped to the SPI
+  impact: data_corruption
   workaround:
     status: partial
     summary: Do not let another peripheral use the SPI's DMA channel at the same time.
@@ -1606,6 +1611,7 @@ records:
   trigger_conditions:
   - SPI data size 8 bits or less with packed reads
   - 16-bit read while the RX FIFO is at 3/4 level
+  impact: data_corruption
   workaround:
     status: partial
     summary: None in continuous mode; in non-continuous mode slow the SPI clock enough.
@@ -1641,6 +1647,7 @@ records:
   - SPI master receiver in TI half-duplex mode (BIDIMODE = 1, BIDIOE = 0)
   - Baud rate divider 2
   - Data size 4 or 5 bits
+  impact: data_corruption
   workaround:
     status: partial
     summary: Disable SPI only after the last data is received, if the slave can resynchronize.

@@ -1168,6 +1168,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while receiving
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1229,6 +1230,7 @@ records:
     desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock / baud rate not an integer and between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate, or oversample at a higher frequency on the

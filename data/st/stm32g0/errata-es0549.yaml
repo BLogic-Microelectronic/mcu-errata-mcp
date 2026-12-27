@@ -220,6 +220,7 @@ records:
     be relied on.
   trigger_conditions:
   - Standby mode entered with data kept in SRAM
+  impact: data_corruption
   workaround:
     status: none
   detectability: revision_check
@@ -286,6 +287,7 @@ records:
   trigger_conditions:
   - Dual-bank flash (512-Kbyte part, or 256-Kbyte part with DUAL_BANK set)
   - Code branches or calls across banks with prefetch enabled
+  impact: data_corruption
   workaround:
     status: none
     summary: None; keep executed code in one bank, or disable prefetch when code branches across banks.
@@ -320,6 +322,7 @@ records:
     random values, which may drive LSCO on PA2 or disturb RTC functions.
   trigger_conditions:
   - Power-off where VDD and VBAT do not fall below about 100 mV before the next power-on
+  impact: data_corruption
   workaround:
     status: available
     summary: Let VDD and VBAT fall below 100 mV for over 200 ms before power-on, or detect a power-on
@@ -1143,6 +1146,7 @@ records:
     or corrupt calendar registers.
   trigger_conditions:
   - INIT set again within two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD and wait for RSF before entering it again.
@@ -1395,6 +1399,7 @@ records:
   - USART in SPI slave mode
   - Low baud rate relative to USART kernel and APB clocks
   - Peripheral disabled as soon as TC is set
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for more than half a clock period.
@@ -1431,6 +1436,7 @@ records:
   trigger_conditions:
   - Noisy receive line
   - Mode other than synchronous slave
+  impact: data_corruption
   workaround:
     status: available
     summary: Use a clean receive line or filter out the glitches.
@@ -1466,6 +1472,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1532,6 +1539,7 @@ records:
     gives 3.41), the jitter can desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock to baud rate ratio between 3 and 4 and not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate on the transmitter, or oversample on the receiver.
@@ -1943,6 +1951,7 @@ records:
   trigger_conditions:
   - USB in host mode
   - Corrupted packet from the device, or a device sending SOF PIDs
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -1975,6 +1984,7 @@ records:
   trigger_conditions:
   - Software writes UCPD_TXDR (no DMA)
   - TXHRST issued as a write underflow is detected
+  impact: data_corruption
   workaround:
     status: available
     summary: Feed UCPD_TXDR with DMA (TXDMAEN).

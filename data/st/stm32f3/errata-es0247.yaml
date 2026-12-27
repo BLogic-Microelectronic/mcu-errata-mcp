@@ -311,6 +311,7 @@ records:
     the previous or the new data is lost but OVR may not be set.
   trigger_conditions:
   - ADC_DR read in the same APB cycle as a new conversion result is written
+  impact: data_corruption
   workaround:
     status: available
     summary: Read each result before the next one becomes available.
@@ -583,6 +584,7 @@ records:
     can corrupt the calendar.
   trigger_conditions:
   - INIT set again within two RTCCLK cycles after it was cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: Wait for RSF before entering initialisation mode again, and write everything in one session.
@@ -1066,6 +1068,7 @@ records:
   trigger_conditions:
   - SPI CRC enabled with software-driven transfer
   - Another peripheral uses the same DMA channel
+  impact: data_corruption
   workaround:
     status: partial
     summary: Do not share the SPI's DMA channel with another peripheral during SPI transfers.

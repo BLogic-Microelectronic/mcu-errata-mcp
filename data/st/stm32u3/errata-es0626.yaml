@@ -247,6 +247,7 @@ records:
   trigger_conditions:
   - Run or Sleep mode
   - SRAM1PD in PWR_CR1 cleared after being set
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not switch SRAM1 off and then on in Run or Sleep mode.
@@ -276,6 +277,7 @@ records:
   trigger_conditions:
   - Run or Sleep mode
   - SRAM2PD in PWR_CR1 cleared after being set
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not switch SRAM2 off and then on in Run or Sleep mode.
@@ -305,6 +307,7 @@ records:
   trigger_conditions:
   - Stop 0 mode
   - Some SRAM pages or instances powered down in Stop 0
+  impact: data_corruption
   workaround:
     status: none
     summary: None in Table 3; the section text says not to power down any SRAM page or instance in Stop
@@ -332,6 +335,7 @@ records:
   trigger_conditions:
   - Stop 1 mode
   - Some SRAM pages or instances powered down in Stop 1
+  impact: data_corruption
   workaround:
     status: none
     summary: None in Table 3; the section text says not to power down any SRAM page or instance in Stop
@@ -510,6 +514,7 @@ records:
   trigger_conditions:
   - Stop 1 mode with some SRAM pages or instances powered down
   - Reset while in Stop 1
+  impact: data_corruption
   workaround:
     status: none
     summary: None in Table 3; the section text says not to power down any SRAM page or instance in Stop
@@ -629,6 +634,7 @@ records:
   - OCTOSPI_AR written with an address that is odd (two bytes per cycle) or not a multiple of four (four
     bytes per cycle)
   - Switch to memory-mapped mode without triggering the indirect write
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -656,6 +662,7 @@ records:
   trigger_conditions:
   - HyperBus memory with DQS
   - TACC below 6
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Configure the memory and the controller for at least six latency cycles.
@@ -753,6 +760,7 @@ records:
     the cache refilling a line.
   trigger_conditions:
   - Wrap transaction followed by a linear read with the same MSB start address
+  impact: data_corruption
   workaround:
     status: none
     summary: None. Other masters should not linearly read the address range a wrap has just covered.
@@ -811,6 +819,7 @@ records:
   - MTYP = 011 (OctaRAM)
   - Memory that adds write latency on refresh collision
   - Variable latency mode
+  impact: data_corruption
   workaround:
     status: partial
     summary: Put the memory in fixed latency mode.
@@ -1704,6 +1713,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while receiving
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1762,6 +1772,7 @@ records:
   trigger_conditions:
   - LPUART transmitting
   - Kernel clock / baud rate is non-integer and between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate, or oversample with a faster clock on the receiver.
@@ -1797,6 +1808,7 @@ records:
   - CRCEN = 0
   - TSIZE > 0
   - CRCSIZE < 00111
+  impact: data_corruption
   workaround:
     status: available
     summary: Leave CRCSIZE at its default 00111 while receiving with CRC off and TSIZE > 0.

@@ -35,6 +35,7 @@ records:
   trigger_conditions:
   - Data cache enabled
   - Memory marked write-through (MPU, default map, FORCEWT or SIWT)
+  impact: data_corruption
   workaround:
     status: available
     summary: Make the memory write-back through the MPU, or run code that accesses write-through memory
@@ -298,6 +299,7 @@ records:
   trigger_conditions:
   - WFDIS=1 in FMC_BCR1
   - Reads interleaved with writes
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the write FIFO enabled.
@@ -431,6 +433,7 @@ records:
   trigger_conditions:
   - Memory-mapped mode
   - TCEN=1 in QUADSPI_CR
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Disable the timeout counter and abort after memory-mapped reads to release chip select.
@@ -1144,6 +1147,7 @@ records:
   trigger_conditions:
   - Transmit threshold mode (not store-and-forward)
   - TxFIFO written at about the transmit rate
+  impact: data_corruption
   workaround:
     status: available
     summary: Use store-and-forward mode.
@@ -1175,6 +1179,7 @@ records:
     may make the MAC ignore the second write, although a read returns the new value.
   trigger_conditions:
   - Two writes to the same listed ETH register within four TX_CLK or RX_CLK cycles
+  impact: data_corruption
   workaround:
     status: available
     summary: Space writes to the same register by four clock cycles, or rewrite after a delay.

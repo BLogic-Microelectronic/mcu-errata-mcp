@@ -518,6 +518,7 @@ records:
   - Indirect read from a DTR octal-SPI memory
   - OCTOSPI_DLR length of 32n + 2 bytes
   - Last two bytes read by separate requests, the second-last one wider than a byte
+  impact: data_corruption
   workaround:
     status: available
     summary: Read the last two bytes with one request, or each with a one-byte access.
@@ -589,6 +590,7 @@ records:
   trigger_conditions:
   - Hybrid wrap transaction in progress
   - TIMEOUT, CSBOUND, MAXTRAN or REFRESH set so that its event can occur during the transaction
+  impact: data_corruption
   workaround:
     status: available
     summary: Program those bitfields so that none of their events can occur during hybrid wrap transactions.
@@ -772,6 +774,7 @@ records:
   trigger_conditions:
   - DQSE = 1 in OCTOSPI_CCR
   - Data phase in single-, dual- or quad-SPI mode
+  impact: data_corruption
   workaround:
     status: none
     summary: None; use the DQS input only with octal-SPI data mode.
@@ -882,6 +885,7 @@ records:
   trigger_conditions:
   - I/O manager multiplexed mode with one memory or a two-memory combo
   - Indirect mode accesses from both OCTOSPIs
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Enable an automatic transfer split so the owner releases the bus, or launch each transfer
@@ -1531,6 +1535,7 @@ records:
     or corrupt calendar registers.
   trigger_conditions:
   - INIT set again within two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD and wait for RSF before entering it again.
@@ -1880,6 +1885,7 @@ records:
   trigger_conditions:
   - USART in SPI slave mode
   - Baud rate low compared with kernel and APB clocks
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for over half a clock cycle before treating
@@ -1917,6 +1923,7 @@ records:
   trigger_conditions:
   - USART in UART mode
   - Short low glitch on RX in the second half of the stop bit
+  impact: data_corruption
   workaround:
     status: none
   detectability: documentation_only
@@ -2062,6 +2069,7 @@ records:
   trigger_conditions:
   - SPI slave with CRC
   - UDRDET[1:0] non-zero
+  impact: data_corruption
   workaround:
     status: partial
     summary: Keep TXFIFO non-empty at the end of the transfer.
@@ -2132,6 +2140,7 @@ records:
   - CRCEN = 0
   - TSIZE > 0
   - CRCSIZE[4:0] < 00111
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep CRCSIZE at its default 00111 in that case.

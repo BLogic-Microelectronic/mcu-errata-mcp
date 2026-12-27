@@ -610,6 +610,7 @@ records:
   trigger_conditions:
   - I/O manager multiplexed mode with one memory or a two-memory combo
   - Indirect or memory-mapped accesses through both OCTOSPIs
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Enable an automatic transfer split so the owner releases the bus, or start each transfer
@@ -679,6 +680,7 @@ records:
   - MTYP[2:0] = 011 (OctaRAM)
   - Memory that adds write latency on a refresh collision
   - Variable latency mode in the memory
+  impact: data_corruption
   workaround:
     status: partial
     summary: Configure the memory for fixed latency.
@@ -1353,6 +1355,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while receiving
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1416,6 +1419,7 @@ records:
     desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock / baud rate not an integer and between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate, or oversample at a higher frequency on the

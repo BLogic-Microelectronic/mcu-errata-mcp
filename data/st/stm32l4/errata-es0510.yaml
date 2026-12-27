@@ -165,6 +165,7 @@ records:
   - Dual-bank mode
   - Data cache enabled
   - Read from one bank while programming the other
+  impact: data_corruption
   workaround:
     status: available
     summary: Clear DCEN before such flash writes, then reset the cache with DCRST and enable it again.
@@ -232,6 +233,7 @@ records:
   trigger_conditions:
   - Reset or power-down during a flash program or erase
   - Later read of the interrupted location
+  impact: data_corruption
   workaround:
     status: available
     summary: Erase the page or pages that hold the interrupted location.
@@ -335,6 +337,7 @@ records:
     power-off, its power-on reset can be missed and the backup registers come up with unpredictable values.
   trigger_conditions:
   - VBAT/VDD drop that stays between about 100 and 700 mV
+  impact: data_corruption
   workaround:
     status: available
     summary: Hold VDD and VBAT below 100 mV for over 200 ms before power-on, or check BORRSTF at boot
@@ -654,6 +657,7 @@ records:
   trigger_conditions:
   - FMC write FIFO enabled
   - Synchronous PSRAM written with bursts mixed with single-byte writes
+  impact: data_corruption
   workaround:
     status: available
     summary: Use asynchronous write mode or disable the write FIFO.
@@ -857,6 +861,7 @@ records:
   trigger_conditions:
   - DQSE set
   - Data read in single-, dual- or quad-SPI mode
+  impact: data_corruption
   workaround:
     status: none
     summary: Use DQS only in octal-SPI mode.
@@ -924,6 +929,7 @@ records:
   - Two OCTOSPIs multiplexed on one bus by the I/O manager
   - At least one reading
   - At least one in clock mode 3 without DQS on reads
+  impact: data_corruption
   workaround:
     status: available
     summary: Use clock mode 0.
@@ -957,6 +963,7 @@ records:
   trigger_conditions:
   - I/O manager multiplexed mode with one memory or a two-memory combo
   - Indirect or memory-mapped accesses through both OCTOSPIs
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Enable an automatic transfer split so the owner releases the bus, or start each transfer
@@ -994,6 +1001,7 @@ records:
   trigger_conditions:
   - CSBOUND page boundary configured
   - 8- or 16-bit read in the last word before the boundary followed by a read of the next page
+  impact: data_corruption
   workaround:
     status: partial
     summary: Use only 32-bit reads of OCTOSPI memory, also for DMA.
@@ -1033,6 +1041,7 @@ records:
   - OCTOSPI_AR written with an address that is odd (two bytes per cycle) or not a multiple of four (four
     bytes per cycle)
   - Switch to memory-mapped mode without triggering the indirect write
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -1062,6 +1071,7 @@ records:
   trigger_conditions:
   - Memory-mapped reads of 8 or 16 bits that skip the end of a four-byte window
   - Next read in the following window before the prefetch ends
+  impact: data_corruption
   workaround:
     status: available
     summary: Use only 32-bit memory-mapped reads (32-bit data size for system DMA), or keep the next read
@@ -1099,6 +1109,7 @@ records:
     requires.
   trigger_conditions:
   - Unaligned write access to an OCTOSPIM configuration register
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Write OCTOSPIM registers with aligned accesses only.
@@ -2102,6 +2113,7 @@ records:
   trigger_conditions:
   - USART in SPI slave mode
   - Baud rate low compared with kernel and APB clocks
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for over half a clock cycle before treating
@@ -2136,6 +2148,7 @@ records:
   trigger_conditions:
   - USART in UART mode
   - Short low glitch on RX in the second half of the stop bit
+  impact: data_corruption
   workaround:
     status: none
   detectability: documentation_only
@@ -2326,6 +2339,7 @@ records:
   trigger_conditions:
   - OTG_FS in host mode
   - Low-speed device connected through a hub
+  impact: hang_or_reset
   workaround:
     status: none
     summary: No workaround; more capacitance on the data lines may make it rarer.

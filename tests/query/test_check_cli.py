@@ -75,3 +75,27 @@ def test_action_inputs_reach_the_script_as_environment():
     assert set(action["inputs"]) == {"path", "fail-on", "comment", "github-token"}
     for step in action["runs"]["steps"]:
         assert "${{ inputs." not in step.get("run", "")
+
+
+def test_comment_counts_errata_whose_impact_is_not_stated(tmp_path):
+    """Review of main e4cdbe9e, item 2: a target whose errata mostly have no
+    stated impact must not read as free of high-impact errata."""
+    from mcu_errata_mcp.core.loader import load_bundled_or
+    from mcu_errata_mcp.query.project import check_project
+
+    ds = load_bundled_or()
+    project = PROJECTS / "cubemx-c031"
+    answer = check_project(ds, str(project))
+    blank = sum(1 for _, _, rs in check_cli.listed(answer, ds) for r in rs if r.impact is None)
+    assert blank, "the C031 fixture should list errata with no stated impact"
+    out = tmp_path / "comment.md"
+    check_cli.main([str(project), "--comment", str(out)])
+    text = out.read_text()
+    assert f"{blank} of them have no impact stated" in text
+    assert "is high-impact." not in text
+
+
+def test_stm32c031_usart_data_corruption_fails_fail_on():
+    # ES0568 says these USART errata corrupt received data; with the impact
+    # filled in from the sheet, --fail-on data_corruption now fails.
+    assert check_cli.main([str(PROJECTS / "cubemx-c031"), "--fail-on", "data_corruption"]) == 1

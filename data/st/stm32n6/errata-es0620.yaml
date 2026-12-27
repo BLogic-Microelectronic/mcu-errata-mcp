@@ -669,6 +669,7 @@ records:
     frame buffer, so only 16 bpp and 32 bpp frame buffers can be used.
   trigger_conditions:
   - GFXMMU reading a 24 bpp frame buffer
+  impact: hang_or_reset
   workaround:
     status: none
     summary: None.
@@ -796,6 +797,7 @@ records:
   trigger_conditions:
   - I/O manager multiplexed mode with one memory or a two-memory combo
   - Indirect or memory-mapped accesses through both XSPIs
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Enable an automatic transfer split so the owner releases the bus, or start each transfer
@@ -832,6 +834,7 @@ records:
   trigger_conditions:
   - XSPI indirect write mode
   - Address above 256 Mbytes
+  impact: data_corruption
   workaround:
     status: none
     summary: None; keep indirect writes within the first 256 Mbytes.
@@ -889,6 +892,7 @@ records:
   trigger_conditions:
   - XSPI memory-mapped reads with prefetch enabled
   - Misaligned wrap burst sequential to a linear burst
+  impact: data_corruption
   workaround:
     status: available
     summary: Disable prefetch, map the memory as Device, or read it through a cache.
@@ -920,6 +924,7 @@ records:
   trigger_conditions:
   - DQS enabled
   - Wrap burst that includes the last memory address
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep wraps away from the last address by ending the usable memory one wrap size early.
@@ -951,6 +956,7 @@ records:
   - XSPI memory-mapped mode
   - 256-Mbyte memory
   - Transaction ending at its last address
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Avoid transactions that end at the last address of a 256-Mbyte memory.
@@ -1008,6 +1014,7 @@ records:
   trigger_conditions:
   - XSPI in OctaRAM mode (MTYP = 011)
   - Memory that adds write latency on a refresh collision
+  impact: data_corruption
   workaround:
     status: partial
     summary: Use the memory's fixed latency mode for such parts.
@@ -1077,6 +1084,7 @@ records:
   trigger_conditions:
   - XSPI disabled (ENABLE cleared) while BUSY is still set
   - New transaction request during that window
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Make sure every transaction has completed, using barriers, before clearing ENABLE.
@@ -1693,6 +1701,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1753,6 +1762,7 @@ records:
     gives 3.41), the jitter can desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock to baud rate ratio between 3 and 4 and not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate on the transmitter, or oversample on the receiver.
@@ -2033,6 +2043,7 @@ records:
   trigger_conditions:
   - Frame preemption reception
   - Preemption Rx queue overflow from lack of application bandwidth
+  impact: data_corruption
   workaround:
     status: partial
     summary: Give the preemption Rx queues more room under heavy traffic.
