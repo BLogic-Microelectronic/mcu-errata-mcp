@@ -171,6 +171,8 @@ ESP_TRM = {
     "ESP32-C5": ("ESP32-C5-TRM", "0x600B484CUL"),
     "ESP32-C61": ("ESP32-C61-TRM", "0x600B484CUL"),
     "ESP32-S2": ("ESP32-S2-TRM", "0x3F41A054UL"),
+    "ESP32-C2": ("ESP-IDF-esp32c2", "0x60008844UL"),
+    "ESP32-P4": ("ESP-IDF-esp32p4", "0x5012D04CUL"),
 }
 
 
@@ -224,7 +226,7 @@ def test_esp32_major_bits_are_not_binary(dataset):
     assert "#define MCU_ERRATA_ESP32_APB_CTRL_DATE_ADDR 0x3FF6607CUL" in code
 
 
-@pytest.mark.parametrize("chip", ["ESP32-C2", "ESP32-P4", "ESP32-S31"])
+@pytest.mark.parametrize("chip", ["ESP32-S31"])
 def test_espressif_chips_whose_registers_the_trm_does_not_name_get_no_code(dataset, chip):
     out = revision_check(dataset, chip)
     assert out["status"] == "no_verified_register" and out["code"] is None

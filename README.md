@@ -437,8 +437,8 @@ L4 group has it from its reference manual, and so do STM32F100 high-density
 and STM32F105/107. The other STM32F1 groups do not: their errata sheets
 (section 2.2.2) say user software reads `DBGMCU_IDCODE` as 0. nRF52805,
 nRF52810, nRF52811 and nRF52832 read the build code letter from FICR
-INFO.VARIANT, as their Product Specifications give it. ESP32, ESP32-C3, -C5,
--C6, -C61, -H2, -S2 and -S3 read the eFuse bits of their errata document's
+INFO.VARIANT, as their Product Specifications give it. ESP32, ESP32-C2, -C3,
+-C5, -C6, -C61, -H2, -P4, -S2 and -S3 read the eFuse bits of their errata document's
 chip revision table (`id_source.read_bits`) at the addresses of their
 Technical Reference Manual or ESP-IDF; the code returns the bit pattern, and
 each revision has a macro. On the ESP32-S3 it first checks ESP-IDF's v0.0
