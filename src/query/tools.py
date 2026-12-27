@@ -28,6 +28,7 @@ from mcu_errata_mcp.core.resolve import (
     read_revision,
     record_applies_to_part,
     resolve_chip,
+    series_note,
 )
 
 from .peripherals import compact, expand_name, match_kind
@@ -186,6 +187,8 @@ def make_query_tools(
                     entry["handled_by_your_sdk"] = v
                     verdicts.setdefault(v, []).append(r.id)
         notes: list[str] = []
+        if (series := series_note(dataset, chip, info)) is not None:
+            notes.append(series)
         if reading and reading.note:
             notes.append(reading.note)
         if name.how == "instance":
@@ -296,6 +299,8 @@ def make_query_tools(
         notes: list[str] = []
         part = chip
         info = resolve_chip(dataset, chip, known_series=known_series) if chip else None
+        if info is not None and (series := series_note(dataset, chip, info)) is not None:
+            notes.append(series)
         text = query
         if info is None:
             info, part, text, chip_notes = _chip_from_query(

@@ -18,7 +18,7 @@ from typing import Any
 
 from mcu_errata_mcp.core import ErrataDataset
 from mcu_errata_mcp.core.models import ChipInfo, IdEncoding, RevisionMap
-from mcu_errata_mcp.core.resolve import resolve_chip
+from mcu_errata_mcp.core.resolve import resolve_chip, series_note
 
 NO_READ_NOTE = (
     "No code is given: no vendor document read for this chip confirms a register that firmware "
@@ -40,6 +40,8 @@ def revision_check(dataset: ErrataDataset, chip: str) -> dict[str, Any]:
         ],
     }
     notes = []
+    if (series := series_note(dataset, chip, info)) is not None:
+        notes.append(series)
     if ids.notes:
         notes.append(ids.notes)
     for names, value in _shared_values(m):

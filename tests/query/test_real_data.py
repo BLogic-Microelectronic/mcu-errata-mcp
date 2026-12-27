@@ -389,7 +389,7 @@ def test_c2_in_search_query_narrows_to_c2(real):
 
 @pytest.mark.parametrize(
     "query,note",
-    [("esp32 vs esp32-s3 psram", "several chips"), ("stm32wb55 dma", "unknown chip")],
+    [("esp32 vs esp32-s3 psram", "several chips"), ("stm32wb05 dma", "unknown chip")],
 )
 def test_unclear_chip_in_search_query_searches_every_chip(real, query, note):
     out = make_query_tools(real)["search_errata"](query=query)
@@ -483,3 +483,9 @@ def test_symptom_search_points_to_uart_errata_it_left_out(real):
     note = next(n for n in out["notes"] if "more errata for 'uart'" in n)
     assert "espressif-esp32-usart-fifo-cnt-wrong-after-interrupted-read" in note
     assert "espressif-esp32-usart-fifo-cnt-wrong-after-interrupted-read" not in shown
+
+
+def test_a_series_in_one_group_in_search_query_narrows_to_it(real):
+    # STM32WB55's parts (Cx, Rx, Vx) are one chip group (review of main e4cdbe9e, item 4).
+    out = make_query_tools(real)["search_errata"](query="stm32wb55 dma")
+    assert out["chip"]["family"] == "stm32wb"
