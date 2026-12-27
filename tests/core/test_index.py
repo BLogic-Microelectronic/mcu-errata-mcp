@@ -74,3 +74,15 @@ def test_the_build_is_reproducible(data_copy, tmp_path):
     a = index.build_index(data_copy, tmp_path / "a.json.gz").read_bytes()
     b = index.build_index(data_copy, tmp_path / "b.json.gz").read_bytes()
     assert a == b
+
+
+def test_a_cut_off_or_damaged_index_is_ignored(data_copy):
+    """Review of main e4cdbe9e, item 8: a half-written index.json.gz raised
+    EOFError (and a damaged one zlib.error) and stopped the server starting."""
+    index.build_index(data_copy)
+    good = (data_copy / index.INDEX_NAME).read_bytes()
+    plain = _load(data_copy, check_schema=True)
+    for bad in (good[: len(good) // 2], good[:20] + b"\x00" * 16 + good[36:]):
+        (data_copy / index.INDEX_NAME).write_bytes(bad)
+        assert index.read_index(data_copy) == {}
+        assert _load(data_copy, check_schema=True).records == plain.records

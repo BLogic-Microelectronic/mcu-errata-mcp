@@ -49,6 +49,21 @@ jobs:
       - name: Run tests
         run: uv run pytest -q
 
+  test-windows:
+    # The server and check_project run on developers' own machines too, so the
+    # suite also runs on Windows (review of main e4cdbe9e, item 8).
+    name: Tests (Windows, Python 3.13)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: uv sync --locked
+      - name: Run tests
+        run: uv run pytest -q
+
   performance:
     name: Performance budget
     runs-on: ubuntu-latest

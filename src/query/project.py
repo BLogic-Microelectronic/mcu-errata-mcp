@@ -484,7 +484,8 @@ def _read_zephyr(root: Path, rel: str) -> list[Target]:
     return [t]
 
 
-_DT_NODE = re.compile(r"(&?[A-Za-z_][\w,.-]*)(?:@[0-9a-fA-F]+)?\s*(?::\s*[\w,.-]+(?:@[0-9a-fA-F]+)?\s*)?\{")
+# The node name or label right before a "{": "i2c0", "&uart1", "spi1: spi@40003000".
+_DT_HEAD = re.compile(r"(?:([\w,.-]+)\s*:\s*)?(&?[A-Za-z_][\w,.-]*)(?:@[0-9a-fA-F]+)?\s*$")
 _DT_OKAY = re.compile(r'^\s*status\s*=\s*"okay"\s*;', re.M)
 
 
@@ -515,27 +516,36 @@ def _devicetree_okay(root: Path, folder: Path) -> list[str]:
 
 
 def _dt_nodes(text: str) -> list[tuple[str, str]]:
-    """(node name or label, its own body without child nodes) for each node."""
+    """(node name or label, its own body without child nodes) for each node.
+
+    One pass over the braces: each "{" opens a node named by the words just
+    before it (at most 256 characters back, after the previous "{", "}" or
+    ";"), each "}" closes the innermost one. Linear in the file size, so a
+    large or odd file (one long word, no braces) is read quickly.
+    """
     out: list[tuple[str, str]] = []
-    stack: list[tuple[str, list[str]]] = []
-    pos = 0
-    while pos < len(text):
-        m = _DT_NODE.search(text, pos)
-        close = text.find("}", pos)
-        if m and (close == -1 or m.start() < close):
+    stack: list[list] = []  # [name, parts, start of the text not yet in parts]
+    boundary = 0
+    for m in re.finditer(r"[{};]", text):
+        ch, pos = m.group(), m.start()
+        if ch == ";":
+            boundary = pos + 1
+            continue
+        if ch == "{":
+            head_start = max(boundary, pos - 256)
+            head = _DT_HEAD.search(text, head_start, pos)
+            name = (head.group(1) or head.group(2)) if head else ""
             if stack:
-                stack[-1][1].append(text[pos:m.start()])
-            label = re.search(r"([\w,.-]+)\s*:\s*[\w,.-]+(?:@[0-9a-fA-F]+)?\s*\{$", text[m.start():m.end()])
-            stack.append((label.group(1) if label else m.group(1), []))
-            pos = m.end()
-        elif close != -1:
-            if stack:
-                name, parts = stack.pop()
-                parts.append(text[pos:close])
-                out.append((name, "".join(parts)))
-            pos = close + 1
+                stack[-1][1].append(text[stack[-1][2] : head.start() if head else pos])
+            stack.append([name, [], pos + 1])
         else:
-            break
+            if stack:
+                name, parts, seg = stack.pop()
+                parts.append(text[seg:pos])
+                out.append((name, "".join(parts)))
+                if stack:
+                    stack[-1][2] = pos + 1
+        boundary = pos + 1
     return out
 
 

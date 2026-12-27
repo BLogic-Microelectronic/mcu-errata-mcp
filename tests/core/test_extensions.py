@@ -76,3 +76,24 @@ def test_resolver_is_part_of_the_core_interface(dataset):
     chip = core.resolve_chip(dataset, "acme100ab")
     assert chip.part_numbers == ("ACME100xx", "ACME101xx")
     assert core.resolve_revision(dataset, chip, "rev B").name == "B"
+
+
+def test_the_server_starts_when_the_sdk_tool_manager_is_gone():
+    """Review of main e4cdbe9e, item 8: shortening output schemas reaches into
+    the SDK's private _tool_manager. Without it a tool keeps its full schema."""
+    from mcu_errata_mcp.core.extensions import _compact_registered_schema
+
+    class NoManager:
+        pass
+
+    class OddTool:
+        fn_metadata = None
+
+    class OddManager:
+        def get_tool(self, name):
+            return OddTool()
+
+    server = NoManager()
+    assert _compact_registered_schema(server, "get_errata") is False
+    server._tool_manager = OddManager()
+    assert _compact_registered_schema(server, "get_errata") is False
