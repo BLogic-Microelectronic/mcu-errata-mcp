@@ -24,6 +24,11 @@ def _chips_with_read(ds):
     return [c for c in ds.chips() if c.revision_map.id_source.read is not None]
 
 
+def _chips_with_code(ds):
+    ids = [c.revision_map.id_source for c in ds.chips()]
+    return [c for c, i in zip(ds.chips(), ids) if i.read is not None or i.read_bits is not None]
+
+
 def test_maps_with_a_read_give_code(dataset):
     chips = _chips_with_read(dataset)
     assert len(chips) >= 10
@@ -157,6 +162,53 @@ def test_nrf52_without_info_variant_values_gets_no_code(dataset, chip):
     assert out["status"] == "no_verified_register" and out["code"] is None
 
 
+ESP_TRM = {
+    "ESP32": ("ESP32-TRM", "0x3FF5A014UL"),
+    "ESP32-C3": ("ESP32-C3-TRM", "0x6001A058UL"),
+    "ESP32-S3": ("ESP32-S3-TRM", "0x60007058UL"),
+    "ESP32-C6": ("ESP32-C6-TRM", "0x600B0850UL"),
+    "ESP32-H2": ("ESP32-H2-TRM", "0x600B0850UL"),
+    "ESP32-C5": ("ESP32-C5-TRM", "0x600B484CUL"),
+    "ESP32-C61": ("ESP32-C61-TRM", "0x600B484CUL"),
+    "ESP32-S2": ("ESP32-S2-TRM", "0x6001A054UL"),
+}
+
+
+@pytest.mark.parametrize("chip", sorted(ESP_TRM))
+def test_espressif_reads_the_efuse_bits_of_the_errata_table(dataset, chip):
+    # P30: the errata document's eFuse bit table gives the bits and each
+    # revision's pattern; the TRM gives the register addresses.
+    trm, address = ESP_TRM[chip]
+    out = revision_check(dataset, chip)
+    assert out["status"] == "code"
+    assert out["source"]["document_id"] == trm
+    assert out["bits_source"]["document_id"].startswith("esp-chip-errata-")
+    assert out["bits_source"]["section"] == "Chip Revision Identification, eFuse Bits"
+    assert address in out["code"]
+    m = resolve_chip(dataset, chip).revision_map
+    rb = m.id_source.read_bits
+    for r in m.revisions:
+        pattern = dict(rb.values)[r.name]
+        # The pattern is the table column; for all but the ESP32 it is
+        # major and minor in binary.
+        assert f"_REV_{r.name.upper().replace('.', '_')} 0x{int(pattern, 2):X}UL" in out["code"]
+
+
+def test_esp32_major_bits_are_not_binary(dataset):
+    # ESP32 Errata: v3.0 sets all three major bits (APB_CTRL_DATE[31],
+    # EFUSE_BLK0_RDATA5[20], EFUSE_BLK0_RDATA3[15]); the code compares the
+    # table's patterns, not major*100+minor.
+    code = revision_check(dataset, "ESP32")["code"]
+    assert "#define MCU_ERRATA_ESP32_REV_V3_0 0x1CUL" in code
+    assert "#define MCU_ERRATA_ESP32_APB_CTRL_DATE_ADDR 0x3FF6607CUL" in code
+
+
+@pytest.mark.parametrize("chip", ["ESP32-C2", "ESP32-P4", "ESP32-S31"])
+def test_espressif_chips_whose_registers_the_trm_does_not_name_get_no_code(dataset, chip):
+    out = revision_check(dataset, chip)
+    assert out["status"] == "no_verified_register" and out["code"] is None
+
+
 def test_rp2040_byte_read(dataset):
     code = revision_check(dataset, "RP2040")["code"]
     assert "*(volatile const uint8_t *)MCU_ERRATA_RP2040_REV_ADDR" in code
@@ -165,7 +217,9 @@ def test_rp2040_byte_read(dataset):
 
 @pytest.mark.skipif(shutil.which("gcc") is None, reason="needs gcc")
 def test_code_compiles_freestanding(dataset, tmp_path):
-    for chip in _chips_with_read(dataset):
+    chips = _chips_with_code(dataset)
+    assert any(c.revision_map.id_source.read_bits for c in chips)
+    for chip in chips:
         src = tmp_path / "rev.c"
         name = c_code(chip).split("static inline uint32_t ")[1].split("(")[0]
         src.write_text(c_code(chip) + f"\nuint32_t use_it(void) {{ return {name}(); }}\n")
@@ -249,6 +303,52 @@ def test_a_read_loads_from_a_v04_file(tmp_path):
     ],
 )
 def test_a_bad_read_is_rejected(tmp_path, lines, version, message):
+    with pytest.raises(DataValidationError) as err:
+        load_dataset(_with_read(tmp_path, lines, version))
+    assert message in str(err.value)
+
+
+READ_BITS = """  read_bits:
+    bits:
+      - register: FAKE_HI
+        address: "0x10000004"
+        bit: 3
+      - register: FAKE_LO
+        address: "0x10000008"
+        bit: 0
+    values:
+      "A": "00"
+      "B": "01"
+      "C": "11"
+    document_id: FAKE-ES0001
+    section: "1.1"
+    bits_section: "1.2"
+"""
+
+
+def test_read_bits_load_and_give_code(tmp_path):
+    ds = load_dataset(_with_read(tmp_path, READ_BITS))
+    rb = ds.revision_maps[0].id_source.read_bits
+    assert [(b.register, b.address, b.bit) for b in rb.bits] == [("FAKE_HI", 0x10000004, 3), ("FAKE_LO", 0x10000008, 0)]
+    out = revision_check(ds, "ACME100xx")
+    assert out["status"] == "code" and out["bits_source"]["section"] == "1.2"
+    assert "#define MCU_ERRATA_ACME100XX_REV_C 0x3UL" in out["code"]
+    assert "MCU_ERRATA_ACME100XX_FAKE_HI_ADDR >> 3) & 1UL) << 1)" in out["code"]
+
+
+@pytest.mark.parametrize(
+    "lines, version, message",
+    [
+        (READ_BITS, '"0.2"', "needs schema_version '0.4'"),
+        (READ_BITS.replace('"C": "11"', '"C": "111"'), '"0.4"', "has 3 bits, bits lists 2"),
+        (READ_BITS.replace('"C": "11"', '"D": "11"'), '"0.4"', "is not a revision of this map"),
+        (READ_BITS.replace('"C": "11"', '"C": "01"'), '"0.4"', "reads the same bits as 'B'"),
+        (READ_BITS.replace('"0x10000008"', '"0x1000000A"'), '"0.4"', "not aligned"),
+        (READ_BITS.replace("FAKE-ES0001", "OTHER-DOC"), '"0.4"', "neither source, id_value_source nor read_source"),
+        (READ + READ_BITS.replace("  read_bits:", "  read_bits:", 1), '"0.4"', "a map has read or read_bits, not both"),
+    ],
+)
+def test_bad_read_bits_are_rejected(tmp_path, lines, version, message):
     with pytest.raises(DataValidationError) as err:
         load_dataset(_with_read(tmp_path, lines, version))
     assert message in str(err.value)

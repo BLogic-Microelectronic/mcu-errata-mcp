@@ -435,7 +435,13 @@ Example: `get_revision_check(chip="STM32F373CC")` reads `DBGMCU_IDCODE` at
 [`schema/README.md`](schema/README.md)). Every STM32F4, F7, G0, G4, H7 and
 L4 group has it from its reference manual, and so do STM32F100 high-density
 and STM32F105/107. The other STM32F1 groups do not: their errata sheets
-(section 2.2.2) say user software reads `DBGMCU_IDCODE` as 0.
+(section 2.2.2) say user software reads `DBGMCU_IDCODE` as 0. nRF52805,
+nRF52810, nRF52811 and nRF52832 read the build code letter from FICR
+INFO.VARIANT, as their Product Specifications give it. ESP32, ESP32-C3, -C5,
+-C6, -C61, -H2, -S2 and -S3 read the eFuse bits of their errata document's
+chip revision table (`id_source.read_bits`) at the addresses of their
+Technical Reference Manual; the code returns the bit pattern, and each
+revision has a macro.
 
 ### Prompt `errata_aware_coding`
 

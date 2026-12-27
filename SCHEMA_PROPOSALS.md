@@ -638,3 +638,35 @@ not be cited without also claiming the values came from it.
   those of each errata sheet; where the manual also lists them (RM0090,
   RM0383, RM0390, RM0386) they agree.
 - Tests: `tests/query/test_revision_check.py`.
+
+## P30. A revision read bit by bit (schema, core, query) — done
+
+Raised for get_revision_check in the maintainer's list of 2026-12-27 (item 2:
+"ESP32: efuse'tan okunan çip revizyonu. Çip başına alanlar farklı"). An
+Espressif chip revision vM.X is spread over single eFuse bits, sometimes in
+two registers (ESP32-S3: major in EFUSE_RD_MAC_SPI_SYS_5_REG[25:24], minor in
+SYS_5[23] and SYS_3[20:18]); on the ESP32 the major number is not binary
+(v3.0 sets three bits, one of them APB_CTRL_DATE[31]). `id_source.read` (P25)
+reads one field of one register, so it cannot say this.
+
+- Schema: optional `id_source.read_bits` (v0.4 files only): `bits`, the bits
+  most significant first, each a register name, its address and a bit number;
+  `values`, each listed revision's bit pattern as a string of 0 and 1;
+  `document_id` and `section`, where the addresses come from; and
+  `bits_section`, where the map's `source` document gives the bits and the
+  patterns. A map has `read` or `read_bits`, not both.
+- Core: `IdSource.read_bits` (`RevisionBits`, `RevisionBit`). The loader
+  checks the schema version, the documents, that each pattern has one digit
+  per bit and names a revision of the map, that no two revisions share a
+  pattern, and that a register keeps one aligned address.
+- Query: `get_revision_check` writes C that packs the bits into one number and
+  a macro per revision with the pattern the table gives it, and returns
+  `bits_source` (the errata document) beside `source` (the addresses).
+- Data: ESP32, ESP32-C3, -C5, -C6, -C61, -H2, -S2 and -S3. Bits and patterns
+  come from each errata document's "Chip Revision Identification, eFuse Bits"
+  table (esp-chip-errata commit 3ccc6f1); addresses from each Technical
+  Reference Manual's register summary and eFuse controller base address
+  (`read_source`). On the ESP32, the errata's APB_CTRL_DATE is SYSCON_DATE_REG
+  in TRM v5.9, whose revision history renames the APB_CTRL prefix to SYSCON.
+  ESP32-C2, -P4 and -S31 keep no code (comm/agent-B.md B-194).
+- Tests: `tests/query/test_revision_check.py`.

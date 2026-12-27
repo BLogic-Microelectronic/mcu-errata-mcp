@@ -15,6 +15,14 @@ are in [NOTES.md](NOTES.md).
 | document title, version, date (`.lbcf.yml`, checked against the revision history) | `detectability`, `peripheral`, `tags` |
 | revision names and eFuse fields (chip identification table) | `unverified_fields` |
 
+The revision maps' `id_source.read_bits` (P30), which `get_revision_check`
+turns into C code, take the bits and each revision's pattern from the same
+chip identification table, and the register addresses from
+`revision_registers.yaml`: one entry per target, copied by hand from its
+Technical Reference Manual (register summary offset plus eFuse controller
+base), with the manual as `read_source`. A target that has no entry there gets
+no read; the file's header says why for ESP32-C2, -P4 and -S31.
+
 Vendor text is never copied into the output. Each editorial entry records the
 SHA-256 of the source file it was written against (`reviewed_source`). If the
 vendor edits that file, the run reports the entry as **STALE**.

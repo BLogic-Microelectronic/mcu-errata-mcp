@@ -55,6 +55,10 @@ DEFAULT_DATA_DIR = REPO_ROOT / "data"
 
 VENDOR = "espressif"
 SCHEMA_VERSION = "0.2"
+# P30: where each target's chip revision registers are, from its Technical
+# Reference Manual (the errata documents name the registers but give no
+# addresses). Targets not listed keep a revision map with no read.
+REGISTERS_FILE = Path(__file__).resolve().parent / "revision_registers.yaml"
 
 # Targets: ESP-IDF target name -> (family slug, chip series name in .lbcf.yml).
 TARGETS: dict[str, tuple[str, str]] = {
@@ -566,6 +570,39 @@ def parse_revision_identification(
     return revs, fields
 
 
+def parse_revision_bits(
+    source: Path, target: str
+) -> tuple[list[tuple[str, int]], dict[str, str]]:
+    """The eFuse identification table's bits, most significant first, and each
+    revision's bit pattern (P30): rows are the bits under "Major Number" then
+    "Minor Number", columns the revisions."""
+    path = source / "docs" / "en" / "01-chip-identification" / target / "efuse-field-identification.rst"
+    tables = parse_flat_tables(path.read_text(encoding="utf-8"))
+    revs = [c.strip() for c in tables[0][1]]
+    bits: list[tuple[str, int]] = []
+    patterns = {r: "" for r in revs}
+    for row in tables[0][2:]:
+        cells = [_SPAN_RE.sub("", c).replace("\\_", "_").strip() for c in row]
+        if cells[0] in ("Major Number", "Minor Number"):
+            cells = cells[1:]
+        m = re.fullmatch(r"(\w+)\[(\d+)\]", cells[0])
+        values = cells[1:]
+        if not m or len(values) != len(revs) or any(v not in ("0", "1") for v in values):
+            raise ImportErrorReport(f"{path}: cannot read bit row {row}")
+        bits.append((m.group(1), int(m.group(2))))
+        for r, v in zip(revs, values):
+            patterns[r] += v
+    return bits, patterns
+
+
+def load_revision_registers(target: str) -> dict[str, Any] | None:
+    """The TRM entry of ``target`` in revision_registers.yaml (P30), or None."""
+    if not REGISTERS_FILE.exists():
+        return None
+    data = yaml.safe_load(REGISTERS_FILE.read_text(encoding="utf-8")) or {}
+    return data.get(target)
+
+
 # --------------------------------------------------------------------------- #
 # Editorial
 # --------------------------------------------------------------------------- #
@@ -691,7 +728,14 @@ def build_target(
         target,
         family,
         None,
-        build_revision_map(doc, id_revs, id_fields, excluded, commit),
+        build_revision_map(
+            doc,
+            id_revs,
+            id_fields,
+            excluded,
+            commit,
+            parse_revision_bits(source, target) if load_revision_registers(target) else None,
+        ),
     )
     records = []
     for key in keys:
@@ -781,18 +825,29 @@ def build_revision_map(
     fields: list[str],
     excluded: list[str],
     commit: str | None = None,
+    bits: tuple[list[tuple[str, int]], dict[str, str]] | None = None,
 ) -> dict[str, Any]:
+    regs = load_revision_registers(doc.target) if bits is not None else None
     notes = (
         "Bits per the document: " + ", ".join(fields) + ". In ESP-IDF, "
         "esp_chip_info_t.revision and efuse_hal_chip_revision() give major*100+minor "
         "(e.g. 301 = v3.1); esptool prints 'revision vM.X'."
     )
+    if regs:
+        notes = (
+            "Bits and patterns: the errata document's eFuse bit table. Addresses: "
+            f"{regs['document_id']} register summary and eFuse base. ESP-IDF's "
+            "esp_chip_info_t.revision gives major*100+minor (301 = v3.1); the "
+            "generated code returns the bit pattern."
+        )
+        if regs.get("note"):
+            notes += " " + regs["note"]
     if len(notes) > 300:
         raise ImportErrorReport(
             f"{doc.series}: id_source.notes would exceed 300 characters"
         )
     out: dict[str, Any] = {
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": "0.4" if regs else SCHEMA_VERSION,
         "kind": "revision_map",
         "vendor": VENDOR,
         "family": doc.family,
@@ -803,10 +858,12 @@ def build_revision_map(
     out.update(
         {
             "device_id": None,
+            "cores": None,
             "id_source": {
                 "location": "eFuse (chip revision vM.X)",
                 "field": "major and minor chip revision",
                 "notes": notes,
+                **({"read_bits": _read_bits(doc, regs, *bits)} if regs and bits else {}),
             },
             "id_encoding": "major_minor_mxx",
             "revisions": [{"name": r, "id_value": r} for r in revs],
@@ -822,7 +879,34 @@ def build_revision_map(
             ),
         }
     )
+    if regs:
+        out["read_source"] = {
+            "document_id": regs["document_id"],
+            "document_revision": regs["document_revision"],
+            "date": regs["date"],
+            "title": regs["title"],
+            "url": regs["url"],
+            "section": regs["section"],
+        }
     return out
+
+
+def _read_bits(
+    doc: DocumentInfo, regs: dict[str, Any], bits: list[tuple[str, int]], patterns: dict[str, str]
+) -> dict[str, Any]:
+    addresses = regs["registers"]
+    missing = sorted({r for r, _ in bits} - set(addresses))
+    if missing:
+        raise ImportErrorReport(f"{doc.series}: revision_registers.yaml has no address for {missing}")
+    return {
+        "bits": [
+            {"register": r, "address": f"0x{int(addresses[r]):08X}", "bit": b} for r, b in bits
+        ],
+        "values": dict(patterns),
+        "document_id": regs["document_id"],
+        "section": regs["section"],
+        "bits_section": "Chip Revision Identification, eFuse Bits",
+    }
 
 
 def _clean(value: Any) -> Any:

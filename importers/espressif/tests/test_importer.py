@@ -189,6 +189,7 @@ def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     editorial = tmp_path / "editorial"
     editorial.mkdir()
     monkeypatch.setattr(imp, "EDITORIAL_DIR", editorial)
+    monkeypatch.setattr(imp, "REGISTERS_FILE", tmp_path / "revision_registers.yaml")
     monkeypatch.setattr(imp, "TARGETS", {"esp32c3": ("esp32c3", "ESP32-C3")})
 
     def sha(key: str) -> str:
@@ -597,3 +598,71 @@ def test_fetch_failure_is_reported(monkeypatch, capsys):
 def test_source_or_fetch_is_required():
     with pytest.raises(SystemExit):
         imp.main([])
+
+
+def test_revision_registers_give_read_bits(env, tmp_path):
+    """P30: with the target's TRM addresses, the revision map reads the table's bits."""
+    from mcu_errata_mcp.core import load_dataset
+
+    src, data, sha, write_editorial = env
+    write_editorial(_full_editorial(sha))
+    (tmp_path / "revision_registers.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "esp32c3": {
+                    "document_id": "FAKE-TRM",
+                    "document_revision": "v1.0",
+                    "date": "2026-01-02",
+                    "title": "Fake TRM",
+                    "url": "https://example.com/fake-trm.pdf",
+                    "section": "1.1",
+                    "registers": {"FAKE_REG_A": 0x60001004},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    imp.run(src, data, ["esp32c3"], write=True, allow_stale=False)
+    ds = load_dataset(data)
+    m = ds.revision_maps[0]
+    rb = m.id_source.read_bits
+    assert [(b.register, b.address, b.bit) for b in rb.bits] == [("FAKE_REG_A", 0x60001004, 24)]
+    assert dict(rb.values) == {"v0.0": "0", "v1.1": "1"}
+    assert m.read_source.document_id == "FAKE-TRM"
+
+
+def test_parse_revision_bits_reads_the_real_layout(tmp_path):
+    rst = tmp_path / "docs" / "en" / "01-chip-identification" / "esp32s3" / "efuse-field-identification.rst"
+    rst.parent.mkdir(parents=True)
+    rst.write_text(
+        """- R5[25:23]
+- R3[20:18]
+
+.. flat-table:: Chip Revision Identification by eFuse Bits
+   :header-rows: 2
+
+   * - :rspan:`1`
+     - :rspan:`1` eFuse Bit
+     - :cspan:`1` Chip Revision
+   * - v0.0
+     - v0.2
+   * - :rspan:`1` Major Number
+     - R5[25]
+     - 0
+     - 0
+   * - R5[24]
+     - 0
+     - 0
+   * - :rspan:`1` Minor Number
+     - R5[23]
+     - 0
+     - 0
+   * - R3[18]
+     - 0
+     - 1
+""",
+        encoding="utf-8",
+    )
+    bits, patterns = imp.parse_revision_bits(tmp_path, "esp32s3")
+    assert bits == [("R5", 25), ("R5", 24), ("R5", 23), ("R3", 18)]
+    assert patterns == {"v0.0": "0000", "v0.2": "0001"}

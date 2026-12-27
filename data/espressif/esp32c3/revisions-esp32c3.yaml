@@ -7,7 +7,7 @@
 # docs/conf_common.py (idf_target_to_chip_series) and .lbcf.yml
 # (soc_series_base_filter; e.g. ESP32-C2 for "ESP32-C2 (ESP8684) Series SoC Errata").
 # License: CC BY-SA 4.0 (see data/espressif/LICENSE).
-schema_version: '0.2'
+schema_version: '0.4'
 kind: revision_map
 vendor: espressif
 family: esp32c3
@@ -18,9 +18,39 @@ cores: null
 id_source:
   location: eFuse (chip revision vM.X)
   field: major and minor chip revision
-  notes: 'Bits per the document: EFUSE_RD_MAC_SPI_SYS_5_REG[25:23], EFUSE_RD_MAC_SPI_SYS_3_REG[20:18].
-    In ESP-IDF, esp_chip_info_t.revision and efuse_hal_chip_revision() give major*100+minor (e.g. 301
-    = v3.1); esptool prints ''revision vM.X''.'
+  notes: 'Bits and patterns: the errata document''s eFuse bit table. Addresses: ESP32-C3-TRM register
+    summary and eFuse base. ESP-IDF''s esp_chip_info_t.revision gives major*100+minor (301 = v3.1); the
+    generated code returns the bit pattern.'
+  read_bits:
+    bits:
+    - register: EFUSE_RD_MAC_SPI_SYS_5_REG
+      address: '0x6001A058'
+      bit: 25
+    - register: EFUSE_RD_MAC_SPI_SYS_5_REG
+      address: '0x6001A058'
+      bit: 24
+    - register: EFUSE_RD_MAC_SPI_SYS_5_REG
+      address: '0x6001A058'
+      bit: 23
+    - register: EFUSE_RD_MAC_SPI_SYS_3_REG
+      address: '0x6001A050'
+      bit: 20
+    - register: EFUSE_RD_MAC_SPI_SYS_3_REG
+      address: '0x6001A050'
+      bit: 19
+    - register: EFUSE_RD_MAC_SPI_SYS_3_REG
+      address: '0x6001A050'
+      bit: 18
+    values:
+      v0.0: '000000'
+      v0.1: '000001'
+      v0.2: '000010'
+      v0.3: '000011'
+      v0.4: '000100'
+      v1.1: '010001'
+    document_id: ESP32-C3-TRM
+    section: 4.4, Table 3.3-3
+    bits_section: Chip Revision Identification, eFuse Bits
 id_encoding: major_minor_mxx
 revisions:
 - name: v0.0
@@ -43,3 +73,10 @@ source:
   section: Chip Revision Identification
   title: ESP32-C3 Series SoC Errata
   archive_url: https://github.com/espressif/esp-chip-errata/blob/3ccc6f185bf255c6821765abdbbda243952e05df/docs/en/01-chip-identification/esp32c3/efuse-field-identification.rst
+read_source:
+  document_id: ESP32-C3-TRM
+  document_revision: v1.4
+  date: '2026-03-26'
+  title: ESP32-C3 Technical Reference Manual
+  url: https://documentation.espressif.com/esp32-c3_technical_reference_manual_en.pdf
+  section: 4.4, Table 3.3-3
