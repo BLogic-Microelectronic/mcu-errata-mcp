@@ -58,7 +58,14 @@ from .resolve import (
 )
 from .schema import SCHEMA_VERSION, SUPPORTED_SCHEMA_VERSIONS, validate_document
 from .server import CORE_TOOL_NAMES, build_server
-from .vocabulary import PeripheralVocabulary, canonical_peripheral, peripheral_vocabulary
+from .vocabulary import (
+    PeripheralName,
+    PeripheralVocabulary,
+    canonical_peripheral,
+    canonical_peripherals,
+    peripheral_vocabulary,
+    read_peripheral_name,
+)
 
 __all__ = [
     "Board",
@@ -101,6 +108,9 @@ __all__ = [
     "build_code_letter",
     "build_server",
     "canonical_peripheral",
+    "canonical_peripherals",
+    "PeripheralName",
+    "read_peripheral_name",
     "chip_match",
     "chips_in_text",
     "default_data_dir",

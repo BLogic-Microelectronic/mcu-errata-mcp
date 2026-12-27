@@ -58,7 +58,7 @@ from .models import (
     WorkaroundStatus,
 )
 from .schema import package_dir, validate_document
-from .vocabulary import peripheral_vocabulary
+from .vocabulary import canonical_peripherals, peripheral_vocabulary
 
 DATA_DIR_ENV = "MCU_ERRATA_MCP_DATA_DIR"
 # The variable before the rename, still read when the new one is not set.
@@ -405,8 +405,8 @@ class ErrataDataset:
             records = [r for r in records if r.affects(rev.name)]
         if peripheral is not None:
             p = peripheral.strip().lower()
-            p = peripheral_vocabulary().canonical(p) or p
-            records = [r for r in records if r.peripheral == p]
+            wanted = canonical_peripherals(p) or (p,)
+            records = [r for r in records if r.peripheral in wanted]
         return records
 
     def peripherals(self, chip: ChipInfo) -> list[str]:

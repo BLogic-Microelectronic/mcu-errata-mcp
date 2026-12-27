@@ -89,6 +89,15 @@ driver names such as `adc_continuous`, `esp_sleep`, `spi_flash_mmap` or
 names, after a leading `esp`, `driver`, `hal`, `ll` or `soc`. The answer lists
 those groups in `peripheral_read_as` and says so in a note.
 
+Errata name the block, not each instance, so a numbered name is read as its
+block: `I2C1`, `USART2`, `HRTIM1`, `GPDMA1`, `FLEXCAN1` and `eUSCI_A0` lose
+their instance part, and GPIO ports and pins (`GPIOA`, `GPIO36`, `PA8`) are
+`gpio`. Names that end in digits themselves (`dma2d`, `i2c`, `i2s`) stay as
+they are. Errata tagged with the exact instance (`adc2`) come first. TI's
+`usci`/`eusci` are read as `usart`, `spi` and `i2c`. A name that nothing reads
+gets `peripheral_recognized: false` and the chip's peripheral list, never a
+"no errata" answer.
+
 ## Order of results
 
 See `ranking.py`. Without a revision, errata that affect the newest revision
