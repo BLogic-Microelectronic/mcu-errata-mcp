@@ -15,9 +15,10 @@ id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
   notes: >-
-    ES0334 Rev 9 Table 2, note 2, gives REV_ID as bits 15:0 but names no
-    register for it, unlike ES0204, ES0231 and ES0394, which name
-    DBGMCU_IDCODE.
+    ES0334 Rev 9 Table 2, note 2, gives REV_ID as a 16-bit field
+    (REV_ID[15:0]) but names no register for it, unlike ES0204, ES0231 and
+    ES0394, which name DBGMCU_IDCODE. [15:0] is the width, not the bit
+    position, which is not given here (no reference manual read).
 revisions:
   - name: "A"
     id_value: "0x1000"

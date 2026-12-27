@@ -15,7 +15,7 @@ id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
   notes: >-
-    REV_ID is bits 15:0 of DBGMCU_IDCODE (ES0394 Table 2).
+    REV_ID field of DBGMCU_IDCODE (ES0394 Table 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
 revisions:
   - name: "A"
     id_value: "0x2001"
