@@ -174,3 +174,81 @@ def test_high_impact_errata_are_named(dataset):
     for errata_id in t["high_impact"]:
         r = dataset.get_record(errata_id)
         assert r.impact.value in ("data_corruption", "hang_or_reset", "security", "hardware_damage")
+
+
+# --- Review of main e4cdbe9e, item 5: project files read in full -------------
+
+
+def _single(answer):
+    (t,) = answer["targets"]
+    return t
+
+
+def test_platformio_extends_variables_and_inline_comments(dataset, tmp_path):
+    (tmp_path / "platformio.ini").write_text(
+        "[common]\nboard_name = nucleo_f401re\n\n"
+        "[env:base]\nplatform = ststm32\nboard = ${common.board_name}\n\n"
+        "[env:debug]\nextends = env:base\nbuild_type = debug\n\n"
+        "[env:other]\nboard = nucleo_f401re ; my board\n"
+    )
+    answer = check_project(dataset, str(tmp_path))
+    boards = {t["file"]: t.get("board") for t in answer["targets"]}
+    assert boards == {
+        "platformio.ini [env:base]": "nucleo_f401re",
+        "platformio.ini [env:debug]": "nucleo_f401re",
+        "platformio.ini [env:other]": "nucleo_f401re",
+    }
+    assert all(t["chip"]["family"] == "stm32f4" for t in answer["targets"])
+
+
+def test_nrf_connect_sysbuild_config_is_read(dataset, tmp_path):
+    (tmp_path / "prj.conf").write_text("CONFIG_I2C=y\n")
+    for image, soc in (("mcuboot", "nrf52840"), (tmp_path.name, "nrf52840")):
+        z = tmp_path / "build" / image / "zephyr"
+        z.mkdir(parents=True)
+        (z / ".config").write_text(f'CONFIG_SOC="{soc}"\nCONFIG_I2C=y\n')
+    t = _single(check_project(dataset, str(tmp_path)))
+    assert t["chip"]["family"].startswith("nrf52")
+    assert t["found_at"].startswith(f"build/{tmp_path.name}/zephyr/.config")
+
+
+def test_nrf_connect_sysbuild_with_another_app_folder_name(dataset, tmp_path):
+    (tmp_path / "prj.conf").write_text("CONFIG_I2C=y\n")
+    for image in ("mcuboot", "my_app"):
+        z = tmp_path / "build" / image / "zephyr"
+        z.mkdir(parents=True)
+        (z / ".config").write_text('CONFIG_SOC="nrf52840"\n')
+    assert _single(check_project(dataset, str(tmp_path)))["found_at"].startswith("build/my_app/")
+
+
+@pytest.mark.parametrize(
+    "value,expected", [("3", "v0.3"), ("101", "v1.1"), ("0", "v0.0"), ("100", "v1.1")]
+)
+def test_esp_rev_min_full_below_100_is_read_as_mxx(dataset, tmp_path, value, expected):
+    (tmp_path / "sdkconfig").write_text(
+        f'CONFIG_IDF_TARGET="esp32c3"\nCONFIG_ESP_REV_MIN_FULL={value}\n'
+    )
+    t = _single(check_project(dataset, str(tmp_path)))
+    assert not any("ambiguous" in n for n in t.get("notes", []))
+    # 100 is v1.0, which ESP32-C3 does not have: the lowest revision after it counts.
+    assert t["silicon_revision"] == expected
+
+
+def test_managed_components_are_not_the_users_project(dataset, tmp_path):
+    (tmp_path / "sdkconfig").write_text('CONFIG_IDF_TARGET="esp32s3"\n')
+    example = tmp_path / "managed_components" / "espressif__led_strip" / "examples" / "demo"
+    example.mkdir(parents=True)
+    (example / "sdkconfig.defaults").write_text('CONFIG_IDF_TARGET="esp32"\n')
+    files = [t["file"] for t in check_project(dataset, str(tmp_path))["targets"]]
+    assert files == ["sdkconfig"]
+
+
+def test_the_entry_limit_is_said(dataset, tmp_path, monkeypatch):
+    import mcu_errata_mcp.query.project as project
+
+    monkeypatch.setattr(project, "MAX_ENTRIES", 5)
+    for i in range(10):
+        (tmp_path / f"f{i}.txt").write_text("")
+    answer = check_project(dataset, str(tmp_path))
+    assert answer["status"] == "unsupported"
+    assert any("reading stopped there" in n for n in answer["notes"])
