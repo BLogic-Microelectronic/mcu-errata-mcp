@@ -4,9 +4,8 @@
 #
 # Table 2 gives one REV_ID to several markings: U and V read 0x2003, and T, 4, 5
 # and 6 read 0x2007. A REV_ID read from the chip cannot tell these revisions
-# apart; the package marking can (Table 2, note 1). The DEV_ID of this group is
-# not set here: no ST document read for this file states it.
-schema_version: "0.2"
+# apart; the package marking can (Table 2, note 1). The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32h7
@@ -15,7 +14,14 @@ cores: [CORTEX-M7, CORTEX-M4]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0445 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0445 Table 2, note 2); RM0399 section 63.5.8 (DBGMCU_IDC, offset 0x000) places it in bits 31:16; the core reads DBGMCU at base address 0x5C001000.
+  read:
+    address: "0x5C001000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0399
+    section: "63.5.8"
 revisions:
   - name: U
     id_value: "0x2003"
@@ -42,3 +48,10 @@ source:
   title: STM32H745xI/G, STM32H755xI, STM32H747xI/G, STM32H757xI device errata
   url: https://www.st.com/resource/en/errata_sheet/es0445-stm32h745xig-stm32h755xi-stm32h747xig-stm32h757xi-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0399
+  document_revision: "5"
+  date: 2026-10-02
+  title: STM32H745/755 and STM32H747/757 advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0399-stm32h745755-and-stm32h747757-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "63.5.8"

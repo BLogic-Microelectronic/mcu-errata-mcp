@@ -20,8 +20,8 @@ from mcu_errata_mcp.core.models import ChipInfo, RevisionMap
 from mcu_errata_mcp.core.resolve import resolve_chip
 
 NO_READ_NOTE = (
-    "No register address for this chip has been confirmed from a vendor document, so no code "
-    "is given. Read the revision from read_from, or from the package marking."
+    "No code is given: no vendor document read for this chip confirms a register that firmware "
+    "can read the revision from. Read the revision from read_from, or from the package marking."
 )
 SHARED_NOTE = "Revisions {names} read the same value {value}; the value alone cannot tell them apart."
 

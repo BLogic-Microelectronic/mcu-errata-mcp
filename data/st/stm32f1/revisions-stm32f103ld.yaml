@@ -1,8 +1,7 @@
 # Silicon revisions of STM32F101x4/6, STM32F102x4/6 and STM32F103x4/6, from
 # ES0348 Rev 10, Table 2 ("Device variants"): markings A and 1 for all three
 # lines, both with REV_ID 0x1000, so the REV_ID cannot tell them apart; the
-# device marking can. Revisions are listed in the table's order. The DEV_ID of
-# this group is not set here: no ST document read for this file states it.
+# device marking can. Revisions are listed in the table's order. The DEV_ID of this group is not set here.
 schema_version: "0.2"
 kind: revision_map
 vendor: st
@@ -12,9 +11,7 @@ cores: [CORTEX-M3]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: >-
-    REV_ID field of DBGMCU_IDCODE (ES0348 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read). The register
-    is readable only in debug mode; user software reads 0 (ES0348 section 2.2.2).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0348 Table 2, note 2). RM0008 section 31.6.1 places it in bits 31:16 at 0xE0042000, but ES0348 section 2.2.2 says user software reads the register as 0, so firmware cannot read the REV_ID and no code is given.
 revisions:
   - name: "A"
     id_value: "0x1000"

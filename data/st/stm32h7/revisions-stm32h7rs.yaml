@@ -3,9 +3,8 @@
 # one set of revisions: marking Y with REV_ID 0x1003 and marking B with REV_ID
 # 0x2000. Some revision B limitations depend on the system flash security
 # package (SFSP) version rather than the marking (see errata-es0596.yaml).
-# The DEV_ID of this group is not set here: no ST document read for this file
-# states it.
-schema_version: "0.2"
+# The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32h7
@@ -14,7 +13,14 @@ cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0596 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0596 Table 2, note 2); RM0477 sections 66.8 and 66.8.1 (DBGMCU_IDCODE, offset 0x000) place it in bits 31:16; the core reads DBGMCU at base address 0x5C001000.
+  read:
+    address: "0x5C001000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0477
+    section: "66.8, 66.8.1"
 revisions:
   - name: "Y"
     id_value: "0x1003"
@@ -27,3 +33,10 @@ source:
   title: STM32H7Rxx/7Sxx device errata
   url: https://www.st.com/resource/en/errata_sheet/es0596-stm32h7rxx7sxx-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0477
+  document_revision: "10"
+  date: 2026-06-10
+  title: STM32H7Rx/7Sx Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0477-stm32h7rx7sx-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "66.8, 66.8.1"

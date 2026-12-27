@@ -1,9 +1,8 @@
 # Silicon revisions of STM32H723xx, STM32H733xx, STM32H725xx, STM32H735xx and
 # STM32H730xx, from ES0491 Rev 9, Table 2 ("Device variants"), which gives all
 # five lines one set of revisions: marking A with REV_ID 0x1000 and marking Z
-# with REV_ID 0x1001. The DEV_ID of this group is not set here: no ST document
-# read for this file states it.
-schema_version: "0.2"
+# with REV_ID 0x1001. The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32h7
@@ -12,7 +11,14 @@ cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDC (ES0491 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDC (ES0491 Table 2, note 2); RM0468 section 65.5.7 (DBGMCU_IDC, offset 0x000) places it in bits 31:16; the core reads DBGMCU at base address 0x5C001000.
+  read:
+    address: "0x5C001000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0468
+    section: "65.5.7"
 revisions:
   - name: "A"
     id_value: "0x1000"
@@ -25,3 +31,10 @@ source:
   title: STM32H72xx/73xx device errata
   url: https://www.st.com/resource/en/errata_sheet/es0491-stm32h72xx73xx-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0468
+  document_revision: "3"
+  date: 2021-12-13
+  title: STM32H723/733, STM32H725/735 and STM32H730 value line advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0468-stm32h723733-stm32h725735-and-stm32h730-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "65.5.7"

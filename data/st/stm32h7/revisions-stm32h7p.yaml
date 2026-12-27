@@ -1,7 +1,6 @@
 # Silicon revisions of STM32H7P4xx and STM32H7P5xx, from ES0678 Rev 1, Table 2
-# ("Device variants"): one revision, marking Z with REV_ID 0x1001. The DEV_ID of
-# this group is not set here: no ST document read for this file states it.
-schema_version: "0.2"
+# ("Device variants"): one revision, marking Z with REV_ID 0x1001. The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32h7
@@ -10,7 +9,14 @@ cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: ES0678 Rev 1 Table 2 gives the REV_ID value but, unlike the other STM32H7 sheets (which give REV_ID[15:0] of DBGMCU_IDCODE), names no register for it.
+  notes: REV_ID value from ES0678 Table 2, which names no register; RM0533 sections 52.9 and 52.9.1 (DBGMCU_IDCODE, offset 0x000) place it in bits 31:16; the core reads DBGMCU at base address 0x5C001000.
+  read:
+    address: "0x5C001000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0533
+    section: "52.9, 52.9.1"
 revisions:
   - name: "Z"
     id_value: "0x1001"
@@ -21,4 +27,10 @@ source:
   title: STM32H7Pxxx device errata
   url: https://www.st.com/resource/en/errata_sheet/es0678-stm32h7pxxx-device-errata-stmicroelectronics.pdf
   section: Table 2
-unverified_fields: [id_source]
+read_source:
+  document_id: RM0533
+  document_revision: "1"
+  date: 2026-10-07
+  title: STM32H7Pxxx Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0533-stm32h7pxxx-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "52.9, 52.9.1"

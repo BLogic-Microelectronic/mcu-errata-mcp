@@ -1,8 +1,7 @@
 # Silicon revisions of STM32L496xx and STM32L4A6xx, from ES0335 Rev 19,
 # Table 2 ("Device variants"): marking B with REV_ID 0x2000 is the only
-# revision listed. The DEV_ID of this group is not set here: no ST document
-# read for this file states it.
-schema_version: "0.2"
+# revision listed. The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32l4
@@ -11,7 +10,14 @@ cores: [CORTEX-M4]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0335 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0335 Table 2, note 2); RM0351 section 48.6.1 places it in bits 31:16 at 0xE0042000 and says user software can read the register.
+  read:
+    address: "0xE0042000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0351
+    section: "48.6.1"
 revisions:
   - name: "B"
     id_value: "0x2000"
@@ -22,3 +28,10 @@ source:
   title: STM32L496xx/4A6xx device errata
   url: https://www.st.com/resource/en/errata_sheet/es0335-stm32l496xx4a6xx-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0351
+  document_revision: "11"
+  date: 2026-04-02
+  title: STM32L47xxx, STM32L48xxx, STM32L49xxx and STM32L4Axxx advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0351-stm32l47xxx-stm32l48xxx-stm32l49xxx-and-stm32l4axxx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "48.6.1"

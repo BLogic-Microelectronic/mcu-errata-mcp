@@ -3,8 +3,7 @@
 # which share REV_ID 0x2003. Table 2 lists no revision B or Z for this line.
 # Revisions are listed in the table's order. ES096 section 2.2.2 says that
 # DBGMCU_IDCODE reads as zero from user software, so only a debugger can read
-# the REV_ID. The DEV_ID of this group is not set here: no ST document read
-# for this file states it.
+# the REV_ID. The DEV_ID of this group is not set here.
 schema_version: "0.2"
 kind: revision_map
 vendor: st
@@ -14,9 +13,7 @@ cores: [CORTEX-M3]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: >-
-    REV_ID field of DBGMCU_IDCODE (ES096 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read). The register
-    is readable only in debug mode; user software reads 0 (ES096 section 2.2.2).
+  notes: REV_ID field of DBGMCU_IDCODE (ES096 Table 2, note 2). RM0008 section 31.6.1 places it in bits 31:16 at 0xE0042000, but ES096 section 2.2.2 says user software reads the register as 0, so firmware cannot read the REV_ID and no code is given.
 revisions:
   - name: A
     id_value: "0x0000"

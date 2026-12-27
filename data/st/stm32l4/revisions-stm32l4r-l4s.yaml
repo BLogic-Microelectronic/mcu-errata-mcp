@@ -1,8 +1,7 @@
 # Silicon revisions of STM32L4Rxxx and STM32L4Sxxx (L4R5/R7/R9, L4S5/S7/S9),
 # from ES0393 Rev 10, Table 2 ("Device variants"): marking Y with REV_ID
-# 0x1003, W with 0x100F and V with 0x101F. The DEV_ID of this group is not set
-# here: no ST document read for this file states it.
-schema_version: "0.2"
+# 0x1003, W with 0x100F and V with 0x101F. The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32l4
@@ -11,7 +10,14 @@ cores: [CORTEX-M4]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0393 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0393 Table 2, note 2); RM0432 section 57.6.1 places it in bits 31:16 at 0xE0042000 and says user software can read the register.
+  read:
+    address: "0xE0042000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0432
+    section: "57.6.1"
 revisions:
   - name: "Y"
     id_value: "0x1003"
@@ -26,3 +32,10 @@ source:
   title: STM32L4Rxxx and STM32L4Sxxx device errata
   url: https://www.st.com/resource/en/errata_sheet/es0393-stm32l4rxxx-and-stm32l4sxxx-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0432
+  document_revision: "9"
+  date: 2021-06-22
+  title: STM32L4+ Series advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0432-stm32l4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "57.6.1"
