@@ -6,6 +6,8 @@
 
 <p align="center"><strong>Microcontroller silicon errata for AI coding agents, served over MCP.</strong></p>
 
+<p align="center"><strong>Website:</strong> <a href="https://blogic-microelectronic.github.io/mcu-errata-mcp/">blogic-microelectronic.github.io/mcu-errata-mcp</a></p>
+
 <p align="center">
   <a href="#quick-start">Install</a> ·
   <a href="#tools">Tools</a> ·
@@ -35,6 +37,13 @@ the `mcu-errata-mcp` command, that answers one question while an agent writes
 firmware: *which hardware bugs that the chip vendor has officially
 acknowledged affect the part and the peripheral I am coding for, and how do I
 work around them?*
+
+**Website.** The same data is on [blogic-microelectronic.github.io/mcu-errata-mcp](https://blogic-microelectronic.github.io/mcu-errata-mcp/) for
+people to read: one page per chip group with each erratum, its workaround and
+the vendor document it comes from; a [search page](https://blogic-microelectronic.github.io/mcu-errata-mcp/search.html) that
+looks through every erratum in the browser; and Atom feeds of changes, for
+all vendors ([`feeds/all.atom`](https://blogic-microelectronic.github.io/mcu-errata-mcp/feeds/all.atom)), one vendor or one
+family. It is rebuilt from `main` on every change.
 
 The answers come from structured records written from the vendors' own errata
 sheets, for microcontrollers from STMicroelectronics, Texas Instruments, NXP,
