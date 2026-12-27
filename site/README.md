@@ -1,5 +1,8 @@
 # Errata website
 
+The site is published at <https://blogic-microelectronic.github.io/mcu-errata-mcp/>, rebuilt and deployed to GitHub
+Pages by `.github/workflows/site.yml` on every change to `main`.
+
 `build_site.py` turns the data into a static website: an index of every chip
 group and one page per group with each erratum (facts, description,
 workaround steps, software that already applies it, and the cited vendor

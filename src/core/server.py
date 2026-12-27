@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import threading
 from collections.abc import Callable, Iterable
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -16,7 +17,7 @@ from pathlib import Path
 from mcp.server.mcpserver import MCPServer
 
 from .extensions import Extension, ExtensionResult, ToolRegistry, discover_extensions, load_extensions
-from .loader import ErrataDataset, load_bundled_or, load_dataset
+from .loader import ErrataDataset, is_bundled_data, load_bundled_or, load_dataset
 from .tools import make_core_tools
 
 CORE_OWNER = "core"
@@ -62,6 +63,43 @@ def _register_core_tools(registry: ToolRegistry, dataset: ErrataDataset) -> None
         registry.add(CORE_OWNER, fn, name=name)
 
 
+class DeferredDataset:
+    """The bundled data set, loaded in a background thread from start-up.
+
+    The server answers ``initialize`` and ``tools/list`` without the data; the
+    first tool call that needs it waits for the load to finish (about a second
+    from the wheel). Every attribute is the loaded ErrataDataset's. Only the
+    bundled data is loaded this way: it is checked in CI on every change, so
+    the load cannot fail on a data problem, while a data directory of your own
+    is loaded and checked in full before the server starts.
+    """
+
+    def __init__(self, load: Callable[[], ErrataDataset]):
+        self._done = threading.Event()
+        self._dataset: ErrataDataset | None = None
+        self._error: BaseException | None = None
+
+        def run() -> None:
+            try:
+                self._dataset = load()
+            except BaseException as exc:  # re-raised in the tool call that needs the data
+                self._error = exc
+            finally:
+                self._done.set()
+
+        threading.Thread(target=run, name="mcu-errata-mcp-load", daemon=True).start()
+
+    def loaded(self) -> ErrataDataset:
+        self._done.wait()
+        if self._error is not None:
+            raise self._error
+        assert self._dataset is not None
+        return self._dataset
+
+    def __getattr__(self, name: str):
+        return getattr(self.loaded(), name)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="mcu-errata-mcp", description=__doc__.splitlines()[0])
     parser.add_argument("--data-dir", type=Path, help="data directory (default: bundled data)")
@@ -71,9 +109,13 @@ def main(argv: list[str] | None = None) -> int:
     # stdout carries the MCP protocol; logs go to stderr.
     logging.basicConfig(level=logging.INFO, stream=sys.stderr, format="%(levelname)s %(name)s: %(message)s")
     # The bundled data is schema-checked in CI on every change, so the server
-    # skips that step for it at start-up; a data directory of your own is
-    # checked in full.
-    dataset = load_bundled_or(args.data_dir)
+    # skips that step for it and loads it in the background while the client
+    # connects; a data directory of your own is checked in full before start.
+    dataset: ErrataDataset
+    if is_bundled_data(args.data_dir):
+        dataset = DeferredDataset(lambda: load_bundled_or(args.data_dir))  # type: ignore[assignment]
+    else:
+        dataset = load_bundled_or(args.data_dir)
     server, _ = build_server(dataset, extensions=[] if args.no_extensions else None)
     server.run("stdio")
     return 0
