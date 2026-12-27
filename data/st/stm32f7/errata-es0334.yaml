@@ -33,6 +33,7 @@ records:
   trigger_conditions:
   - Data cache enabled
   - Memory marked write-through
+  impact: data_corruption
   workaround:
     status: none
     summary: No direct fix; Arm suggests making the memory write-back through the MPU, or turning the
@@ -291,6 +292,7 @@ records:
   description_summary: With the FMC write FIFO disabled, read data can be corrupted.
   trigger_conditions:
   - FMC write FIFO disabled
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the write FIFO enabled.
@@ -369,6 +371,7 @@ records:
   trigger_conditions:
   - Memory-mapped mode
   - Timeout counter enabled (TCEN=1)
+  impact: hang_or_reset
   workaround:
     status: partial
     summary: Disable the timeout counter and abort after reads to release chip select.
@@ -696,6 +699,7 @@ records:
   trigger_conditions:
   - JPEG in use
   - Concurrent access from OTG_FS, RNG, HASH, CRYP or DCMI
+  impact: data_corruption
   workaround:
     status: available
     summary: Avoid concurrent accesses between the JPEG and those peripherals.
@@ -936,6 +940,7 @@ records:
     too early and writes in that window are ignored, which can corrupt the calendar.
   trigger_conditions:
   - INIT mode entered again right after leaving it
+  impact: data_corruption
   workaround:
     status: available
     summary: Wait for RSF before entering initialisation mode again.
@@ -1233,6 +1238,7 @@ records:
   trigger_conditions:
   - UART mode
   - Noise on the receive line during the stop bit
+  impact: data_corruption
   workaround:
     status: none
     summary: None.
@@ -1313,6 +1319,7 @@ records:
   trigger_conditions:
   - Full-duplex DMA with CRC
   - Receive DMA counter larger than transmit counter
+  impact: data_corruption
   workaround:
     status: available
     summary: Use equal DMA counters and read the CRC by software, or reset the SPI before each transfer.
@@ -1490,6 +1497,7 @@ records:
   trigger_conditions:
   - Device mode
   - Transmit FIFO write interrupted by OTG_FS register accesses
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not interrupt the transmit FIFO write sequence with OTG_FS register accesses.
@@ -1516,6 +1524,7 @@ records:
   trigger_conditions:
   - Host mode
   - Low-speed device behind a hub
+  impact: hang_or_reset
   workaround:
     status: none
     summary: None; more capacitance on the data lines may reduce it.
@@ -1540,6 +1549,7 @@ records:
   trigger_conditions:
   - Device mode
   - Transmit FIFO write interrupted by OTG_HS register accesses
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not interrupt the transmit FIFO write sequence; DMA mode guarantees this.
@@ -1566,6 +1576,7 @@ records:
   trigger_conditions:
   - Host mode on the full-speed interface
   - Low-speed device behind a hub
+  impact: hang_or_reset
   workaround:
     status: none
     summary: None; more capacitance on the data lines may reduce it.
@@ -1666,6 +1677,7 @@ records:
   trigger_conditions:
   - Transmit threshold mode (not store-and-forward)
   - TxFIFO written at about the transmit rate
+  impact: data_corruption
   workaround:
     status: available
     summary: Use store-and-forward mode.
@@ -1693,6 +1705,7 @@ records:
   - Receive threshold mode
   - Frame length 4n+1 after stripping
   - RxFIFO overflow
+  impact: data_corruption
   workaround:
     status: available
     summary: Run the RxFIFO in store-and-forward mode.

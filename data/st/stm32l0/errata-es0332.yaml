@@ -702,6 +702,7 @@ records:
     too early and writes in that window are ignored, which can corrupt the calendar.
   trigger_conditions:
   - INIT mode entered again right after leaving it
+  impact: data_corruption
   workaround:
     status: available
     summary: Wait for RSF before entering initialisation mode again.
@@ -1093,6 +1094,7 @@ records:
     the second half of the stop bit can corrupt received data.
   trigger_conditions:
   - Noise on the receive line during the stop bit
+  impact: data_corruption
   workaround:
     status: available
     summary: Use a noiseless receive line or filter the glitches.
@@ -1123,6 +1125,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared during reception
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1299,6 +1302,7 @@ records:
   trigger_conditions:
   - SPI master receiving
   - High APB clock with a slow or heavily loaded SCK pad
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or raise the SCK pad output speed.
@@ -1329,6 +1333,7 @@ records:
   trigger_conditions:
   - Full-duplex DMA with CRC
   - Receive DMA counter larger than transmit counter
+  impact: data_corruption
   workaround:
     status: available
     summary: Use equal DMA counters and read the CRC by software, or reset the SPI before each transfer.

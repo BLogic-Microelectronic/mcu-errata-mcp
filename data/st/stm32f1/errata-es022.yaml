@@ -1871,6 +1871,7 @@ records:
   trigger_conditions:
   - Half-duplex mode
   - TE cleared while a frame is being transmitted
+  impact: data_corruption
   workaround:
     status: available
     summary: Disable the transmitter only after all scheduled frames have been sent.
@@ -2002,6 +2003,7 @@ records:
     the CRC on the corrupted data, so the receiver cannot see it.
   trigger_conditions:
   - TxFIFO write rate almost equal to or slightly below its read rate
+  impact: data_corruption
   workaround:
     status: available
     summary: Use Store-and-Forward mode (TSF = 1 in ETH_DMAOMR).

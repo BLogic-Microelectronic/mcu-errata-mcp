@@ -561,6 +561,7 @@ records:
   trigger_conditions:
   - Reset or power-down during a flash program or erase
   - Later read of the interrupted location
+  impact: data_corruption
   workaround:
     status: available
     summary: Erase the page or pages that hold the interrupted location.
@@ -626,6 +627,7 @@ records:
     values.
   trigger_conditions:
   - VDD and VBAT drop that stays between about 100 and 700 mV before rising again
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep VDD and VBAT below 100 mV for over 200 ms before power-on, or detect a power-on at boot
@@ -777,6 +779,7 @@ records:
   trigger_conditions:
   - FMC write FIFO enabled
   - Synchronous PSRAM written with bursts mixed with single-byte writes
+  impact: data_corruption
   workaround:
     status: available
     summary: Use asynchronous write mode or disable the write FIFO.
@@ -845,6 +848,7 @@ records:
   - Indirect read from a DTR octal-SPI memory
   - OCTOSPI_DLR length of 32n + 2 bytes
   - Last two bytes read by separate requests, the second-last one wider than a byte
+  impact: data_corruption
   workaround:
     status: available
     summary: Read the last two bytes with one request, or each with a one-byte access.
@@ -910,6 +914,7 @@ records:
   trigger_conditions:
   - Hybrid wrap transaction in progress
   - TIMEOUT, CSBOUND, MAXTRAN or REFRESH set so that its event can occur during the transaction
+  impact: data_corruption
   workaround:
     status: available
     summary: Program those bitfields so that none of their events can occur during hybrid wrap transactions.
@@ -1010,6 +1015,7 @@ records:
     any memory type can be affected.
   trigger_conditions:
   - OCTOSPI memory read at one of the affected frequencies
+  impact: data_corruption
   workaround:
     status: none
     summary: None.
@@ -1100,6 +1106,7 @@ records:
   trigger_conditions:
   - DQSE = 1 in OCTOSPI_CCR
   - Data phase in single-, dual- or quad-SPI mode
+  impact: data_corruption
   workaround:
     status: none
     summary: None; use the DQS input only with octal-SPI data mode.
@@ -1205,6 +1212,7 @@ records:
   - OCTOSPI_AR written with an address that is odd (two bytes per cycle) or not a multiple of four (four
     bytes per cycle)
   - Switch to memory-mapped mode without triggering the indirect write
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -1233,6 +1241,7 @@ records:
   trigger_conditions:
   - HyperBus memory with DQS
   - TACC below 6
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Configure the memory and the controller for at least six latency cycles.
@@ -2202,6 +2211,7 @@ records:
     or corrupt calendar registers.
   trigger_conditions:
   - INIT set again within two RTCCLK cycles after being cleared
+  impact: data_corruption
   workaround:
     status: available
     summary: After leaving init mode, clear BYPSHAD and wait for RSF before entering it again.
@@ -2592,6 +2602,7 @@ records:
   trigger_conditions:
   - USART in SPI slave mode
   - Baud rate low compared with kernel and APB clocks
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for over half a clock cycle before treating
@@ -2626,6 +2637,7 @@ records:
   trigger_conditions:
   - Any mode except synchronous slave
   - Noisy RX line with short low glitches in the stop bit
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the receive line free of noise, or filter out the glitches.
@@ -2658,6 +2670,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Leave ABREN set.
@@ -2719,6 +2732,7 @@ records:
   trigger_conditions:
   - LPUART transmitter
   - Kernel clock / baud rate is a non-integer between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the LPUART kernel clock or lower the baud rate; on the receiver side, oversample from

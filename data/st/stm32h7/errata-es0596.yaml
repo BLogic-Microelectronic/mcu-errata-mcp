@@ -111,6 +111,7 @@ records:
   trigger_conditions:
   - Both data cache error bank registers (DEBR0, DEBR1) locked
   - Cacheable store to an allocated line whose set has an ECC error
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not lock both error bank registers.
@@ -256,6 +257,7 @@ records:
   trigger_conditions:
   - NOR memory on the FMC
   - FMC write FIFO disabled
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the write FIFO enabled (FMC_WRITE_FIFO_ENABLE in the HAL).
@@ -781,6 +783,7 @@ records:
   trigger_conditions:
   - Access, possibly speculative, to 0x2500 0000-0x25FF FFFF
   - GFXMMU absent or its clock off
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Enable the GFXMMU clock where it exists, and/or make the range Device or Non-cacheable with
@@ -1071,6 +1074,7 @@ records:
   trigger_conditions:
   - I/O manager multiplexed mode with one memory or a two-memory combo
   - Indirect or memory-mapped accesses through both XSPIs
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Enable an automatic transfer split so the owner releases the bus, or start each transfer
@@ -1148,6 +1152,7 @@ records:
   - XSPI_AR written with an odd address (two bytes per cycle) or one not a multiple of four (four bytes
     per cycle)
   - Switch to memory-mapped mode without triggering the indirect write
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -1181,6 +1186,7 @@ records:
   - 16-bit DTR or dual-octal DTR mode
   - DQSE = 0 in XSPI_CCR
   - CSBOUND used with abort, REFRESH, TIMEOUT or MAXTRAN
+  impact: data_corruption
   workaround:
     status: available
     summary: Enable DQS (DQSE set) when the memory is 16-bit, or octal in dual-octal mode.
@@ -1285,6 +1291,7 @@ records:
     come mostly from the cache refilling a line.
   trigger_conditions:
   - Wrap transaction followed by a linear read with the same MSB start address
+  impact: data_corruption
   workaround:
     status: none
     summary: None. Other masters should not linearly read the address range a wrap has just covered.
@@ -1352,6 +1359,7 @@ records:
   - MTYP = 011 (OctaRAM)
   - Memory that adds write latency on refresh collision
   - Variable latency mode
+  impact: data_corruption
   workaround:
     status: partial
     summary: Put the memory in fixed latency mode.
@@ -2443,6 +2451,7 @@ records:
   trigger_conditions:
   - Any mode except synchronous slave
   - Noisy RX line with short low glitches in the stop bit
+  impact: data_corruption
   workaround:
     status: available
     summary: Keep the receive line free of noise, or filter out the glitches.
@@ -2510,6 +2519,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Leave ABREN set.
@@ -2577,6 +2587,7 @@ records:
   trigger_conditions:
   - LPUART transmitter
   - Kernel clock / baud rate is a non-integer between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the LPUART kernel clock or lower the baud rate; on the receiver side, oversample from
@@ -2836,6 +2847,7 @@ records:
   trigger_conditions:
   - Slave (non-DMA) mode with AHB SINGLE burst writes to the TxFIFO
   - Register access for another endpoint or channel between the last two pushes of a packet
+  impact: data_corruption
   workaround:
     status: available
     summary: In device mode use one packet per IN transfer; in host mode send full packets and the final
@@ -3212,6 +3224,7 @@ records:
   - TSO/USO enabled in the Tx descriptor
   - Bus error while fetching header data
   - Restart without soft reset
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -3285,6 +3298,7 @@ records:
   trigger_conditions:
   - L4 port inverse filtering
   - Corrupted IP packets with payload shorter than the port fields
+  impact: data_corruption
   workaround:
     status: none
   detectability: static
@@ -3356,6 +3370,7 @@ records:
   trigger_conditions:
   - MAC sending an internally generated ARP, PTP or Pause packet
   - Bus error on the first beat of a new packet
+  impact: data_corruption
   workaround:
     status: none
   detectability: static

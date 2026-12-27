@@ -214,6 +214,7 @@ records:
   trigger_conditions:
   - Reset or power-down during a flash program or erase
   - Later read of the interrupted location
+  impact: data_corruption
   workaround:
     status: available
     summary: Erase the page or pages that hold the interrupted location.
@@ -243,6 +244,7 @@ records:
     the 1.2 V regulated supply down to 1.08 V and cause a CPU HardFault.
   trigger_conditions:
   - MSI changed from 400 kHz to 24 MHz or more, or from 1 MHz to 48 MHz
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Go through an intermediate 12 MHz MSI step.
@@ -330,6 +332,7 @@ records:
   trigger_conditions:
   - CPU enters deep sleep with debug emulation active
   - SysTick still running
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Disable SysTick before the CPU enters deep sleep.
@@ -358,6 +361,7 @@ records:
   trigger_conditions:
   - CPU in deep sleep with debug emulation active
   - Debug HALT/RUN command sequence
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Detach and attach the debugger before HALT/RUN, enable the CDBGPWRUPREQ wakeup in EXTI, and
@@ -389,6 +393,7 @@ records:
   trigger_conditions:
   - Repeated wakeups from Stop 1, Stop 2 or Standby
   - Asynchronous wakeup with less than 60 us in Run
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Check LDORDY before entering a low-power mode; with the LDO only, toggle SMPSEN at each wakeup.
@@ -419,6 +424,7 @@ records:
   trigger_conditions:
   - CPU1 in deep sleep with debug emulation, CPU2 stopped, and a HALT/RUN sequence
   - Or PB4 configured for a function other than JTAG NRESET
+  impact: hang_or_reset
   workaround:
     status: none
     summary: None.
@@ -1278,6 +1284,7 @@ records:
   trigger_conditions:
   - USART in SPI slave mode
   - Baud rate low compared with kernel and APB clocks
+  impact: data_corruption
   workaround:
     status: available
     summary: After TC, wait until the clock line has been idle for over half a clock cycle before treating
@@ -1311,6 +1318,7 @@ records:
   trigger_conditions:
   - USART in UART mode
   - Short low glitch on RX in the second half of the stop bit
+  impact: data_corruption
   workaround:
     status: none
   detectability: documentation_only
@@ -1372,6 +1380,7 @@ records:
   trigger_conditions:
   - LPUART transmitter
   - Kernel clock / baud rate is a non-integer between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the LPUART kernel clock or lower the baud rate; on the receiver side, oversample from

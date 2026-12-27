@@ -332,6 +332,7 @@ records:
   trigger_conditions:
   - Data packing in reception with short data frames
   - Slave with a continuous external master, or full-duplex or receive-only master
+  impact: data_corruption
   workaround:
     status: none
     summary: None; avoid packing in reception or slow the SPI clock so DMA or software keeps up.
@@ -359,6 +360,7 @@ records:
   - SPI CRC enabled
   - SPI served by interrupt or polling
   - Another peripheral on the same DMA channel doing DMA transfers
+  impact: data_corruption
   workaround:
     status: none
     summary: None known; use DMA for the SPI transfers where the application allows it.
@@ -441,6 +443,7 @@ records:
   trigger_conditions:
   - SPI master receive
   - Slow SCK feedback (low VDD, high temperature, high SCK load or low pad speed)
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or make the SCK pad faster.
@@ -471,6 +474,7 @@ records:
   trigger_conditions:
   - SPI master transmit with CRC enabled
   - SCK feedback delayed by more than two APB clock periods
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock or make the SCK pad faster.
@@ -855,6 +859,7 @@ records:
   trigger_conditions:
   - STM32F373Cx with date code below 621
   - Application relies on the VREFINT calibration value
+  impact: data_corruption
   workaround:
     status: none
     summary: None.

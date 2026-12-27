@@ -479,6 +479,7 @@ records:
   trigger_conditions:
   - Noisy receive line
   - Mode other than synchronous slave
+  impact: data_corruption
   workaround:
     status: available
     summary: Use a clean receive line or filter out the glitches.
@@ -537,6 +538,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -593,6 +595,7 @@ records:
     gives 3.41), the jitter can desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock to baud rate ratio between 3 and 4 and not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate on the transmitter, or oversample on the receiver.

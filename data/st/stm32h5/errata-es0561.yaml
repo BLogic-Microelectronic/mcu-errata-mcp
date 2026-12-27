@@ -416,6 +416,7 @@ records:
     which can drive LSCO on PB2 or upset other backup functions.
   trigger_conditions:
   - Power-off where VDD and VBAT stop in the 100-700 mV window before power-on
+  impact: data_corruption
   workaround:
     status: available
     summary: Let VDD and VBAT fall below 100 mV for over 200 ms, or detect a power-on reset early in boot
@@ -603,6 +604,7 @@ records:
   trigger_conditions:
   - SW[1:0] = 0b11 (PLL1P as SYSCLK)
   - PLL1PEN cleared
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Do not clear PLL1PEN while PLL1P is SYSCLK.
@@ -1497,6 +1499,7 @@ records:
   trigger_conditions:
   - Noisy RX line
   - Any mode except synchronous slave
+  impact: data_corruption
   workaround:
     status: available
     summary: Use a clean receive line or filter out the glitches.
@@ -1598,6 +1601,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while receiving
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1698,6 +1702,7 @@ records:
     desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock / baud rate not an integer and between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate, or oversample at a higher frequency on the

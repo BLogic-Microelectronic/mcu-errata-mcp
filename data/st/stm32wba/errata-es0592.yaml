@@ -467,6 +467,7 @@ records:
   trigger_conditions:
   - ICACHE enabled
   - Stop 1 entry with the ICACHE RAM powered down
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Disable ICACHE before Stop 1 and enable it again after exit.
@@ -632,6 +633,7 @@ records:
   - Code and data in SRAM2 with ICACHE remap
   - All RCC_AHB1ENR bits clear
   - CPU reboot from the remapped address
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Keep at least one bit of RCC_AHB1ENR set.
@@ -768,6 +770,7 @@ records:
   trigger_conditions:
   - HSE32 stopped for more than 2 ms and less than 5 ms
   - HSE32 used again right after HSERDY
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Deselect HSE32 everywhere before stopping it, wait 200 us after HSERDY before using it, and
@@ -1428,6 +1431,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not clear ABREN.
@@ -1486,6 +1490,7 @@ records:
     gives 3.41), the jitter can desynchronize the receiver and corrupt data.
   trigger_conditions:
   - LPUART kernel clock to baud rate ratio between 3 and 4 and not an integer
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the kernel clock or lower the baud rate on the transmitter, or oversample on the receiver.

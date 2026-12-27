@@ -2092,3 +2092,11 @@ Summary: ESP32-C2 and ESP32-P4 now get get_revision_check code, with addresses a
 - The maintainer gave these values; they were read in the ESP-IDF checkout at 8b02bb0 and match. tests/query/test_esp_idf_efuse.py now covers both.
 - ESP32-S31: still no code (TRM v0.2 has no eFuse register summary); ESP-IDF has headers for it (DR_REG_EFUSE_BASE 0x20715000), but the maintainer's list did not ask for it.
 Needs human: no
+
+### B-199 · 2026-12-28 · fyi · open
+Summary: 724 ST records got `impact` from their own errata sheet (615 data_corruption, 109 hang_or_reset); the PR comment of mcu-errata-mcp-check now counts errata with no stated impact.
+- Why: the maintainer's review of main e4cdbe9e found 5634 of 6828 ST records without impact, including hang/deadlock/corrupt ones, so the check comment said "none ... is high-impact" for an STM32C031 project and --fail-on data_corruption passed.
+- How: importers/st/st_impact.py read all 122 cited sheets (every one at the revision the records cite), took each record's section description and set impact only where it says "corrupt", "data loss", "deadlock", "hang", "hard fault", "lock up" or "permanent damage", not after "not"/"no". No record was set to functional or performance: the sheets do not say that in so many words.
+- Left: 4910 ST records still have no impact; their sheets do not state the effect. A wider reading (by a person or a second agent) could add functional/performance where the description makes it plain.
+- mcu-errata-mcp-check: the comment says "N of them have no impact stated in their source document" and no longer says "none ... is high-impact" when some impacts are unstated; --fail-on LEVEL prints how many listed errata it could not count.
+Needs human: no

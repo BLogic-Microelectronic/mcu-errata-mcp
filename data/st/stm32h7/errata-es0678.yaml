@@ -95,6 +95,7 @@ records:
   trigger_conditions:
   - Both data cache error bank registers (DEBR0, DEBR1) locked
   - Cacheable store to an allocated line whose set has an ECC error
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not lock both error bank registers.
@@ -328,6 +329,7 @@ records:
   trigger_conditions:
   - XSPI disabled (ENABLE cleared) while BUSY is still set
   - New transaction request during that window
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Make sure every transaction has completed, using barriers, before clearing ENABLE.
@@ -362,6 +364,7 @@ records:
   - Read of the last memory address (last 8-bit aligned address in octal mode, last 16-bit aligned in
     16-bit mode)
   - New request arriving before the data are taken from the pins
+  impact: data_corruption
   workaround:
     status: available
     summary: Do not access the last memory address.
@@ -920,6 +923,7 @@ records:
   trigger_conditions:
   - Auto baud rate detection used
   - ABREN cleared while a reception is ongoing
+  impact: data_corruption
   workaround:
     status: available
     summary: Leave ABREN set.
@@ -981,6 +985,7 @@ records:
   trigger_conditions:
   - LPUART transmitter
   - Kernel clock / baud rate is a non-integer between 3 and 4
+  impact: data_corruption
   workaround:
     status: partial
     summary: Raise the LPUART kernel clock or lower the baud rate; on the receiver side, oversample from

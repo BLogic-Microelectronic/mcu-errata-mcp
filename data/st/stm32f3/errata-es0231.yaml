@@ -326,6 +326,7 @@ records:
     one result is lost but OVR may not be set.
   trigger_conditions:
   - ADC_DR read in the same APB cycle as a new result is written
+  impact: data_corruption
   workaround:
     status: available
     summary: Read each result before the next one is ready so no overrun can happen.
@@ -401,6 +402,7 @@ records:
   trigger_conditions:
   - Data packing in reception with short data frames
   - Slave with a continuous external master, or full-duplex or receive-only master
+  impact: data_corruption
   workaround:
     status: none
     summary: None; avoid packing in reception or slow the SPI clock so DMA or software keeps up.
@@ -427,6 +429,7 @@ records:
   - SPI CRC enabled
   - SPI data handled by interrupts or polling
   - Another peripheral doing DMA on the same DMA channel
+  impact: data_corruption
   workaround:
     status: available
     summary: Handle the SPI transfer with DMA.
@@ -482,6 +485,7 @@ records:
   trigger_conditions:
   - SPI or I2S master mode
   - SCK feedback delay close to one APB clock period
+  impact: data_corruption
   workaround:
     status: available
     summary: Lower the APB clock, raise the SCK pad speed, or ignore the last bit.
@@ -826,6 +830,7 @@ records:
   trigger_conditions:
   - UART reception on a noisy line
   - Glitch in the second half of the stop bit
+  impact: data_corruption
   workaround:
     status: none
     summary: None.
