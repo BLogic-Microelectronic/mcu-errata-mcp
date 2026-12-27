@@ -1,0 +1,32 @@
+name: Nordic manual check reminder
+
+# docs.nordicsemi.com answers GitHub's runners with HTTP 403, so the Nordic
+# freshness check is run by hand once a month (importers/nordic/README.md,
+# "Monthly manual check"). This workflow reads no Nordic page: it reads the
+# date of the last recorded check in reports/freshness/nordic-manual.yaml and
+# fails when the check is due, so the failed run is the reminder.
+
+on:
+  schedule:
+    - cron: "23 7 1 * *"  # the 1st of each month, 07:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  due:
+    name: Is the manual Nordic check due?
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Read the last recorded check
+        run: |
+          uv sync --locked
+          if ! uv run python importers/nordic/manual_check_due.py; then
+            echo "::warning::The monthly manual Nordic check is due (importers/nordic/README.md)."
+            exit 1
+          fi
