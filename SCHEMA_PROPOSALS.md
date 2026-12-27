@@ -669,4 +669,13 @@ reads one field of one register, so it cannot say this.
   (`read_source`). On the ESP32, the errata's APB_CTRL_DATE is SYSCON_DATE_REG
   in TRM v5.9, whose revision history renames the APB_CTRL prefix to SYSCON.
   ESP32-C2, -P4 and -S31 keep no code (comm/agent-B.md B-194).
+- Exceptions (added 2026-12-27, maintainer's item 2): `read_bits.exceptions`
+  lists cases where the vendor's own code reads a revision other than the bits
+  say: the revision, the register fields it tests (register, address, lsb,
+  bits, value) and the document and section. The generated function returns
+  that revision first when every field holds its value. ESP32-S3: ESP-IDF
+  8b02bb0 `hal/esp32s3/efuse_hal.c` `is_eco0()` reads v0.0 when the minor's
+  low 3 bits (SYS_3[20:18]) are 0 and the eFuse block version is v1.1
+  (BLK_VERSION_MAJOR SYS_PART1_DATA4[1:0] = 1, BLK_VERSION_MINOR SYS_3[26:24]
+  = 1).
 - Tests: `tests/query/test_revision_check.py`.

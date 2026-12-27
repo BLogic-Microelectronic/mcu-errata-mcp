@@ -42,16 +42,32 @@ esp32c3:
     EFUSE_RD_MAC_SPI_SYS_3_REG: 0x60008850
     EFUSE_RD_MAC_SPI_SYS_5_REG: 0x60008858
 esp32s3:
-  document_id: ESP32-S3-TRM
-  document_revision: v1.8
-  date: "2026-03"
-  title: ESP32-S3 Technical Reference Manual
-  url: https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf
-  section: 5.4, Table 4.3-3
-  # eFuse Controller base 0x60007000 (Table 4.3-3) + offsets 0x50, 0x58 (5.4).
+  # ESP-IDF 8b02bb0: reg_base.h DR_REG_EFUSE_BASE 0x60007000 and efuse_reg.h
+  # offsets 0x50, 0x58, 0x6C (TRM v1.8, 5.4 and Table 4.3-3, give the same
+  # 0x50 and 0x58 on that base). ESP-IDF also gives the exception below.
+  document_id: ESP-IDF-esp32s3
+  document_revision: 8b02bb0
+  date: "2026-12-25"
+  title: ESP-IDF components/soc and hal for esp32s3
+  url: https://github.com/espressif/esp-idf/tree/8b02bb0caf82d78220da9e776d8fba8aa391f375/components/hal/esp32s3/efuse_hal.c
+  section: reg_base.h, efuse_reg.h, efuse_hal.c
   registers:
     EFUSE_RD_MAC_SPI_SYS_3_REG: 0x60007050
     EFUSE_RD_MAC_SPI_SYS_5_REG: 0x60007058
+    EFUSE_RD_SYS_PART1_DATA4_REG: 0x6000706C
+  exceptions:
+    # hal/esp32s3/efuse_hal.c is_eco0(): when the low 3 bits of the minor
+    # version are 0 and the eFuse block version is v1.1, the chip is v0.0
+    # ("The wafer_major and MSB of wafer_minor fields was allocated to other
+    # purposes when block version is v1.1"). Fields from efuse_reg.h:
+    # WAFER_VERSION_MINOR_LO SYS_3[20:18], BLK_VERSION_MINOR SYS_3[26:24],
+    # BLK_VERSION_MAJOR SYS_PART1_DATA4[1:0].
+    - revision: v0.0
+      section: hal/esp32s3/efuse_hal.c is_eco0()
+      when:
+        - {register: EFUSE_RD_MAC_SPI_SYS_3_REG, lsb: 18, bits: 3, value: 0}
+        - {register: EFUSE_RD_SYS_PART1_DATA4_REG, lsb: 0, bits: 2, value: 1}
+        - {register: EFUSE_RD_MAC_SPI_SYS_3_REG, lsb: 24, bits: 3, value: 1}
 esp32c6:
   document_id: ESP32-C6-TRM
   document_revision: v1.2

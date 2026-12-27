@@ -2070,4 +2070,9 @@ Summary: ESP32-C3's eFuse base was wrong in get_revision_check: TRM v1.4 and ESP
 - TRM v1.4 (2026-03-26), Table 3.3-3, re-read: "eFuse Controller 0x6001_A000 - 0x6001_AFFF"; 0x6000_8000 - 0x6000_8FFF is "Low-Power Management". ESP-IDF 8b02bb0, components/soc/esp32c3/register/soc/reg_base.h: `#define DR_REG_EFUSE_BASE 0x60008800`. The register offsets agree (0x50, 0x58: TRM 4.4 and efuse_reg.h).
 - The maintainer reported the difference and asked to use ESP-IDF's address. EFUSE_RD_MAC_SPI_SYS_3_REG is now 0x60008850 and SYS_5 0x60008858; read_source is ESP-IDF-esp32c3 (commit 8b02bb0).
 - Not settled from documents alone: which one the silicon answers at. ESP-IDF is the code that runs on the chip, so its value is used.
+### B-196 · 2026-12-27 · fyi · open
+Summary: ESP32-S3 get_revision_check now has ESP-IDF's v0.0 exception (is_eco0), through a new read_bits.exceptions list (P30).
+- Source: ESP-IDF 8b02bb0, components/hal/esp32s3/efuse_hal.c is_eco0(): when (minor & 0x7) == 0 and the eFuse block version is v1.1, major and minor read 0, because "the wafer_major and MSB of wafer_minor fields was allocated to other purposes when block version is v1.1".
+- Fields, from components/soc/esp32s3/register/soc/efuse_reg.h and efuse_struct.h: WAFER_VERSION_MINOR_LO SYS_3[20:18], BLK_VERSION_MINOR SYS_3[26:24], BLK_VERSION_MAJOR SYS_PART1_DATA4[1:0] (0x6000706C).
+- The ESP32-S3 map's read_source is now ESP-IDF-esp32s3 (same addresses as TRM v1.8).
 Needs human: no
