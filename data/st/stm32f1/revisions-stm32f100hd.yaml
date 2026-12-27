@@ -1,8 +1,7 @@
 # Silicon revisions of STM32F100xC/D/E (high-density value line), from ES0136
 # Rev 7, Table 2 ("Device identification"): one revision, A, with REV_ID
-# 0x1000. The DEV_ID of this group is not set here: no ST document read for
-# this file states it.
-schema_version: "0.2"
+# 0x1000. The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32f1
@@ -11,9 +10,14 @@ cores: [CORTEX-M3]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: >-
-    ES0136 Table 2 gives the value in a column labelled "REV_ID
-    (DBGMCU_IDCODE)".
+  notes: ES0136 Table 2 gives the value in a column labelled "REV_ID (DBGMCU_IDCODE)"; RM0041 section 25.6.1 places it in bits 31:16 at 0xE0042000 and says user software can read the register.
+  read:
+    address: "0xE0042000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0041
+    section: "25.6.1"
 revisions:
   - name: "A"
     id_value: "0x1000"
@@ -24,3 +28,10 @@ source:
   title: STM32F100xC, STM32F100xD and STM32F100xE high-density value line device limitations
   url: https://www.st.com/resource/en/errata_sheet/cd00288116-stm32f100xc-stm32f100xd-and-stm32f100xe-highdensity-value-line-device-limitations-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0041
+  document_revision: "6"
+  date: 2022-12-12
+  title: STM32F100xx advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0041-stm32f100xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "25.6.1"

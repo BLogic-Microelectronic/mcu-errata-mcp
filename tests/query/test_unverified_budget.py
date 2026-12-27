@@ -73,10 +73,8 @@ REVISION_MAP_BUDGET = {
     # and LPC553x: the same, as for LPC55S6x.
     "nxp": 23,
     # STM32F030 (ES0219): note 2 on the REV_ID source does not fit the part,
-    # so the three maps mark id_source unverified. STM32H7P4/H7P5 (ES0678):
-    # Table 2 names no register for REV_ID. STM32F410 (ES0325): Table 3 has a
-    # column Z that Table 2 does not list (A-013). STM32F76x/F77x (ES0334):
-    # Table 2 names no register for REV_ID (A-015). STM32F334 (ES0258): the
+    # so the three maps mark id_source unverified. STM32F410 (ES0325): Table 3
+    # has a column Z that Table 2 does not list (A-013). STM32F334 (ES0258): the
     # sheet prints no REV_ID value and RM0364 gives only an example, so
     # id_value is null (B-131). STM32C551/C552/C562 (ES0661): Table 2 prints
     # no REV_ID (B-138). STM32G563 (ES0656): Table 2 does not list it, so its
@@ -88,8 +86,9 @@ REVISION_MAP_BUDGET = {
     # The F411, F446, N6, WL33Cx, WL33Kx and L15xxC/D/C-A maps left this list
     # once Table 2 was read from the rendered page (A-024); the F205-217,
     # F303x6/x8, F303xD/xE, F328, F373, F378 and F398 maps once their REV_IDs
-    # were read from the reference manuals (A-025).
-    "st": 12,
+    # were read from the reference manuals (A-025); the H7P4/H7P5 and
+    # F76x/F77x maps once RM0533 and RM0410 named the register.
+    "st": 10,
     # RM48x: the sheets show the package revision code in example markings
     # without saying which code is which revision (B-116). MSPM0L130x-Q1
     # (SLAZ754) and MSPM0C1105/C1106 (SLAZ761): the sheets do not name the

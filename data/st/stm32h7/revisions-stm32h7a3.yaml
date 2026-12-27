@@ -1,9 +1,8 @@
 # Silicon revisions of STM32H7A3xI/G, STM32H7B0xB and STM32H7B3xI, from ES0478
 # Rev 12, Table 2 ("Device variants"), which gives every line the same two
 # revisions: marking Z with REV_ID 0x1001 and marking X with REV_ID 0x1007.
-# The DEV_ID of this group is not set here: no ST document read for this file
-# states it.
-schema_version: "0.2"
+# The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32h7
@@ -12,7 +11,14 @@ cores: [CORTEX-M7]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDC (ES0478 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDC (ES0478 Table 2, note 2); RM0455 section 64.5.7 (DBGMCU_IDC, offset 0x000) places it in bits 31:16; the core reads DBGMCU at base address 0x5C001000.
+  read:
+    address: "0x5C001000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0455
+    section: "64.5.7"
 revisions:
   - name: "Z"
     id_value: "0x1001"
@@ -27,3 +33,10 @@ source:
   title: STM32H7A3xI/G, STM32H7B0xB and STM32H7B3xI device errata
   url: https://www.st.com/resource/en/errata_sheet/es0478-stm32h7a3xig-stm32h7b0xb-and-stm32h7b3xi-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0455
+  document_revision: "13"
+  date: 2026-04-03
+  title: STM32H7A3/7B3 and STM32H7B0 value line advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0455-stm32h7a37b3-and-stm32h7b0-value-line-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "64.5.7"

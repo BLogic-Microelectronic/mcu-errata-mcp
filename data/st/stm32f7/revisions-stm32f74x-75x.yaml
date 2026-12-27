@@ -3,9 +3,8 @@
 # both references, STM32F74xxx and STM32F75xxx: marking codes "Z and 1" with
 # REV_ID 0x1001, so the REV_ID cannot tell Z and 1 apart; the device marking
 # can (Table 2, note 1). The order of Z and 1 follows that row.
-# The DEV_ID of this group is not set here: no ST document read for this file
-# states it.
-schema_version: "0.2"
+# The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32f7
@@ -14,7 +13,14 @@ cores: [CORTEX-M7]
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0290 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0290 Table 2, note 2); RM0385 section 40.6.1 places it in bits 31:16 at 0xE0042000 and says user software can read the register.
+  read:
+    address: "0xE0042000"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0385
+    section: "40.6.1"
 revisions:
   - name: "Z"
     id_value: "0x1001"
@@ -31,3 +37,10 @@ source:
   title: STM32F74xxx and STM32F75xxx device limitations
   url: https://www.st.com/resource/en/errata_sheet/es0290-stm32f74xxx-and-stm32f75xxx-device-limitations-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0385
+  document_revision: "9"
+  date: 2025-02-03
+  title: STM32F75xxx and STM32F74xxx advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0385-stm32f75xxx-and-stm32f74xxx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "40.6.1"

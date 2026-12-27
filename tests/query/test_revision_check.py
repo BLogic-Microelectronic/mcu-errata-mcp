@@ -77,6 +77,54 @@ def test_stm32f4_reads_come_from_the_reference_manual(dataset, chip, rm, section
     assert m.source.document_id.startswith("ES") and m.read_source.document_id == rm
 
 
+@pytest.mark.parametrize(
+    ("chip", "rm", "section", "address"),
+    [
+        ("STM32F100ZE", "RM0041", "25.6.1", "0xE0042000"),
+        ("STM32F107VC", "RM0008", "31.6.1", "0xE0042000"),
+        ("STM32F722ZE", "RM0431", "34.6.1", "0xE0042000"),
+        ("STM32F746ZG", "RM0385", "40.6.1", "0xE0042000"),
+        ("STM32F767ZI", "RM0410", "44.6.1", "0xE0042000"),
+        ("STM32G031K8", "RM0444", "40.10.1; 2.2.2 Table 6", "0x40015800"),
+        ("STM32G0B1RE", "RM0444", "40.10.1; 2.2.2 Table 6", "0x40015800"),
+        ("STM32G030F6", "RM0454", "29.10.1; 2.2.2 Table 6", "0x40015800"),
+        ("STM32G070RB", "RM0454", "29.10.1; 2.2.2 Table 6", "0x40015800"),
+        ("STM32G431KB", "RM0440", "47.6.1", "0xE0042000"),
+        ("STM32G474RE", "RM0440", "47.6.1", "0xE0042000"),
+        ("STM32G491RE", "RM0440", "47.6.1", "0xE0042000"),
+        ("STM32H723ZG", "RM0468", "65.5.7", "0x5C001000"),
+        ("STM32H743ZI", "RM0433", "60.5.8", "0x5C001000"),
+        ("STM32H745ZI", "RM0399", "63.5.8", "0x5C001000"),
+        ("STM32H7A3ZI", "RM0455", "64.5.7", "0x5C001000"),
+        ("STM32H7S3L8", "RM0477", "66.8, 66.8.1", "0x5C001000"),
+        ("STM32H7P5II", "RM0533", "52.9, 52.9.1", "0x5C001000"),
+        ("STM32L412KB", "RM0394", "47.6.1", "0xE0042000"),
+        ("STM32L432KC", "RM0394", "47.6.1", "0xE0042000"),
+        ("STM32L452RE", "RM0394", "47.6.1", "0xE0042000"),
+        ("STM32L476RG", "RM0351", "48.6.1", "0xE0042000"),
+        ("STM32L496ZG", "RM0351", "48.6.1", "0xE0042000"),
+        ("STM32L4P5ZG", "RM0432", "57.6.1", "0xE0042000"),
+        ("STM32L4R5ZI", "RM0432", "57.6.1", "0xE0042000"),
+    ],
+)
+def test_more_stm32_reads_come_from_the_reference_manual(dataset, chip, rm, section, address):
+    out = revision_check(dataset, chip)
+    assert out["status"] == "code", chip
+    assert (out["source"]["document_id"], out["source"]["section"]) == (rm, section)
+    assert f"{address}UL" in out["code"] and ">> 16) & 0xFFFFUL" in out["code"]
+    m = resolve_chip(dataset, chip).revision_map
+    assert m.source.document_id.startswith("ES") and m.read_source.document_id == rm
+
+
+@pytest.mark.parametrize("chip", ["STM32F103C8", "STM32F102CB", "STM32F103RE", "STM32F103C6", "STM32F103ZG"])
+def test_stm32f1_groups_whose_sheet_says_firmware_reads_zero_get_no_code(dataset, chip):
+    # RM0008 31.6.1 gives the register, but these errata sheets (section
+    # 2.2.2) say user software reads DBGMCU_IDCODE as 0.
+    out = revision_check(dataset, chip)
+    assert out["status"] == "no_verified_register" and out["code"] is None
+    assert any("reads the register as 0" in n for n in out["notes"])
+
+
 def test_rp2040_byte_read(dataset):
     code = revision_check(dataset, "RP2040")["code"]
     assert "*(volatile const uint8_t *)MCU_ERRATA_RP2040_REV_ADDR" in code

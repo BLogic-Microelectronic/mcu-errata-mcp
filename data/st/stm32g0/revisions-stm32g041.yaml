@@ -1,9 +1,8 @@
 # Silicon revisions of STM32G041xx, from ES0488 Rev 7, Table 2 ("Device
 # variants"). Table 2 lists markings Z and 3 with REV_ID 0x1001, Y and 4 with
 # 0x1003, and X, 5 and 6 with 0x1007, so the markings of a group share a value
-# here. The DEV_ID of this group is not set here: no ST document read for this
-# file states it.
-schema_version: "0.2"
+# here. The DEV_ID of this group is not set here.
+schema_version: "0.4"
 kind: revision_map
 vendor: st
 family: stm32g0
@@ -12,14 +11,21 @@ cores: null
 id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
-  notes: REV_ID field of DBGMCU_IDCODE (ES0488 Table 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read).
+  notes: REV_ID field of DBGMCU_IDCODE (ES0488 Table 2); RM0444 section 40.10.1 (DBG_IDCODE, offset 0x00) places it in bits 31:16 and says user software can read it; section 2.2.2 Table 6 puts DBG at 0x40015800.
+  read:
+    address: "0x40015800"
+    width: 32
+    lsb: 16
+    bits: 16
+    document_id: RM0444
+    section: "40.10.1; 2.2.2 Table 6"
 revisions:
   - name: "Z"
     id_value: "0x1001"
     notes: Same REV_ID as marking 3 (ES0488 Table 2); the package marking tells them apart.
   - name: "3"
     id_value: "0x1001"
-    notes: Same REV_ID as marking Z (ES0488 Table 2); the package marking tells them apart.
+    notes: Same REV_ID as marking Z (ES0488 Table 2); the package marking tells them apart. RM0444 Table 265 lists marking 3 under 0x1003 instead; this map keeps the errata sheet's value.
   - name: "Y"
     id_value: "0x1003"
     notes: Same REV_ID as marking 4 (ES0488 Table 2); the package marking tells them apart.
@@ -42,3 +48,10 @@ source:
   title: STM32G041x6/x8 device errata
   url: https://www.st.com/resource/en/errata_sheet/es0488-stm32g041x6x8-device-errata-stmicroelectronics.pdf
   section: Table 2
+read_source:
+  document_id: RM0444
+  document_revision: "6"
+  date: 2024-12-09
+  title: STM32G0x1 advanced Arm-based 32-bit MCUs
+  url: https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf
+  section: "40.10.1; 2.2.2 Table 6"

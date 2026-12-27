@@ -41,7 +41,7 @@ def test_st_rev_id_reads_take_bits_31_16():
         assert (read["lsb"], read["bits"]) == (16, 16), path.name
         assert read.get("document_id", "").startswith("RM"), path.name
         reads += 1
-    assert reads >= 17
+    assert reads >= 49
 
 
 def test_get_revision_check_does_not_place_rev_id_in_bits_15_0():
