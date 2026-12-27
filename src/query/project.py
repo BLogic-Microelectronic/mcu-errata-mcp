@@ -6,13 +6,15 @@ and the peripherals the project turns on:
 - STM32CubeMX ``*.ioc``: ``Mcu.UserName`` (or ``Mcu.Name``) and the ``Mcu.IPn``
   lines, one per enabled peripheral instance (``I2C1``, ``USART2``, ...).
 - PlatformIO ``platformio.ini``: ``board_build.mcu`` of each ``[env:...]``, or
-  the chip of its ``board`` from the board list (``data/boards.yaml``).
+  the chip of its ``board`` from the board list (``data/boards.yaml``); values
+  come through ``extends`` and ``[env]`` and ``${section.option}`` is filled in.
 - ESP-IDF ``sdkconfig`` (or ``sdkconfig.defaults``): ``CONFIG_IDF_TARGET``, the
   lowest revision the build runs on (``CONFIG_ESP_REV_MIN_FULL``, which leaves
   out errata fixed before it) and a few options that turn on a block
   (``CONFIG_BT_ENABLED``, ``CONFIG_SPIRAM``, ...).
 - Zephyr / nRF Connect SDK: ``prj.conf`` for the drivers (``CONFIG_I2C=y``, ...),
-  and the chip from ``build/zephyr/.config`` (``CONFIG_SOC``) when the project
+  and the chip from ``build/zephyr/.config`` (``build/<app>/zephyr/.config``
+  with sysbuild) (``CONFIG_SOC``) when the project
   has been built, otherwise from the board that ``CMakeLists.txt`` sets, through
   the board list; devicetree nodes with ``status = "okay"`` in the overlays
   and in ``build/zephyr/zephyr.dts`` add their peripherals.
@@ -48,7 +50,12 @@ MAX_ENTRIES = 20_000
 MAX_DEPTH = 6
 MAX_TARGETS = 20
 # Folders that hold dependencies, caches or tool state, not the project's own files.
-SKIP_DIRS = {".git", ".hg", ".svn", ".venv", "venv", "node_modules", "__pycache__", ".pio", ".cache"}
+# managed_components: ESP-IDF's component manager copies components there, with
+# their own example projects (sdkconfig.defaults, prj.conf) that are not the user's.
+SKIP_DIRS = {
+    ".git", ".hg", ".svn", ".venv", "venv", "node_modules", "__pycache__", ".pio", ".cache",
+    "managed_components",
+}
 
 FORMATS = ("stm32cubemx", "platformio", "esp-idf", "zephyr")
 
@@ -126,13 +133,20 @@ class Target:
 def check_project(dataset: ErrataDataset, path: str) -> dict[str, Any]:
     """The answer of the check_project tool for ``path``."""
     root = _project_root(path)
-    files = list(_project_files(root))
+    files, truncated = _walk(root)
     targets: list[Target] = []
     for rel, kind in files:
         targets.extend(_READERS[kind](root, rel))
+    limit_note = (
+        f"The folder has more than {MAX_ENTRIES} files and folders; reading stopped there, so "
+        "project files after that point were not read. Pass the project's own folder."
+    )
     if not targets:
-        return {"path": path, "status": "unsupported", "targets": [], "notes": [UNSUPPORTED_NOTE]}
+        notes = ([limit_note] if truncated else []) + [UNSUPPORTED_NOTE]
+        return {"path": path, "status": "unsupported", "targets": [], "notes": notes}
     notes = [NEXT_STEP_NOTE]
+    if truncated:
+        notes.append(limit_note)
     if len(targets) > MAX_TARGETS:
         notes.append(f"{len(targets)} targets found; the first {MAX_TARGETS} are shown.")
         targets = targets[:MAX_TARGETS]
@@ -234,8 +248,10 @@ def _earliest_revision(dataset: ErrataDataset, info, t: Target, out: dict[str, A
     try:
         rev = resolve_revision(dataset, info, t.revision)
     except McuErrataMcpError as exc:
-        notes.append(f"Revision {t.revision!r} not read: {exc}")
-        return None
+        rev = _lowest_from(info, t.revision)
+        if rev is None:
+            notes.append(f"Revision {t.revision!r} not read: {exc}")
+            return None
     out["silicon_revision"] = rev.name
     if t.revision_note:
         notes.append(t.revision_note)
@@ -248,6 +264,21 @@ def _from(record, info, earliest: int | None) -> bool:
         return True
     order = {r.name: i for i, r in enumerate(info.revisions)}
     return any(order.get(name, earliest) >= earliest for name in record.affected_silicon_revisions)
+
+
+def _lowest_from(info, value: str):
+    """The lowest revision of ``info`` at or after a 'vM.X' minimum that is not
+    itself a revision name (CONFIG_ESP_REV_MIN_FULL=3 on a chip whose first
+    revision is v0.4), or None."""
+    m = re.fullmatch(r"v(\d+)\.(\d+)", value)
+    if not m:
+        return None
+    floor = (int(m.group(1)), int(m.group(2)))
+    for r in info.revisions:
+        v = re.fullmatch(r"v(\d+)\.(\d+)", r.name)
+        if v and (int(v.group(1)), int(v.group(2))) >= floor:
+            return r
+    return None
 
 
 def _project_root(path: str) -> Path:
@@ -263,6 +294,11 @@ def _project_root(path: str) -> Path:
 
 def _project_files(root: Path) -> Iterable[tuple[str, str]]:
     """(path relative to root, format) for each project file found, in a stable order."""
+    return _walk(root)[0]
+
+
+def _walk(root: Path) -> tuple[list[tuple[str, str]], bool]:
+    """The project files found, and whether the walk stopped at MAX_ENTRIES."""
     seen = 0
     found: list[tuple[str, str]] = []
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
@@ -270,7 +306,7 @@ def _project_files(root: Path) -> Iterable[tuple[str, str]]:
         depth = len(here.relative_to(root).parts)
         seen += len(dirnames) + len(filenames)
         if seen > MAX_ENTRIES:
-            break
+            return found, True
         dirnames[:] = sorted(
             d for d in dirnames
             if d not in SKIP_DIRS and depth < MAX_DEPTH and not (here / d).is_symlink()
@@ -285,7 +321,7 @@ def _project_files(root: Path) -> Iterable[tuple[str, str]]:
             if full.stat().st_size > MAX_FILE_BYTES:
                 continue
             found.append((full.relative_to(root).as_posix(), kind))
-    return found
+    return found, False
 
 
 def _kind(here: Path, name: str) -> str | None:
@@ -382,30 +418,82 @@ def _ioc_peripheral(ip: str) -> str | None:
 
 
 def _read_platformio(root: Path, rel: str) -> list[Target]:
-    parser = configparser.ConfigParser(interpolation=None, strict=False)
+    # PlatformIO allows "board = nucleo_f401re ; my board": an inline comment
+    # after whitespace. It has no %-interpolation; ${section.option} is read below.
+    parser = configparser.ConfigParser(
+        interpolation=None, strict=False, inline_comment_prefixes=(";",)
+    )
     text = _read(root, rel)
     try:
         parser.read_string(text)
     except configparser.Error as exc:
         return [Target(rel, "platformio", None, notes=[f"platformio.ini could not be read: {exc}"])]
-    common = parser["env"] if parser.has_section("env") else {}
     out = []
     for section in parser.sections():
         if not section.startswith("env:"):
             continue
-        env = parser[section]
-        mcu = env.get("board_build.mcu") or common.get("board_build.mcu")
-        board = env.get("board") or common.get("board")
-        t = Target(f"{rel} [{section}]", "platformio", mcu.strip() if mcu else None)
+        mcu = _pio_option(parser, section, "board_build.mcu")
+        board = _pio_option(parser, section, "board")
+        t = Target(f"{rel} [{section}]", "platformio", mcu or None)
         key = "board_build.mcu" if mcu else "board"
-        t.line = _ini_line(text, section if env.get(key) else "env", key)
+        t.line = _ini_line(text, _pio_owner(parser, section, key), key)
         if not mcu:
             if board:
-                t.board = (board.strip(), "platformio")
+                t.board = (board, "platformio")
             else:
                 t.notes.append("No board or board_build.mcu. " + ASK_NOTE)
         out.append(t)
     return out
+
+
+_PIO_VAR = re.compile(r"\$\{([^}.]+)\.([^}]+)\}")
+
+
+def _pio_sections(parser: configparser.ConfigParser, section: str, depth: int = 0) -> list[str]:
+    """``section``, then the sections it ``extends`` (in order, recursively), then [env]."""
+    out = [section]
+    if depth < 8 and parser.has_option(section, "extends"):
+        for base in parser.get(section, "extends").replace("\n", ",").split(","):
+            base = base.strip()
+            if base and parser.has_section(base) and base not in out:
+                out += [s for s in _pio_sections(parser, base, depth + 1) if s not in out]
+    if parser.has_section("env") and "env" not in out:
+        out.append("env")
+    return out
+
+
+def _pio_owner(parser: configparser.ConfigParser, section: str, key: str) -> str:
+    """The section whose own ``key`` line ``section`` uses."""
+    for s in _pio_sections(parser, section):
+        if parser.has_option(s, key):
+            return s
+    return section
+
+
+def _pio_option(parser: configparser.ConfigParser, section: str, key: str) -> str | None:
+    """``key`` of an [env:...] as PlatformIO reads it: from the section, the sections
+    it extends or [env], with ${section.option} and ${this.option} filled in."""
+    owner = _pio_owner(parser, section, key)
+    if not parser.has_option(owner, key):
+        return None
+    value = parser.get(owner, key)
+    for _ in range(8):
+        if "${" not in value:
+            break
+
+        def fill(m: re.Match[str]) -> str:
+            sec, opt = m.group(1).strip(), m.group(2).strip()
+            if sec == "sysenv":
+                return m.group(0)
+            if sec == "this":
+                return _pio_option(parser, section, opt) or ""
+            if parser.has_option(sec, opt):
+                return parser.get(sec, opt)
+            return ""
+
+        value = _PIO_VAR.sub(fill, value)
+    value = value.strip()
+    return value or None
 
 
 def _ini_line(text: str, section: str, key: str) -> int | None:
@@ -433,12 +521,13 @@ def _read_sdkconfig(root: Path, rel: str) -> list[Target]:
     t = Target(rel, "esp-idf", target, line=_line_of(text, "CONFIG_IDF_TARGET"))
     rev = kv.get("CONFIG_ESP_REV_MIN_FULL")
     if rev and rev.isdigit():
-        # The lowest revision the build runs on (ESP-IDF's MXX form, 301 = v3.1),
-        # not the revision of a given chip.
-        t.revision = rev
+        # The lowest revision the build runs on, always in ESP-IDF's MXX form
+        # (301 = v3.1, 3 = v0.3, 0 = v0.0), not the revision of a given chip.
+        n = int(rev)
+        t.revision = f"v{n // 100}.{n % 100}"
         t.revision_note = (
-            f"CONFIG_ESP_REV_MIN_FULL={rev}: the build runs on this revision or later, so errata "
-            "fixed before it are left out."
+            f"CONFIG_ESP_REV_MIN_FULL={rev} ({t.revision}): the build runs on this revision or "
+            "later, so errata fixed before it are left out."
         )
     for option, names in SDKCONFIG_PERIPHERALS.items():
         if kv.get(option) == "y":
@@ -459,7 +548,8 @@ def _read_zephyr(root: Path, rel: str) -> list[Target]:
     chip = None
     notes = []
     found_at = None
-    dot_config = _safe_file(root, folder / "build" / "zephyr" / ".config")
+    build = _zephyr_build(root, folder)
+    dot_config = _safe_file(root, build / ".config") if build is not None else None
     if dot_config is not None:
         built_text = dot_config.read_text(encoding="utf-8", errors="replace")
         built = _key_values(built_text)
@@ -469,7 +559,10 @@ def _read_zephyr(root: Path, rel: str) -> list[Target]:
         kv = {**built, **kv}
     board = _cmake_board(root, folder) if chip is None else None
     if chip is None and not board:
-        notes.append("No build/zephyr/.config, so the chip is unknown: build once or pass the part number. " + ASK_NOTE)
+        notes.append(
+            "No build/zephyr/.config (or build/<app>/zephyr/.config with sysbuild), so the chip "
+            "is unknown: build once or pass the part number. " + ASK_NOTE
+        )
     t = Target(rel, "zephyr", chip, notes=notes)
     if board:
         t.board = (board[0], "zephyr")
@@ -478,7 +571,7 @@ def _read_zephyr(root: Path, rel: str) -> list[Target]:
     for option, names in ZEPHYR_PERIPHERALS.items():
         if kv.get(option) == "y":
             t.peripherals.extend(names)
-    for name in _devicetree_okay(root, folder):
+    for name in _devicetree_okay(root, folder, build):
         if name not in t.peripherals:
             t.peripherals.append(name)
     return [t]
@@ -488,16 +581,48 @@ _DT_NODE = re.compile(r"(&?[A-Za-z_][\w,.-]*)(?:@[0-9a-fA-F]+)?\s*(?::\s*[\w,.-]
 _DT_OKAY = re.compile(r'^\s*status\s*=\s*"okay"\s*;', re.M)
 
 
-def _devicetree_okay(root: Path, folder: Path) -> list[str]:
+# Images that sysbuild builds beside the application: bootloaders and the
+# network-core firmware of nRF Connect SDK, not the user's own application.
+_SYSBUILD_OTHER_IMAGES = frozenset(
+    {"mcuboot", "b0", "b0n", "s0", "s1", "hci_ipc", "ipc_radio", "empty_net_core",
+     "multiprotocol_rpmsg", "rpc_host", "802154_rpmsg", "_sysbuild"}
+)
+
+
+def _zephyr_build(root: Path, folder: Path) -> Path | None:
+    """The ``zephyr`` folder of the application's build: ``build/zephyr`` or, with
+    sysbuild (nRF Connect SDK 2.7 and later), ``build/<app>/zephyr``, where <app>
+    is the project folder's name or the only image that is not a bootloader or
+    network-core image."""
+    build = folder / "build"
+    if _safe_file(root, build / "zephyr" / ".config") is not None:
+        return build / "zephyr"
+    named = build / folder.name / "zephyr"
+    if _safe_file(root, named / ".config") is not None:
+        return named
+    if build.is_dir() and not build.is_symlink():
+        images = [
+            d / "zephyr"
+            for d in sorted(build.iterdir())
+            if d.is_dir() and not d.is_symlink() and d.name not in _SYSBUILD_OTHER_IMAGES
+            and _safe_file(root, d / "zephyr" / ".config") is not None
+        ]
+        if len(images) == 1:
+            return images[0]
+    return None
+
+
+def _devicetree_okay(root: Path, folder: Path, build: Path | None = None) -> list[str]:
     """Peripheral names of the devicetree nodes with status = "okay".
 
     Read from the project's overlays (``*.overlay``, ``boards/*.overlay``) and,
-    once built, ``build/zephyr/zephyr.dts``. A node counts when its own name or
+    once built, ``zephyr.dts`` of the build (``build/zephyr`` or, with
+    sysbuild, ``build/<app>/zephyr``). A node counts when its own name or
     label, without its instance number, is a peripheral name of the vocabulary
     (``i2c0``, ``&uart1``, ``spi@40003000`` with label ``spi1``).
     """
     files = sorted(folder.glob("*.overlay")) + sorted((folder / "boards").glob("*.overlay"))
-    files.append(folder / "build" / "zephyr" / "zephyr.dts")
+    files.append((build or folder / "build" / "zephyr") / "zephyr.dts")
     names: list[str] = []
     for f in files:
         safe = _safe_file(root, f)
