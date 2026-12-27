@@ -25,7 +25,7 @@ cores: null
 id_source:
   location: Package marking or FICR INFO.VARIANT
   field: Build code, first letter (hardware version)
-  notes: FICR INFO.VARIANT (0x10000104) holds four ASCII characters; the nRF52810-PS enumeration (AAE0 = 0x41414530) puts the hardware version letter, the build code's first character, in bits 15:8. Revision 1 parts also carry build codes Bx0 (QFAA) and Cx0 (QCAA), which read B or C.
+  notes: FICR INFO.VARIANT (0x10000104) holds four ASCII characters; the nRF52810-PS enumeration (AAE0 = 0x41414530) puts the hardware version letter, the build code's first character, in bits 15:8. Revision 1 parts also read B (QFAA) or C (QCAA); the code has a macro for each.
   read:
     address: "0x10000104"
     width: 32

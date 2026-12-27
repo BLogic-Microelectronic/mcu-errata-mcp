@@ -2048,6 +2048,6 @@ Needs human: no
 ### B-193 · 2026-12-27 · fyi · open
 Summary: get_revision_check now reads FICR INFO.VARIANT on nRF52805, nRF52810, nRF52811 and nRF52832; nRF52820, nRF52833 and nRF52840 stay no_verified_register.
 - Read: INFO.VARIANT at 0x10000104, bits 15:8, from each chip's Product Specification, chapter "FICR", register INFO.VARIANT (`read_source` nRF528xx-PS). The web edition of the PS numbers no sections, so the section field names the chapter and the register. The PS enumeration (for example nRF52832 AAG0 = 0x41414730) shows that the build code's hardware version letter sits in bits 15:8. The generated macros are the letter's ASCII code (revision 3 of nRF52832 = 'G' = 0x47).
-- nRF52810 revision 1 also ships with build codes Bx0 (QFAA) and Cx0 (QCAA); the map's value for it is A, so code that reads B or C finds no macro. The map's id_source note says so.
+- nRF52810 revision 1 also ships with build codes Bx0 (QFAA) and Cx0 (QCAA) (other_id_values B and C); the code gets a macro for each (`..._REV_1_B`, `..._REV_1_C`).
 - Not verified, no code: nRF52820, nRF52833 and nRF52840. Their PS FICR page describes INFO.VARIANT as "last two letters of Package Variant and first two characters of Build Code, encoded in ASCII" but lists no values and gives no byte order, so the bits that hold the letter are not stated in the PS. Their compatibility matrices give build codes only. Taking the byte order from another chip's PS would be inference.
 Needs human: no

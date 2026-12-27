@@ -148,6 +148,13 @@ def c_code(info: ChipInfo) -> str:
             continue
         seen.add(name)
         lines.append(f"#define {name} 0x{v:X}UL")
+        # P15: other values that also read as this revision get a macro each.
+        for other in r.other_id_values:
+            ov = _value(m, other)
+            oname = f"{name}_{_ident(other)}"
+            if ov is not None and oname not in seen:
+                seen.add(oname)
+                lines.append(f"#define {oname} 0x{ov:X}UL")
     lines += [
         "",
         f"static inline uint32_t {fn}(void)",

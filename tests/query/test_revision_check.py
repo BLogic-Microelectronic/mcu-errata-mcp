@@ -145,6 +145,8 @@ def test_nrf52_reads_the_info_variant_letter(dataset, chip, doc, values):
     key = "MCU_ERRATA_" + chip.upper()
     for name, value in values.items():
         assert f"#define {key}_REV_{name} 0x{value:X}UL" in code
+    if chip == "nRF52810":  # revision 1 also reads B (QFAA) or C (QCAA), P15
+        assert f"#define {key}_REV_1_B 0x42UL" in code and f"#define {key}_REV_1_C 0x43UL" in code
 
 
 @pytest.mark.parametrize("chip", ["nRF52820", "nRF52833", "nRF52840"])
