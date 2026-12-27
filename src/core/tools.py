@@ -17,7 +17,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from .errors import McuErrataMcpError
 from .loader import ErrataDataset
 from .models import ChipInfo, ErrataRecord, IdEncoding
-from .resolve import read_revision, record_applies_to_part, resolve_chip
+from .resolve import read_revision, record_applies_to_part, resolve_chip, series_note
 from .schemas import GetErrataAnswer, GetWorkaroundAnswer, ListChipsAnswer
 from .vocabulary import canonical_peripheral
 
@@ -144,6 +144,8 @@ def make_core_tools(dataset: ErrataDataset) -> dict[str, Callable[..., Any]]:
             "errata": [_short_entry(r) if short else _entry(r) for r in records],
         }
         notes = []
+        if (series := series_note(dataset, chip, info)) is not None:
+            notes.append(series)
         if reading and reading.note:
             notes.append(reading.note)
         if rev is None:

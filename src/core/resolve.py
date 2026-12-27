@@ -413,6 +413,17 @@ def resolve_chip(
             for p in c.part_numbers
         ):
             raise ChipNotCoveredError(query, series, known)
+        # A series name shorter than every stored part number ("STM32WB55" of
+        # STM32WB55Cx/Rx/Vx, "MCXN947" of MCXN947VDFT, "RP2354" of RP2354A/B)
+        # names one group when all the parts it starts are in that group.
+        # The name must end where the part numbers' digits end ("RP2350" of
+        # RP2350A, not "FK4" of FK405xx), so it names a series, not a family
+        # that may hold parts without data.
+        prefixed = {
+            c.key: c for c in chips if any(_series_of(q, p) for p in c.part_numbers)
+        }
+        if len(prefixed) == 1:
+            return next(iter(prefixed.values()))
         family = [c for c in chips if cq in _family_names(c.family)]
         if family:
             raise FamilyNameError(
@@ -446,6 +457,31 @@ def resolve_chip(
     return winners[0]
 
 
+def series_note(dataset: ErrataDataset, query: str, chip: ChipInfo) -> str | None:
+    """A note for an answer whose chip name was not one part number of ``chip``.
+
+    resolve_chip answers a series or family name ("STM32WB55", "RP2350") with
+    the one chip group that holds every part it names; the note says which
+    parts that group covers, so the answer is not read as covering others.
+    None when the name matched a stored part number or a board.
+    """
+    q = query.strip().upper().replace("+", "PLUS")
+    if not q or any(part_matches(q, p) for p in chip.part_numbers):
+        return None
+    if dataset.boards_named(query) or _device_id_query(q) is not None:
+        return None
+    named = [p for p in chip.part_numbers if _series_of(q, p)] or list(chip.part_numbers)
+    return (
+        f"'{query.strip()}' is not one part number; the parts with data that it names are all "
+        f"in one chip group, so this answer is for that group: {', '.join(named)}"
+        + (
+            f" (the group also covers {len(chip.part_numbers) - len(named)} other parts)."
+            if len(named) < len(chip.part_numbers)
+            else "."
+        )
+    )
+
+
 def record_applies_to_part(record: ErrataRecord, query: str, chip: ChipInfo) -> bool:
     """False if ``record`` covers only some parts of ``chip`` and ``query`` names another one.
 
@@ -460,6 +496,21 @@ def record_applies_to_part(record: ErrataRecord, query: str, chip: ChipInfo) -> 
     if any(part_matches(q, p) or _leading_part_of(q, p) for p in record.part_numbers):
         return True
     return not any(part_matches(q, p) for p in chip.part_numbers)
+
+
+def _series_of(query: str, pattern: str) -> bool:
+    """True if ``query`` is the series part of ``pattern``: its start, ending in a
+    digit where the pattern goes on with a letter ("STM32WB55" of "STM32WB55Cx",
+    "RP2350" of "RP2350A"), so only package or variant letters are left open."""
+    q = query.upper()
+    return (
+        bool(q)
+        and q[-1].isdigit()
+        and len(q) < len(pattern)
+        and pattern[len(q)].isalpha()
+        and pattern[len(q)] != "x"
+        and _leading_part_of(q, pattern)
+    )
 
 
 def _leading_part_of(query: str, pattern: str) -> bool:
