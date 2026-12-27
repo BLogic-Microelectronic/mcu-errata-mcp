@@ -18,7 +18,7 @@ id_source:
   location: DBGMCU_IDCODE
   field: REV_ID
   notes: >-
-    REV_ID is bits 15:0 of DBGMCU_IDCODE (ES0340 Table 2, note 2). The register
+    REV_ID field of DBGMCU_IDCODE (ES0340 Table 2, note 2); its [15:0] there is the field's width, not its bit position, which is not given here (no reference manual read). The register
     is readable only in debug mode; user software reads 0 (ES0340 section 2.2.2).
 revisions:
   - name: "Z"

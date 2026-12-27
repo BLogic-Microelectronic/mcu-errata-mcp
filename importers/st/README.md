@@ -1337,7 +1337,8 @@ needs its columns added to `COLUMNS`.
   `-x8.yaml` (B/1/2 = 0x2000) and `-xc.yaml` (A/1 = 0x1000).
 - The three maps mark `id_source` unverified: ES0219 note 2 calls REV_ID
   bits 5:0 of a fuse read through BSEC, unlike every other STM32F0 sheet,
-  which gives bits 15:0 of the DBGMCU_IDCODE register. The REV_ID values
+  which calls REV_ID a 16-bit field (REV_ID[15:0]) of the DBGMCU_IDCODE
+  register. The REV_ID values
   themselves are clear. The ST budget in
   `tests/query/test_unverified_budget.py` rises from 2 to 5 for this, as
   agent B asked in B-110.
