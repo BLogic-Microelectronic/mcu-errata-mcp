@@ -23,6 +23,13 @@ Technical Reference Manual (register summary offset plus eFuse controller
 base), with the manual as `read_source`. A target that has no entry there gets
 no read; the file's header says why for ESP32-C2, -P4 and -S31.
 
+`esp_idf_efuse.yaml` pins, for one ESP-IDF commit, each target's eFuse base
+address, register offsets and chip version fields; `esp_idf_efuse.py --idf
+PATH` writes it from an ESP-IDF checkout. `tests/query/test_esp_idf_efuse.py`
+checks every address and bit of the revision maps' `read_bits` against it, with
+no network. To move to a newer ESP-IDF, check out that commit, rerun the
+script and read the test's failures.
+
 Vendor text is never copied into the output. Each editorial entry records the
 SHA-256 of the source file it was written against (`reviewed_source`). If the
 vendor edits that file, the run reports the entry as **STALE**.

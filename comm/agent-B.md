@@ -2076,3 +2076,10 @@ Summary: ESP32-S3 get_revision_check now has ESP-IDF's v0.0 exception (is_eco0),
 - Fields, from components/soc/esp32s3/register/soc/efuse_reg.h and efuse_struct.h: WAFER_VERSION_MINOR_LO SYS_3[20:18], BLK_VERSION_MINOR SYS_3[26:24], BLK_VERSION_MAJOR SYS_PART1_DATA4[1:0] (0x6000706C).
 - The ESP32-S3 map's read_source is now ESP-IDF-esp32s3 (same addresses as TRM v1.8).
 Needs human: no
+
+### B-197 · 2026-12-27 · fyi · open
+Summary: A test now compares every Espressif read_bits address and bit with ESP-IDF's register headers, pinned to ESP-IDF 8b02bb0 in importers/espressif/esp_idf_efuse.yaml; the ESP32-S2 map moved to ESP-IDF's PeriBUS1 base.
+- importers/espressif/esp_idf_efuse.py --idf PATH writes the file: eFuse base (reg_base.h), register offsets and WAFER_VERSION/CHIP_VER_REV/BLK_VERSION fields (efuse_reg.h), ESP32 SYSCON_DATE_REG. tests/query/test_esp_idf_efuse.py checks that each map reads exactly ESP-IDF's chip version bits at ESP-IDF's addresses, and the ESP32-S3 exception fields.
+- ESP32-S2: TRM Table 4.4-1 gives two bases, PeriBUS1 0x3F41A000 and PeriBUS2 0x6001A000; ESP-IDF uses PeriBUS1, so the map does too (0x3F41A050, 0x3F41A054).
+- Errata register names that differ from ESP-IDF's are listed in the test (ESP32 RDATA3/RDATA5 without _REG, APB_CTRL_DATE = SYSCON_DATE_REG; C2 and P4, see B-198).
+Needs human: no
