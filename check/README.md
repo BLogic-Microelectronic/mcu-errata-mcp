@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: BLogic-Microelectronic/mcu-errata-mcp/check@main
+      - uses: BLogic-Microelectronic/mcu-errata-mcp/check@v1
         with:
           path: firmware            # project folder; default: the repository root
           fail-on: data_corruption  # default never: only warn
@@ -47,5 +47,5 @@ needs no token. The same command runs locally:
 # --format: text (default), markdown, or github (annotations and job summary)
 # --fail-on: never (default), errata, or an impact level (exit code 1 when one is listed)
 # --comment FILE: also write the pull request comment (high-impact errata) to FILE
-uvx --from git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp mcu-errata-mcp-check path/to/project
+uvx --from mcu-errata-mcp mcu-errata-mcp-check path/to/project
 ```
