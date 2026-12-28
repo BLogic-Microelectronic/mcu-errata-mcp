@@ -78,11 +78,15 @@ jobs:
         run: uv sync --locked
       # Start-up is measured the way users run the server: from the built
       # wheel, which carries the prebuilt data index (src/core/index.py).
+      # The wheel is built from the sdist, as `uv build` does for a release.
       - name: Build and install the wheel
         run: |
-          uv build --wheel -o "$RUNNER_TEMP/wheel"
+          uv build -o "$RUNNER_TEMP/wheel"
           uv venv "$RUNNER_TEMP/wheel-venv"
           uv pip install --python "$RUNNER_TEMP/wheel-venv/bin/python" "$RUNNER_TEMP"/wheel/*.whl
+      # PyPI shows the long description without the repository's other files.
+      - name: Check the long description has no relative links
+        run: python3 -I src/core/pypi_readme.py "$RUNNER_TEMP"/wheel/*.whl "$RUNNER_TEMP"/wheel/*.tar.gz
       - name: Check tools/list, list_chips pages and start-up time
         env:
           MCU_ERRATA_MCP_WHEEL_PYTHON: ${{ runner.temp }}/wheel-venv/bin/python
