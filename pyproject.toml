@@ -2,7 +2,9 @@
 name = "mcu-errata-mcp"
 version = "0.1.0.dev0"
 description = "Machine-readable MCU silicon errata, served to AI coding agents over MCP."
-readme = "README.md"
+# The README is the long description; setup.py makes its relative links into
+# GitHub addresses, since PyPI has none of the other files.
+dynamic = ["readme"]
 # The code is Apache-2.0; the bundled errata data is CC-BY-4.0, and the
 # Espressif data (from esp-chip-errata) CC-BY-SA-4.0.
 license = "Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0"
