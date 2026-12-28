@@ -54,6 +54,7 @@ jobs:
     # suite also runs on Windows (review of main e4cdbe9e, item 8).
     name: Tests (Windows, Python 3.13)
     runs-on: windows-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -62,7 +63,8 @@ jobs:
       - name: Install
         run: uv sync --locked
       - name: Run tests
-        run: uv run pytest -q
+        # A test that runs over 5 minutes prints every thread's traceback.
+        run: uv run pytest -q -o faulthandler_timeout=300 --durations=15
 
   performance:
     name: Performance budget
