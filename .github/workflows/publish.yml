@@ -1,0 +1,69 @@
+name: Publish to PyPI
+
+# When a release is published, build the sdist and the wheel with `uv build`
+# and upload them to PyPI by trusted publishing: PyPI accepts the upload from
+# this workflow and the "pypi" environment, so the repository holds no token.
+# The job stops before building if the release tag is not the version in
+# pyproject.toml (with or without a leading "v").
+#
+# Set up once on PyPI (project mcu-errata-mcp, Publishing): owner
+# BLogic-Microelectronic, repository mcu-errata-mcp, workflow publish.yml,
+# environment pypi. On GitHub: an environment named "pypi".
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build the sdist and the wheel
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: Check the tag is the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "::error::release tag $TAG is not the version in pyproject.toml ($version)"
+            exit 1
+          fi
+          echo "tag $TAG, version $version"
+      # MCU_ERRATA_MCP_REF: the README links in the long description point at
+      # the files as they are at this tag (setup.py, src/core/pypi_readme.py).
+      - name: Build
+        env:
+          MCU_ERRATA_MCP_REF: ${{ github.event.release.tag_name }}
+        run: uv build -o dist
+      - name: Check the long description has no relative links
+        run: python3 -I src/core/pypi_readme.py dist/*.whl dist/*.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Upload to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/mcu-errata-mcp/
+    permissions:
+      id-token: write  # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
