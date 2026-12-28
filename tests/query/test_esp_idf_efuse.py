@@ -15,7 +15,7 @@ import yaml
 from mcu_errata_mcp.core import load_dataset
 
 IDF = yaml.safe_load(
-    (Path(__file__).resolve().parents[2] / "importers" / "espressif" / "esp_idf_efuse.yaml").read_text()
+    (Path(__file__).resolve().parents[2] / "importers" / "espressif" / "esp_idf_efuse.yaml").read_text(encoding="utf-8")
 )
 # Where an errata document names a register differently from ESP-IDF.
 ALIASES = {

@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -58,6 +59,18 @@ CLAUDE_TOOLS = (
     "mcp__mcu-errata-mcp__get_errata",
     "mcp__mcu-errata-mcp__get_workaround",
 )
+
+
+def split_command(command: str) -> list[str]:
+    """Split a --cmd-with/--cmd-without string into argv.
+
+    POSIX rules read a backslash as an escape, which breaks a Windows path
+    ("C:\\Python\\python.exe"); on Windows the string is split the Windows
+    way and quotes around a part are dropped.
+    """
+    if os.name != "nt":
+        return shlex.split(command)
+    return [p[1:-1] if len(p) > 1 and p[0] == p[-1] and p[0] in "\"'" else p for p in shlex.split(command, posix=False)]
 
 
 @dataclass(frozen=True)
@@ -232,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
                     template = (
                         args.cmd_with if condition == "with" else args.cmd_without
                     )
-                    cmd = shlex.split(template.format(mcp_config=config.resolve()))
+                    cmd = split_command(template.format(mcp_config=config.resolve()))
                 else:
                     cmd = claude_command(
                         condition == "with", config.resolve(), empty.resolve()

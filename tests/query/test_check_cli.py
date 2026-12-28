@@ -29,7 +29,7 @@ def test_github_format_writes_annotations_and_summary(tmp_path, monkeypatch, cap
     out = capsys.readouterr().out
     assert "::notice file=" in out and "platformio.ini,title=mcu-errata-mcp::esp32s3" in out
     assert "::warning file=" in out  # the uno board has no chip here
-    assert "Silicon errata to check" in summary.read_text()
+    assert "Silicon errata to check" in summary.read_text(encoding="utf-8")
 
 
 def test_an_unsupported_folder_says_so(capsys):
@@ -40,7 +40,7 @@ def test_an_unsupported_folder_says_so(capsys):
 def test_comment_lists_high_impact_errata_most_severe_first(tmp_path, capsys):
     out = tmp_path / "comment.md"
     assert check_cli.main([str(PROJECTS / "zephyr-nrf52840"), "--comment", str(out)]) == 0
-    text = out.read_text()
+    text = out.read_text(encoding="utf-8")
     assert text.startswith(check_cli.COMMENT_MARKER)
     levels = [line.split("**")[1] for line in text.splitlines() if line.startswith("- **")]
     assert levels and all(level in check_cli.HIGH_IMPACT for level in levels)
@@ -71,7 +71,7 @@ def test_fail_on_an_impact_level_counts_that_level_and_worse(level):
 def test_action_inputs_reach_the_script_as_environment():
     import yaml
 
-    action = yaml.safe_load((Path(__file__).resolve().parents[2] / "check" / "action.yml").read_text())
+    action = yaml.safe_load((Path(__file__).resolve().parents[2] / "check" / "action.yml").read_text(encoding="utf-8"))
     assert set(action["inputs"]) == {"path", "fail-on", "comment", "github-token"}
     for step in action["runs"]["steps"]:
         assert "${{ inputs." not in step.get("run", "")
@@ -90,7 +90,7 @@ def test_comment_counts_errata_whose_impact_is_not_stated(tmp_path):
     assert blank, "the C031 fixture should list errata with no stated impact"
     out = tmp_path / "comment.md"
     check_cli.main([str(project), "--comment", str(out)])
-    text = out.read_text()
+    text = out.read_text(encoding="utf-8")
     assert f"{blank} of them have no impact stated" in text
     assert "is high-impact." not in text
 

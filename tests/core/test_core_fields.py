@@ -20,7 +20,7 @@ def ds():
 
 @pytest.mark.parametrize("path", MAPS, ids=lambda p: p.relative_to(DATA).as_posix())
 def test_cores_set_or_unverified(path):
-    doc = yaml.safe_load(path.read_text())
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert "cores" in doc, "every revision map says which cores its document names (null if none)"
     unverified = set(doc.get("unverified_fields", ()))
     assert not unverified & {"cores", "core_revisions"}

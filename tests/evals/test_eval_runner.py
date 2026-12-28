@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import shlex
 import sys
 from pathlib import Path
@@ -49,20 +50,20 @@ def test_gemini_homes_differ_only_in_the_server(tmp_path):
         (without_cmd, "gemini-home-without", []),
     ):
         gdir = tmp_path / "homes" / name / ".gemini"
-        doc = json.loads((gdir / "settings.json").read_text())
+        doc = json.loads((gdir / "settings.json").read_text(encoding="utf-8"))
         # The user's own MCP servers are not carried over; the sign-in is.
         assert sorted(doc["mcpServers"]) == servers
         assert doc["security"] == {"auth": {"selectedType": "oauth-personal"}}
         assert (gdir / "oauth_creds.json").is_symlink()
         assert (gdir / "oauth_creds.json").resolve() == (user / "oauth_creds.json").resolve()
-        policy = (gdir / "policies" / "mcu-errata-eval.toml").read_text()
+        policy = (gdir / "policies" / "mcu-errata-eval.toml").read_text(encoding="utf-8")
         assert 'toolName = ["google_web_search", "web_fetch"]' in policy
         assert 'decision = "deny"' in policy
         assert shlex.split(cmd) == [
             "env", f"GEMINI_CLI_HOME={(tmp_path / 'homes' / name).resolve()}",
             "gemini", "--model", "gemini-2.5-pro", "--output-format", "text", "--skip-trust",
         ]
-    server = json.loads((tmp_path / "homes" / "gemini-home-with" / ".gemini" / "settings.json").read_text())
+    server = json.loads((tmp_path / "homes" / "gemini-home-with" / ".gemini" / "settings.json").read_text(encoding="utf-8"))
     server = server["mcpServers"]["mcu-errata-mcp"]
     assert server["trust"] is True
     assert server["args"] == ["run", "--project", str(REPO), "mcu-errata-mcp"]
@@ -72,7 +73,10 @@ def test_gemini_settings_prints_run_py_flags(tmp_path, capsys):
     assert gemini.main(["--gemini-model", "gemini-2.5-pro", "--home-root", str(tmp_path)]) == 0
     argv = shlex.split(capsys.readouterr().out)
     assert argv[0] == "--cmd-with" and argv[2] == "--cmd-without"
-    assert "gemini-home-with " in argv[1] and "gemini-home-without " in argv[3]
+    # The home folders are the GEMINI_CLI_HOME of each command (quoted on
+    # Windows, where the path has backslashes).
+    assert re.search(r"gemini-home-with\b(?!out)", argv[1])
+    assert re.search(r"gemini-home-without\b", argv[3])
 
 
 def test_resume_keeps_saved_answers_and_calls_no_agent(tmp_path):
@@ -86,10 +90,10 @@ def test_resume_keeps_saved_answers_and_calls_no_agent(tmp_path):
             "--cmd-with", "false", "--cmd-without", "false"]
     # Without --resume the agent ("false") is called and the run stops.
     assert run.main(args) == 3
-    first = json.loads((tmp_path / "run.json").read_text())
+    first = json.loads((tmp_path / "run.json").read_text(encoding="utf-8"))
     assert run.main(args + ["--resume"]) == 0
-    assert json.loads((tmp_path / "run.json").read_text()) == first
-    results = json.loads((tmp_path / "results.json").read_text())
+    assert json.loads((tmp_path / "run.json").read_text(encoding="utf-8")) == first
+    results = json.loads((tmp_path / "results.json").read_text(encoding="utf-8"))
     assert len(results) == 10 and all(r["passed"] is None for r in results)
 
 def test_resume_refuses_another_model(tmp_path):

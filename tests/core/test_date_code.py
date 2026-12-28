@@ -46,7 +46,7 @@ def dataset():
 
 def _edit_first(data_dir: Path, date_code) -> list[str]:
     path = data_dir / ERRATA_FILE
-    doc = yaml.safe_load(path.read_text())
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     doc["records"][0]["date_code"] = date_code
     path.write_text(yaml.safe_dump(doc, sort_keys=False))
     with pytest.raises(DataValidationError) as exc:
@@ -56,7 +56,7 @@ def _edit_first(data_dir: Path, date_code) -> list[str]:
 
 def test_fixture_record_takes_a_date_code(data_copy):
     path = data_copy / ERRATA_FILE
-    doc = yaml.safe_load(path.read_text())
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     doc["records"][0]["date_code"] = {
         "format": "YWW",
         "before": "621",

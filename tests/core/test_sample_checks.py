@@ -42,7 +42,7 @@ def test_there_is_at_least_one_report():
 
 @pytest.mark.parametrize("path", REPORTS, ids=lambda p: p.name)
 def test_report_agrees_with_the_data(path):
-    report = yaml.safe_load(path.read_text())
+    report = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert _module().problems(report, _files()) == []
 
 
