@@ -11,7 +11,8 @@ the pull request with the details.
 - Peripheral names with an instance number, port or pin (`I2C1`, `USART2`,
   `HRTIM1`, `GPIOA`, `PA8`) are read as their block, and vendor names
   (`uarte`, `gpdma`, `lpi2c`, `flexcan`, `ctimer`, `ta`, `tb`, `ssi`, `timg`,
-  `tima`, `pmm`, `ucs`, `usci`, `eusci`) are understood. A name that is not
+  `tima`, `pmm`, `ucs`, `usci`, `eusci`) are understood; MSP430's `UCAx` is
+  read as usart and spi, `UCBx` as spi and i2c. A name that is not
   understood gets `peripheral_recognized: false`, never "no errata" (#475).
 - A series name whose parts with data are all in one chip group (`RP2350`,
   `STM32WB55`, `MCXN947`) resolves to that group, with a note naming the

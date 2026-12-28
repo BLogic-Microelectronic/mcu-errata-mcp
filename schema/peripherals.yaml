@@ -14,7 +14,8 @@
 # read_peripheral_name): an instance number is dropped ("I2C1", "USART2",
 # "HRTIM1", "GPIO36" are i2c, usart, timer, gpio), GPIO ports and pins
 # ("GPIOA", "PA8") are gpio, and TI's USCI and eUSCI blocks are read as the
-# serial interfaces they hold (usart, spi, i2c).
+# serial interfaces they hold (usart, spi, i2c): a type A module ("UCA0") is
+# usart and spi, a type B module ("UCB0") spi and i2c.
 
 adc: [saadc]
 apm: [pms]

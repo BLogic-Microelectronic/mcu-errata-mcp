@@ -46,11 +46,19 @@ class PeripheralVocabulary:
 
 # Names that cover several canonical peripherals: TI's USCI and eUSCI modules
 # are UART, SPI and I2C blocks in one, and MSP430 errata file them under those.
+# A module of a known type ("UCA0", "eUSCI_B1") is read more narrowly below.
 UMBRELLA_NAMES: Mapping[str, tuple[str, ...]] = MappingProxyType(
     {
         "usci": ("usart", "spi", "i2c"),
         "eusci": ("usart", "spi", "i2c"),
     }
+)
+
+# A USCI or eUSCI module of one type, as MSP430 code names it: type A modules
+# ("UCA0", "eUSCI_A1") are UART and SPI, type B ("UCB0", "USCI_B1") SPI and I2C.
+_USCI_TYPE_RE = re.compile(r"^(?:e?usci_?|uc)([ab])(\d*)$")
+_USCI_TYPES: Mapping[str, tuple[str, ...]] = MappingProxyType(
+    {"a": ("usart", "spi"), "b": ("spi", "i2c")}
 )
 
 # GPIO ports and pins: "gpioa", "gpio_b", "gpio36", "pa8", "pb12".
@@ -125,6 +133,10 @@ def read_peripheral_name(
         if found:
             how = "umbrella" if form in UMBRELLA_NAMES else "name"
             return PeripheralName(found, how, word)
+    usci = _USCI_TYPE_RE.match(word)
+    if usci:
+        how = "instance" if usci.group(2) else "umbrella"
+        return PeripheralName(_USCI_TYPES[usci.group(1)], how, word)
     if is_gpio_name(n):
         return PeripheralName(("gpio",), "instance", word)
     base = instance_base(n)
