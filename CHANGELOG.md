@@ -30,7 +30,10 @@ the pull request with the details.
 
 ### Data
 
-- 724 ST records have `impact` from their own errata sheet (#474).
+- 703 ST records have `impact` from their own errata sheet: 586
+  `data_corruption` and 117 `hang_or_reset` (#474, #483). A review of all
+  the records first set removed 21 where the word was the trigger rather
+  than the effect, and changed 10 to `hang_or_reset` (#483).
 - `data/boards.yaml` lists every PlatformIO board of the platforms read whose
   chip has data: 704 PlatformIO boards, from 121 (#479).
 
