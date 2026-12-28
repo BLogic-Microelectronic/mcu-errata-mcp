@@ -39,6 +39,10 @@ the pull request with the details.
 
 ### Package
 
+- `.github/workflows/publish.yml` uploads the package to PyPI when a release
+  is published: `uv build`, then trusted publishing from the `pypi`
+  environment, with no token. It stops if the release tag is not the version
+  in `pyproject.toml` (#PR).
 - `pyproject.toml` has `[project.urls]` and the licence expression
   `Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0`, since the package ships the
   CC-licensed data.
