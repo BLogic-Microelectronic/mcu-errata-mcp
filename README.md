@@ -175,24 +175,25 @@ page against the data on every run, so it does not go out of date.
 
 Requirements: [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer. You
 do not need to install Python yourself: when the system has no suitable
-version, `uvx` downloads one. The package is not on PyPI yet, so it runs
-straight from GitHub:
+version, `uvx` downloads one. The package is on PyPI:
 
 ```sh
-uvx --from git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp mcu-errata-mcp --help
+uvx mcu-errata-mcp --help
 ```
 
-This command connects to GitHub each time the server starts, to see whether
-the main branch moved, so it needs the network. To run without it, pin a
-commit: after the first run `uvx` starts the server from its cache, offline:
+After the first run `uvx` starts the server from its cache. To keep the data
+fixed, pin a version; the same `@<version>` works in every client config
+below, and `uvx mcu-errata-mcp@latest` moves to the newest release:
 
 ```sh
-uvx --from git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp@<commit> mcu-errata-mcp
+uvx mcu-errata-mcp@1.0.0
 ```
 
-`<commit>` is a full commit id from the repository's history. The same
-`@<commit>` works in every client config below. Pinning also keeps the data
-fixed until you move the pin.
+To run the code on the main branch before it is released:
+
+```sh
+uvx --from git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp mcu-errata-mcp
+```
 
 The server speaks MCP over stdio. Options: `--data-dir DIR` to serve another
 data directory (or set `MCU_ERRATA_MCP_DATA_DIR`), `--no-extensions` to load
@@ -206,7 +207,7 @@ package itself is now `mcu_errata_mcp`.
 ### Claude Code
 
 ```sh
-claude mcp add mcu-errata-mcp -- uvx --from git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp mcu-errata-mcp
+claude mcp add mcu-errata-mcp -- uvx mcu-errata-mcp
 ```
 
 Or share it with your team in the project's `.mcp.json`:
@@ -216,7 +217,7 @@ Or share it with your team in the project's `.mcp.json`:
   "mcpServers": {
     "mcu-errata-mcp": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp", "mcu-errata-mcp"]
+      "args": ["mcu-errata-mcp"]
     }
   }
 }
@@ -230,7 +231,7 @@ Add the same block to `.cursor/mcp.json` in the project, or to
 ### Other MCP clients
 
 Any client that can start a stdio server works: the command is `uvx` and the
-arguments are `--from git+https://github.com/BLogic-Microelectronic/mcu-errata-mcp mcu-errata-mcp`.
+argument is `mcu-errata-mcp`.
 From a local clone, `uv run mcu-errata-mcp` does the same.
 
 ### Make the agent use it
@@ -254,7 +255,7 @@ turns on to the job summary:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: BLogic-Microelectronic/mcu-errata-mcp/check@main
+- uses: BLogic-Microelectronic/mcu-errata-mcp/check@v1
   with:
     path: firmware      # default: the repository root
     fail-on: never      # or "errata": fail when any erratum is listed
@@ -660,8 +661,6 @@ confirm, and add the chip group to [docs/COVERAGE.md](docs/COVERAGE.md)
 - **Evals.** The behaviour eval run so far is a small, hand-picked set of
   tasks scored by text patterns, so it shows a direction rather than a
   measured rate. The pre-registered 40-task study has not been run yet.
-- **Install.** The package is installed from GitHub with `uvx`, as shown in
-  [Quick start](#quick-start).
 
 ## Disclaimer
 
