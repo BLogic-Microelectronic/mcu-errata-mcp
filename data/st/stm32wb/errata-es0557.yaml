@@ -151,7 +151,7 @@ records:
   trigger_conditions:
   - Stop 1 or Stop 2 entry
   - Temperature sensor channel and its ADC enabled
-  impact: data_corruption
+  impact: hang_or_reset
   workaround:
     status: available
     summary: Disable the ADC using the temperature sensor, or clear CH17SEL, before Stop.

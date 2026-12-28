@@ -2100,3 +2100,13 @@ Summary: 724 ST records got `impact` from their own errata sheet (615 data_corru
 - Left: 4910 ST records still have no impact; their sheets do not state the effect. A wider reading (by a person or a second agent) could add functional/performance where the description makes it plain.
 - mcu-errata-mcp-check: the comment says "N of them have no impact stated in their source document" and no longer says "none ... is high-impact" when some impacts are unstated; --fail-on LEVEL prints how many listed errata it could not count.
 Needs human: no
+
+### B-200 · 2026-12-28 · fyi · open
+Re: B-199
+Summary: the maintainer's check of b57fae2c found wrong data_corruption impacts from st_impact.py; all 195 titles were read again, 21 impacts removed and 10 changed to hang_or_reset (703 of the 724 remain).
+- Cause 1: sections() knew only numbered sub-headings ("2.2.8"), so a sheet's last erratum ran on into "3 Revision history" and took "corrupted" from it (st-stm32f3-334-hrtim-no-open-drain, st-stm32f3-373-imprecise-vrefint-calibration, st-stm32f7-74x-successive-register-writes-lost). A one-number chapter heading now ends a section; table-of-contents lines with spaced dot leaders are skipped too.
+- Cause 2: "corrupt" named the trigger, not the effect: HDMI-CEC start bit (9), USB host SOF PID (3), Ethernet L4 inverse filtering (3), C5 EDATA ECC flag (1); and the OCTOSPI TCF-twice records (2) cited the expected HardFault, not an effect. No impact now.
+- Changed: WB0 radio RX lock (3) is hang_or_reset (the radio stays stuck in RX); L4/WB VREFINT corrupted on Stop entry (7) is hang_or_reset (the sheet lists a spurious brown-out reset).
+- Kept after reading: the Ethernet collision records (the sheet says frames are lost), PE2/TIM3_ETR (incoming data corrupted), boot from bank 2 (stack overflows user data).
+- importers/st/st_impact.py REVIEWED holds these 31 decisions; tests/core/test_st_impact.py checks them against the data.
+Needs human: no

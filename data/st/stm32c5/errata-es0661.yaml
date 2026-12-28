@@ -115,7 +115,6 @@ records:
   trigger_conditions:
   - Flash prefetch enabled
   - EDATA access directly after a non-EDATA access with an ECC error
-  impact: data_corruption
   workaround:
     status: available
     summary: In the ECC handler, disable prefetch and access both locations again to see which one fails.

@@ -1838,6 +1838,16 @@ when the description says so ("corrupted", "data loss", "deadlock", "hang",
 corrupted"). It never sets `functional`: a sheet that does not state an
 effect leaves the field empty.
 
+A section ends at the next numbered heading, a chapter heading with one
+number ("3   Revision history") included, so a sheet's last erratum does not
+take words from the revision history. `REVIEWED` in the script holds the
+records whose description was read by hand (2026-12-28, all 195 titles the
+script first set): where "corrupt" names the trigger rather than the effect
+(HDMI-CEC start bit, USB SOF PID, Ethernet L4 filtering, the C5 EDATA ECC
+flag) the record has no impact, and where the sheet states another effect
+(the WB0 radio stuck in RX, VREFINT on Stop entry with a spurious brown-out
+reset) it is `hang_or_reset`. The word rule never overrides these.
+
     mkdir -p /tmp/st-pdf /tmp/st-txt
     # download each sheet named in the records' source.url into /tmp/st-pdf, then:
     for f in /tmp/st-pdf/*.pdf; do pdftotext -layout "$f" /tmp/st-txt/"$(basename "${f%.pdf}").txt"; done

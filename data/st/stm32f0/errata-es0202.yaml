@@ -1945,7 +1945,6 @@ records:
   trigger_conditions:
   - HDMI-CEC transmission
   - Start bit corrupted by another device on the line
-  impact: data_corruption
   workaround:
     status: partial
     summary: Run a software timeout from setting TXSOM (restarted on arbitration loss or reception, stopped
