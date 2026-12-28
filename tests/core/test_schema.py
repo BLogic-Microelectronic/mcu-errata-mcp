@@ -11,7 +11,7 @@ REVMAP_FILE = "acme/widget/revisions-acme100.yaml"
 
 
 def _edit(path: Path, change) -> None:
-    doc = yaml.safe_load(path.read_text())
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     change(doc)
     path.write_text(yaml.safe_dump(doc, sort_keys=False))
 

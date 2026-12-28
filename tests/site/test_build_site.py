@@ -27,7 +27,7 @@ def built(tmp_path_factory):
     data = tmp_path_factory.mktemp("data") / "data"
     shutil.copytree(FIXTURES, data)
     f = next(data.glob("*/*/errata-*.yaml"))
-    text = f.read_text()
+    text = f.read_text(encoding="utf-8")
     title = next(line for line in text.splitlines() if line.strip().startswith("title:"))
     f.write_text(text.replace(title, title.split(":", 1)[0] + ': "Fake <script>alert(1)</script> & co"', 1))
     ds = load_dataset(data)
@@ -39,12 +39,12 @@ def built(tmp_path_factory):
 def test_one_page_per_chip_group_and_an_index(built):
     ds, out, pages = built
     assert len(pages) == len(ds.chips())
-    index = (out / "index.html").read_text()
+    index = (out / "index.html").read_text(encoding="utf-8")
     for chip in ds.chips():
         page = out / pages[chip.key]
         assert page.is_file()
         assert f'href="{pages[chip.key]}"' in index
-        html = page.read_text()
+        html = page.read_text(encoding="utf-8")
         for r in ds.records_for_chip(chip):
             assert f'id="{r.id}"' in html
             assert r.source.url in html
@@ -53,7 +53,7 @@ def test_one_page_per_chip_group_and_an_index(built):
 
 def test_values_are_escaped(built):
     _, out, _ = built
-    text = "".join(p.read_text() for p in out.rglob("*.html"))
+    text = "".join(p.read_text(encoding="utf-8") for p in out.rglob("*.html"))
     assert "<script>alert(1)" not in text
     assert "Fake &lt;script&gt;alert(1)&lt;/script&gt; &amp; co" in text
 
@@ -61,7 +61,7 @@ def test_values_are_escaped(built):
 def test_pages_load_nothing_from_other_sites(built):
     _, out, _ = built
     for p in out.rglob("*.html"):
-        text = p.read_text()
+        text = p.read_text(encoding="utf-8")
         assert "<script src" not in text
         assert 'rel="stylesheet" href="http' not in text
 
@@ -69,7 +69,7 @@ def test_pages_load_nothing_from_other_sites(built):
 def test_the_bundled_data_builds(tmp_path):
     pages = _site().build(load_dataset(), tmp_path / "_site")
     assert len(pages) >= 700
-    page = (tmp_path / "_site" / pages["nordic/nrf52/nRF52840"]).read_text()
+    page = (tmp_path / "_site" / pages["nordic/nrf52/nRF52840"]).read_text(encoding="utf-8")
     assert "nrfx_twim.c#L165" in page  # handled_by link (P26)
 
 
@@ -78,16 +78,16 @@ def test_titles_and_search_index(built):
 
     ds, out, pages = built
     for chip in ds.chips():
-        html = (out / pages[chip.key]).read_text()
+        html = (out / pages[chip.key]).read_text(encoding="utf-8")
         assert "silicon errata" in html.split("<title>", 1)[1].split("</title>", 1)[0]
         assert '<meta name="description"' in html
-    data = json.loads((out / "search.json").read_text())
+    data = json.loads((out / "search.json").read_text(encoding="utf-8"))
     assert len(data["groups"]) == len(ds.chips())
     ids = {r[0] for r in data["errata"]}
     assert ids == {r.id for r in ds.records}
     for r in data["errata"]:
         assert (out / data["groups"][r[2]][0]).is_file()
-    assert "search.json" in (out / "search.html").read_text()
+    assert "search.json" in (out / "search.html").read_text(encoding="utf-8")
 
 
 def test_freshness_reports_reach_the_notes_and_feeds(tmp_path):
@@ -107,7 +107,7 @@ def test_freshness_reports_reach_the_notes_and_feeds(tmp_path):
     folder.mkdir()
     write_report(folder / "st.json", "st", [R("ES0182", ["x", "y"]), R("ES0206", []), R("ES0290", [], "timeout")])
     (folder / "junk.json").write_text(json.dumps({"vendor": "Bad Vendor!", "checked_at": "x", "documents": []}))
-    data = json.loads((folder / "st.json").read_text())
+    data = json.loads((folder / "st.json").read_text(encoding="utf-8"))
     assert [d["status"] for d in data["documents"]] == ["differs", "current", "error"]
     assert data["documents"][0]["problems"] == 2
 

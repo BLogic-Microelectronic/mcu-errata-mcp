@@ -57,7 +57,7 @@ def test_records_cite_their_anomaly_page(dataset):
 
 def test_shared_anomalies_reuse_the_nrf54l15_wording():
     def by_number(name):
-        recs = yaml.safe_load((NRF54L / name).read_text())["records"]
+        recs = yaml.safe_load((NRF54L / name).read_text(encoding="utf-8"))["records"]
         return {int(r["vendor_ref"].split()[1]): r for r in recs}
 
     l15, lm = by_number("errata-nrf54l15.yaml"), by_number("errata-nrf54lm20a.yaml")

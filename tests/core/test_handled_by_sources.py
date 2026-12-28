@@ -51,7 +51,7 @@ def test_a_branch_link_is_rejected(tmp_path):
     src = Path(__file__).resolve().parents[1] / "fixtures" / "data"
     shutil.copytree(src, tmp_path / "data")
     f = next((tmp_path / "data").glob("*/*/errata-*.yaml"))
-    text = f.read_text()
+    text = f.read_text(encoding="utf-8")
     marker = "      status: partial\n"
     assert marker in text
     text = text.replace(

@@ -272,3 +272,25 @@ def test_a_project_counts_errata_tagged_with_its_peripheral(dataset, tmp_path, t
     assert t["errata"]["psram"] == len(expected)
     listed = {r.id for _, p, rs in check_cli.listed(answer, dataset) if p == "psram" for r in rs}
     assert listed == expected
+
+
+@pytest.mark.parametrize("size", [20_000, 900_000])
+def test_a_large_odd_overlay_is_read_quickly(dataset, tmp_path, size):
+    """Review of main e4cdbe9e, item 8: an .overlay of one long word took 13 s
+    at 20 KB and did not finish in a minute at 900 KB."""
+    import time
+
+    (tmp_path / "prj.conf").write_text("CONFIG_I2C=y\n")
+    (tmp_path / "app.overlay").write_text("a" * size)
+    start = time.monotonic()
+    check_project(dataset, str(tmp_path))
+    assert time.monotonic() - start < 5
+
+
+def test_devicetree_reader_finds_labels_and_okay_nodes():
+    from mcu_errata_mcp.query.project import _dt_nodes
+
+    text = '/ { soc { i2c1: i2c@40003000 { status = "okay"; sub { x = <1>; }; }; }; };\n&uart0 { status = "okay"; };'
+    nodes = dict(_dt_nodes(text))
+    assert 'status = "okay"' in nodes["i2c1"] and "x = <1>" not in nodes["i2c1"]
+    assert 'status = "okay"' in nodes["&uart0"]

@@ -28,7 +28,7 @@ def _load(name: str):
 
 
 checks = _load("checks")
-TASKS = yaml.safe_load((HERE / "tasks.yaml").read_text())["tasks"]
+TASKS = yaml.safe_load((HERE / "tasks.yaml").read_text(encoding="utf-8"))["tasks"]
 
 
 def test_forty_tasks_ten_per_vendor_unique_ids():

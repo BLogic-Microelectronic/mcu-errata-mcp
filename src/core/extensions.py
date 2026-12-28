@@ -136,6 +136,24 @@ def compact_output_schema(schema: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _compact_registered_schema(server: Any, tool_name: str) -> bool:
+    """Shorten a registered tool's output schema in place; False when it cannot.
+
+    The SDK has no public way to set a tool's output schema, so this reaches
+    into its private tool manager. If a later SDK moves or renames it, the
+    server still starts: the tool keeps its full schema, which is only longer.
+    """
+    try:
+        tool = server._tool_manager.get_tool(tool_name)
+        meta = tool.fn_metadata
+        if meta.output_schema is None:
+            return False
+        meta.output_schema = compact_output_schema(meta.output_schema)
+        return True
+    except (AttributeError, TypeError):
+        return False
+
+
 class ToolRegistry:
     """Tracks which tool names are taken and by whom, on one server."""
 
@@ -166,9 +184,7 @@ class ToolRegistry:
             description=description,
             annotations=annotations or READ_ONLY,
         )
-        tool = self.server._tool_manager.get_tool(tool_name)  # the SDK has no public setter
-        if tool is not None and tool.fn_metadata.output_schema is not None:
-            tool.fn_metadata.output_schema = compact_output_schema(tool.fn_metadata.output_schema)
+        _compact_registered_schema(self.server, tool_name)
         self.owners[tool_name] = owner
         return tool_name
 

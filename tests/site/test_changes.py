@@ -40,7 +40,7 @@ def history(tmp_path_factory):
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "Add the fake data")
     f = next((root / "data").glob("*/*/errata-*.yaml"))
-    text = f.read_text()
+    text = f.read_text(encoding="utf-8")
     old = next(line for line in text.splitlines() if line.strip().startswith("title:"))
     f.write_text(text.replace(old, old.split(":", 1)[0] + ': "A new title"', 1))
     _git(root, "commit", "-q", "-am", "Change one title")
@@ -68,5 +68,5 @@ def test_feeds_are_valid_atom(history, tmp_path):
         doc = xml.dom.minidom.parse(str(feed))
         assert doc.documentElement.tagName == "feed"
         assert doc.getElementsByTagName("entry")
-    notes = (out / "changes.html").read_text()
+    notes = (out / "changes.html").read_text(encoding="utf-8")
     assert "Change one title" in notes and "1 changed" in notes

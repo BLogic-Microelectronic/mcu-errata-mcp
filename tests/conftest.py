@@ -9,6 +9,8 @@ copies) is loaded fresh every time, and so is every other loader function.
 
 from __future__ import annotations
 
+import asyncio
+import atexit
 from pathlib import Path
 
 from mcu_errata_mcp import core
@@ -31,3 +33,22 @@ def _load_dataset_once(data_dir: str | Path | None = None) -> loader.ErrataDatas
 
 loader.load_dataset = _load_dataset_once
 core.load_dataset = _load_dataset_once
+
+
+# Tests call asyncio.run once per tool call, thousands of times. Each run
+# makes a new event loop, and on Windows each loop opens a loopback TCP socket
+# pair; the closed ones wait in TIME_WAIT, and after some hundreds a new pair
+# never connects, so the run hangs in socket.accept (seen on the Windows CI
+# job). One loop for the whole run avoids that, on every platform.
+_runner = asyncio.Runner()
+atexit.register(_runner.close)
+_asyncio_run = asyncio.run
+
+
+def _run_on_one_loop(main, *, debug=None, loop_factory=None):
+    if debug is not None or loop_factory is not None:
+        return _asyncio_run(main, debug=debug, loop_factory=loop_factory)
+    return _runner.run(main)
+
+
+asyncio.run = _run_on_one_loop

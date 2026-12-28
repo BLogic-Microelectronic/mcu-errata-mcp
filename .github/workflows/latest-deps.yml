@@ -1,0 +1,34 @@
+name: Latest dependencies
+
+# CI installs from uv.lock. This weekly job installs the newest releases that
+# pyproject.toml allows instead, so a new mcp, PyYAML or jsonschema release
+# that breaks the server shows up here before users hit it.
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests with the newest dependencies (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.15"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Resolve the newest allowed versions (uv.lock is not committed back)
+        run: uv lock --upgrade
+      - name: Install
+        run: uv sync
+      - name: Show what was installed
+        run: uv pip list
+      - name: Run tests
+        run: uv run pytest -q

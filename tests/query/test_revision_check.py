@@ -258,7 +258,7 @@ def _with_read(tmp_path, read_lines, version='"0.4"'):
     data = tmp_path / "data"
     shutil.copytree(FIXTURES, data)
     path = next(data.glob("*/*/revisions-*.yaml"))
-    text = path.read_text().replace('schema_version: "0.1"', f"schema_version: {version}")
+    text = path.read_text(encoding="utf-8").replace('schema_version: "0.1"', f"schema_version: {version}")
     text = text.replace("  notes: Fake register used only by tests.\n",
                         "  notes: Fake register used only by tests.\n" + read_lines)
     path.write_text(text)
@@ -288,7 +288,7 @@ READ_SOURCE = """read_source:
 def test_a_read_from_the_read_source(tmp_path):
     data = _with_read(tmp_path, READ.replace("FAKE-ES0001", "FAKE-RM0001"))
     path = next(data.glob("*/*/revisions-*.yaml"))
-    path.write_text(path.read_text() + READ_SOURCE)
+    path.write_text(path.read_text(encoding="utf-8") + READ_SOURCE)
     ds = load_dataset(data)
     m = ds.revision_maps[0]
     assert m.read_source.document_id == "FAKE-RM0001"
@@ -304,7 +304,7 @@ def test_a_read_from_the_read_source(tmp_path):
 def test_a_read_source_needs_v04(tmp_path):
     data = _with_read(tmp_path, "", '"0.2"')
     path = next(data.glob("*/*/revisions-*.yaml"))
-    path.write_text(path.read_text() + READ_SOURCE)
+    path.write_text(path.read_text(encoding="utf-8") + READ_SOURCE)
     with pytest.raises(DataValidationError) as err:
         load_dataset(data)
     assert "/read_source" in str(err.value)

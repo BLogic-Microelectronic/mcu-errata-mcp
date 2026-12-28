@@ -25,7 +25,7 @@ def test_fixtures_are_valid(capsys):
 
 def test_problem_exits_1_with_github_annotation(data_copy, capsys):
     path = data_copy / "acme/widget/errata-fake-es0001.yaml"
-    doc = yaml.safe_load(path.read_text())
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     doc["records"][0]["detectability"] = "maybe"
     path.write_text(yaml.safe_dump(doc, sort_keys=False))
 

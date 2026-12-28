@@ -16,6 +16,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import zlib
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -81,7 +82,9 @@ def read_index(root: Path) -> dict[str, dict[str, Any]]:
         return {}
     try:
         data = json.loads(gzip.decompress(path.read_bytes()))
-    except (OSError, ValueError):
+    except (OSError, ValueError, EOFError, zlib.error):
+        # A cut-off file (an interrupted build or copy) raises EOFError, a damaged
+        # one zlib.error: either way the YAML files are read instead.
         return {}
     if not isinstance(data, dict) or data.get("format") != FORMAT:
         return {}

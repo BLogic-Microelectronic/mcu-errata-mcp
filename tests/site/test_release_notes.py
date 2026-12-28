@@ -33,7 +33,7 @@ def _git(root: Path, *args: str) -> str:
 
 
 def _replace_first(path: Path, key: str, value: str) -> None:
-    text = path.read_text()
+    text = path.read_text(encoding="utf-8")
     old = next(line for line in text.splitlines() if line.strip().startswith(f"{key}:"))
     path.write_text(text.replace(old, f"{old.split(':', 1)[0]}: {value}", 1))
 
@@ -58,7 +58,7 @@ def history(tmp_path_factory):
     merge = _git(root, "rev-parse", "HEAD")
 
     revisions = next((root / "data").glob("*/*/revisions-*.yaml"))
-    revisions.write_text(revisions.read_text() + "# a comment, no errata record\n")
+    revisions.write_text(revisions.read_text(encoding="utf-8") + "# a comment, no errata record\n")
     _git(root, "commit", "-q", "-am", "Touch only a revision map")
     last = _git(root, "rev-parse", "HEAD")
     return root, errata, base, merge, last
