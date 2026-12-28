@@ -41,7 +41,7 @@ the pull request with the details.
 
 - The package's long description, the README that PyPI shows, has its
   relative links and the banner image as GitHub addresses at the release tag,
-  since PyPI has none of the repository's other files (#PR).
+  since PyPI has none of the repository's other files (#486).
 - `pyproject.toml` has `[project.urls]` and the licence expression
   `Apache-2.0 AND CC-BY-4.0 AND CC-BY-SA-4.0`, since the package ships the
   CC-licensed data.
