@@ -3,7 +3,7 @@
 Changes to the server, its tools and the bundled data, newest first. Each
 entry names the pull request with the details.
 
-## 1.0.0 (2026-12-28)
+## 1.0.0 (2026-12-29)
 
 ### Tools
 
