@@ -1,10 +1,9 @@
 # Changelog
 
-Changes to the server, its tools and the bundled data, newest first. The
-package has no release yet; everything below is on `main`. Each entry names
-the pull request with the details.
+Changes to the server, its tools and the bundled data, newest first. Each
+entry names the pull request with the details.
 
-## Unreleased
+## 1.0.0 (2026-12-28)
 
 ### Tools
 
