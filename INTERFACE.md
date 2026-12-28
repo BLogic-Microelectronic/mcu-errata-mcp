@@ -47,7 +47,8 @@ Peripheral vocabulary: `canonical_peripheral(name) -> str | None` (`"twai"` ->
 (`canonical_names`, `canonical(name)`, `is_canonical(name)`, `synonyms`).
 `read_peripheral_name(name) -> PeripheralName | None` also reads a numbered
 instance, port or pin (`"I2C1"` -> i2c, `"GPIOA"` and `"PA8"` -> gpio) and
-TI's `"usci"`/`"eusci"` (usart, spi, i2c); `canonical_peripherals(name)` gives
+TI's `"usci"`/`"eusci"` (usart, spi, i2c), a type A module (`"UCA0"`,
+`"eUSCI_A1"`: usart, spi) and a type B module (`"UCB0"`: spi, i2c); `canonical_peripherals(name)` gives
 its canonical names as a tuple.
 
 ## Reading what an agent typed (P12)

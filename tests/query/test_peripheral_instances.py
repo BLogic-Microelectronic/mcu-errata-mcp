@@ -107,7 +107,11 @@ def test_names_that_end_in_digits_or_letters_stay_themselves(name):
     [
         ("I2C1", ("i2c",)),
         ("usart_2", ("usart",)),
-        ("eUSCI_A0", ("usart", "spi", "i2c")),
+        ("eUSCI_A0", ("usart", "spi")),
+        ("UCA0", ("usart", "spi")),
+        ("UCB1", ("spi", "i2c")),
+        ("USCI_B0", ("spi", "i2c")),
+        ("usci", ("usart", "spi", "i2c")),
         ("GPIO_B", ("gpio",)),
         ("PC13", ("gpio",)),
         ("UARTE0", ("usart",)),
@@ -117,3 +121,24 @@ def test_names_that_end_in_digits_or_letters_stay_themselves(name):
 def test_instance_and_umbrella_names(name, blocks):
     assert read_peripheral_name(name).canonical == blocks
     assert expand_name(name).how in {"instance", "umbrella", "name"}
+
+
+@pytest.mark.parametrize(
+    "chip,name,blocks",
+    [
+        ("MSP430F5529", "UCA0", {"usart", "spi"}),
+        ("MSP430F5529", "UCB0", {"spi", "i2c"}),
+        ("MSP430FR5969", "UCA1", {"usart", "spi"}),
+    ],
+)
+def test_msp430_usci_module_names(real, chip, name, blocks):
+    """UCAx modules are UART and SPI, UCBx modules SPI and I2C (maintainer, 2026-12-28)."""
+    query, core = real
+    expected = set()
+    for b in blocks:
+        expected |= {e["id"] for e in query["check_before_coding"](chip, b)["errata"]}
+    answer = query["check_before_coding"](chip, name)
+    assert expected and {e["id"] for e in answer["errata"]} == expected
+    assert set(answer["peripheral_read_as"]) == blocks
+    got = core["get_errata"](chip, peripheral=name)
+    assert {e["peripheral"] for e in got["errata"]} <= blocks
