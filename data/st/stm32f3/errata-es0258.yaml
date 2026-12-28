@@ -823,7 +823,6 @@ records:
     as open drain, they behave as push-pull.
   trigger_conditions:
   - HRTIM output pin configured as open drain
-  impact: data_corruption
   workaround:
     status: available
     summary: None; use push-pull or external circuitry.

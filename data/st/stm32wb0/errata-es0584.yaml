@@ -54,7 +54,7 @@ records:
   trigger_conditions:
   - Connectionless AoA/AoD reception (CTEAndSamplingEnable = 1, Advertise = 1)
   - Malformed or corrupted packet
-  impact: data_corruption
+  impact: hang_or_reset
   workaround:
     status: partial
     summary: Guard the receive with a software timer and abort it if no radio interrupt arrives.

@@ -1951,7 +1951,6 @@ records:
   trigger_conditions:
   - USB in host mode
   - Corrupted packet from the device, or a device sending SOF PIDs
-  impact: data_corruption
   workaround:
     status: none
   detectability: static

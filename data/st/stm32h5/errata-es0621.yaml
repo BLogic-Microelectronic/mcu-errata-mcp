@@ -885,7 +885,6 @@ records:
   trigger_conditions:
   - ABORT set during memory-mapped writes
   - Burst request in the cycle BUSY falls
-  impact: hang_or_reset
   workaround:
     status: available
     summary: Send no memory-mapped writes after requesting an abort, or clear TCF after the HardFault

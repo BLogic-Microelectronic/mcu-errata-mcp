@@ -1179,7 +1179,6 @@ records:
     may make the MAC ignore the second write, although a read returns the new value.
   trigger_conditions:
   - Two writes to the same listed ETH register within four TX_CLK or RX_CLK cycles
-  impact: data_corruption
   workaround:
     status: available
     summary: Space writes to the same register by four clock cycles, or rewrite after a delay.

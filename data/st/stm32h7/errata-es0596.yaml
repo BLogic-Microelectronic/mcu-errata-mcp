@@ -3298,7 +3298,6 @@ records:
   trigger_conditions:
   - L4 port inverse filtering
   - Corrupted IP packets with payload shorter than the port fields
-  impact: data_corruption
   workaround:
     status: none
   detectability: static
